@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import DatePicker, {
-  DayRange,
-} from "../../molecules/modern-calendar-datepicker";
-import { useCurrentDate } from "../inputDate/hook/currentDate";
-import "./style.css";
+import { useCurrentDate } from "../hook";
+import DatePicker from "../../../molecules/modern-calendar-datepicker";
+import { DayRange, RangeCalendarPorpType } from "../type";
+import { formatDateToUx } from "../hook/formatDateToUx";
 
 export const RangeCalendarAtom = ({
   defaultValue,
@@ -19,39 +18,31 @@ export const RangeCalendarAtom = ({
     to: null,
   });
 
-  const formatDate = (date: DayValue) => {
-    if (!date) return "DD/MM/AA";
-    const day = String(date.day).padStart(2, "0");
-    const month = String(date.month).padStart(2, "0");
-    const year = date.year;
-    return `${day}/${month}/${year}`;
-  };
-
   const formatInputValue = () => {
     if (!selectedDayRange.from || !selectedDayRange.to) {
       return "DD/MM/AA";
     }
-    const formattedFrom = formatDate(selectedDayRange.from);
-    const formattedTo = formatDate(selectedDayRange.to);
+    const formattedFrom = formatDateToUx(selectedDayRange.from);
+    const formattedTo = formatDateToUx(selectedDayRange.to);
 
     return `${formattedFrom} até ${formattedTo}`;
   };
 
-  useEffect(()=>{
-    if(cleanValue) {
+  useEffect(() => {
+    if (cleanValue) {
       setSelectedDayRange({
         from: null,
         to: null,
-      })
+      });
     }
-  }, [cleanValue])
+  }, [cleanValue]);
 
-  useEffect(()=> {
-    if(defaultValue.from && defaultValue.to) {
-      setSelectedDayRange(defaultValue)
+  useEffect(() => {
+    if (defaultValue.from && defaultValue.to) {
+      setSelectedDayRange(defaultValue);
     }
-  }, [defaultValue])
-  
+  }, [defaultValue]);
+
   return (
     <DatePicker
       value={selectedDayRange}

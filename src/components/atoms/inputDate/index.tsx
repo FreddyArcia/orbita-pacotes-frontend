@@ -1,82 +1,52 @@
-import { FC } from "react";
-import GridAtom from "../grid";
-import LabelAtom from "../label";
-import DatePicker from "../../molecules/modern-calendar-datepicker";
-import "./style.css";
+import { useEffect, useState } from "react";
+import DatePicker, {
+  DayValue,
+} from "../../molecules/modern-calendar-datepicker";
+import { CalendarPorpType } from "./type";
+import { formatDateToUx } from "./hook/formatDateToUx";
+import { useCurrentDate } from "./hook";
 
-export type DayValue = {
-  day: number;
-  month: number;
-  year: number;
-};
+const DateInputsAtom = ({
+  defaultValue,
+  cleanValue,
+  onChangeCallback,
+  minimumDate,
+  maximumDate,
+}: CalendarPorpType) => {
+  const toDay = useCurrentDate();
 
-export type DateInputsProps = {
-  checkInDate: DayValue;
-  setCheckInDate: (date: DayValue | null) => void | null;
-  checkOutDate: DayValue;
-  setCheckOutDate: (date: DayValue | null) => void;
-  setCheckInDateStr?: (country: string) => void;
-  setCheckOutDateStr?: (country: string) => void;
-};
+  const [selectedDay, setSelectedDay] = useState<DayValue>(null);
+  const formatInputValue = () => {
+    if (!selectedDay) {
+      return "DD/MM/AA";
+    }
+    const selected = formatDateToUx(selectedDay);
 
-const DateInputsAtom: FC<DateInputsProps> = ({
-  checkInDate,
-  setCheckInDate,
-  checkOutDate,
-  setCheckOutDate,
-  setCheckInDateStr,
-  setCheckOutDateStr,
-}) => {
-  const validate_date = () => {
-    return true;
+    return `${selected}`;
   };
-
-  const handleDateChange = (value: DayValue, setDate: any, setDateStr: any) => {
-    const dateStringDBA = `${value.year}-${String(value.month).padStart(
-      2,
-      "0"
-    )}-${String(value.day).padStart(2, "0")}`;
-    setDate(value);
-    setDateStr(dateStringDBA);
-
-    validate_date();
-  };
-
+  useEffect(() => {
+    if (cleanValue) {
+      setSelectedDay(null);
+    }
+  }, [cleanValue]);
+  useEffect(() => {
+    if (defaultValue) {
+      setSelectedDay(defaultValue);
+    }
+  }, [defaultValue]);
   return (
-    <GridAtom direction="row" lg={3} md={5.8} sm={6} xs={12} gap={2}>
-      <GridAtom
-        nameClass="contentDatePicker"
-        style={{ flex: "calc(50% - 8px)", width: "calc(50% - 8px)" }}
-      >
-        <LabelAtom htmlFor="ckeck_out_input" important={true}>
-          Ckeck-in
-        </LabelAtom>
-        <DatePicker
-          value={checkInDate}
-          onChange={(value) =>
-            handleDateChange(value!, setCheckInDate, setCheckInDateStr)
-          }
-          inputPlaceholder="DD/MM/AA"
-          shouldHighlightWeekends
-        />
-      </GridAtom>
-      <GridAtom
-        nameClass="contentDatePicker"
-        style={{ flex: "calc(50% - 8px)", width: "calc(50% - 8px)" }}
-      >
-        <LabelAtom htmlFor="ckeck_out_input" important={true}>
-          Ckeck-out
-        </LabelAtom>
-        <DatePicker
-          value={checkOutDate}
-          onChange={(value) =>
-            handleDateChange(value!, setCheckOutDate, setCheckOutDateStr)
-          }
-          inputPlaceholder="DD/MM/AA"
-          shouldHighlightWeekends
-        />
-      </GridAtom>
-    </GridAtom>
+    <DatePicker
+      value={selectedDay}
+      onChange={(e: DayValue) => {
+        onChangeCallback(e);
+        setSelectedDay(e);
+      }}
+      inputPlaceholder="DD/MM/AA"
+      formatInputText={formatInputValue}
+      minimumDate={minimumDate === "today" ? toDay : minimumDate}
+      maximumDate={maximumDate === "today" ? toDay : maximumDate}
+      shouldHighlightWeekends
+    />
   );
 };
 

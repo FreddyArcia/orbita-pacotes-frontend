@@ -1,0 +1,26 @@
+.accordionAtom.MuiPaper-root,
+.accordionAtom.MuiPaper-root.Mui-expanded {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid #c1c7ca;
+  border-bottom: 1px solid #c1c7ca;
+  height: auto;
+  margin: 0;
+}
+.accordionAtom .MuiButtonBase-root,
+.accordionAtom .MuiButtonBase-root.Mui-expanded {
+  padding: 16px 0;
+  min-height: initial;
+}
+.accordionAtom .MuiAccordionSummary-content,
+.accordionAtom .MuiAccordionSummary-content.Mui-expanded {
+  margin: 0;
+}
+.accordionAtom .MuiAccordionSummary-expandIconWrapper svg {
+  fill: #4992b1;
+}
+.accordionAtom .MuiCollapse-root .MuiAccordionDetails-root {
+  padding: 8px 0 32px;
+}

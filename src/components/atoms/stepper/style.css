@@ -1,0 +1,63 @@
+.MuiStepper-root.stepperAtom {
+  background: #ffffff;
+  padding: 8px 16px;
+  border-radius: 50px;
+  gap: 12px;
+  max-width: 100%;
+  pointer-events: none;
+}
+.MuiStep-root.stepAtom {
+  padding: 0;
+}
+.MuiStep-root.stepAtom + .MuiStepConnector-root {
+  width: 2.5vw;
+  max-width: 55px;
+}
+@media screen and (max-width: 1320px) {
+  .MuiStep-root.stepAtom + .MuiStepConnector-root {
+    display: none;
+  }
+}
+.MuiButtonBase-root.stepButtonAtom {
+  padding: 0;
+  margin: 0;
+}
+
+.MuiButtonBase-root.stepButtonAtom .MuiStepLabel-root {
+  gap: 5px;
+}
+
+.stepButtonAtom .MuiStepLabel-iconContainer {
+  padding: 0;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer svg {
+  font-size: 28px;
+  border: 1px solid #c1c7ca;
+  border-radius: 50px;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer.Mui-active svg,
+.stepButtonAtom .MuiStepLabel-iconContainer.Mui-completed svg {
+  border: 1px solid #5ebbe3;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer.Mui-completed svg {
+  color: #5ebbe3;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer svg circle {
+  fill: #ebedee;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer.Mui-active svg circle {
+  fill: transparent;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer svg text {
+  font-size: 16px;
+  fill: #78858c;
+}
+.stepButtonAtom .MuiStepLabel-iconContainer.Mui-active svg text {
+  fill: #5ebbe3;
+}
+.stepButtonAtom .MuiStepLabel-labelContainer,
+.stepButtonAtom .MuiStepLabel-label {
+  font-size: 12px;
+  text-align: left;
+  line-height: 1;
+}

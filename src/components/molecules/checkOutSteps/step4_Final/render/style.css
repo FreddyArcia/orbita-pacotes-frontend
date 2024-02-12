@@ -1,0 +1,22 @@
+.MuiGrid-root.animatedIconContainer {
+    flex: none;
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.MuiGrid-root.animatedIconContainer span {
+    position: relative;
+}
+.MuiGrid-root.animatedIconContainer span.airPlaneIconAnimation {
+    position: absolute;
+    animation: 6s loopRotate infinite linear;
+}
+@keyframes loopRotate {
+    0%{transform: rotate(-360deg);} 
+}
+
+@keyframes loopRotateInvert {
+    0%{transform: rotate(360deg);} 
+}

@@ -1,0 +1,114 @@
+.MuiGrid-root.operatorDetailMolecule {
+  gap: 24px;
+  margin-bottom: 72px;
+}
+
+.operatorDetailMolecule .leftBox,
+.operatorDetailMolecule .rightBox {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.operatorDetailMolecule .leftBox {
+  flex: calc(100% - 324px);
+  padding: 32px 64px;
+}
+
+.operatorDetailMolecule .rightBox {
+  flex: 300px;
+  max-width: 300px;
+  min-width: 300px;
+  padding: 32px 24px;
+}
+.operatorDetailMolecule .referenceImage {
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 180px;
+  position: relative;
+}
+.operatorDetailMolecule .referenceImage img {
+  object-fit: cover;
+  object-position: center;
+  min-height: 100%;
+  min-width: 100%;
+  position: absolute;
+}
+.operatorDetailMolecule .dataContainer {
+  padding: 0 24px;
+}
+.ODMTabs button.MuiButtonBase-root {
+  font-size: 16px;
+  text-transform: initial;
+  color: #171f23;
+}
+.ODMTabs span.MuiTabs-indicator {
+  background-color: #5ebbe3;
+}
+
+.MuiGrid-root .customTabPanel {
+  min-height: 240px;
+}
+.CTAContainer.MuiGrid-root .generalBtn {
+  width: 100%;
+}
+.valueDataContainer.MuiGrid-root {
+  gap: 16px;
+}
+@media screen and (max-width: 1199px) {
+  .operatorDetailMolecule .dataContainer {
+    padding: 0 8px;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .MuiGrid-root.operatorDetailMolecule {
+    margin-bottom: 88px;
+  }
+  .operatorDetailMolecule .leftBox {
+    padding: 24px 24px;
+  }
+  .operatorDetailMolecule .rightBox {
+    background: linear-gradient(0deg, rgb(255,255,255) 0%, rgba(255,266,255,.6) 100%);
+    position: fixed;
+    flex: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    padding: 24px 24px;
+    left: 0;
+    bottom: 0;
+    flex-flow: row;
+    backdrop-filter: blur(3px) saturate(1.5);
+    border-radius: 0;
+  }
+  .CTAContainer.MuiGrid-root {
+    display: flex;
+    flex-flow: row-reverse;
+    align-items: center;
+    gap: 0;
+  }
+  .CTAContainer.MuiGrid-root .generalBtn {
+    flex: none;
+    width: auto;
+  }
+  .valueDataContainer.MuiGrid-root {
+    flex-flow: row;
+  }
+  .valueDataContainer.MuiGrid-root .valueData {
+    flex: none;
+    width: auto;
+  }
+  .rightBox span.dividingLineAtom.horizontalOrientation {
+    display: none;
+  }
+}
+@media screen and (max-width: 599px) {
+  .valueData + div, 
+  .CTAContainer .generalBtn:nth-child(2) {
+    display: none;
+  }
+  .operatorDetailMolecule .dataContainer {
+    padding: 8px 0 0 16px;
+  }
+  .operatorDetailMolecule .referenceImage {
+    min-height: 140px;
+  }
+}

@@ -1,0 +1,44 @@
+.previewRoomDistribution {
+  gap: 8px;
+}
+.previewRoomDistribution .PRDRow {
+  min-height: 40px;
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  gap: 32px;
+}
+.PRDRow.titleHeader .PRDColumn .iconTitle {
+  color: #4992b1;
+  position: relative;
+  top: -1px;
+  margin: 0;
+  padding: 0 8px;
+  box-sizing: content-box;
+  cursor: pointer;
+}
+.PRDRow .PRDColumn {
+  flex: calc(50% - 20px);
+  width: calc(50% - 20px);
+}
+.previewRoomDistribution .PRDRow .PRDColumn span {
+  font-size: 16px !important;
+}
+.BTNControls.MuiGrid-root {
+  flex: 0px;
+}
+.titleHeader.PRDRow .PRDColumn {
+  align-items: center;
+}
+@media screen and (max-width: 599px) {
+  .PRDRow.titleHeader .PRDColumn:nth-child(2){
+    display: none;
+  }
+  .PRDRow.MuiGrid-root {
+    flex-flow: column-reverse;
+    gap: 8px;
+  }
+  .PRDRow.MuiGrid-root .PRDColumn:nth-child(2) {
+    opacity: .7;
+  }
+}

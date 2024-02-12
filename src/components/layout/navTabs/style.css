@@ -1,0 +1,16 @@
+.MuiGrid-root.MuiGrid-item.navBarMolecule {
+    max-width: 1516px; 
+    margin: 30px auto 16px;
+    gap: 5px;
+}
+
+.MuiGrid-root.navBarMolecule.stepperActive {
+    padding: 40px 91px 70px 150px;
+}
+@media screen and (max-width: 1300px) {
+    .MuiGrid-root.navBarMolecule.stepperActive {
+        padding: 40px;
+        justify-content: center;
+        gap: 32px;
+    }
+}

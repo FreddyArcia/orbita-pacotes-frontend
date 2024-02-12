@@ -1,0 +1,26 @@
+.dialogAtom .MuiDialog-paper {
+    padding: 40px 56px;
+    border-radius: 12px;
+    max-width: 620px;
+}
+.dialogAtom .MuiDialog-paper h1 {
+    margin-bottom: 16px;
+    padding: 0;
+}
+
+.dialogAtom .MuiDialog-paper h1.error {
+    color: #ff0000;
+}
+.dialogAtom .MuiDialog-paper p h2 {
+    margin-bottom: 8px;
+    padding: 0;
+}
+.dialogAtom .MuiDialog-paper h3 {
+    margin-bottom: 32px;
+    padding: 0;
+}
+.dialogAtom h2.MuiTypography-root,
+.dialogAtom .MuiDialogContent-root,
+.dialogAtom .MuiDialogActions-root {
+    padding: 0;
+}

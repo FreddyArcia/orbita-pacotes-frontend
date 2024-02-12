@@ -1,0 +1,66 @@
+import React, { useEffect, useState } from "react";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
+import Layout from "../components/layout";
+import { BookingDetailPage } from "../pages/bookingDetail";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
+const RouteLists = () => {
+  const location = useLocation();
+
+  const [layoutType, setLayoutType] = useState({
+    type: 1, // 1 is a general layaout, 2 in onli for ChechOut
+    sideBar: undefined,
+  });
+
+  const [stepper, setStepper] = useState({
+    stepsLabel: [""],
+  });
+
+  useEffect(() => {
+    if (location.pathname != "/check_out") {
+      setLayoutType({ type: 1, sideBar: undefined });
+    }
+  }, [location.pathname]);
+
+  return (
+    <Layout stepper={stepper} layoutType={layoutType}>
+    <ScrollToTop />
+      <Routes>
+        <Route path="" element={<Home />} />
+        <Route path="result" element={<ComparatorResultPage />} />
+        <Route path="result/detail" element={<ComparatorDetailPage />} />
+        <Route
+          path="check_out"
+          element={
+            <CheckOutPage
+              setStepper={setStepper}
+              setLayoutType={setLayoutType}
+              stepper={stepper}
+            />
+          }
+        />
+        <Route path="bookings" element={<BookingsPage />} />
+        <Route path="booking/result" element={<BookingResultPage />} />
+        <Route path="booking/detail" element={<BookingDetailPage />} />
+      </Routes>
+    </Layout>
+  );
+};
+
+export const AppRouter: React.FC = () => {
+  return (
+    <HashRouter basename={""}>
+      <RouteLists />
+    </HashRouter>
+  );
+};

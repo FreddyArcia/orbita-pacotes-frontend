@@ -1,0 +1,10 @@
+.columnRoomDistribution {
+    flex: calc(33.333% - 12px);
+    min-width: 100px;
+    max-width: 150px;
+}
+
+.MuiGrid-root.styleTow {
+    align-items: stretch;
+    justify-content: space-between;
+}

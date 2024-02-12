@@ -1,0 +1,36 @@
+
+.DatePicker {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    width: 100%;
+    font-size: 16px;
+}
+.DatePicker .DatePicker__input {
+    height: 40px;
+    padding-left: 30px;
+    background: #ffffff !important;
+    font-size: 16px;
+    color: var(--fieldColorText);
+    border-color: #A3ABB0;
+    border-radius: 8px;
+}
+.contentDatePicker {
+    position: relative;
+}
+.contentDatePicker img.icon {
+    position: absolute;
+    transform: translate(12px, 0px);
+    z-index: 9;
+    left: 0;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+}

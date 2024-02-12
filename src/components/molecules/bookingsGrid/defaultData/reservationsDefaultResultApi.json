@@ -1,0 +1,117 @@
+{
+    "reservations": {
+        "price": 1060.29,
+        "active": true,
+        "hotels": [
+            {
+                "image": "http://photos.hotelbeds.com/giata/23/231627/231627a_hb_r_001.jpg",
+                "rooms": [
+                    {
+                        "price": 160.34,
+                        "guests": [
+                            {
+                                "age": 78,
+                                "name": "qwe",
+                                "email": "iasudf@tytj.pt",
+                                "guest_id": 1,
+                                "zip_code": "1234-123",
+                                "birthdate": "1945-02-12",
+                                "last_name": "rty",
+                                "phone_number": "123456789"
+                            },
+                            {
+                                "age": 41,
+                                "name": "qwe",
+                                "email": "iasudf@tytj.pt",
+                                "guest_id": 2,
+                                "zip_code": "1234-123",
+                                "birthdate": "1982-02-18",
+                                "last_name": "rty",
+                                "phone_number": "123456789"
+                            }
+                        ],
+                        "room_id": 1,
+                        "currency": "EUR",
+                        "group_id": 0,
+                        "room_type": "DOUBLE STANDARD",
+                        "observation": "",
+                        "room_object": {
+                            "code": "DBL.ST-2",
+                            "rate": {
+                                "net": "160.34",
+                                "rooms": 1,
+                                "adults": 2,
+                                "rateKey": "20240417|20240420|W|207|231627|DBL.ST-2|ID_B2B_44|BB|PAQITXX|1~2~0||P@06~A-SIC~21ab6~945659326~N~~~NOR~B9040AD159734D8170686997852705AAPT0000001000100010521ab6",
+                                "children": 0,
+                                "discount": "21.87",
+                                "rateType": "RECHECK",
+                                "allotment": 30,
+                                "boardCode": "BB",
+                                "boardName": "BED AND BREAKFAST",
+                                "packaging": true,
+                                "rateClass": "NOR",
+                                "discountPCT": "12.00",
+                                "paymentType": "AT_WEB",
+                                "sellingRate": "182.26",
+                                "cancellationPolicies": [
+                                    {
+                                        "from": "2024-04-13T23:59:00+02:00",
+                                        "amount": "83.86"
+                                    }
+                                ]
+                            }
+                        },
+                        "pension_type": "BB",
+                        "distribution_id": 1
+                    }
+                ],
+                "stars": "4.0",
+                "contact": "None",
+                "hotel_id": "231627",
+                "hotel_name": "Excelsior",
+                "description": "This upscale hotel is located in the island of La Maddalena, in northern Sardinia. It features a prime situation in the city centre of the island, offering magnificent views over to the sea, and provides the ideal accommodation for those travellers wishing to enjoy a holiday experience of sun, sea and fun. This hotel is just a 2-minute walk from the ferries going to Palau island. This outstanding property offers a choice of tastefully designed accommodation units that have been finely decorated with Italian furniture. Some rooms also feature sea views and some include a circular hot tub bath tab and a shower emotional waterfall hot tub. Visitors can take advantage of the varied buffet served in the breakfast room, offering breathtaking views over the island of Santo Stefano. The rest of facilities also include a panoramic outdoor terrace, ideal for the summer evenings.Wheelchair access. Pets big size are permited. 07024",
+                "country_code": "IT",
+                "localization": "Via Amendola, 7"
+            }
+        ],
+        "details": null,
+        "holders": [
+            {
+                "name": "qwe",
+                "email": "asd",
+                "company": "uio",
+                "zip_code": "1234-123",
+                "birthdate": "1946-02-13",
+                "holder_id": 1,
+                "last_name": "rty",
+                "phone_number": "123456789"
+            }
+        ],
+        "user_id": "automacao",
+        "archived": false,
+        "canceled": true,
+        "currency": "EUR",
+        "operator": "Hotelbeds",
+        "tax_infos": [],
+        "reserve_id": 1,
+        "checkin_date": "2024-04-17",
+        "payment_type": "pagar_depois",
+        "reserve_uuid": "49d9b506-701e-4f98-929f-8efc949a2ac3",
+        "checkout_date": "2024-04-20",
+        "reserve_status": "CONFIRMED",
+        "reservation_type": "api",
+        "search_result_id": 1,
+        "cancellation_terms": [
+            {
+                "cancellable": false,
+                "cancellation_id": 1,
+                "cancellation_cost": null,
+                "cancellation_date": "None"
+            }
+        ],
+        "reservation_object": {
+            "booking_ref": "1-4075658Mf1N0h8P"
+        },
+        "reserve_created_at": "2024-02-02 11:06:27.808645"
+    }
+}

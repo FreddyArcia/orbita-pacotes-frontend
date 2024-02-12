@@ -1,0 +1,33 @@
+div.searchRecapMolecule.MuiGrid-root {
+  align-items: stretch;
+  justify-content: space-between;
+  background: #ffffff;
+  box-shadow: none;
+  border-radius: 12px;
+  text-align: left;
+  min-width: 320px;
+  width: 100%;
+  max-width: 1280px;
+  gap: calc(8px * 3);
+  padding: 16px;
+}
+@media screen and (max-width: 1200px) {
+  .dividingLineAtom.noMd {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 899px) {
+  .dividingLineAtom.noMd {
+    display: block;
+  }
+  .dividingLineAtom.noSm {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .dividingLineAtom {
+    display: none !important;
+  }
+}

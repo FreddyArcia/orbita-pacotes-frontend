@@ -1,0 +1,39 @@
+.MuiGrid-root.itemPayment {
+    background: #ffffff;
+}
+.itemPayment .inputRadio {
+    width: 0;
+    height: 0;
+    min-width: 0;
+    min-height: 0;
+    max-width: 0;
+    max-height: 0;
+    font-size: 0;
+    padding: 0;
+    border: 0;
+    position: absolute;
+    z-index: -9;
+    opacity: 0;
+}
+.itemPayment .labelPayment {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid #ffffff;
+    box-shadow: 0px 0px 0px #67CEF9;
+    transition: .4s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    color: #31424C;
+    height: 44px;
+    
+}
+.itemPayment .inputRadio:checked + .labelPayment {
+    border: 1px solid #5EBBE3;
+    box-shadow: 0px 0px 4px #67CEF9;
+}
+.itemPayment  .iconPayment {
+    font-size: 26px;
+}

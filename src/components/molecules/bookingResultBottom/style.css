@@ -1,0 +1,48 @@
+.resultBottomMolecule.MuiGrid-root.MuiGrid-item {
+  border: 1px solid #a3abb0;
+  border-radius: 12px;
+  padding: 32px 48px;
+  max-width: 1109px;
+  margin-bottom: 80px;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 32px;
+}
+.resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxOne {
+  flex: calc(46% - 153px);
+  min-width: 220px;
+}
+.resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxTwo {
+  flex: calc(54% - 153px);
+  min-width: 220px;
+}
+.resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxThree {
+  flex: 146px;
+  min-width: 146px;
+  max-width: 146px;
+}
+@media screen and (max-width: 900px) {
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item {
+    justify-content: flex-end;
+    padding: 32px 32px;
+  }
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxTwo,
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxOne {
+    flex: calc(50% - 33px);
+  }
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .noTablet {
+    display: none;
+  }
+}
+@media screen and (max-width: 900px) {
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item {
+    justify-content: flex-start;
+  }
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxTwo,
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .boxOne {
+    flex: 100%;
+  }
+  .resultBottomMolecule.MuiGrid-root.MuiGrid-item .noMobile {
+    display: none;
+  }
+}

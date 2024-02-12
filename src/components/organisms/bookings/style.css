@@ -1,0 +1,63 @@
+.ag-full-width-container > div.ag-row-selected::before {
+  content: none !important;
+  z-index: -1;
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.full-width-summary {
+  display: flex;
+  padding: 24px 48px;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #f6f6f6;
+}
+.MuiGrid-root.extraRowCustom {
+  justify-content: space-between;
+  align-items: stretch;
+}
+.extraRowCustom .internalCart {
+  flex: none;
+  height: auto;
+  flex-wrap: nowrap;
+}
+.extraRowCustom .internalCart:nth-child(1) {
+  max-width: 550px;
+}
+.extraRowCustom .internalCart:nth-child(2) {
+  max-width: 224px;
+}
+.extraRowCustom .internalCart:nth-child(3) {
+  max-width: 149px;
+}
+.extraRowCustom .internalCart:nth-child(4) {
+  max-width: 118px;
+}
+.extraRowCustom .internalCart .contentData {
+  background-color: #ffffff;
+  border: 1px solid #a3abb0;
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  height: calc(100% - 27px);
+  min-height: 96px;
+}
+.extraRowCustom .internalCart .contentData p {
+  text-wrap: wrap;
+}
+@media screen and (max-width: 1320px) {
+  .MuiGrid-root.extraRowCustom {
+    justify-content: stretch;
+  }
+  .MuiGrid-root.extraRowCustom .internalCart {
+    max-width: none;
+    min-width: 160px;
+    flex: 1;
+  }
+  .extraRowCustom .internalCart:nth-child(1) {
+    flex: 4;
+    min-width: 550px;
+  }
+}

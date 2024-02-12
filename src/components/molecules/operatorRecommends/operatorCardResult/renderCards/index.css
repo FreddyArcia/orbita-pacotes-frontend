@@ -1,0 +1,82 @@
+.MuiGrid-root.opetarorCardResultMolecule {
+  padding: 32px 48px;
+  background: #ffffff;
+  border-radius: 12px;
+  position: relative;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.MuiGrid-root.opetarorCardResultMolecule .referenceImage {
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 180px;
+  position: relative;
+}
+
+.MuiGrid-root.opetarorCardResultMolecule .referenceImage img {
+  object-fit: cover;
+  object-position: center;
+  min-height: 100%;
+  min-width: 100%;
+  position: absolute;
+}
+
+.MuiGrid-root.opetarorCardResultMolecule .dataContainer {
+  padding: 0 24px;
+  gap: 16px;
+}
+.MuiGrid-root.opetarorCardResultMolecule .priceAndActionContainer {
+  min-height: 160px;
+  align-items: flex-end;
+  gap: calc(8px * 10);
+}
+.priceAndActionContainer .customTextTitle {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #78858c;
+}
+.priceAndActionContainer .customSubTitle {
+  color: #397189;
+  font-weight: 400;
+  text-align: right;
+}
+.priceAndActionContainer .customContaiderCTA {
+    align-items: flex-end;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 32px;
+    flex: auto;
+    width: auto;
+}
+@media screen and (max-width: 1199px) {
+  .MuiGrid-root.opetarorCardResultMolecule {
+    padding: 32px;
+  }
+  .MuiGrid-root.opetarorCardResultMolecule .dataContainer {
+    padding: 0 8px;
+  }
+}
+@media screen and (max-width: 899px) {
+  .MuiGrid-root.opetarorCardResultMolecule {
+    padding: 8px;
+  }
+  .MuiGrid-root.opetarorCardResultMolecule .dataContainer {
+    padding: 8px 0 16px 16px;
+  }
+  .MuiGrid-root.opetarorCardResultMolecule .priceAndActionContainer {
+    padding: 8px 16px 0 0;
+  }
+}
+@media screen and (max-width: 599px) {
+  .MuiGrid-root.opetarorCardResultMolecule .dataContainer {
+    padding: 8px 0 0 16px;
+  }
+  .MuiGrid-root.opetarorCardResultMolecule {
+    padding: 8px;
+  }
+  .MuiGrid-root.opetarorCardResultMolecule .referenceImage {
+    min-height: 140px;
+  }
+}

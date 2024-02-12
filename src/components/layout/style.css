@@ -1,0 +1,3 @@
+.MuiGrid-root.withSideBar {
+    flex: calc(100% - var(--sideBarMaxWidthSize));
+}

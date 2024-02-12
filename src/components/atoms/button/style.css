@@ -1,0 +1,73 @@
+.MuiButtonBase-root.generalBtn {
+    background: var(--mainBtnColor);
+    color: #ffffff;
+    border: 1px solid var(--mainBtnColor);
+    font-size: 16px;
+    border-radius: 4px;
+    padding: 4px 16px;
+    box-shadow: none;
+    text-transform: initial;
+}
+.MuiButtonBase-root.generalBtn.outlined {
+    background: transparent;
+    color: var(--mainBtnColor);
+}
+.MuiButtonBase-root.generalBtn.Mui-disabled {
+    border: 1px solid transparent;
+}
+.MuiButtonBase-root.generalBtn:hover {
+    color: #ffffff;
+    background: var(--hoverBtnColor);
+    border-color: var(--hoverBtnColor);
+    box-shadow: none;
+}
+
+.generalBtn .MuiButton-startIcon {
+    margin-right: 4px;
+    color: #78858b;
+}
+
+.generalBtn  .MuiButton-endIcon {
+    margin: 0;
+    position: absolute;
+    right: 7px;
+    color: #78858b;
+}
+
+.generalBtn .MuiButton-endIcon svg {
+    width: 21px;
+    flex: 21px;
+    height: 100%;
+}
+.generalBtn.linkStyle,
+.generalBtn.linkStyle:hover {
+    border: 0px;
+    color: var(--hoverBtnColor);
+    text-decoration: underline;
+    background: transparent;
+    font-weight: 400;
+}
+.generalBtn.linkStyle svg {
+    transform: translateX(0px);
+    transition: .3s ease-in-out;
+}
+.generalBtn.linkStyle:hover svg {
+    transform: translateX(-6px);
+}
+.generalBtn.linkStyle * {
+    color: var(--hoverBtnColor);
+}
+.resetStyles.MuiButtonBase-root {
+    background: transparent;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    width: auto;
+    min-width: initial;
+    max-width: initial;
+    height: 0;
+    min-height: initial;
+
+}

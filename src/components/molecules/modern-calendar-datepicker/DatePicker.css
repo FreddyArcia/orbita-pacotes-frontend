@@ -25,7 +25,7 @@
   position: relative;
 }
 
-.contentDatePicker img.icon {
+.DatePicker img.icon {
   position: absolute;
   transform: translate(12px, 0px);
   z-index: 9;

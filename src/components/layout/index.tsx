@@ -19,7 +19,7 @@ const Layout = ({children, layoutType, stepper}:LayoutType ) => {
                 <NavBar stepper={stepper} layoutType={layoutType?.type} tabs={[
                         // { label: 'Resultados Globais', path: '/' },
                         { label: 'Reservas', path: '/bookings' },
-                        { label: 'Comparador', path: '/' },
+                        { label: 'Pesquisa', path: '/' },
                     ]} />
                 
                 {

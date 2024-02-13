@@ -1,3 +1,4 @@
+import { DayValue } from "../type";
 
 export const formattedDate = (value: DayValue) => {
     if(!value) {

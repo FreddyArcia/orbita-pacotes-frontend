@@ -6,8 +6,8 @@ export type DayValue = {
 export type DayRange = { from: DayValue | null; to: DayValue | null };
 
 export interface CalendarPorpType {
-  repeatValue: boolean;
-  defaultValue: DayValue;
+  repeatValue?: boolean;
+  defaultValue?: DayValue | null;
   cleanValue?: boolean;
   onChangeCallback: (e: any) => any;
   minimumDate?: DayValue | "today";

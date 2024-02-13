@@ -1,0 +1,9 @@
+.roomsCard.MuiGrid-root {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #A3ABB0;
+    min-width: 230px;
+    max-width: 230px;
+    gap: calc(8px * 4);
+    padding: calc(8px * 3);
+}

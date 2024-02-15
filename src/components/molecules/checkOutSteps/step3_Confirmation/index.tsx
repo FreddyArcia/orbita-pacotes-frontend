@@ -4,7 +4,7 @@ import "./style.css";
 import { useContext } from "react";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { guestListInfo, holderInfo, taxInfo } from "./renderData";
-import { decoderPaymentType } from "../../comparatorGridResult/hooks";
+import { decoderPaymentType } from "../../../../api/utils";
 
 interface ConfirmationType {
   setActiveStep: any;

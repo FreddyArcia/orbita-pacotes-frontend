@@ -1,5 +1,12 @@
-import { pension_type_options } from "../../comparatorForm/hotelDetails";
-import { ApiResponse, TransformedData } from "../type";
+import { ApiResponse, TransformedData } from "./type";
+
+export const pension_type_options = [
+  { option: "Só alojamento", value: "RO" },
+  { option: "Pequeno-almoço", value: "BB" },
+  { option: "Meia pensão", value: "HB" },
+  { option: "Pensão completa", value: "FB" },
+  { option: "Tudo incluído", value: "AI" },
+];
 
 export const countAdultsAndChildren = (
   distribution: { guests: Array<{ type: string }> }[]
@@ -47,10 +54,12 @@ export const decoderBookingType = (bookingType: string) => {
 
   return { bookingTypeDecoded };
 };
+
 export const convertDateFormat = (dateStr: string): string => {
   const dateParts = dateStr?.split("-");
   return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 };
+
 export const decoderPensionType = (pensionType: string) => {
   let pensionTypeDecoded = "";
 
@@ -71,11 +80,11 @@ export const decoderGuestType = (guestType: string) => {
 };
 
 export const decoderPaymentType = (paymentType: string) => {
-  if (paymentType === 'pagar_depois') {
-    return 'Pagar Mais Tarde'
+  if (paymentType === "pagar_depois") {
+    return "Pagar Mais Tarde";
   }
-  return paymentType
-}
+  return paymentType;
+};
 
 export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
   return apiData.map((item) => {
@@ -102,4 +111,18 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
     };
   });
+};
+
+export const numberOfNights = (checkinCheckout: string) => {
+  const [startDate, endDate] = checkinCheckout.split(" - ");
+
+  const startDateObj = new Date(startDate.split("/").reverse().join("-"));
+  const endDateObj = new Date(endDate.split("/").reverse().join("-"));
+
+  const startTimestamp = startDateObj.getTime();
+  const endTimestamp = endDateObj.getTime();
+
+  const diffInMs = endTimestamp - startTimestamp;
+
+  return diffInMs / (1000 * 60 * 60 * 24);
 };

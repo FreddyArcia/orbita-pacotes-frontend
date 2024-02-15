@@ -16,10 +16,10 @@ import { useEffect, useState } from "react";
 import { navigateTo } from "../../../utils";
 import "./style.css";
 import { useAtom } from "jotai";
-import { comparatorDataAtom } from "../../../store";
 import { hotelSelectedDataAtom } from "../../../store/hotelSelectedAtom";
 import { scrollToTop } from "../../../hooks/useScrolling";
 import EditRoomDistMolecule from "./editRoomDistribution";
+import { numberOfNights } from "../../../api/utils";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -54,23 +54,9 @@ function a11yProps(index: number) {
   };
 }
 
-export const numberOfNights = (checkinCheckout: string) => {
-  const [startDate, endDate] = checkinCheckout.split(" - ");
 
-  const startDateObj = new Date(startDate.split("/").reverse().join("-"));
-  const endDateObj = new Date(endDate.split("/").reverse().join("-"));
-
-  const startTimestamp = startDateObj.getTime();
-  const endTimestamp = endDateObj.getTime();
-
-  const diffInMs = endTimestamp - startTimestamp;
-
-  return diffInMs / (1000 * 60 * 60 * 24);
-};
 
 export const OperatorDetailMolecule = () => {
-  const [comparatorData] = useAtom(comparatorDataAtom);
-
   const [hotelSelectedData] = useAtom(hotelSelectedDataAtom);
 
   const [editRooms, setEditRooms] = useState(false);
@@ -87,11 +73,10 @@ export const OperatorDetailMolecule = () => {
     return doc.body.textContent ?? "";
   };
 
-  const nights = numberOfNights(comparatorData.checkinCheckout);
+  const nights = numberOfNights("1999-02-02");
 
   useEffect(() => {
     if (hotelSelectedData.operator.length <= 0) {
-      console.log("[OperatorDetailMolecule comparatorData]", comparatorData);
       navigateTo("/result");
     } else {
       console.log(
@@ -132,9 +117,7 @@ export const OperatorDetailMolecule = () => {
           />
           <IconTextAtom
             icon={calendarIconV2}
-            label={`${comparatorData.checkinCheckout} (${numberOfNights(
-              comparatorData.checkinCheckout
-            )} Noites)`}
+            label={`${"01/20/1999"} (${numberOfNights("1999-02-02")} Noites)`}
           />
           <span className="cancelamentoDate">
             {hotelSelectedData.cancellationDate

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   GridAtom,
   LabelAtom,
@@ -8,7 +8,6 @@ import {
 } from "../../../atoms";
 import { AllocationInfoModuleType } from ".";
 import { defaultDistributionData } from "../defaultData";
-import { MainContext } from "../../../organisms/comparatorForm-Old";
 import "./style.css";
 
 const AllocationInfoModule = ({
@@ -17,7 +16,6 @@ const AllocationInfoModule = ({
   fieldsData,
   repeatComparator,
 }: AllocationInfoModuleType) => {
-  const propsContext = useContext(MainContext);
 
   const [guestDistribution, setGuestDistribution] = useState({
     distribution: defaultDistributionData,
@@ -120,7 +118,7 @@ const AllocationInfoModule = ({
   const addChildsAge = (roomIndex: number) => {
     let roomPerChildList = [];
 
-    if (fieldsData?.distribution && fieldsData.distribution[roomIndex]) {
+    if (fieldsData?.distribution[roomIndex]) {
       const children = fieldsData.distribution[roomIndex].guests.filter(
         (guest: any) => guest.type === "child"
       );
@@ -219,7 +217,6 @@ const AllocationInfoModule = ({
     if (fieldsData.distribution && repeatComparator) {
       setGuestDistribution({ distribution: fieldsData.distribution });
       setRoomQuantity(fieldsData.distribution.length);
-      propsContext?.setRepeatComparator(false);
     }
   }, [repeatComparator]);
 

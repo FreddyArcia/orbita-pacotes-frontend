@@ -5,6 +5,7 @@ import PackagesInfoModule from "./packagesInfo";
 import "./style.css";
 import AllocationInfoModule from "./allocationInfo";
 import { defaultDataForm, mandatoryFields } from "./defaultData";
+import { navigateTo } from "../../../utils";
 
 export interface FieldsDataIt {
   destination: string;
@@ -40,6 +41,7 @@ export const SearchPackagesFormModules = () => {
     }
 
     console.log("handlePesquisarClick", fieldsData);
+    navigateTo('result');
     setErrorField(false);
   };
 

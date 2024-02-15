@@ -36,9 +36,9 @@ export const PackagesInfoModule = ({
 
   const idFieldDisabled = !fieldsData?.destination;
 
-  useEffect(()=>{
-    setFullValue(null)
-  },[cleanValue])
+  useEffect(() => {
+    setFullValue(null);
+  }, [cleanValue]);
 
   return (
     <GridAtom direction="row" gap={3}>
@@ -70,6 +70,7 @@ export const PackagesInfoModule = ({
             Data de Partida
           </LabelAtom>
           <InputDate
+            minimumDate={"today"}
             disabled={idFieldDisabled}
             onChangeCallback={(value: DayValue) => {
               handleInputChange(formattedDate(value!), "starting_date");

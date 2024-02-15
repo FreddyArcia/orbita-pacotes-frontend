@@ -4,8 +4,6 @@ import {
   hotelSelectedDataAtom,
 } from "../../../../../store/hotelSelectedAtom";
 import { navigateTo } from "../../../../../utils";
-import { comparatorDataAtom } from "../../../../../store";
-import { decoderPensionType } from "../../../comparatorGridResult/hooks";
 import {
   ButtonAtom,
   GridAtom,
@@ -23,6 +21,7 @@ import {
   useSecureUrl,
   useTotalPrice,
 } from "../../hooks";
+import { decoderPensionType } from "../../../../../api/utils";
 
 export const RenderCards = (dataToRender: OperatorDataItemType) => {
   const [, setHotelSelectedData] = useAtom(hotelSelectedDataAtom);
@@ -38,7 +37,6 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     }
   };
 
-  const [comparatorData] = useAtom(comparatorDataAtom);
 
   const filteredRooms: Distribution[] = useFilteredRooms(dataToRender?.hotel);
 
@@ -63,7 +61,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     },
     pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type)
       .pensionTypeDecoded,
-    checkinCheckout: comparatorData.checkinCheckout,
+    checkinCheckout: '1999-02-02',
     cancellationDate: futureCancellationDates!,
   };
 

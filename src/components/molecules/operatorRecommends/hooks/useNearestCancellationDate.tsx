@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Distribution } from "../operatorCardResult/type";
-import { convertDateFormat } from "../../comparatorGridResult/hooks";
+import { convertDateFormat } from "../../../../api/utils";
 
 function useNearestCancellationDate(filteredRooms: Distribution[]) {
   return useMemo(() => {

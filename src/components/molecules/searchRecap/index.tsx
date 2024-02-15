@@ -1,19 +1,10 @@
-import { useEffect } from "react";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
-import { useAtom } from "jotai";
-import { comparatorDataAtom } from "../../../store";
-import { navigateTo } from "../../../utils";
 
 export const SearchRecapMolecule = () => {
-  const [comparatorData] = useAtom(comparatorDataAtom);
-  let [checkin, checkout] = comparatorData.checkinCheckout.split(" - ");
+  let [checkin, checkout] = '1990/02/02 - 1990/02/02'.split(" - ");
 
-  useEffect(() => {
-    if (!comparatorData.hotel) {
-      navigateTo("/");
-    }
-  }, [comparatorData]);
+
 
   return (
     <GridAtom gap={3}>
@@ -28,7 +19,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Hotel</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.hotel}</TitleAtom>
+          <TitleAtom type="h3">{'nombre del hotel'}</TitleAtom>
         </GridAtom>
         <DividingLineAtom />
         <GridAtom
@@ -40,7 +31,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Local</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.local}</TitleAtom>
+          <TitleAtom type="h3">{'dirección del local'}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
@@ -52,7 +43,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Pensão</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.pensao.length > 0 ? comparatorData.pensao : 'N/A'}</TitleAtom>
+          <TitleAtom type="h3">{'N/A'}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noMd" />
         <GridAtom
@@ -64,7 +55,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Reserva</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.reserva}</TitleAtom>
+          <TitleAtom type="h3">{'...'}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
@@ -99,7 +90,7 @@ export const SearchRecapMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>
-          <TitleAtom type="h3">{comparatorData.distribuicao}</TitleAtom>
+          <TitleAtom type="h3">{'...'}</TitleAtom>
         </GridAtom>
       </GridAtom>
     </GridAtom>

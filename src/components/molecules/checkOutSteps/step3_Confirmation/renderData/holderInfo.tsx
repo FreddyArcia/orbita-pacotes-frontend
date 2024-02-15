@@ -1,6 +1,6 @@
+import { convertDateFormat } from "../../../../../api/utils";
 import { GridAtom, TitleAtom } from "../../../../atoms";
 import { HolderInfoType } from "../../../../organisms/checkOut/type";
-import { convertDateFormat } from "../../../comparatorGridResult/hooks";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 
 export const holderInfo = (haolder: HolderInfoType, setActiveStep: any) => {

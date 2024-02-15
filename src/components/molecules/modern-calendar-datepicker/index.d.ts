@@ -47,7 +47,7 @@ export type RenderInputProps = {
 };
 
 export interface DatePickerProps<TValue extends Value> extends CalendarProps<TValue> {
-  disabled:boolean;
+  disabled?:boolean;
   wrapperClassName?: string;
   inputClassName?: string;
   inputName?: string;

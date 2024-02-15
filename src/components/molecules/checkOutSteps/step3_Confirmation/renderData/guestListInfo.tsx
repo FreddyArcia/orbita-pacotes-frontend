@@ -1,10 +1,8 @@
+import { convertDateFormat, decoderGuestType } from "../../../../../api/utils";
 import { GridAtom, TitleAtom } from "../../../../atoms";
 import { GuestListType, GuestsType } from "../../../../organisms/checkOut/type";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
-import {
-  convertDateFormat,
-  decoderGuestType,
-} from "../../../comparatorGridResult/hooks";
+
 
 export const guestListInfo = (
   guestList: GuestListType[],

@@ -1,8 +1,4 @@
-import {
-  convertDateFormat,
-  decoderPaymentType,
-  decoderPensionType,
-} from "../../comparatorGridResult/hooks";
+import { convertDateFormat, decoderPaymentType, decoderPensionType } from "../../../../api/utils";
 import { Reservations, Room } from "../type";
 import { decodeState } from "./decodeState";
 

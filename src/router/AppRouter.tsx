@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
+import {
+  BookingResultPage,
+  BookingsPage,
+  CheckOutPage,
+  ComparatorDetailPage,
+  ComparatorResultPage,
+  Home,
+} from "../pages";
 import Layout from "../components/layout";
 import { BookingDetailPage } from "../pages/bookingDetail";
 
@@ -34,7 +41,7 @@ const RouteLists = () => {
 
   return (
     <Layout stepper={stepper} layoutType={layoutType}>
-    <ScrollToTop />
+      <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="result" element={<ComparatorResultPage />} />

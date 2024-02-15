@@ -14,7 +14,7 @@ import {
   HotelSelectedType,
   hotelSelectedDataAtom,
 } from "../../../store/hotelSelectedAtom";
-import { numberOfNights } from "..";
+import { numberOfNights } from "../../../api/utils";
 
 export const CheckOutSideBarMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);

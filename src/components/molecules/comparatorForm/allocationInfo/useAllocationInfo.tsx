@@ -8,7 +8,7 @@ import {
 } from "../../../atoms";
 import { AllocationInfoModuleType } from ".";
 import { defaultDistributionData } from "../defaultData";
-import { MainContext } from "../../../organisms/comparatorForm";
+import { MainContext } from "../../../organisms/comparatorForm-Old";
 import "./style.css";
 
 const AllocationInfoModule = ({

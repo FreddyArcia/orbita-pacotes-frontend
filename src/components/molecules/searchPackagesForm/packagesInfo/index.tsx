@@ -1,9 +1,14 @@
-import { useEffect } from "react";
 import { GridAtom, LabelAtom, SelectAtom, TitleAtom } from "../../../atoms";
 import { FieldsDataIt } from "..";
 import InputDate from "../../../atoms/inputDate";
 import { formattedDate, parseDateString } from "../../../atoms/inputDate/hook";
 import { DayValue } from "../..";
+import { FormHelperText } from "@mui/material";
+import { DestinationFieldMolecule } from "./destinationField";
+import europaCoutriData from "./destinationField/data/testData_exit_point.json";
+import numbersData from "./destinationField/data/testData_number_of_nights.json";
+import { useEffect, useState } from "react";
+import { ItemsListIt } from "../../../atoms/list/item";
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;
@@ -11,48 +16,63 @@ interface PackagesInfoModuleProps {
   setFieldsData?: any;
   fieldsData?: FieldsDataIt;
 }
+
 export const PackagesInfoModule = ({
   cleanValue,
   error,
   setFieldsData,
   fieldsData,
 }: PackagesInfoModuleProps) => {
+  const [fullValue, setFullValue] = useState<ItemsListIt | null>(null);
+
   const handleInputChange = (newValue: any, label: string) => {
     setFieldsData({ ...fieldsData, [label]: newValue });
   };
 
-  useEffect(() => {
-    console.log(fieldsData, setFieldsData, error, cleanValue);
-  }, [fieldsData]);
+  const handreSetValue = (value: ItemsListIt) => {
+    setFullValue(value);
+    setFieldsData({ ...fieldsData, destination: value.value });
+  };
+
+  const idFieldDisabled = !fieldsData?.destination;
+
+  useEffect(()=>{
+    setFullValue(null)
+  },[cleanValue])
 
   return (
     <GridAtom direction="row" gap={3}>
       <GridAtom xs={12}>
         <TitleAtom type="h2">Pacotes</TitleAtom>
       </GridAtom>
+
       <GridAtom direction="row" gap={2}>
         <GridAtom lg={2} md={5.8} sm={4}>
           <LabelAtom htmlFor="destination" important={true}>
             Destino
           </LabelAtom>
-          <SelectAtom
-            cleanValue={cleanValue}
-            id="destination"
-            placeholder="Destination"
-            options={[{ option: "a", value: "a" }]}
-            defaultValue={fieldsData?.destination}
-            onChangeCallback={(value: string) =>
-              handleInputChange(value, "destination")
-            }
+          <DestinationFieldMolecule
+            error={error!}
+            value={fieldsData?.destination}
+            fullValue={fullValue!}
+            setValue={(value: ItemsListIt) => {
+              handreSetValue(value);
+            }}
           />
         </GridAtom>
+
         <GridAtom lg={2} md={5.8} sm={4}>
-          <LabelAtom htmlFor="hotel_input" important={true}>
+          <LabelAtom
+            htmlFor="hotel_input"
+            important={true}
+            disabled={idFieldDisabled}
+          >
             Data de Partida
           </LabelAtom>
           <InputDate
+            disabled={idFieldDisabled}
             onChangeCallback={(value: DayValue) => {
-                handleInputChange(formattedDate(value!), "starting_date")
+              handleInputChange(formattedDate(value!), "starting_date");
             }}
             defaultValue={
               fieldsData?.starting_date
@@ -60,16 +80,29 @@ export const PackagesInfoModule = ({
                 : null
             }
           />
+          {error && !fieldsData?.starting_date && (
+            <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
+              Error
+            </FormHelperText>
+          )}
         </GridAtom>
+
         <GridAtom lg={2} md={5.8} sm={4}>
-          <LabelAtom htmlFor="exit_point" important={true}>
+          <LabelAtom
+            htmlFor="exit_point"
+            important={true}
+            disabled={idFieldDisabled}
+          >
             Local de Partida
           </LabelAtom>
           <SelectAtom
+            disabled={idFieldDisabled}
+            erroForm={error}
+            important={true}
             cleanValue={cleanValue}
             id="exit_point"
             placeholder="Destination"
-            options={[{ option: "a", value: "a" }]}
+            options={europaCoutriData}
             defaultValue={fieldsData?.exit_point}
             onChangeCallback={(value: string) =>
               handleInputChange(value, "exit_point")
@@ -78,14 +111,21 @@ export const PackagesInfoModule = ({
         </GridAtom>
 
         <GridAtom lg={2} md={5.8} sm={4}>
-          <LabelAtom htmlFor="number_of_nights" important={true}>
+          <LabelAtom
+            htmlFor="number_of_nights"
+            important={true}
+            disabled={idFieldDisabled}
+          >
             Número de Noites
           </LabelAtom>
           <SelectAtom
+            disabled={idFieldDisabled}
+            erroForm={error}
+            important={true}
             cleanValue={cleanValue}
             id="number_of_nights"
             placeholder="Destination"
-            options={[{ option: "a", value: "a" }]}
+            options={numbersData}
             defaultValue={fieldsData?.number_of_nights}
             onChangeCallback={(value: string) =>
               handleInputChange(value, "number_of_nights")

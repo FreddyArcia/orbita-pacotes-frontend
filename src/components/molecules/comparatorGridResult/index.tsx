@@ -30,7 +30,7 @@ import { TransformData } from "./hooks";
 import "./style.css";
 import { ApiResponse, DataGridType } from "./type";
 import { defaultResultApi } from "./defaultData/defaultResultApi";
-import { MainContext } from "../../organisms/comparatorForm";
+import { MainContext } from "../../organisms/comparatorForm-Old";
 import { useAtom } from "jotai";
 import { comparatorIdAtom, comparatorDataAtom } from "../../../store/";
 import { scrollToTop } from "../../../hooks/useScrolling";

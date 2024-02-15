@@ -20,7 +20,13 @@
   border-color: #A3ABB0;
   border-radius: 8px;
 }
-
+.DatePicker input.DatePicker__input:not(.windmillapp):disabled {
+  background: #ffffff !important;
+  color: #aaaaaa !important;
+}
+.DatePicker input.DatePicker__input:not(.windmillapp):disabled + img{
+  opacity: .7;
+}
 .contentDatePicker {
   position: relative;
 }

@@ -12,6 +12,7 @@ export interface CalendarPorpType {
   onChangeCallback: (e: any) => any;
   minimumDate?: DayValue | "today";
   maximumDate?: DayValue | "today";
+  disabled?: boolean;
 }
 export interface RangeCalendarPorpType {
   repeatValue: boolean;
@@ -20,4 +21,5 @@ export interface RangeCalendarPorpType {
   onChangeCallback: (e: any) => any;
   minimumDate?: DayValue | "today";
   maximumDate?: DayValue | "today";
+  disabled?: boolean;
 }

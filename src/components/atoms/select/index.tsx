@@ -1,4 +1,9 @@
-import { MenuItem, Select, SelectChangeEvent } from "@mui/material";
+import {
+  FormHelperText,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+} from "@mui/material";
 import { ReactElement, useEffect, useState } from "react";
 import "./style.css";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -19,6 +24,8 @@ export type SelectAtomType = {
   onChangeCallback?: any;
   IconComponent?: any;
   defaultValue?: string;
+  important?: boolean;
+  erroForm?: boolean;
 };
 
 export const SelectAtom = ({
@@ -31,7 +38,11 @@ export const SelectAtom = ({
   onChangeCallback,
   IconComponent,
   defaultValue,
+  important,
+  erroForm,
 }: SelectAtomType): ReactElement => {
+  const [error, setError] = useState(false);
+
   const [otionList, setOtionList] = useState(
     !defaultValue || defaultValue === "" ? "NA" : defaultValue
   );
@@ -46,10 +57,12 @@ export const SelectAtom = ({
   };
 
   useEffect(() => {
+    console.log("important:", important, "erroForm:", erroForm);
+    important && erroForm ? setError(true) : setError(false);
     if (cleanValue) {
       setOtionList("NA");
     }
-  }, [cleanValue]);
+  }, [erroForm, cleanValue]);
 
   return (
     <GridAtom
@@ -58,7 +71,10 @@ export const SelectAtom = ({
     >
       {IconComponent && <IconComponent />}
       <Select
-        className={`customSelect ${IconComponent ? "withIcon" : ""}`}
+        className={`customSelect ${IconComponent ? "withIcon" : ""} ${
+          error ? "erro" : ""
+        }`}
+        error={error}
         id={id}
         name={name ?? id}
         value={otionList}
@@ -76,6 +92,7 @@ export const SelectAtom = ({
           </MenuItem>
         ))}
       </Select>
+      {error && otionList == 'NA' && <FormHelperText style={{color: 'rgb(211, 47, 47)'}}>Error</FormHelperText>}
     </GridAtom>
   );
 };

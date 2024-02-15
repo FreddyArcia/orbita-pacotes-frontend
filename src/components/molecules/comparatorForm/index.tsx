@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { GridAtom, ButtonAtom } from "../../atoms";
 import { Alert, Box, Grid } from "@mui/material";
-import { MainContext } from "../../organisms/comparatorForm";
+import { MainContext } from "../../organisms/comparatorForm-Old";
 import BookingInfoMolecule from "./bookingInfo";
 import HotelInfoMolecule from "./hotelDetails";
 import AllocationInfoModule from "./allocationInfo";

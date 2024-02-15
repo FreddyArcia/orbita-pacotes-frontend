@@ -1,7 +1,7 @@
 import { GridAtom, TitleAtom, AddSubtractControlAtom } from "../../../atoms";
 import useAllocationInfo from "./useAllocationInfo";
 import { useEffect, useState } from "react";
-import { ComparatorFormData } from "../../../organisms/comparatorForm";
+import { ComparatorFormData } from "../../../organisms/comparatorForm-Old";
 
 export type AllocationInfoModuleType = {
   onChangeCallback: (distribution: Array<any>) => void | undefined;

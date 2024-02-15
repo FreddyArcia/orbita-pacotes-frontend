@@ -1,0 +1,72 @@
+[
+  {
+    "actionLabel": "Afeganistão",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Bangladesh",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Camboja",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "China",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Egito",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Filipinas",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Índia",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  }
+]

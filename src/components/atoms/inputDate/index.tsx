@@ -12,6 +12,7 @@ const DateInputsAtom = ({
   onChangeCallback,
   minimumDate,
   maximumDate,
+  disabled,
 }: CalendarPorpType) => {
   const toDay = useCurrentDate();
 
@@ -36,6 +37,7 @@ const DateInputsAtom = ({
   }, [defaultValue]);
   return (
     <DatePicker
+      disabled={disabled!}
       value={selectedDay}
       onChange={(e: DayValue) => {
         onChangeCallback(e);

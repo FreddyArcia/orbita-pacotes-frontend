@@ -1,0 +1,82 @@
+[
+  {
+    "actionLabel": "Albânia",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Armênia",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Azerbaijão",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Belarus",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Chipre",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Espanha",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Mônaco",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Portugal",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  }
+]

@@ -1,12 +1,14 @@
 import { ReactElement } from "react";
 import styled from "styled-components";
+import './style.css'
 
 export type LabelAtomProps = {
   children: React.ReactNode;
   htmlFor?: string;
   important?: boolean;
   style?: any;
-  className?: string
+  className?: string;
+  disabled?: boolean;
 };
 
 const Label = styled.label`
@@ -31,9 +33,10 @@ export const LabelAtom = ({
   important=false,
   style,
   className,
+  disabled,
 }: LabelAtomProps): ReactElement => {
   return (
-    <Label htmlFor={htmlFor ?? ""} style={style} className={className}>
+    <Label htmlFor={htmlFor ?? ""} style={style} className={`LabelAtom ${className} ${disabled ? 'disabled' : ''}`}>
       {children}{important ? <Span>*</Span> : ''}
     </Label>
   );

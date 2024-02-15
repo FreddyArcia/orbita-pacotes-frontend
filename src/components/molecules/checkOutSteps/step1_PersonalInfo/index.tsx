@@ -61,7 +61,6 @@ const PersonalInfoMolecule = () => {
         };
 
         propsContext?.upDateFormData(updatedFormData);
-        console.log("[Distributions]", updatedFormData, newGuestList);
       }
     }
   }, [distributions, hotelSelectedData]);

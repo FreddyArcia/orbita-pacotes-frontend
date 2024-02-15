@@ -39,6 +39,7 @@ const DatePicker = ({
   shouldHighlightWeekends,
   renderFooter,
   customDaysClassName,
+  disabled,
 }) => {
   const calendarContainerElement = useRef(null);
   const inputElement = useRef(null);
@@ -161,6 +162,7 @@ const DatePicker = ({
       role="presentation"
     >
       <DatePickerInput
+        disabled={disabled}
         ref={inputElement}
         formatInputText={formatInputText}
         value={value}

@@ -1,4 +1,4 @@
-import { ComparatorFormData } from "../../../organisms/comparatorForm";
+import { ComparatorFormData } from "../../../organisms/comparatorForm-Old";
 
 export const mandatoryFields = ({
   hotel,

@@ -1,5 +1,5 @@
 import { DataFormType } from "../components/organisms/checkOut/type";
-import { ComparatorFormData } from "../components/organisms/comparatorForm";
+import { ComparatorFormData } from "../components/organisms/comparatorForm-Old";
 import { executeWorkspaceScript, username } from "../utils";
 
 const appfolder = "dev_orbita"

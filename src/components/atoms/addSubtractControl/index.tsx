@@ -16,6 +16,7 @@ type AddSubtractControlAtomType = {
   value: string;
   resetValue?: number;
   cleanValue?: boolean;
+  disabled?:boolean;
 };
 export const AddSubtractControlAtom = ({
   defaultStart,
@@ -27,6 +28,7 @@ export const AddSubtractControlAtom = ({
   position,
   resetValue,
   cleanValue,
+  disabled,
 }: AddSubtractControlAtomType) => {
   const [higherValue, setHigherValue] = useState(false);
 
@@ -99,7 +101,7 @@ export const AddSubtractControlAtom = ({
       p={0}
       alignItems="center"
       justifyContent="center"
-      nameClass="addSubtractControlAtom"
+      nameClass={`addSubtractControlAtom ${disabled ? 'disabled': ''}`}
     >
       <LabelAtom className="mainLabel">{label}</LabelAtom>
       <ButtonAtom

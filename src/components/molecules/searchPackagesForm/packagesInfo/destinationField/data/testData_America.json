@@ -1,0 +1,52 @@
+[
+  {
+    "actionLabel": "Argentina",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Brasil",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Canadá",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "México",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Venezuela",
+    "itemsList": [
+      {
+        "itemLabel": "Nombre del Pacote",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  }
+]

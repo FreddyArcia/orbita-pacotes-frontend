@@ -13,14 +13,17 @@ export * from './inputDate/rangeCalendar';
 export * from './inputRadio';
 export * from './inputText';
 export * from './label';
+export * from './list';
 export * from './paragraph';
 export * from './paymentMethods';
 export * from './popoverFiltersGrid';
+export * from './popper'
 export * from './roomDistributionAndPension';
 export * from './select';
 export * from './selectCheckmarks';
 export * from './sideBar';
 export * from './sortedLists';
 export * from './stepper';
+export * from './tabView'
 export * from './tag';
 export * from './title';

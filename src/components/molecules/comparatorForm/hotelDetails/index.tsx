@@ -6,7 +6,7 @@ import {
   InputTextAtom,
   RangeCalendarAtom,
 } from "../../../atoms";
-import { ComparatorFormData } from "../../../organisms/comparatorForm";
+import { ComparatorFormData } from "../../../organisms/comparatorForm-Old";
 import { useEffect } from "react";
 import { formattedDate, parseDateString } from "../../../atoms/inputDate/hook";
 import { DayRange } from "../../modern-calendar-datepicker";

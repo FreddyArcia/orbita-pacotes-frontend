@@ -1,0 +1,82 @@
+[
+  {
+    "actionLabel": "Angola",
+    "itemsList": [
+      {
+        "itemLabel": "Pacote 1 Angola",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 2 Angola",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 3 Angola",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 4 Angola",
+        "itemLabel2": "Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Benin",
+    "itemsList": [
+      {
+        "itemLabel": "Pacote 1 Benin",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 2 Benin",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 3 Benin",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Chade",
+    "itemsList": [
+      {
+        "itemLabel": "Pacote 1 Chade",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Gana",
+    "itemsList": [
+      {
+        "itemLabel": "Pacote 1 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 2 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 3 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 4 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 5 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      },{
+        "itemLabel": "Pacote 6 Gana",
+        "itemLabel2": "Nombre del Operador",
+        "value": "nombre_de_un_pacote"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary {
+    color: #171F23;
+    text-transform: capitalize;
+}
+.MuiTabs-indicator {
+    background-color: #5EBBE3;
+}

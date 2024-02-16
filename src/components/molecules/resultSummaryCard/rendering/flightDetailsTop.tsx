@@ -5,17 +5,24 @@ interface FlightDataProps {
   time: string;
   day: string;
   flight_date: string;
-  take_off_site: string
-  airline_code: string
+  take_off_site: string;
+  airline_code: string;
 }
 
-const FlightData = ({ airlineName, time, flight_date, take_off_site, airline_code, day }: FlightDataProps) => {
+const FlightData = ({
+  airlineName,
+  time,
+  flight_date,
+  take_off_site,
+  airline_code,
+  day,
+}: FlightDataProps) => {
   return (
     <GridAtom gap={1}>
       <TitleAtom type="h5" style={{ color: "#397189" }}>
-        {airlineName}
+        <strong> {airlineName} </strong>
       </TitleAtom>
-      <GridAtom direction="row" alignItems="center">
+      <GridAtom direction="row" alignItems="center" gap={.6}>
         <GridAtom style={{ flex: 1 }}>
           <TitleAtom type="h4">
             <strong>{time}</strong>
@@ -27,7 +34,9 @@ const FlightData = ({ airlineName, time, flight_date, take_off_site, airline_cod
           </TitleAtom>
         </GridAtom>
       </GridAtom>
-      <TitleAtom type="h4">({airline_code}) {take_off_site}</TitleAtom>
+      <TitleAtom type="h4">
+        ({airline_code}) {take_off_site}
+      </TitleAtom>
     </GridAtom>
   );
 };
@@ -48,12 +57,12 @@ export const FlightDetailsTop = ({
 }: FlightDetailsTopProps) => {
   return (
     <GridAtom direction="row" gap={2}>
-      <GridAtom style={{ flex: 1.5 }}>
+      <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
       {scales && (
         <GridAtom style={{ flex: 1 }}>
-          <TitleAtom type="h5" style={{ color: "#397189" }}>
+          <TitleAtom type="h5" style={{ color: "#397189", padding: 5 }}>
             <br />
           </TitleAtom>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
@@ -64,7 +73,7 @@ export const FlightDetailsTop = ({
           </TitleAtom>
         </GridAtom>
       )}
-      <GridAtom style={{ flex: 1.5 }}>
+      <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...landing_data} />
       </GridAtom>
     </GridAtom>

@@ -1,7 +1,12 @@
+div.MuiTabs-root, button.MuiTab-root {
+    min-height: 40px;
+}
+
 button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary {
     color: #171F23;
     text-transform: capitalize;
+    padding-bottom: 8px;
 }
-.MuiTabs-indicator {
+span.MuiTabs-indicator {
     background-color: #5EBBE3;
 }

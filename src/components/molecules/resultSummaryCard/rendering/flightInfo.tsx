@@ -13,7 +13,7 @@ export const FlightInfo = ({
   return_flight_data,
 }: FlightInfoProps) => {
   return (
-    <GridAtom>
+    <GridAtom gap={2}>
       <TitleAndActionBtnAtom
         title="Voos"
         labelBtn="Alterar"
@@ -30,13 +30,13 @@ export const FlightInfo = ({
         }}
       >
         <GridAtom direction="row" gap={2}>
-          <GridAtom style={{ flex: 2 }}>
+          <GridAtom style={{ flex: 1.75 }}>
             <img src={FlightIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
             <FlightDetailsBox {...outbound_flight_data} />
           </GridAtom>
-          <GridAtom style={{ flex: .5 }}>
+          <GridAtom style={{ flex: 0.5 }}>
             <br />
           </GridAtom>
         </GridAtom>
@@ -50,13 +50,13 @@ export const FlightInfo = ({
         }}
       >
         <GridAtom direction="row" gap={2}>
-          <GridAtom style={{ flex: 2 }}>
+          <GridAtom style={{ flex: 1.75 }}>
             <img src={FlightBackIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
             <FlightDetailsBox {...return_flight_data} />
           </GridAtom>
-          <GridAtom style={{ flex: .5 }}>
+          <GridAtom style={{ flex: 0.5 }}>
             <br />
           </GridAtom>
         </GridAtom>

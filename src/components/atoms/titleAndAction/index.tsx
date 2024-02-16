@@ -12,7 +12,7 @@ export const TitleAndActionBtnAtom = ({
   clickCallBack,
 }: TitleAndActionBtnAtomPropsIt) => {
   return (
-    <GridAtom direction="row" justifyContent="space-between" alignItems="center" p={2}>
+    <GridAtom direction="row" justifyContent="space-between" alignItems="center">
       <GridAtom style={{ flex: 20}}>
         <TitleAtom type="h2">{title}</TitleAtom>
       </GridAtom>

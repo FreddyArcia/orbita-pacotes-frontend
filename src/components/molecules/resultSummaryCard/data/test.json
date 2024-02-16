@@ -1,64 +1,96 @@
 {
+  "hotel_info": [
+    {
+      "image": "",
+      "hotel_name": "Hotel Imperial Holiday",
+      "hotel_state": "Estado: OK",
+      "distributions": [
+        { "room_type": "Premium Guestroom Panoramic View" },
+        { "room_type": "Clasica Vista Mar" },
+        { "room_type": "Clasica Vista Mar" }
+      ],
+      "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+      "operator_name": "Operadora",
+      "pension_type": "Pequeno-almoço",
+      "stars": 5
+    },
+    {
+      "image": "",
+      "hotel_name": "Hotel 2",
+      "hotel_state": "Estado: OK",
+      "distributions": [
+        { "room_type": "Premium Guestroom Panoramic View" },
+        { "room_type": "Clasica Vista Mar" },
+        { "room_type": "Clasica Vista Mar" }
+      ],
+      "hotel_description": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+      "operator_name": "Operadora",
+      "pension_type": "Pequeno-almoço",
+      "stars": 6
+    }
+  ],
+  "flight_info": {
     "outbound_flight_data": {
-        "flight_dates": {
-            "take_off_data": {
-                "airlineName": "DeLorean Airlines",
-                "time": "07:00",
-                "day": "qua",
-                "flight_date": "15/11/24",
-                "take_off_site": "Porto",
-                "airline_code": "OPorto"
-            },
-            "landing_data": {
-                "airlineName": "DeLorean Airlines",
-                "time": "11:55",
-                "day": "dom",
-                "flight_date": "17/09/24",
-                "take_off_site": "Menara",
-                "airline_code": "RAW"
-            },
-            "scales": {
-                "quantity": 1,
-                "waiting_time": "04h 50 min",
-                "airline_code": "LIS"
-            }
+      "flight_dates": {
+        "take_off_data": {
+          "airlineName": "DeLorean Airlines",
+          "time": "07:00",
+          "day": "qua",
+          "flight_date": "15/11/24",
+          "take_off_site": "Porto",
+          "airline_code": "OPorto"
         },
-        "flight_data": {
-            "baggage_weight": "1x20kg",
-            "flight_time": "05h 40min",
-            "flight_class": "classe T",
-            "kind_flight_fare": "Taxa Flexível"
+        "landing_data": {
+          "airlineName": "DeLorean Airlines",
+          "time": "11:55",
+          "day": "dom",
+          "flight_date": "17/09/24",
+          "take_off_site": "Menara",
+          "airline_code": "RAW"
+        },
+        "scales": {
+          "quantity": 1,
+          "waiting_time": "04h 50 min",
+          "airline_code": "LIS"
         }
+      },
+      "flight_data": {
+        "baggage_weight": "1x20kg",
+        "flight_time": "05h 40min",
+        "flight_class": "classe T",
+        "kind_flight_fare": "Taxa Flexível"
+      }
     },
     "return_flight_data": {
-        "flight_dates": {
-            "take_off_data": {
-                "airlineName": "DeLorean Airlines",
-                "time": "11:55",
-                "day": "qui",
-                "flight_date": "21/09/24",
-                "take_off_site": "Menara",
-                "airline_code": "RAW"
-            },
-            "landing_data": {
-                "airlineName": "DeLorean Airlines",
-                "time": "20:00",
-                "day": "sex",
-                "flight_date": "22/09/24",
-                "take_off_site": "Porto",
-                "airline_code": "OPorto"
-            },
-            "scales": {
-                "quantity": 1,
-                "waiting_time": "03h 20 min",
-                "airline_code": "LIS"
-            }
+      "flight_dates": {
+        "take_off_data": {
+          "airlineName": "DeLorean Airlines",
+          "time": "11:55",
+          "day": "qui",
+          "flight_date": "21/09/24",
+          "take_off_site": "Menara",
+          "airline_code": "RAW"
         },
-        "flight_data": {
-            "baggage_weight": "1x20kg",
-            "flight_time": "18h 20min",
-            "flight_class": "classe T",
-            "kind_flight_fare": "Taxa Flexível"
+        "landing_data": {
+          "airlineName": "DeLorean Airlines",
+          "time": "20:00",
+          "day": "sex",
+          "flight_date": "22/09/24",
+          "take_off_site": "Porto",
+          "airline_code": "OPorto"
+        },
+        "scales": {
+          "quantity": 1,
+          "waiting_time": "03h 20 min",
+          "airline_code": "LIS"
         }
+      },
+      "flight_data": {
+        "baggage_weight": "1x20kg",
+        "flight_time": "18h 20min",
+        "flight_class": "classe T",
+        "kind_flight_fare": "Taxa Flexível"
+      }
     }
+  }
 }

@@ -16,35 +16,48 @@ export const HotelOperatorAndStarsAtom = ({
   starsCuantity,
   title,
 }: HotelOperatorAndStarsAtomType) => {
-    function renderStars(starsCuantity:number) {
-        const stars = [];
-        for (let i = 0; i < 5; i++) {
-            stars.push(
-                <StarRoundedIcon key={i} style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }} />
-            );
-        }
-        return stars;
+  function renderStars(starsCuantity: number) {
+    const stars = [];
+    for (let i = 0; i < 5; i++) {
+      stars.push(
+        <StarRoundedIcon
+          key={i}
+          style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }}
+        />
+      );
     }
+    return stars;
+  }
   return (
     <GridAtom gap={1}>
-        {useTag &&
-            <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>
-        }
-      <GridAtom direction="row" alignItems="center" gap={1} style={{flexFlow: 'wrap'}}>
-        <GridAtom style={{ flex: "none", width: "initial"}}>
+      {useTag && <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>}
+      <GridAtom
+        direction="row"
+        alignItems="center"
+        gap={1}
+        style={{ flexFlow: "wrap" }}
+      >
+        <GridAtom style={{ flex: "none", width: "initial" }}>
           <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
         </GridAtom>
         <GridAtom
-        style={{ flex: 'none', minWidth: 175, width: "initial"}}
+          style={{ flex: "none", minWidth: 130, width: "initial" }}
           direction="row"
           justifyContent="flex-start"
-        > 
-        {
-            renderStars(starsCuantity)
-        }
-        {
-            starsCuantity > 5 && <span style={{fontSize: '12px',position: 'relative', top: 2, left: 3}}>(+{starsCuantity - 5})</span>
-        }
+        >
+          {renderStars(starsCuantity)}
+          {starsCuantity > 5 && (
+            <span
+              style={{
+                fontSize: "12px",
+                position: "relative",
+                top: 2,
+                left: 3,
+              }}
+            >
+              (+{starsCuantity - 5})
+            </span>
+          )}
         </GridAtom>
       </GridAtom>
     </GridAtom>

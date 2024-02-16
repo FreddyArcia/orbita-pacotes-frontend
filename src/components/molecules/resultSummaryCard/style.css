@@ -1,0 +1,16 @@
+div.HotelStay .ImgContent {
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 104px;
+    display: flex;
+    width: 100%;
+}
+
+div.HotelStay .ImgContent img {
+    object-fit: cover;
+    display: block;
+    height: 100%;
+    width: 100%;
+}

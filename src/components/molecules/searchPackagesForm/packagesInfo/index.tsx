@@ -1,5 +1,4 @@
 import { GridAtom, LabelAtom, SelectAtom, TitleAtom } from "../../../atoms";
-import { FieldsDataIt } from "..";
 import InputDate from "../../../atoms/inputDate";
 import { formattedDate, parseDateString } from "../../../atoms/inputDate/hook";
 import { DayValue } from "../..";
@@ -9,6 +8,7 @@ import europaCoutriData from "./destinationField/data/testData_exit_point.json";
 import numbersData from "./destinationField/data/testData_number_of_nights.json";
 import { useEffect, useState } from "react";
 import { ItemsListIt } from "../../../atoms/list/item";
+import { FieldsDataIt } from "../../../../api/type";
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;

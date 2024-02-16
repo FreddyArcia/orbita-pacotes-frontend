@@ -35,3 +35,7 @@
 .iconTextAtom .text.bold {
     font-weight: bold;
 }
+.iconTextAtom.Small .text {
+    font-size: 12px;
+    line-height: 1;
+}

@@ -6,10 +6,14 @@ div.searchRecapMolecule.MuiGrid-root {
   border-radius: 12px;
   text-align: left;
   min-width: 320px;
-  width: 100%;
-  max-width: 1280px;
+  width: inherit;
+  max-width: 804px;
   gap: calc(8px * 3);
   padding: 16px;
+  flex-flow: wrap;
+}
+.SRM_item {
+  flex: 1;
 }
 @media screen and (max-width: 1200px) {
   .dividingLineAtom.noMd {

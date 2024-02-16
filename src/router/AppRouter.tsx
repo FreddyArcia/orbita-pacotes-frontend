@@ -5,7 +5,7 @@ import {
   BookingsPage,
   CheckOutPage,
   ComparatorDetailPage,
-  ComparatorResultPage,
+  GridResultPage,
   Home,
 } from "../pages";
 import Layout from "../components/layout";
@@ -44,7 +44,7 @@ const RouteLists = () => {
       <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
-        <Route path="result" element={<ComparatorResultPage />} />
+        <Route path="result" element={<GridResultPage />} />
         <Route path="result/detail" element={<ComparatorDetailPage />} />
         <Route
           path="check_out"

@@ -2,7 +2,7 @@ import { InputTextAtom, SelectAtom, TitleAtom, GridAtom } from "../../atoms";
 import ImportExportIcon from "@mui/icons-material/ImportExport";
 import OpetarorCardResultMolecule from "./operatorCardResult";
 
-const OperatorRecommendsMolecule = () => {
+export const OperatorRecommendsMolecule = () => {
   return (
     <GridAtom gap={3} direction="row" style={{ padding: "0 0 64px 0" }}>
       <TitleAtom type="h2">Recomendações por Operador</TitleAtom>

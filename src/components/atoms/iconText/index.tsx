@@ -2,40 +2,39 @@ import { SvgIconTypeMap } from "@mui/material";
 import GridAtom from "../grid";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 import { createElement } from "react";
-import './style.css'
+import "./style.css";
 
 type InconTextAtomType = {
   icon: OverridableComponent<SvgIconTypeMap<{}, "svg">> | string;
   label?: string;
   bold?: boolean;
+  style?: any;
+  className?: string;
+  alignItems?: 'center' | 'flex-start' | 'flex-end' | 'stretch'
 };
 
-export const IconTextAtom = ({ icon, label, bold }: InconTextAtomType) => {
+export const IconTextAtom = ({
+  icon,
+  label,
+  bold,
+  style,
+  className,
+  alignItems,
+}: InconTextAtomType) => {
   const isIconComponent = typeof icon === "string";
 
   return (
     <GridAtom
       direction="row"
-      alignItems="flex-start"
+      alignItems={alignItems ?? 'flex-start'}
       justifyContent="flex-start"
-      nameClass="iconTextAtom"
+      nameClass={"iconTextAtom " + className}
+      style={{ ...style }}
     >
-      <GridAtom
-        alignItems="center"
-        justifyContent="center"
-        nameClass="icon"
-      >
-        {isIconComponent ? (
-            <img src={icon} alt={label} />
-        ) : (
-            createElement(icon)
-        )}
+      <GridAtom alignItems="center" justifyContent="center" nameClass="icon">
+        {isIconComponent ? <img src={icon} alt={label} /> : createElement(icon)}
       </GridAtom>
-      <GridAtom
-        nameClass={`text ${bold && 'bold'}`}
-      >
-        {label}
-      </GridAtom>
+      <GridAtom nameClass={`text ${bold && "bold"}`}>{label}</GridAtom>
     </GridAtom>
   );
 };

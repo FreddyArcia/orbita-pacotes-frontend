@@ -28,7 +28,7 @@ export const GridAtom = ({
     m,
     p,
     gap,
-    nameClass
+    nameClass,
 }:GridAtomProps) => {
     return (
         <Grid

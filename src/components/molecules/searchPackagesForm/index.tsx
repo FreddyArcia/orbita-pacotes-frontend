@@ -6,14 +6,7 @@ import "./style.css";
 import AllocationInfoModule from "./allocationInfo";
 import { defaultDataForm, mandatoryFields } from "./defaultData";
 import { navigateTo } from "../../../utils";
-
-export interface FieldsDataIt {
-  destination: string;
-  starting_date: string;
-  exit_point: string;
-  number_of_nights: string;
-  distribution: Array<any>;
-}
+import { FieldsDataIt } from "../../../api/type";
 
 export const SearchPackagesFormModules = () => {
   const [cleanValue, setCleanValue] = useState(false);

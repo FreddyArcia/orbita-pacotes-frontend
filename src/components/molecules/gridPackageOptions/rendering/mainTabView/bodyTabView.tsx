@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { FlightGrid, HomeGrid } from "..";
+import { FlightGrid, HomeGrid, ServiceGrid } from "..";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -38,7 +38,7 @@ export const BodyTabView = ({ tabValue }: BodyTabViewProps) => {
       </CustomTabPanel>
 
       <CustomTabPanel value={tabValue} index={2}>
-        <HomeGrid />
+        <ServiceGrid />
       </CustomTabPanel>
     </div>
   );

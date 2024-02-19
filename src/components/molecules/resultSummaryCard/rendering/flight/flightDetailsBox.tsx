@@ -1,5 +1,5 @@
-import { FlightDetailsBottom, FlightDetailsBottomProps, FlightDetailsTop, FlightDetailsTopProps } from ".";
-import { DividingLineAtom, GridAtom } from "../../../atoms";
+import { FlightDetailsBottom, FlightDetailsBottomProps, FlightDetailsTop, FlightDetailsTopProps } from "..";
+import { DividingLineAtom, GridAtom } from "../../../../atoms";
 
 export interface FlightDetailsBoxProps {
   flight_dates: FlightDetailsTopProps;

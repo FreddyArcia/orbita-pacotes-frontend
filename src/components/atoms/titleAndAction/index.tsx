@@ -12,13 +12,18 @@ export const TitleAndActionBtnAtom = ({
   clickCallBack,
 }: TitleAndActionBtnAtomPropsIt) => {
   return (
-    <GridAtom direction="row" justifyContent="space-between" alignItems="center">
-      <GridAtom style={{ flex: 20}}>
+    <GridAtom
+      direction="row"
+      justifyContent="space-between"
+      alignItems="center"
+    >
+      <GridAtom style={{ flex: 20 }}>
         <TitleAtom type="h2">{title}</TitleAtom>
       </GridAtom>
+      
       <GridAtom style={{ flex: 1 }} justifyContent="flex-end">
         <ButtonAtom
-        style={{padding: 0, lineHeight: 1}}
+          style={{ padding: 0, lineHeight: 1 }}
           className="linkStyle"
           onClick={clickCallBack}
           variant="outlined"

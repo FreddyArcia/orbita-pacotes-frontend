@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { HotelsSelected, HotelsSelectedProps } from ".";
+import { HotelsSelected, HotelsSelectedProps } from "..";
 
 interface TabPanelProps {
   children?: React.ReactNode;

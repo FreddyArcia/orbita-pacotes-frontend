@@ -19,7 +19,7 @@
       "hotel_name": "Hotel 2",
       "hotel_state": "Estado: OK",
       "distributions": [
-        { "room_type": "Premium Guestroom Panoramic View" },
+        { "room_type": "Premium Guestroom Panoramic View", "obj": [] },
         { "room_type": "Clasica Vista Mar" },
         { "room_type": "Clasica Vista Mar" }
       ],
@@ -32,6 +32,7 @@
   "flight_info": {
     "outbound_flight_data": {
       "flight_dates": {
+        "perro": "perrito",
         "take_off_data": {
           "airlineName": "DeLorean Airlines",
           "time": "07:00",
@@ -92,5 +93,21 @@
         "kind_flight_fare": "Taxa Flexível"
       }
     }
+  },
+  "service_info": [
+    {
+      "label": "Transferências Aeroporto/Hotel Hotel/Aeroporto"
+    },
+    {
+      "label": "Seguro de inclusão"
+    },
+    {
+      "label": "Otro item"
+    }
+  ],
+  "price_info": {
+    "price": "4139.61",
+    "price_by_person": "827.92",
+    "included_air_supplements": true
   }
 }

@@ -6,3 +6,6 @@
     max-height: calc(100vh - 410px);
     min-height: 220px;
 }
+.BodyList .MuiBox-root {
+    padding: 0;
+}

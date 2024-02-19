@@ -1,4 +1,4 @@
-import { GridAtom, TitleAtom } from "../../../atoms";
+import { GridAtom, TitleAtom } from "../../../../atoms";
 
 interface FlightDataProps {
   airlineName: string;

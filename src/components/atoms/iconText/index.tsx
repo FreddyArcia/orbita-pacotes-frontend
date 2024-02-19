@@ -7,7 +7,7 @@ import "./style.css";
 type InconTextAtomType = {
   icon: OverridableComponent<SvgIconTypeMap<{}, "svg">> | string;
   label?: string;
-  labelNod?: React.ReactNode;
+  labelNode?: React.ReactNode;
   bold?: boolean;
   style?: any;
   className?: string;
@@ -17,7 +17,7 @@ type InconTextAtomType = {
 export const IconTextAtom = ({
   icon,
   label,
-  labelNod,
+  labelNode,
   bold,
   style,
   className,
@@ -36,7 +36,7 @@ export const IconTextAtom = ({
       <GridAtom alignItems="center" justifyContent="center" nameClass="icon">
         {isIconComponent ? <img src={icon} alt={label} /> : createElement(icon)}
       </GridAtom>
-      <GridAtom nameClass={`text ${bold && "bold"}`}>{labelNod ?? label}</GridAtom>
+      <GridAtom nameClass={`text ${bold && "bold"}`}>{labelNode ?? label}</GridAtom>
     </GridAtom>
   );
 };

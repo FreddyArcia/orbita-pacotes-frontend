@@ -1,4 +1,4 @@
-import { GridAtom, IconTextAtom } from "../../../atoms";
+import { GridAtom, IconTextAtom } from "../../../../atoms";
 import AccessTimeFilledOutlinedIcon from "@mui/icons-material/AccessTimeFilledOutlined";
 import FlightClassRoundedIcon from "@mui/icons-material/FlightClassRounded";
 import LuggageRoundedIcon from "@mui/icons-material/LuggageRounded";

@@ -4,6 +4,9 @@ div.CardAtom {
   background: #ffffff;
   position: relative;
 }
+div.CardAtom > div.MuiCardContent-root {
+  padding: 0;
+}
 div.CardHeade {
   background: #fefefe;
 }
@@ -35,6 +38,7 @@ div.FullAction div.MuiCardActions-root button {
   justify-content: flex-end;
   align-items: flex-start;
   transform: rotate(0);
+  padding: 0;
 }
 div.FullAction div.MuiCardActions-root button svg {
     transition: .3s;

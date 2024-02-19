@@ -2,10 +2,9 @@ import {
   GridAtom,
   TabViewAtom,
   TitleAndActionBtnAtom,
-} from "../../../atoms";
+} from "../../../../atoms";
 import { useState } from "react";
-import { HotelBodyTabView, HotelHeaderTabView, HotelsSelectedProps } from ".";
-
+import { HotelBodyTabView, HotelHeaderTabView, HotelsSelectedProps } from "..";
 
 interface HotelInfoProps {
   hotels_data: HotelsSelectedProps[];
@@ -19,7 +18,7 @@ export const HotelInfo = ({ hotels_data }: HotelInfoProps) => {
   };
 
   return (
-    <GridAtom gap={2}>
+    <GridAtom gap={2.5}>
       <TitleAndActionBtnAtom
         title="Hotel"
         labelBtn="Alterar"

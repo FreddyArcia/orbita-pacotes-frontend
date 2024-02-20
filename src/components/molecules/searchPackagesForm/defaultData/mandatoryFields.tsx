@@ -1,4 +1,5 @@
-import { FieldsDataIt } from "..";
+import { FieldsDataIt } from "../../../../api/type";
+
 
 export const mandatoryFields = ({
   destination,

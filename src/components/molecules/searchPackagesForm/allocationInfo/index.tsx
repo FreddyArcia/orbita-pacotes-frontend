@@ -1,7 +1,8 @@
+import { FieldsDataIt } from "../../../../api/type";
 import { GridAtom, TitleAtom, AddSubtractControlAtom } from "../../../atoms";
 import useAllocationInfo from "./useAllocationInfo";
 import { useEffect, useState } from "react";
-import { FieldsDataIt } from "..";
+
 
 export type AllocationInfoModuleType = {
   onChangeCallback: (distribution: Array<any>) => void | undefined;

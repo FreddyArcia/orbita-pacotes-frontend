@@ -8,7 +8,9 @@ export * from './dialog';
 export * from './dividingLine';
 export * from './grid';
 export * from './hotelOperatorAndStars';
+export * from './icon';
 export * from './iconText';
+export * from './imgBox';
 export * from './inputDate';
 export * from './inputDate/rangeCalendar';
 export * from './inputRadio';
@@ -25,6 +27,7 @@ export * from './selectCheckmarks';
 export * from './sideBar';
 export * from './sortedLists';
 export * from './stepper';
+export * from './table';
 export * from './tabView'
 export * from './tag';
 export * from './title';

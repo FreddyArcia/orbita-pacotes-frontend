@@ -21,7 +21,7 @@ export const FlightDetailsBottom = ({
       {flight_time && (
         <GridAtom style={{ flex: 1 }}>
           <IconTextAtom
-            icon={AccessTimeFilledOutlinedIcon}
+            icon={<AccessTimeFilledOutlinedIcon />}
             label={flight_time}
             className="Small"
             alignItems="center"
@@ -32,7 +32,7 @@ export const FlightDetailsBottom = ({
       {flight_class && (
         <GridAtom style={{ flex: 1 }}>
           <IconTextAtom
-            icon={FlightClassRoundedIcon}
+            icon={<FlightClassRoundedIcon />}
             label={flight_class}
             className="Small"
             alignItems="center"
@@ -43,7 +43,7 @@ export const FlightDetailsBottom = ({
       {baggage_weight && (
         <GridAtom style={{ flex: 1 }}>
           <IconTextAtom
-            icon={LuggageRoundedIcon}
+            icon={<LuggageRoundedIcon />}
             label={baggage_weight}
             className="Small"
             alignItems="center"
@@ -54,7 +54,7 @@ export const FlightDetailsBottom = ({
       {
         <GridAtom style={{ flex: 1 }}>
           <IconTextAtom
-            icon={LockRoundedIcon}
+            icon={<LockRoundedIcon />}
             label={kind_flight_fare}
             className="Small"
             alignItems="center"

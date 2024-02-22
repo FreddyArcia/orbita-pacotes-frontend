@@ -2,14 +2,22 @@
     flex-flow: row;
     width: 100%; 
     gap: 8px;
+    --iconSize: 18px;
+    --textSize: 14px;
 }
-
+.iconTextAtom.Big_item {
+    --iconSize: 24px;
+    --textSize: 16px;
+}
+.iconTextAtom.Small {
+    --textSize: 12px;
+}
 .MuiGrid-root .iconTextAtom .icon {
-    width: 18px;
-    min-width: 18px;
-    flex: 18px;
-    height: 18px;
-    min-height: 18px;
+    width: var(--iconSize);
+    min-width: var(--iconSize);
+    flex: var(--iconSize);
+    height: var(--iconSize);
+    min-height: var(--iconSize);
     text-align: center;
     align-items: center;
     justify-content: center;
@@ -27,15 +35,12 @@
 }
 
 .iconTextAtom .text {
-    font-size: 14px;
+    font-size: var(--textSize);
     padding-top: 1.5px;
     color: #31424C;
-    flex: calc(100% - 22px);
+    flex: calc(100% - (var(--iconSize) + 8));
+    line-height: 1;
 }
 .iconTextAtom .text.bold {
     font-weight: bold;
-}
-.iconTextAtom.Small .text {
-    font-size: 12px;
-    line-height: 1;
 }

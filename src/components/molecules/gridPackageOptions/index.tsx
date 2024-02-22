@@ -4,6 +4,7 @@ import {
   TabViewAtom,
 } from "../../atoms";
 import { BodyTabView, HeaderTabView } from "./rendering";
+import './style.css'
 
 export const GridPackageOptionsMolecule = () => {
   const [listValue, setListValue] = useState(0);

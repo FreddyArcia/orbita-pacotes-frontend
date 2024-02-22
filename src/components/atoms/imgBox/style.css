@@ -1,0 +1,16 @@
+div.ImgAtom {
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  width: 100%;
+}
+
+div.ImgAtom img {
+  object-fit: cover;
+  display: block;
+  min-height: 100%;
+  min-width: 100%;
+}

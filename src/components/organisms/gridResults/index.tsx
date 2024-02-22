@@ -1,13 +1,15 @@
-import { GridAtom, DividingLineAtom, ContainerAtom, } from "../../atoms";
-import { ResultSummaryCardMolecule, SearchRecapMolecule } from "../../molecules";
-import { GridPackageOptionsMolecule } from "../../molecules/gridPackageOptions/gridPackageOptions";
-
+import { GridAtom, DividingLineAtom, ContainerAtom } from "../../atoms";
+import {
+  GridPackageOptionsMolecule,
+  ResultSummaryCardMolecule,
+  SearchRecapMolecule,
+} from "../../molecules";
 
 export const GridResultsOrganisms = () => {
   return (
     <ContainerAtom>
-      <GridAtom gap={7} p={2}>
-        <SearchRecapMolecule /> 
+      <GridAtom gap={6} p={2}>
+        <SearchRecapMolecule />
         <DividingLineAtom orientation="h" />
         <ResultSummaryCardMolecule />
         <GridPackageOptionsMolecule />

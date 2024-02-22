@@ -102,7 +102,7 @@ export const RoomDistributionAndPensionAtom = ({
       {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={decoderPensionType(pensionType).pensionTypeDecoded} />}
       {showResume && (
         <IconTextAtom
-          icon={PersonIcon}
+          icon={<PersonIcon />}
           label={'Test'}
         />
       )}

@@ -1,0 +1,418 @@
+[
+  {
+    "price": 1060.29,
+    "rooms": [
+      {
+        "guests": [
+          {
+            "age": 78,
+            "name": "qwe",
+            "guest_id": 1,
+            "last_name": "rty",
+            "guest_type": "adult"
+          },
+          {
+            "age": 41,
+            "name": "qwe",
+            "guest_id": 2,
+            "last_name": "rty",
+            "guest_type": "adult"
+          }
+        ],
+        "room_id": 1,
+        "sr_room_id": 1
+      }
+    ],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": true,
+    "reserve_id": 2,
+    "sr_hotel_id": 1,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "38153db4-2fcd-4f5d-9c09-de81d6e239a5",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "qwe",
+        "email": "a",
+        "company": "uio",
+        "zip_code": "1234-123",
+        "birthdate": "1986-02-06",
+        "holder_id": 2,
+        "last_name": "rty",
+        "phone_number": "asd"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 1,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 2,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658qQ5EJXfI"
+    },
+    "reserve_created_at": "2024-02-02 11:39:27.789134"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [
+      {
+        "guests": [
+          {
+            "age": 78,
+            "name": "qwe",
+            "guest_id": 1,
+            "last_name": "rty",
+            "guest_type": "adult"
+          },
+          {
+            "age": 41,
+            "name": "qwe",
+            "guest_id": 2,
+            "last_name": "rty",
+            "guest_type": "adult"
+          }
+        ],
+        "room_id": 1,
+        "sr_room_id": 1
+      }
+    ],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": true,
+    "reserve_id": 3,
+    "sr_hotel_id": 1,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "0f2952e9-26fc-4648-8f88-0dc6c957bfd7",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "Freddy",
+        "email": "farcia@raceland.pt",
+        "company": "Raceland",
+        "zip_code": "4441-456",
+        "birthdate": "2024-02-07",
+        "holder_id": 3,
+        "last_name": "Arcia",
+        "phone_number": "+351 910 217 425"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 1,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 3,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-40756581FRxcXgZ"
+    },
+    "reserve_created_at": "2024-02-02 16:53:28.335654"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [
+      {
+        "guests": [
+          {
+            "age": 78,
+            "name": "qwe",
+            "guest_id": 1,
+            "last_name": "rty",
+            "guest_type": "adult"
+          },
+          {
+            "age": 41,
+            "name": "qwe",
+            "guest_id": 2,
+            "last_name": "rty",
+            "guest_type": "adult"
+          }
+        ],
+        "room_id": 1,
+        "sr_room_id": 1
+      }
+    ],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": true,
+    "reserve_id": 1,
+    "sr_hotel_id": 1,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "49d9b506-701e-4f98-929f-8efc949a2ac3",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "qwe",
+        "email": "asd",
+        "company": "uio",
+        "zip_code": "1234-123",
+        "birthdate": "1946-02-13",
+        "holder_id": 1,
+        "last_name": "rty",
+        "phone_number": "123456789"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 1,
+    "cancellation_terms": [
+      {
+        "cancellable": false,
+        "cancellation_id": 1,
+        "cancellation_cost": null,
+        "cancellation_date": null
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658Mf1N0h8P"
+    },
+    "reserve_created_at": "2024-02-02 11:06:27.808645"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": true,
+    "reserve_id": 4,
+    "sr_hotel_id": 33,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "77e82ae6-146b-40ea-8abe-0938a0eea660",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "André",
+        "email": "andre.teixeira@raceland.pt",
+        "company": "Orbita",
+        "zip_code": "4445-245",
+        "birthdate": "1998-01-20",
+        "holder_id": 4,
+        "last_name": "Teixeira",
+        "phone_number": "910350740"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 33,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 4,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658CVDpX4Yp"
+    },
+    "reserve_created_at": "2024-02-05 10:55:53.603666"
+  },
+  {
+    "price": 1122.85,
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Tour10",
+    "cancelled": true,
+    "reserve_id": 5,
+    "sr_hotel_id": 34,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "c88ae5ff-4e0d-4b5d-b9b8-7dbd8bcd75d0",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "Andre",
+        "email": "andre.teixeira@raceland.pt",
+        "company": "Orbita",
+        "zip_code": "4445-245",
+        "birthdate": "1998-01-20",
+        "holder_id": 5,
+        "last_name": "Teixeirinha",
+        "phone_number": "910350740"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 34,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 5,
+        "cancellation_cost": 1341.55,
+        "cancellation_date": "2024-04-13"
+      }
+    ],
+    "reservation_object": {
+      "localizer": "343jsoisdf=G0T62qpG",
+      "clientLocalizer": "65B28748dnPSYE"
+    },
+    "reserve_created_at": "2024-02-05 11:13:25.419236"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": false,
+    "reserve_id": 6,
+    "sr_hotel_id": 37,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "276ed8ee-e476-4178-aacd-6ea4f03e3444",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "Andre",
+        "email": "andre.teixeira@raceland.pt",
+        "company": "Orbita",
+        "zip_code": "4445-245",
+        "birthdate": "1999-01-12",
+        "holder_id": 6,
+        "last_name": "Teixeirinha",
+        "phone_number": "910350740"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 37,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 6,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658q9BDggWG"
+    },
+    "reserve_created_at": "2024-02-05 11:16:20.999855"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": false,
+    "reserve_id": 7,
+    "sr_hotel_id": 31,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "348e9fda-aa90-491c-8613-774872e71214",
+    "checkout_date": "2024-04-20",
+    "holder_details": [
+      {
+        "name": "Andre",
+        "email": "andre.teixeira@raceland.pt",
+        "company": "Orbita",
+        "zip_code": "4445-245",
+        "birthdate": "1974-02-06",
+        "holder_id": 7,
+        "last_name": "Teixeirinha",
+        "phone_number": "910350740"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 31,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 7,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658zkKHVVv2"
+    },
+    "reserve_created_at": "2024-02-05 11:19:22.206786"
+  },
+  {
+    "price": 1060.29,
+    "rooms": [],
+    "active": true,
+    "details": null,
+    "user_id": "automacao",
+    "archived": false,
+    "currency": "EUR",
+    "operator": "Hotelbeds",
+    "cancelled": true,
+    "reserve_id": 8,
+    "sr_hotel_id": 39,
+    "checkin_date": "2024-04-17",
+    "payment_type": "pagar_depois",
+    "reserve_uuid": "87e6645c-9bfc-4f08-816f-b2aaad614296",
+    "checkout_date": "2024-04-22",
+    "holder_details": [
+      {
+        "name": "Andre",
+        "email": "andre.teixeira@raceland.pt",
+        "company": "Orbita",
+        "zip_code": "4445-245",
+        "birthdate": "1926-02-11",
+        "holder_id": 8,
+        "last_name": "Teixeirinha",
+        "phone_number": "910350740"
+      }
+    ],
+    "reserve_status": "CONFIRMED",
+    "reservation_type": "api",
+    "search_result_id": 39,
+    "cancellation_terms": [
+      {
+        "cancellable": true,
+        "cancellation_id": 8,
+        "cancellation_cost": 491.02,
+        "cancellation_date": "2024-03-25"
+      }
+    ],
+    "reservation_object": {
+      "booking_ref": "1-4075658q6Ebzeki"
+    },
+    "reserve_created_at": "2024-02-05 11:27:06.121282"
+  }
+]

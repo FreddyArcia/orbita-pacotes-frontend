@@ -17,7 +17,7 @@ export const ServiceInfo = ({ service_info }: ServiceInfoPropd) => (
         return (
           <div key={`${index + 1}`}>
             <IconTextAtom
-              icon={CheckRoundedIcon}
+              icon={<CheckRoundedIcon />}
               className="IncludedServicesIcon"
               label={list_data.label}
             />

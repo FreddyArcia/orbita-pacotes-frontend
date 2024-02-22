@@ -2,12 +2,14 @@ import { Button } from "@mui/material";
 import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
 import './style.css'
 
+type BtnVariant = "text" | "contained" | "outlined";
+
 export type ButtonAtomProps = {
   children?: React.ReactNode;
   onClick: MouseEventHandler<HTMLButtonElement>;
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   disabled?: boolean;
-  variant?: "text" | "contained" | "outlined";
+  variant?: BtnVariant;
   style?: any
   ariaDescribedby?: string,
   startIcon?: any,

@@ -82,7 +82,7 @@ export const HotelsSelected = ({
           <IconTextAtom icon={coffeeIcon} label={pension_type} />
         )}
         {hotel_state.length > 0 && (
-          <IconTextAtom icon={CheckRoundedIcon} label={hotel_state} />
+          <IconTextAtom icon={<CheckRoundedIcon />} label={hotel_state} />
         )}
 
         <IconTextAtom

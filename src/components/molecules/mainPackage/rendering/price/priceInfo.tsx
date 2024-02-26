@@ -1,13 +1,13 @@
 import { ButtonAtom, GridAtom, TitleAtom } from "../../../../atoms";
 
-type Price = {
+export interface PriceInfo {
   price: string;
   price_by_person: string;
   included_air_supplements: boolean;
 }
 
 interface PriceInfoProps {
-  price_info: Price
+  price_info: PriceInfo;
 }
 
 export const PriceInfo = ({ price_info }: PriceInfoProps) => {
@@ -16,10 +16,12 @@ export const PriceInfo = ({ price_info }: PriceInfoProps) => {
       <GridAtom gap={4}>
         <TitleAtom type="h2">Preço</TitleAtom>
         <GridAtom gap={2}>
-          <TitleAtom type="span">{price_info.price_by_person}€ por pessoa</TitleAtom>
+          <TitleAtom type="span">
+            {price_info.price_by_person}€ por pessoa
+          </TitleAtom>
           <GridAtom>
             <TitleAtom type="h1" style={{ fontSize: 32 }}>
-            {price_info.price}€
+              {price_info.price}€
             </TitleAtom>
             <TitleAtom
               type="span"
@@ -31,16 +33,18 @@ export const PriceInfo = ({ price_info }: PriceInfoProps) => {
             >
               <em>IVA incluído</em>
             </TitleAtom>
-            {price_info.included_air_supplements && <TitleAtom
-              type="span"
-              style={{
-                fontSize: 12,
-                fontStyle: "italic",
-                color: "#78858C",
-              }}
-            >
-              Suplementos Aéreos Incluídos
-            </TitleAtom>}
+            {price_info.included_air_supplements && (
+              <TitleAtom
+                type="span"
+                style={{
+                  fontSize: 12,
+                  fontStyle: "italic",
+                  color: "#78858C",
+                }}
+              >
+                Suplementos Aéreos Incluídos
+              </TitleAtom>
+            )}
           </GridAtom>
         </GridAtom>
       </GridAtom>

@@ -1,9 +1,10 @@
 import { GridAtom, DividingLineAtom, ContainerAtom } from "../../atoms";
 import {
-  GridPackageOptionsMolecule,
-  ResultSummaryCardMolecule,
+  PackageOptionsMolecule,
+  MainPackageMolecule,
   SearchRecapMolecule,
 } from "../../molecules";
+import data from '../../../api/testData/testPack.json'
 
 export const GridResultsOrganisms = () => {
   return (
@@ -11,8 +12,8 @@ export const GridResultsOrganisms = () => {
       <GridAtom gap={6} p={2}>
         <SearchRecapMolecule />
         <DividingLineAtom orientation="h" />
-        <ResultSummaryCardMolecule />
-        <GridPackageOptionsMolecule />
+        <MainPackageMolecule data={data} />
+        <PackageOptionsMolecule data={data} />
       </GridAtom>
     </ContainerAtom>
   );

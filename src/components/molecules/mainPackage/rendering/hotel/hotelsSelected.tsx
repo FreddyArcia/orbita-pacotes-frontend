@@ -8,10 +8,17 @@ import coffeeIcon from "../../../../../assets/icons/coffeeCupIcon.svg";
 import bedIcon from "../../../../../assets/icons/bedIcon.svg";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 
-type Distributions = {
+type Rooms = {
   room_type: string;
+  prices: number| string;
 };
-export interface HotelsSelectedProps {
+
+export interface Distributions {
+  id: number | string;
+  rooms: Rooms[];
+}
+
+export interface Hotels {
   image: string;
   hotel_name: string;
   hotel_state: string;
@@ -22,20 +29,18 @@ export interface HotelsSelectedProps {
   stars: number;
 }
 
+export interface HotelStays {
+  id: number | string;
+  hotels: Hotels[];
+}
+
 export const HotelsSelected = ({
-  image,
-  hotel_name,
-  hotel_state,
-  hotel_description,
-  distributions,
-  operator_name,
-  pension_type,
-  stars,
-}: HotelsSelectedProps) => {
+  hotels
+}: HotelStays) => {
   const transformDistributions = (distributions: Distributions[]) => {
     const counts = distributions.reduce(
-      (acc: any, { room_type }: Distributions) => {
-        acc[room_type] = (acc[room_type] || 0) + 1;
+      (acc: any, { rooms }: Distributions) => {
+        acc[rooms[0].room_type] = (acc[rooms[0].room_type] || 0) + 1;
         return acc;
       },
       {}
@@ -48,7 +53,7 @@ export const HotelsSelected = ({
     return result;
   };
 
-  const transformedDistributions = transformDistributions(distributions);
+  const transformedDistributions = transformDistributions(hotels[0].distributions);
 
   const renderDistributions = () => {
     return transformedDistributions.map((item: string, index: number) => {
@@ -64,25 +69,27 @@ export const HotelsSelected = ({
     <GridAtom gap={2} nameClass="HotelStay">
       <GridAtom nameClass="ImgContent" style={{ marginTop: 16 }}>
         <img
-          src={image.length > 0 ? image : TestImg}
+          src={hotels[0].image.length > 0 ? hotels[0].image : TestImg}
           alt="IMG Operator Detail"
         />
       </GridAtom>
       <GridAtom gap={1}>
         <HotelOperatorAndStarsAtom
           useTag={true}
-          tagLabel={operator_name}
-          starsCuantity={stars}
-          title={hotel_name}
+          tagLabel={hotels[0].operator_name}
+          starsCuantity={hotels[0].stars}
+          title={hotels[0].hotel_name}
         />
-        {hotel_description.length > 0 && <p style={{fontSize: 14}}>{hotel_description}</p>}
+        {hotels[0].hotel_description.length > 0 && (
+          <p style={{ fontSize: 14 }}>{hotels[0].hotel_description}</p>
+        )}
       </GridAtom>
       <GridAtom gap={1}>
-        {pension_type.length > 0 && (
-          <IconTextAtom icon={coffeeIcon} label={pension_type} />
+        {hotels[0].pension_type.length > 0 && (
+          <IconTextAtom icon={coffeeIcon} label={hotels[0].pension_type} />
         )}
-        {hotel_state.length > 0 && (
-          <IconTextAtom icon={<CheckRoundedIcon />} label={hotel_state} />
+        {hotels[0].hotel_state.length > 0 && (
+          <IconTextAtom icon={<CheckRoundedIcon />} label={hotels[0].hotel_state} />
         )}
 
         <IconTextAtom

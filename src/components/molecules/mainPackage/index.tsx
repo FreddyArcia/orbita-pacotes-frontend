@@ -1,10 +1,39 @@
 import { CardAtom, DividingLineAtom, GridAtom, TitleAtom } from "../../atoms";
 
-import { FlightInfo, HotelInfo, PriceInfo, ServiceInfo } from "./rendering";
-import testData from "./data/test.json";
+import {
+  FlightDetailsBoxProps,
+  FlightInfo,
+  HotelInfo,
+  PriceInfo,
+  ServiceInfo,
+  ListDataType,
+  HotelStays,
+} from "./rendering";
+
 import "./style.css";
 
-export const ResultSummaryCardMolecule = () => {
+
+
+export interface PackageHotel {
+  id: number | string;
+  hotel_stays: HotelStays[]
+}
+
+export interface FullPackageData {
+  package_hotel: PackageHotel;
+  flight_info: {
+    outbound_flight_data: FlightDetailsBoxProps;
+    return_flight_data: FlightDetailsBoxProps;
+  };
+  services_info: ListDataType[];
+  price_info: PriceInfo;
+}
+
+export interface MainPackageProps {
+  data: FullPackageData;
+}
+
+export const MainPackageMolecule = ({ data }: MainPackageProps) => {
   return (
     <GridAtom gap={3} direction="row">
       <TitleAtom type="h2">Pacote Recomendado</TitleAtom>
@@ -18,25 +47,25 @@ export const ResultSummaryCardMolecule = () => {
             p={2}
           >
             <GridAtom style={{ flex: 1.3 }} p={2}>
-              <HotelInfo hotels_data={testData.hotel_info} />
+              <HotelInfo hotel_stays={data.package_hotel.hotel_stays} />
             </GridAtom>
 
             <DividingLineAtom />
 
             <GridAtom style={{ flex: 2 }} p={2}>
-              <FlightInfo {...testData.flight_info} />
+              <FlightInfo {...data.flight_info} />
             </GridAtom>
 
             <DividingLineAtom />
 
             <GridAtom style={{ flex: 1 }} p={2}>
-              <ServiceInfo service_info={testData.service_info} />
+              <ServiceInfo services_info={data.services_info} />
             </GridAtom>
 
             <DividingLineAtom />
 
             <GridAtom style={{ flex: 0.8 }} p={2}>
-              <PriceInfo price_info={testData.price_info} />
+              <PriceInfo price_info={data.price_info} />
             </GridAtom>
           </GridAtom>
         </CardAtom>
@@ -44,4 +73,4 @@ export const ResultSummaryCardMolecule = () => {
     </GridAtom>
   );
 };
-export default ResultSummaryCardMolecule;
+export default MainPackageMolecule;

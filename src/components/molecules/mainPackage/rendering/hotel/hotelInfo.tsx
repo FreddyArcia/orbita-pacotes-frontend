@@ -4,13 +4,14 @@ import {
   TitleAndActionBtnAtom,
 } from "../../../../atoms";
 import { useState } from "react";
-import { HotelBodyTabView, HotelHeaderTabView, HotelsSelectedProps } from "..";
+import { HotelBodyTabView, HotelHeaderTabView, HotelStays } from "..";
+
 
 interface HotelInfoProps {
-  hotels_data: HotelsSelectedProps[];
+  hotel_stays: HotelStays[];
 }
 
-export const HotelInfo = ({ hotels_data }: HotelInfoProps) => {
+export const HotelInfo = ({ hotel_stays }: HotelInfoProps) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -31,11 +32,11 @@ export const HotelInfo = ({ hotels_data }: HotelInfoProps) => {
           <HotelHeaderTabView
             tabValue={listValue}
             handleListChange={handleListChange}
-            hotels_data={hotels_data}
+            hotels_data={hotel_stays}
           />
         }
         body={
-          <HotelBodyTabView tabValue={listValue} hotels_data={hotels_data} />
+          <HotelBodyTabView tabValue={listValue} hotel_stays={hotel_stays} />
         }
       />
     </GridAtom>

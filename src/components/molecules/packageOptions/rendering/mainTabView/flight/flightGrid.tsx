@@ -1,6 +1,6 @@
-import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "../../../../atoms";
+import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "../../../../../atoms";
 
-export const ServiceGrid = () => {
+export const FlightGrid = () => {
   return (
     <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
       <GridAtom>
@@ -18,7 +18,7 @@ export const ServiceGrid = () => {
               title="Filtrar Resultados"
               labelBtn="Alterar"
               clickCallBack={() => {
-                console.log("[clickCallBack Filtrar ServiceGrid]");
+                console.log("[clickCallBack Filtrar TabViewItem]");
               }}
             />
           </GridAtom>
@@ -30,7 +30,7 @@ export const ServiceGrid = () => {
         style={{ flex: 5 }}
         gap={2}
       >
-        <CardAtom>Soy una CardAtom dev ServiceGrid</CardAtom>
+        <CardAtom>Soy una CardAtom dev FlightGrid</CardAtom>
       </GridAtom>
     </GridAtom>
   );

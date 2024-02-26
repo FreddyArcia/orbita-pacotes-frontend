@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import { FlightGrid, HotelGrid, ServiceGrid } from "..";
+import { FullPackageData } from "../../..";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -26,13 +27,14 @@ const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
 
 interface BodyTabViewProps {
   tabValue: any;
+  data: FullPackageData;
 }
 
-export const BodyTabView = ({ tabValue }: BodyTabViewProps) => {
+export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
   return (
     <div className="BodyList">
       <CustomTabPanel value={tabValue} index={0}>
-        <HotelGrid />
+        <HotelGrid package_hotel={data.package_hotel}/>
       </CustomTabPanel>
 
       <CustomTabPanel value={tabValue} index={1}>

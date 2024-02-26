@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
-import { HotelsSelected, HotelsSelectedProps } from "..";
+import { HotelCard } from "./hotelCard";
+import { GridAtom } from "../../../../../atoms";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -12,6 +13,7 @@ const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
 
   return (
     <div
+      className="BodyTabView_Hotel"
       role="tabpanel"
       hidden={value !== index}
       id={`simple-tabpanel-${index}`}
@@ -23,28 +25,26 @@ const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
   );
 };
 
-interface HotelBodyTabViewProps {
-  hotels_data: HotelsSelectedProps[];
+interface BodyTabViewProps {
   tabValue: any;
 }
 
-export const HotelBodyTabView = ({
-  hotels_data,
-  tabValue,
-}: HotelBodyTabViewProps) => {
+export const BodyTabView = ({ tabValue }: BodyTabViewProps) => {
   return (
     <div className="BodyList">
-      {hotels_data.map((hotel_data: HotelsSelectedProps, index: number) => {
-        return (
-          <CustomTabPanel
-            value={tabValue}
-            index={index}
-            key={`${hotel_data.hotel_name}_${index + 1}`}
-          >
-            <HotelsSelected {...hotel_data} />
-          </CustomTabPanel>
-        );
-      })}
+      <CustomTabPanel value={tabValue} index={0}>
+        <GridAtom>
+          <br />
+        </GridAtom>
+        <HotelCard />
+      </CustomTabPanel>
+
+      <CustomTabPanel value={tabValue} index={1}>
+        <GridAtom>
+          <br />
+        </GridAtom>
+        <HotelCard />
+      </CustomTabPanel>
     </div>
   );
 };

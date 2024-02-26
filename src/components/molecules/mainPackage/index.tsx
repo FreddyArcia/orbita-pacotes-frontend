@@ -15,7 +15,6 @@ import "./style.css";
 
 
 export interface PackageHotel {
-  id: number | string;
   hotel_stays: HotelStays[]
 }
 

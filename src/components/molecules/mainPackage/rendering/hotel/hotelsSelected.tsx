@@ -19,9 +19,11 @@ export interface Distributions {
 }
 
 export interface Hotels {
+  id: number | string;
   image: string;
   hotel_name: string;
   hotel_state: string;
+  hotel_address: string;
   hotel_description: string;
   distributions: Distributions[];
   operator_name: string;

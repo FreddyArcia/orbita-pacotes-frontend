@@ -25,3 +25,8 @@
 .ag-row-selected .generalBtn .MuiButton-startIcon {
   display: block;
 }
+.BodyTabView_Hotel {
+  width: 100%;
+  padding: calc(var(--baceSize) * 2) 0;
+  gap: calc(var(--baceSize) * 4);
+}

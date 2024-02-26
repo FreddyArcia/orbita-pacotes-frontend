@@ -15,7 +15,7 @@ import "./style.css";
 
 export interface ColDefsType {
   field: string;
-  cellRenderer?: () => {};
+  cellRenderer?: (e: any) => void;
   cellStyle?: (params: any) => {};
   maxWidth?: number;
   sort?: SortDirection;

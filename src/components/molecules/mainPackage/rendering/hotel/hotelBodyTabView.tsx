@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import { HotelStays, HotelsSelected } from "..";
+import { GridAtom } from "../../../../atoms";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -33,7 +34,7 @@ export const HotelBodyTabView = ({
   tabValue,
 }: HotelBodyTabViewProps) => {
   return (
-    <div className="BodyList">
+    <GridAtom nameClass="BodyList">
       {hotel_stays.map((hotel_stay: HotelStays, index: number) => {
         return (
           <CustomTabPanel
@@ -45,6 +46,6 @@ export const HotelBodyTabView = ({
           </CustomTabPanel>
         );
       })}
-    </div>
+    </GridAtom>
   );
 };

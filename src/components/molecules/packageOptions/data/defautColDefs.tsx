@@ -15,6 +15,10 @@ const CustomButtonComponent = () => {
   );
 };
 
+const RenderPrice = (e: any) => {
+  return <span>{e.value} €</span>;
+};
+
 export const defautColDefs = (): ColDefsType[] => [
   {
     field: "room_type",
@@ -24,17 +28,18 @@ export const defautColDefs = (): ColDefsType[] => [
     flex: 3,
   },
   {
-    field: "regime",
+    field: "pension_type",
     sortable: true,
     headerName: "Regime",
     cellClass: "customCell",
     flex: 2,
   },
   {
-    field: "total_price",
+    field: "prices",
     sortable: true,
     headerName: "Preço Total",
     cellClass: "customCell",
+    cellRenderer: RenderPrice,
     flex: 1,
   },
   {

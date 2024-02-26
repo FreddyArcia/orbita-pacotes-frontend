@@ -1,323 +1,281 @@
 {
-  "package_hotel": 
-    {
-      "id": 1,
-      "hotel_stays": [
-        {
-          "id": 1,
-          "check_in": "2024-05-08",
-          "check_out": "2024-05-12",
-          "hotels": [
-            {
-              "id": 1,
-              "image": "",
-              "hotel_name": "Hotel Imperial Holiday",
-              "hotel_state": "Estado: OK",
-              "distributions": [
-                {
-                  "id": 1,
-                  "rooms": [
-                    {
-                      "room_type": "Premium Guestroom Panoramic View",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    }
-                  ]
-                },
-                {
-                  "id": 2,
-                  "rooms": [
-                    {
-                      "room_type": "Clasica Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    }
-                  ]
-                },
-                {
-                  "id": 3,
-                  "rooms": [
-                    {
-                      "room_type": "Clasica Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    }
-                  ]
-                }
-              ],
-              "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
-              "operator_name": "Operadora",
-              "pension_type": "Pequeno-almoço",
-              "stars": 5
-            }
-          ] 
-        },{
-          "id": 1,
-          "check_in": "2024-05-08",
-          "check_out": "2024-05-12",
-          "hotels": [
-            {
-              "id": 1,
-              "image": "",
-              "hotel_name": "Hotel Imperial",
-              "hotel_state": "Estado: OK",
-              "distributions": [
-                {
-                  "id": 1,
-                  "rooms": [
-                    {
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Premium Guestroom Panoramic View",
-                      "prices": "1000,25"
-                    }
-                  ]
-                },
-                {
-                  "id": 2,
-                  "rooms": [
-                    {
-                      "room_type": "Clasica Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    }
-                  ]
-                },
-                {
-                  "id": 3,
-                  "rooms": [
-                    {
-                      "room_type": "2 Doble Superior Vista Mar",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica Vista Mar",
-                      "prices": "1000,25"
-                    },{
-                      "room_type": "Sol Room",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                      "prices": "1000,25"
-                    },
-                    {
-                      "room_type": "2 Sol Room",
-                      "prices": "1000,25"
-                    }
-                  ]
-                }
-              ],
-              "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
-              "operator_name": "Operadora",
-              "pension_type": "Pequeno-almoço",
-              "stars": 99
-            }
-          ] 
-        }
-      ],
-      "hotels_info": [
-        {
-          "image": "",
-          "hotel_name": "Hotel Imperial Holiday",
-          "hotel_state": "Estado: OK",
-          "distributions": [
-            {
-              "id": 1,
-              "rooms": [
-                {
-                  "room_type": "Premium Guestroom Panoramic View",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Sol Room",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Doble Superior Vista Mar",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Sol Room",
-                  "prices": "1000,25"
-                }
-              ]
-            },
-            {
-              "id": 2,
-              "rooms": [
-                {
-                  "room_type": "Clasica Vista Mar",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Sol Room",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Doble Superior Vista Mar",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Sol Room",
-                  "prices": "1000,25"
-                }
-              ]
-            },
-            {
-              "id": 3,
-              "rooms": [
-                {
-                  "room_type": "Clasica Vista Mar",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Sol Room",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Doble Superior Vista Mar",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
-                  "prices": "1000,25"
-                },
-                {
-                  "room_type": "2 Sol Room",
-                  "prices": "1000,25"
-                }
-              ]
-            }
-          ],
-          "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
-          "operator_name": "Operadora",
-          "pension_type": "Pequeno-almoço",
-          "stars": 5
-        },
-        {
-          "image": "",
-          "hotel_name": "Hotel Imperial Holiday",
-          "hotel_state": "Estado: OK",
-          "distributions": [
-            {
-              "id": 1,
-              "rooms": [
-                {
-                  "room_type": "Premium Guestroom Panoramic View",
-                  "prices": "1000,25"
-                }
-              ]
-            },
-            {
-              "id": 2,
-              "rooms": [
-                {
-                  "room_type": "Clasica Vista Mar 2",
-                  "prices": "1000,25"
-                }
-              ]
-            },
-            {
-              "id": 3,
-              "rooms": [
-                {
-                  "room_type": "Clasica Vista Mar",
-                  "prices": "1000,25"
-                }
-              ]
-            }
-          ],
-          "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
-          "operator_name": "Operadora",
-          "pension_type": "Pequeno-almoço",
-          "stars": 5
-        }
-      ]
-    }
-  ,
+  "package_hotel": {
+    "hotel_stays": [
+      {
+        "id": 1,
+        "check_in": "2024-05-08",
+        "check_out": "2024-05-12",
+        "hotels": [
+          {
+            "id": 1,
+            "image": "",
+            "hotel_name": "Hotel Imperial Holiday",
+            "hotel_state": "Estado: OK",
+            "distributions": [
+              {
+                "id": 1,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Doble Superior Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              }
+            ],
+            "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "operator_name": "Operadora",
+            "pension_type": "Pequeno-almoço",
+            "stars": 5
+          },{
+            "id": 1,
+            "image": "",
+            "hotel_name": "Hotel Imperial Holiday",
+            "hotel_state": "Estado: OK",
+            "distributions": [
+              {
+                "id": 1,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Doble Superior Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              }
+            ],
+            "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "operator_name": "Operadora",
+            "pension_type": "Pequeno-almoço",
+            "stars": 5
+          },{
+            "id": 1,
+            "image": "",
+            "hotel_name": "Hotel Imperial Holiday",
+            "hotel_state": "Estado: OK",
+            "distributions": [
+              {
+                "id": 1,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "rooms": [
+                  {
+                    "room_type": "Premium Guestroom Panoramic View 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Doble Superior Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room 2",
+                    "pension_type": "Pequeno-almoço",
+                    "prices": "1000,25"
+                  }
+                ]
+              }
+            ],
+            "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "operator_name": "Operadora",
+            "pension_type": "Pequeno-almoço",
+            "stars": 5
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "check_in": "2024-05-08",
+        "check_out": "2024-05-12",
+        "hotels": [
+          {
+            "id": 1,
+            "image": "",
+            "hotel_name": "Hotel Imperial",
+            "hotel_state": "Estado: OK",
+            "distributions": [
+              {
+                "id": 1,
+                "rooms": [
+                  {
+                    "room_type": "Sol Room",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Doble Superior Vista Mar",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Premium Guestroom Panoramic View",
+                    "prices": "1000,25"
+                  }
+                ]
+              },
+              {
+                "id": 2,
+                "rooms": [
+                  {
+                    "room_type": "Clasica Vista Mar",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Doble Superior Vista Mar",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room",
+                    "prices": "1000,25"
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "rooms": [
+                  {
+                    "room_type": "2 Doble Superior Vista Mar",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica Vista Mar",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Sol Room",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "Clasica room with extras + Royal Suite Vista Mar ",
+                    "prices": "1000,25"
+                  },
+                  {
+                    "room_type": "2 Sol Room",
+                    "prices": "1000,25"
+                  }
+                ]
+              }
+            ],
+            "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "operator_name": "Operadora",
+            "pension_type": "Pequeno-almoço",
+            "stars": 99
+          }
+        ]
+      }
+    ]
+  },
   "flight_info": {
     "outbound_flight_data": {
       "flight_dates": {

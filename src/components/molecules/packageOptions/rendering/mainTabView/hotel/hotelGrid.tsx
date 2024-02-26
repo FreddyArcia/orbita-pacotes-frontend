@@ -8,10 +8,8 @@ import {
 import { BodyTabView, HeaderTabView } from ".";
 import { PackageHotel } from "../../../..";
 
-
-
 interface HotelGridProps {
-  package_hotel: PackageHotel[];
+  package_hotel: PackageHotel;
 }
 
 export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
@@ -23,9 +21,6 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
 
   return (
     <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
-      <GridAtom>
-        <br />
-      </GridAtom>
       <GridAtom
         nameClass="PackageOptions_Sidebar"
         direction="row"
@@ -53,11 +48,17 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
         <TabViewAtom
           header={
             <HeaderTabView
+              hotel_stays={package_hotel.hotel_stays}
               tabValue={listValue}
               handleListChange={handleListChange}
             />
           }
-          body={<BodyTabView tabValue={listValue} />}
+          body={
+            <BodyTabView
+              tabValue={listValue}
+              hotel_stays={package_hotel.hotel_stays}
+            />
+          }
         />
       </GridAtom>
     </GridAtom>

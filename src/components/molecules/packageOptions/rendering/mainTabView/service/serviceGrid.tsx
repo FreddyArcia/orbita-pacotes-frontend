@@ -3,9 +3,6 @@ import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "../../../../../atoms"
 export const ServiceGrid = () => {
   return (
     <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
-      <GridAtom>
-        <br />
-      </GridAtom>
       <GridAtom
         nameClass="PackageOptions_Sidebar"
         direction="row"

@@ -29,7 +29,7 @@ export const GeneralTable = ({
         onlyOne={onlyOne}
       />
       <DividingLineAtom orientation="h" />
-      {rowData.length > 5 && (
+      {rowData.length > 4 && (
         <GridAtom p={3} direction="row" justifyContent="center">
           <ButtonAtom
             className="linkStyle"

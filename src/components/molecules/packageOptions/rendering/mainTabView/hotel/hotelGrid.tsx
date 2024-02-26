@@ -2,6 +2,8 @@ import { useState } from "react";
 import {
   CardAtom,
   GridAtom,
+  InputTextAtom,
+  SelectAtom,
   TabViewAtom,
   TitleAndActionBtnAtom,
 } from "../../../../../atoms";
@@ -45,6 +47,23 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
         style={{ flex: 5 }}
         gap={2}
       >
+        <GridAtom direction="row" gap={2}>
+          <GridAtom style={{ flex: 2 }}>
+            <InputTextAtom
+              id="filter-text-box"
+              type="text"
+              onChangeCallback={() => {}}
+              placeholder="Pesquisar nos resultados"
+            />
+          </GridAtom>
+          <GridAtom style={{ flex: 1 }}>
+            <SelectAtom placeholder="Preço: baixo para alto" options={[{ option: "Preço: baixo para alto", value: "1" }]} />
+          </GridAtom>
+
+          <GridAtom style={{ flex: 2 }}>
+            <br />
+          </GridAtom>
+        </GridAtom>
         <TabViewAtom
           header={
             <HeaderTabView

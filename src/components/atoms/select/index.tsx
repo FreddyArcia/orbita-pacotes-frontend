@@ -57,7 +57,6 @@ export const SelectAtom = ({
   };
 
   useEffect(() => {
-    console.log("important:", important, "erroForm:", erroForm);
     important && erroForm ? setError(true) : setError(false);
     if (cleanValue) {
       setOtionList("NA");

@@ -7,7 +7,7 @@ import {
   HotelSelectedType,
   hotelSelectedDataAtom,
 } from "../../../../store/hotelSelectedAtom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTotalPrice } from "../../operatorRecommends/hooks";
 import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
 
@@ -78,10 +78,6 @@ const EditRoomDistMolecule = ({
     }
   };
 
-
-  useEffect(()=>{
-    console.log(totalPrice)
-  }, [newDistributions])
   return (
     <GridAtom nameClass="previewRoomDistribution" gap={2}>
       <GridAtom direction="row" nameClass="PRDRow titleHeader">

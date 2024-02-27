@@ -1,6 +1,8 @@
 import { atom } from "jotai"
-import { PackDataCollectedIt } from "../api/type"
+import { FullPackageData } from "../components/molecules"
 
-const initialValue: PackDataCollectedIt = JSON.parse(localStorage.getItem('PackDataCollected') ?? JSON.stringify(null))
+// const [packData, setPackData] = useAtom<FullPackageData>(packDataStore);
 
-export const PackDataAtom = atom(initialValue)
+const initialValue:FullPackageData = JSON.parse(localStorage.getItem('packData') ?? JSON.stringify(null))
+
+export const packDataStore = atom(initialValue)

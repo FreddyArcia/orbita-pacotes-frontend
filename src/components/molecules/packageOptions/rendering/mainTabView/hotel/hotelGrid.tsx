@@ -1,14 +1,13 @@
 import { useState } from "react";
 import {
-  CardAtom,
   GridAtom,
   InputTextAtom,
   SelectAtom,
   TabViewAtom,
-  TitleAndActionBtnAtom,
 } from "../../../../../atoms";
 import { BodyTabView, HeaderTabView } from ".";
 import { PackageHotel } from "../../../..";
+import { FiltersDidebar } from "./filtersSidebar";
 
 interface HotelGridProps {
   package_hotel: PackageHotel;
@@ -29,17 +28,7 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
         style={{ flex: 1.5 }}
         alignItems="stretch"
       >
-        <CardAtom>
-          <GridAtom p={3}>
-            <TitleAndActionBtnAtom
-              title="Filtrar Resultados"
-              labelBtn="Limpar"
-              clickCallBack={() => {
-                console.log("[clickCallBack Filtrar HomeGrid]");
-              }}
-            />
-          </GridAtom>
-        </CardAtom>
+        <FiltersDidebar />
       </GridAtom>
       <GridAtom
         nameClass="PackageOptions_Grid HotelGrid_Card"
@@ -48,7 +37,7 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
         gap={2}
       >
         <GridAtom direction="row" gap={2}>
-          <GridAtom style={{ flex: 2 }}>
+          <GridAtom style={{ flex: 1.5 }}>
             <InputTextAtom
               id="filter-text-box"
               type="text"
@@ -57,10 +46,13 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
             />
           </GridAtom>
           <GridAtom style={{ flex: 1 }}>
-            <SelectAtom placeholder="Preço: baixo para alto" options={[{ option: "Preço: baixo para alto", value: "1" }]} />
+            <SelectAtom
+              placeholder="Preço: baixo para alto"
+              options={[{ option: "Preço: baixo para alto", value: "1" }]}
+            />
           </GridAtom>
 
-          <GridAtom style={{ flex: 2 }}>
+          <GridAtom style={{ flex: 1.5 }}>
             <br />
           </GridAtom>
         </GridAtom>

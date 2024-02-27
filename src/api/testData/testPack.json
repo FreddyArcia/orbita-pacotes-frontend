@@ -63,8 +63,9 @@
             "operator_name": "Operadora",
             "pension_type": "Pequeno-almoço",
             "stars": 5
-          },{
-            "id": 1,
+          },
+          {
+            "id": 2,
             "image": "",
             "hotel_name": "Hotel Imperial Holiday",
             "hotel_state": "Estado: OK",
@@ -120,8 +121,9 @@
             "operator_name": "Operadora",
             "pension_type": "Pequeno-almoço",
             "stars": 5
-          },{
-            "id": 1,
+          },
+          {
+            "id": 3,
             "image": "",
             "hotel_name": "Hotel Imperial Holiday",
             "hotel_state": "Estado: OK",
@@ -268,6 +270,7 @@
               }
             ],
             "hotel_description": "Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
+            "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
             "operator_name": "Operadora",
             "pension_type": "Pequeno-almoço",
             "stars": 99

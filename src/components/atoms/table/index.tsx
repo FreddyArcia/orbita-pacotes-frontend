@@ -53,8 +53,6 @@ export const TableAtom = ({
 
   const isOnlyOne = useMemo(() => onlyOne, [onlyOne])
 
-  console.log(onlyOne, isOnlyOne)
-
   const containerStyle = useMemo(
     () => ({
       width: "100%",

@@ -52,7 +52,6 @@ export const RenderSelectAtom = ({
   return (
     <SelectAtom
       onChangeCallback={(roomId: string | number) => {
-        console.log(roomId);
         HandleChooseRoom(
           roomId,
           indexRoom,

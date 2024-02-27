@@ -38,7 +38,6 @@ export const AddSubtractControlAtom = ({
 
   const handleCallback = (n: number) => {
     if (n === 1 && quantity < (max ?? 100)) {
-      console.log(quantity);
       setQuantity((prevQuantity) => prevQuantity + 1);
       setFunction({
         position: position,
@@ -48,7 +47,6 @@ export const AddSubtractControlAtom = ({
         isAdding: true,
       });
     } else if (n === 0 && quantity > (min ?? 0)) {
-      console.log(quantity);
       setQuantity((prevQuantity) => prevQuantity - 1);
       setFunction({
         position: position,

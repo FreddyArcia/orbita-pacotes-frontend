@@ -45,8 +45,6 @@ export const InputTextAtom = ({
     setValue(value)
     important && value == "" ? setError(true) : setError(false)
     onChangeCallback(value);
-
-    //console.log('[ValidationAction]', value, cleanValue)
   }
 
   return (

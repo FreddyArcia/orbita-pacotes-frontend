@@ -5,9 +5,9 @@ import {
   SelectAtom,
   TabViewAtom,
 } from "../../../../../atoms";
-import { BodyTabView, HeaderTabView } from ".";
-import { FullPackageData } from "../../../..";
-import { FiltersDidebar } from "./filtersSidebar";
+import { BodyTabView, FiltersSidebar, HeaderTabView } from ".";
+import { FullPackageData } from "../bodyTabView";
+
 
 interface HotelGridProps {
   data: FullPackageData;
@@ -28,7 +28,7 @@ export const HotelGrid = ({ data }: HotelGridProps) => {
         style={{ flex: 1.5 }}
         alignItems="stretch"
       >
-        <FiltersDidebar />
+        <FiltersSidebar />
       </GridAtom>
       <GridAtom
         nameClass="PackageOptions_Grid HotelGrid_Card"

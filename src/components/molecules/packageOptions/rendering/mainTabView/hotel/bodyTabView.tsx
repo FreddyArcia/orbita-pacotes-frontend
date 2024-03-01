@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import { HotelCard } from "./hotelCard";
 import { GridAtom } from "../../../../../atoms";
 import { HotelStays } from "../../../../mainPackage/rendering";
-import { FullPackageData } from "../../../..";
+import { FullPackageData } from "../bodyTabView";
 
 interface TabPanelProps {
   children?: React.ReactNode;

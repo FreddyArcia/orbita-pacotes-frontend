@@ -18,7 +18,8 @@ import {
 import { HotelDistributions } from "./hotelDistributions";
 import { useAtom } from "jotai";
 import { packDataStore } from "../../../../../../store/packDataAtom";
-import { FullPackageData } from "../../../..";
+import { FullPackageData } from "../bodyTabView";
+
 
 export interface HotelCardProps {
   hotels: Hotels[];

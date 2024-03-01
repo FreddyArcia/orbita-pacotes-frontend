@@ -1,4 +1,5 @@
-import { FullPackageData } from '../../../molecules';
+import { FullPackageData } from "../../../molecules/packageOptions/rendering";
+
 
 export const filterFirstItems = (data: FullPackageData): FullPackageData | null => {
     if (!data) return null;

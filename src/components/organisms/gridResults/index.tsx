@@ -24,7 +24,7 @@ export const GridResultsOrganisms = () => {
     if (packData) {
       console.log(
         "[packData hotel_stays]",
-        packData.package_hotel.hotel_stays[0].hotels
+        packData.package_hotel.hotel_stays[0].hotels[0].distributions
       );
     }
   }, [packData]);

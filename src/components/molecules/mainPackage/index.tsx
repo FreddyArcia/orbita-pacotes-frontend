@@ -1,32 +1,14 @@
 import { CardAtom, DividingLineAtom, GridAtom, TitleAtom } from "../../atoms";
+import { FullPackageData } from "../packageOptions/rendering";
 
 import {
-  FlightDetailsBoxProps,
   FlightInfo,
   HotelInfo,
   PriceInfo,
   ServiceInfo,
-  ListDataType,
-  HotelStays,
 } from "./rendering";
 
 import "./style.css";
-
-
-
-export interface PackageHotel {
-  hotel_stays: HotelStays[]
-}
-
-export interface FullPackageData {
-  package_hotel: PackageHotel;
-  flight_info: {
-    outbound_flight_data: FlightDetailsBoxProps;
-    return_flight_data: FlightDetailsBoxProps;
-  };
-  services_info: ListDataType[];
-  price_info: PriceInfo;
-}
 
 export interface MainPackageProps {
   data: FullPackageData;

@@ -15,8 +15,8 @@ import { defautColDefs } from "../../../data/defautColDefs";
 import { GeneralTable } from "../generalTable";
 import { packDataStore } from "../../../../../../store/packDataAtom";
 import { useEffect, useState } from "react";
-import { FullPackageData, PackageHotel } from "../../../..";
 import { newHotelSelected, newRoomSelected } from "../../../utils/roomSelected";
+import { FullPackageData, PackageHotel } from "../bodyTabView";
 
 export interface HotelDistributionsProps {
   distribution: Distributions;
@@ -58,7 +58,6 @@ export const HotelDistributions = ({
         return newRoomSelected(
           prev,
           staysIndex,
-          hotelIndex,
           distIndex,
           params.node.data
         );
@@ -68,7 +67,6 @@ export const HotelDistributions = ({
         return newRoomSelected(
           prev,
           staysIndex,
-          hotelIndex,
           distIndex,
           params.node.data
         );

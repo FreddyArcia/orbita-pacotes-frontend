@@ -1,29 +1,25 @@
-import { Box } from "@mui/material";
 import { FlightGrid, HotelGrid, ServiceGrid } from "..";
-import { FullPackageData } from "../../..";
+import {
+  FlightDetailsBoxProps,
+  HotelStays,
+  ListDataType,
+  PriceInfo,
+} from "../../../mainPackage/rendering";
+import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
 
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
+export interface PackageHotel {
+  hotel_stays: HotelStays[];
 }
 
-const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      className="BodyTabView_Hotel"
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ p: 1 }}>{children}</Box>}
-    </div>
-  );
-};
+export interface FullPackageData {
+  package_hotel: PackageHotel;
+  flight_info: {
+    outbound_flight_data: FlightDetailsBoxProps;
+    return_flight_data: FlightDetailsBoxProps;
+  };
+  services_info: ListDataType[];
+  price_info: PriceInfo;
+}
 
 interface BodyTabViewProps {
   tabValue: any;
@@ -33,15 +29,15 @@ interface BodyTabViewProps {
 export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
   return (
     <div className="BodyList">
-      <CustomTabPanel value={tabValue} index={0}>
-        <HotelGrid data={data}/>
+      <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={0}>
+        <HotelGrid data={data} />
       </CustomTabPanel>
 
-      <CustomTabPanel value={tabValue} index={1}>
+      <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={1}>
         <FlightGrid />
       </CustomTabPanel>
 
-      <CustomTabPanel value={tabValue} index={2}>
+      <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={2}>
         <ServiceGrid />
       </CustomTabPanel>
     </div>

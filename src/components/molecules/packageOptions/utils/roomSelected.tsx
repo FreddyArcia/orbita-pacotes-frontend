@@ -1,31 +1,29 @@
-import { FullPackageData } from "../..";
 import { filterFirstItems } from "../../../organisms/gridResults/utils/filterFirstItems";
-import { Hotels, Rooms } from "../../mainPackage/rendering";
+import {
+  Distributions,
+  HotelStays,
+  Hotels,
+  Rooms,
+} from "../../mainPackage/rendering";
+import { FullPackageData } from "../rendering";
 
 export const newRoomSelected = (
   prev: FullPackageData,
   staysIndex: number,
-  hotelIndex: number,
   distIndex: number,
   newDataRoom: Rooms
 ): FullPackageData => {
   const updatedPackageData = { ...prev };
-  const hotelStays = [...updatedPackageData.package_hotel.hotel_stays];
-  console.log(
-    "\nhotelStays",
-    hotelStays[staysIndex].hotels,
-    "\nstaysIndex",
-    staysIndex,
-    "\nhotelIndex",
-    hotelIndex,
-    "\ndistIndex",
-    distIndex
-  );
-  hotelStays[staysIndex].hotels[0].distributions[distIndex].rooms[0] =
-    newDataRoom;
+  const hotelStays_ST: HotelStays[] = [
+    ...updatedPackageData.package_hotel.hotel_stays,
+  ];
+  const hotel_ST: Hotels = hotelStays_ST[staysIndex].hotels[0];
+  const distribution_ST: Distributions = hotel_ST.distributions[distIndex];
+  
+  distribution_ST.rooms[0] = newDataRoom;
+  updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-  updatedPackageData.package_hotel.hotel_stays = hotelStays;
-
+  console.log("\n[newRoomSelected]", distribution_ST);
   return updatedPackageData;
 };
 
@@ -43,19 +41,22 @@ export const newHotelSelected = (
 ): FullPackageData => {
   const updatedPackageData = { ...prev };
 
-  const updatedHotelStays = [...updatedPackageData.package_hotel.hotel_stays];
-  const updatedHotels = [...updatedHotelStays[staysIndex].hotels];
+  const hotelStays_ST: HotelStays[] = [
+    ...updatedPackageData.package_hotel.hotel_stays,
+  ];
+  const hotels_ST: Hotels[] = [...hotelStays_ST[staysIndex].hotels];
 
   const hotelResult = handleHotels(hotels, hotelId);
 
   if (hotelResult) {
-    updatedHotels[0] = hotelResult;
+    hotels_ST[0] = hotelResult;
   }
 
-  updatedHotelStays[staysIndex].hotels = updatedHotels;
-  updatedPackageData.package_hotel.hotel_stays = updatedHotelStays;
+  hotelStays_ST[staysIndex].hotels = hotels_ST;
+  updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
   const clendData = filterFirstItems(updatedPackageData);
 
+  console.log("\n[newHotelSelected]", hotels_ST);
   return clendData!;
 };

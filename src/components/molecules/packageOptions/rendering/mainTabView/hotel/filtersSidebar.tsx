@@ -8,7 +8,7 @@ import {
 } from "../../../../../atoms";
 import { RangePriceAtom } from "../../../../../atoms/range/price";
 
-export const FiltersDidebar = () => {
+export const FiltersSidebar = () => {
   return (
     <CardAtom>
       <GridAtom p={3} gap={4}>

@@ -1,4 +1,5 @@
-import { FullPackageData } from "../..";
+import { FullPackageData } from "../rendering";
+
 type Path = [
   "package_hotel",
   "hotel_stays",

@@ -12,9 +12,7 @@ export const MbWayFields = () => {
           type="number"
           placeholder="e.g. 000 000 000"
           defaultValue={``}
-          onChangeCallback={(e) => {
-            console.log("Nome do Titular", e);
-          }}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
     </GridAtom>

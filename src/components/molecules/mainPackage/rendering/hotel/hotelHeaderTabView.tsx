@@ -1,11 +1,11 @@
 import { Tab, Tabs } from "@mui/material";
-import { Hotels } from "..";
+import { HotelStays, Hotels } from "..";
 
 
 interface HotelHeaderTabViewProps {
   tabValue: any;
   handleListChange: any;
-  hotels_data: Hotels[];
+  hotels_data: HotelStays[];
 }
 export const HotelHeaderTabView = ({
   tabValue,
@@ -24,10 +24,10 @@ export const HotelHeaderTabView = ({
       onChange={handleListChange}
       aria-label="basic tabs example"
     >
-      {hotels_data.map((hotel_data: Hotels, index: number) => {
+      {hotels_data.map((hotel_data: HotelStays, index: number) => {
         return (
           <Tab
-            key={`${hotel_data.hotel_name}_${index + 1}`}
+            key={`${hotel_data.id}_${index + 1}`}
             label={`Estadia ${index + 1}`}
             {...a11yProps(index)}
           />

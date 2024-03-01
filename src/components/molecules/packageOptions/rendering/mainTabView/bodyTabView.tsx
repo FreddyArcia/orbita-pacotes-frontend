@@ -34,7 +34,7 @@ export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
   return (
     <div className="BodyList">
       <CustomTabPanel value={tabValue} index={0}>
-        <HotelGrid package_hotel={data.package_hotel}/>
+        <HotelGrid data={data}/>
       </CustomTabPanel>
 
       <CustomTabPanel value={tabValue} index={1}>

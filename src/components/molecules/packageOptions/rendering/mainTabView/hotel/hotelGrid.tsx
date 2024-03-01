@@ -6,14 +6,14 @@ import {
   TabViewAtom,
 } from "../../../../../atoms";
 import { BodyTabView, HeaderTabView } from ".";
-import { PackageHotel } from "../../../..";
+import { FullPackageData } from "../../../..";
 import { FiltersDidebar } from "./filtersSidebar";
 
 interface HotelGridProps {
-  package_hotel: PackageHotel;
+  data: FullPackageData;
 }
 
-export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
+export const HotelGrid = ({ data }: HotelGridProps) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -59,7 +59,7 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
         <TabViewAtom
           header={
             <HeaderTabView
-              hotel_stays={package_hotel.hotel_stays}
+              hotel_stays={data.package_hotel.hotel_stays}
               tabValue={listValue}
               handleListChange={handleListChange}
             />
@@ -67,7 +67,8 @@ export const HotelGrid = ({ package_hotel }: HotelGridProps) => {
           body={
             <BodyTabView
               tabValue={listValue}
-              hotel_stays={package_hotel.hotel_stays}
+              hotel_stays={data.package_hotel.hotel_stays}
+              fullData={data}
             />
           }
         />

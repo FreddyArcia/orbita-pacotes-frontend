@@ -1,13 +1,9 @@
-import { useState, useEffect } from 'react';
 import { FullPackageData } from '../../../molecules';
 
-const useFilterFirstItems = (data: FullPackageData): FullPackageData => {
-  const [filteredData, setFilteredData] = useState<FullPackageData | null>(null);
+export const filterFirstItems = (data: FullPackageData): FullPackageData | null => {
+    if (!data) return null;
 
-  useEffect(() => {
-    if (!data) return;
-
-    const filterFirstItems = (obj: FullPackageData): FullPackageData => {
+    const firstItems = (obj: FullPackageData): FullPackageData => {
       if (obj.package_hotel?.hotel_stays) {
         const filteredHotelStays = obj.package_hotel.hotel_stays.map((stay) => {
           const firstHotel = stay.hotels[0];
@@ -25,7 +21,6 @@ const useFilterFirstItems = (data: FullPackageData): FullPackageData => {
             }]
           };
         });
-
         return {
           ...obj,
           package_hotel: {
@@ -34,16 +29,10 @@ const useFilterFirstItems = (data: FullPackageData): FullPackageData => {
           }
         };
       }
-
+      
       return obj;
     };
 
-    const newData = filterFirstItems(data);
-    setFilteredData(newData);
-
-  }, [data]);
-
-  return filteredData!;
+    const newData = firstItems(data);
+  return newData;
 };
-
-export default useFilterFirstItems;

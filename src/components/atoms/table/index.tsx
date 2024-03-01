@@ -9,7 +9,7 @@ import {
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SortDirection } from "ag-grid-community";
 import "./style.css";
 
@@ -36,6 +36,8 @@ export interface TableAtomProps {
   tableStyle: TableStyle;
   length?: number;
   onlyOne?: boolean;
+  clearRowsSelected?: boolean;
+  defaultSelectedRowId?: number;
 }
 
 export const TableAtom = ({
@@ -45,13 +47,18 @@ export const TableAtom = ({
   tableStyle,
   length,
   onlyOne,
+  clearRowsSelected,
+  defaultSelectedRowId,
 }: TableAtomProps) => {
   const gridRef = useRef<AgGridReact>(null);
+
+  const [isGridReady, setIsGridReady] = useState<boolean>(false);
+  const onGridReady = () => {setTimeout(() => setIsGridReady(true), 500)};
 
   const [colDefs, setColDefs] = useState<ColDefsType[]>(mainColDefs);
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
-  const isOnlyOne = useMemo(() => onlyOne, [onlyOne])
+  const isOnlyOne = useMemo(() => onlyOne, [onlyOne]);
 
   const containerStyle = useMemo(
     () => ({
@@ -63,11 +70,24 @@ export const TableAtom = ({
   const rowStyle = {
     width: "100%",
   };
+  
   const onFilterTextBoxChanged = useCallback((e: any) => {
     if (e) {
       gridRef.current?.api.setQuickFilter(e);
     }
   }, []);
+
+  useEffect(() => {
+    clearRowsSelected && gridRef?.current?.api?.deselectAll();
+  }, [clearRowsSelected]);
+
+  useEffect(() => {
+    gridRef.current?.api?.forEachNode((node: any) => {
+      if (node.data.id === defaultSelectedRowId) {
+        node.setSelected(true);
+      }
+    });
+  }, [rowData, isGridReady, defaultSelectedRowId]);
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);
@@ -85,6 +105,7 @@ export const TableAtom = ({
       return rowData.length >= 5 && rowData.length > 5;
     }
   };
+
 
   return (
     <GridAtom gap={3} nameClass="TableAtom">
@@ -126,19 +147,20 @@ export const TableAtom = ({
         </GridAtom>
       )}
       <AgGridReact
-        rowStyle={rowStyle}
         ref={gridRef}
-        className={"ag-theme-alpine customGridStyles " + tableStyle}
         rowHeight={60}
         headerHeight={44}
-        containerStyle={containerStyle}
-        rowData={rowData ?? []}
+        rowStyle={rowStyle}
         columnDefs={colDefs}
-        onCellClicked={onCellClicked}
-        rowSelection={isOnlyOne ? "single" : "multiple"}
-        pagination={handlePagination()}
+        rowData={rowData ?? []}
+        onGridReady={onGridReady}
         paginationAutoPageSize={true}
+        onCellClicked={onCellClicked}
+        pagination={handlePagination()}
+        containerStyle={containerStyle}
         rowMultiSelectWithClick={!isOnlyOne}
+        rowSelection={isOnlyOne ? "single" : "multiple"}
+        className={"ag-theme-alpine customGridStyles " + tableStyle}
       />
     </GridAtom>
   );

@@ -9,7 +9,7 @@ import {
   RoomsGuestsInfoMolecule,
 } from "./renderSections";
 import { newReservationDetailsDataAtom } from "../../../store/reservationDetails";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { setDataBI, setDataGI, setDataPI } from "./hook/dataFormatting";
 import html2canvas from "html2canvas";
 import JsPDF from "jspdf";
@@ -19,9 +19,6 @@ export const BookingDetailMolecule = () => {
   const reservations = reservationDetailsData.reservations;
 
   const printRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    console.log("\n[reservationDetailsData]", reservationDetailsData);
-  }, [reservationDetailsData]);
 
   const handleDownloadPdf = async () => {
     if (printRef.current !== null) {

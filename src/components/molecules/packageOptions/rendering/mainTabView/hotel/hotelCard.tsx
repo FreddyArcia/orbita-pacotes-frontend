@@ -4,38 +4,60 @@ import {
   DividingLineAtom,
   GridAtom,
   HotelOperatorAndStarsAtom,
-  IconAtom,
-  IconTextAtom,
   ImgAtom,
   TitleAtom,
 } from "../../../../../atoms";
 import TestImg from "../../../../../../assets/testResources/testImg.webp";
 
-import { GeneralTable } from "../generalTable";
-import { useState } from "react";
-import { defautColDefs } from "../../../data/defautColDefs";
-import { Distributions, Hotels } from "../../../../mainPackage/rendering";
+import { useState, useEffect } from "react";
+import {
+  Distributions,
+  HotelStays,
+  Hotels,
+} from "../../../../mainPackage/rendering";
+import { HotelDistributions } from "./hotelDistributions";
+import { useAtom } from "jotai";
+import { packDataStore } from "../../../../../../store/packDataAtom";
+import { FullPackageData } from "../../../..";
 
 export interface HotelCardProps {
   hotels: Hotels[];
+  staysIndex: number;
+  fullData: FullPackageData;
 }
 
-export const HotelCard = ({ hotels }: HotelCardProps) => {
+export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
+  const [packData] = useAtom(packDataStore);
+
+  const hotelStays_ST: HotelStays =
+    packData.package_hotel.hotel_stays[staysIndex];
+  const hotels_ST: Hotels = hotelStays_ST.hotels[0];
+  const hotelId_ST: number = hotels_ST.id as number;
+
   const [expandText, setExpandText] = useState<boolean>(false);
 
+  const [clearRooms, setClearRooms] = useState(false);
 
-
-  const onCellClicked = (params: any) => {
-    console.log("[onCellClicked params]", params.node.selected);
+  const handleSetHotelPrice = (hotel: Hotels) => {
+    let newHotelPrice: number = 0;
+    hotel.distributions.forEach((dist: Distributions) => {
+      const roomPrice = dist.rooms[0].prices as number;
+      newHotelPrice += roomPrice;
+    });
+    return newHotelPrice;
   };
 
+  useEffect(() => {
+    setClearRooms(true);
 
-
-
+    setTimeout(() => {
+      setClearRooms(false);
+    }, 1000);
+  }, [hotelId_ST]);
 
   return (
     <GridAtom gap={4}>
-      {hotels.map((hotel: Hotels) => {
+      {hotels.map((hotel: Hotels, hotelIndex: number) => {
         return (
           <CardAtom key={hotel.id}>
             <GridAtom
@@ -83,49 +105,50 @@ export const HotelCard = ({ hotels }: HotelCardProps) => {
                   </ButtonAtom>
                 </GridAtom>
               </GridAtom>
+
               <GridAtom
-                style={{ flex: 1, background: "#397189" }}
+                style={{
+                  flex: 1,
+                  background: hotelId_ST === hotel.id ? "#397189" : "#ffffff",
+                }}
                 p={3}
                 alignItems="center"
                 justifyContent="center"
               >
-                <TitleAtom type="h2" style={{ color: "#fff", fontWeight: 700 }}>
-                  1310.30 €
+                <TitleAtom
+                  type="h2"
+                  style={{
+                    color: hotelId_ST === hotel.id ? "#ffffff" : "#171F23",
+                    fontWeight: 700,
+                  }}
+                >
+                  {handleSetHotelPrice(
+                    hotelId_ST === hotel.id ? hotels_ST : hotel
+                  ).toFixed(2)}{" "}
+                  €
                 </TitleAtom>
-                <TitleAtom type="span" style={{ color: "#fff" }}>
-                  Selecionado
-                </TitleAtom>
+                {hotelId_ST === hotel.id && (
+                  <TitleAtom type="span" style={{ color: "#fff" }}>
+                    Selecionado
+                  </TitleAtom>
+                )}
               </GridAtom>
             </GridAtom>
 
             <DividingLineAtom orientation="h" />
 
             {hotel.distributions.map(
-              (distribution: Distributions, index: number) => {
+              (distribution: Distributions, distIndex: number) => {
                 return (
-                  <GridAtom
-                    nameClass="HotelGrid_BodyCard_Room"
-                    key={distribution.id}
-                  >
-                    <GridAtom p={3} gap={1}>
-                      <IconTextAtom
-                        icon={<IconAtom color="#2B5769" icon={"bed"} />}
-                        alignItems="center"
-                        labelNode={
-                          <strong style={{ color: "#2B5769" }}>
-                            Quarto {index + 1}
-                          </strong>
-                        }
-                        big
-                      />
-                      <DividingLineAtom orientation="h" />
-                    </GridAtom>
-                    <GeneralTable
-                      mainColDefs={defautColDefs()}
-                      rowData={distribution.rooms ?? []}
-                      onCellClicked={onCellClicked}
-                      tableStyle="list"
-                      onlyOne
+                  <GridAtom key={distribution.id}>
+                    <HotelDistributions
+                      distribution={distribution}
+                      distIndex={distIndex}
+                      hotels={hotels}
+                      hotelIndex={hotelIndex}
+                      hotelId={hotel.id as number}
+                      staysIndex={staysIndex}
+                      clearRooms={clearRooms}
                     />
                   </GridAtom>
                 );

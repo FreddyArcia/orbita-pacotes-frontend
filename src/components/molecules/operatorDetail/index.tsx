@@ -54,8 +54,6 @@ function a11yProps(index: number) {
   };
 }
 
-
-
 export const OperatorDetailMolecule = () => {
   const [hotelSelectedData] = useAtom(hotelSelectedDataAtom);
 
@@ -79,7 +77,7 @@ export const OperatorDetailMolecule = () => {
     if (hotelSelectedData.operator.length <= 0) {
       navigateTo("/result");
     } else {
-      console.log(
+      console.error(
         "[OperatorDetailMolecule hotelSelectedData]",
         hotelSelectedData
       );
@@ -194,9 +192,7 @@ export const OperatorDetailMolecule = () => {
           </ButtonAtom>
           <ButtonAtom
             variant="outlined"
-            onClick={() => {
-              console.log("");
-            }}
+            onClick={() => {}}
             className="linkStyle"
           >
             Reservar na Operadora

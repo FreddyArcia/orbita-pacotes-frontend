@@ -1,4 +1,8 @@
-import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "../../../../../atoms";
+import {
+  CardAtom,
+  GridAtom,
+  TitleAndActionBtnAtom,
+} from "../../../../../atoms";
 
 export const ServiceGrid = () => {
   return (
@@ -14,9 +18,7 @@ export const ServiceGrid = () => {
             <TitleAndActionBtnAtom
               title="Filtrar Resultados"
               labelBtn="Alterar"
-              clickCallBack={() => {
-                console.log("[clickCallBack Filtrar ServiceGrid]");
-              }}
+              clickCallBack={() => {}}
             />
           </GridAtom>
         </CardAtom>

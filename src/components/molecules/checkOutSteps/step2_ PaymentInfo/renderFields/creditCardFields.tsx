@@ -12,9 +12,7 @@ export const CreditCardFields = () => {
           type="text"
           placeholder="e.g. João Santos"
           defaultValue={``}
-          onChangeCallback={(e) => {
-            console.log("Nome do Titular", e);
-          }}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
@@ -27,9 +25,7 @@ export const CreditCardFields = () => {
           type="number"
           placeholder="e.g. 0000 1111 2222 3333"
           defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
-          }}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
@@ -40,9 +36,7 @@ export const CreditCardFields = () => {
           type="date"
           placeholder="DD/MM/AAAA"
           defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
-          }}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
@@ -53,9 +47,7 @@ export const CreditCardFields = () => {
           type="number"
           placeholder="e.g. 000"
           defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
-          }}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
     </GridAtom>

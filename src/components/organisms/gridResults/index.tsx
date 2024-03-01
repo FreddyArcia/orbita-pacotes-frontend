@@ -6,19 +6,28 @@ import {
 } from "../../molecules";
 import fullData from "../../../api/testData/testPack.json";
 import { useEffect } from "react";
-import useFilterFirstItems from "./hooks/useFilterFirstItems";
 import { CircularProgress } from "@mui/material";
 import { useAtom } from "jotai";
 import { packDataStore } from "../../../store/packDataAtom";
+import { filterFirstItems } from "./utils/filterFirstItems";
 
 export const GridResultsOrganisms = () => {
-  const filteredData = useFilterFirstItems(fullData);
-
   const [packData, setPackData] = useAtom(packDataStore);
 
   useEffect(() => {
-    setPackData(filteredData);
-  }, [filteredData]);
+    if (fullData) {
+      setPackData(filterFirstItems(fullData)!);
+    }
+  }, [fullData]);
+
+  useEffect(() => {
+    if (packData) {
+      console.log(
+        "[packData hotel_stays]",
+        packData.package_hotel.hotel_stays[0].hotels
+      );
+    }
+  }, [packData]);
 
   return (
     <ContainerAtom>
@@ -32,9 +41,7 @@ export const GridResultsOrganisms = () => {
         ) : (
           <GridAtom gap={2}>
             <MainPackageMolecule data={packData} />
-            <PackageOptionsMolecule
-              data={fullData}
-            />
+            <PackageOptionsMolecule data={fullData} />
           </GridAtom>
         )}
       </GridAtom>

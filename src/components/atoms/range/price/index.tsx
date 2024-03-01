@@ -8,7 +8,7 @@ import DividingLine from "../../dividingLine";
 export const RangePriceAtom = () => {
   const minDistance = 100;
   const maxRangeValue = 7999;
-  const [price, setPrice] = useState<number[]>([0, 9999]);
+  const [price, setPrice] = useState<number[]>([0, maxRangeValue]);
 
   const handleChangeRange = (
     _event: Event,

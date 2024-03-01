@@ -65,9 +65,6 @@ const PersonalInfoMolecule = () => {
     }
   }, [distributions, hotelSelectedData]);
 
-  const handlePesquisarClick = () => {
-    console.log("handlePesquisarClick", propsContext?.formData);
-  };
   const handleDefaultExpanded = () => {
     const room_detail = propsContext?.formData?.room_detail!
     if (room_detail[0]?.guests?.length) {
@@ -93,8 +90,7 @@ const PersonalInfoMolecule = () => {
           autoComplete="on"
           onKeyDown={(e) => {
             if (e.key === "Enter") {
-              e.preventDefault(); // Evitar que se envíe el formulario si está dentro de un formulario
-              handlePesquisarClick();
+              e.preventDefault();
             }
           }}
         >

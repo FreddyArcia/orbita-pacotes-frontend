@@ -8,8 +8,10 @@ import coffeeIcon from "../../../../../assets/icons/coffeeCupIcon.svg";
 import bedIcon from "../../../../../assets/icons/bedIcon.svg";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 
-type Rooms = {
+export type Rooms = {
+  id: number | string
   room_type: string;
+  pension_type: string;
   prices: number| string;
 };
 

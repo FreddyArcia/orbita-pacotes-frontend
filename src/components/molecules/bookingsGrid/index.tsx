@@ -50,7 +50,6 @@ export const BookingsGridMolecule = () => {
   const handleGotoResult = (data: any) => {
     handleReservationDetails(data.id)
       .then((result: any) => {
-        console.log("\n[apiGetReservationDetails result]", result);
         setReservationDetailsData(result);
         localStorage.setItem("reservationDetailsData", JSON.stringify(result));
         navigateTo("/booking/detail");
@@ -84,7 +83,6 @@ export const BookingsGridMolecule = () => {
             console.error("[apiQueryReservationList Error]", result);
           } else {
             setRowData(handleRowData(result));
-            console.log("[apiQueryReservationList result]", result);
           }
         })
         .catch((err: any) => {

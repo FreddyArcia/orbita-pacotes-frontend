@@ -9,7 +9,6 @@ import {
 import { GridAtom, TitleAtom } from "../../../atoms";
 
 export const CancellationTermsMolecule = ({ data }: any) => {
-  // console.log('\n[CancellationTermsMolecule]', data, '\n')
 
   function createData(id: number, from: string, tax: string) {
     return { id, from, tax };
@@ -42,7 +41,6 @@ export const CancellationTermsMolecule = ({ data }: any) => {
             </TableHead>
             <TableBody>
               {rows(data).map((item) => {
-                console.log("\n[rows(data).map]", item, "\n");
                 return item.map((row: any) => (
                   <TableRow
                     key={row.id}

@@ -82,18 +82,21 @@ export async function getResult(uuid: string): Promise<any> {
 }
 
 export async function whoami() {
-  const res = await UserService.whoami({workspace:WORKSPACE});
+  const res = await UserService.whoami({ workspace: WORKSPACE });
   return res;
 }
 
 export const camelize = (string: string): string => {
   return string
-    .split(' ')
-    .map((word, index) => (index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1)))
-    .join('');
+    .split(" ")
+    .map((word, index) =>
+      index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1)
+    )
+    .join("");
 };
 
-export const capitalize = (word: string): string => `${word[0].toUpperCase()}${word.slice(1)}`;
+export const capitalize = (word: string): string =>
+  `${word[0].toUpperCase()}${word.slice(1)}`;
 
 export const hexToRGB = (hex: string): string => {
   const r = parseInt(hex.slice(1, 3), 16),
@@ -103,12 +106,20 @@ export const hexToRGB = (hex: string): string => {
   return `${r}, ${g}, ${b}`;
 };
 
-export const getDifference = (value: number, prevValue: number): string | null =>
-  prevValue !== 0 ? `${((Math.abs(value - prevValue) / prevValue) * 100).toFixed(0)}%` : '100%';
+export const getDifference = (
+  value: number,
+  prevValue: number
+): string | null =>
+  prevValue !== 0
+    ? `${((Math.abs(value - prevValue) / prevValue) * 100).toFixed(0)}%`
+    : "100%";
 
-export const normalizeProp = (prop: string | number | [number, number]): string =>
-  typeof prop === 'number' ? `${prop}px` : (Array.isArray(prop) && `${prop[0]}px ${prop[1]}px`) || prop.toString();
-
+export const normalizeProp = (
+  prop: string | number | [number, number]
+): string =>
+  typeof prop === "number"
+    ? `${prop}px`
+    : (Array.isArray(prop) && `${prop[0]}px ${prop[1]}px`) || prop.toString();
 
 export const getSmoothRandom = (factor: number, start: number): number => {
   const halfEnvelope = 1 / factor / 2;
@@ -131,11 +142,11 @@ export const shadeColor = (color: string, percent: number): string => {
   G = G < 255 ? G : 255;
   B = B < 255 ? B : 255;
 
-  const RR = R.toString(16).length == 1 ? '0' + R.toString(16) : R.toString(16);
-  const GG = G.toString(16).length == 1 ? '0' + G.toString(16) : G.toString(16);
-  const BB = B.toString(16).length == 1 ? '0' + B.toString(16) : B.toString(16);
+  const RR = R.toString(16).length == 1 ? "0" + R.toString(16) : R.toString(16);
+  const GG = G.toString(16).length == 1 ? "0" + G.toString(16) : G.toString(16);
+  const BB = B.toString(16).length == 1 ? "0" + B.toString(16) : B.toString(16);
 
-  return '#' + RR + GG + BB;
+  return "#" + RR + GG + BB;
 };
 
 export const hexToHSL = (hex: string): { h: number; s: number; l: number } => {
@@ -176,29 +187,17 @@ export const hexToHSL = (hex: string): { h: number; s: number; l: number } => {
       l,
     };
   } else {
-    throw new Error('Non valid HEX color');
+    throw new Error("Non valid HEX color");
   }
 };
 
 export const formatNumberWithCommas = (value: number): string => {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 export const msToH = (ms: number): number => Math.floor(ms / 3600000);
 
 export const hToMS = (h: number): number => h * 3600000;
 
-export  const navigateTo = (path: string) => {
-    // const app_name = 'achievable_app'
-    // const currentPath = window.location.pathname;
-    // const startIndex = currentPath.indexOf(app_name);
-    // console.log("currentPath", currentPath)
-    // let basePath = '/'; // Default if not found
-    // if (startIndex !== -1) {
-    // const endIndex = currentPath.indexOf('/', startIndex + app_name.length);
-    // basePath = endIndex !== -1 ? currentPath.substring(0, endIndex) : currentPath;
-    // }
-    // console.log("basePath", basePath)
-
-    window.location.hash = `#${path}`;
-  };
-
+export const navigateTo = (path: string) => {
+  window.location.hash = `#${path}`;
+};

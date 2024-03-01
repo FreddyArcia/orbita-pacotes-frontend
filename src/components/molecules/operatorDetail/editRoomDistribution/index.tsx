@@ -57,8 +57,6 @@ const EditRoomDistMolecule = ({
       (filled) => filled
     );
     if (allSelectsFilled) {
-      console.log("Todos los selects están llenos:", newDistributions);
-
       setHotelSelectedData((prev: HotelSelectedType) => ({
         ...prev,
         hotel: {

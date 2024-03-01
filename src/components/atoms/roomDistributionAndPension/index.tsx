@@ -45,8 +45,7 @@ const StyleOne = ({nameClass, data}:StyleType) => {
   )
 }
 
-const StyleTow = ({nameClass, data}:StyleType) => {
-  console.log('[StyleTow]', data)
+const StyleTow = ({nameClass}:StyleType) => {
   return (
     <GridAtom direction="row" gap={2} nameClass={`styleTow ${nameClass}`}>
       <GridAtom nameClass="columnRoomDistribution" gap={1}>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ButtonAtom,
   DividingLineAtom,
@@ -14,9 +14,18 @@ export const GeneralTable = ({
   onCellClicked,
   tableStyle,
   onlyOne,
+  clearRowsSelected,
+  defaultSelectedRowId,
 }: TableAtomProps) => {
   const minRenderItems = 4;
   const [heigthTable, setHeigthTable] = useState(minRenderItems);
+  const [defaultData, setDefaultData] = useState(defaultSelectedRowId);
+
+  useEffect(() => {
+    if (defaultSelectedRowId) {
+      setDefaultData(defaultSelectedRowId);
+    }
+  }, [defaultSelectedRowId]);
 
   return (
     <GridAtom nameClass="GeneralTableContainer">
@@ -27,6 +36,8 @@ export const GeneralTable = ({
         tableStyle={tableStyle}
         length={heigthTable}
         onlyOne={onlyOne}
+        clearRowsSelected={clearRowsSelected}
+        defaultSelectedRowId={defaultData}
       />
       <DividingLineAtom orientation="h" />
       {rowData.length > 4 && (

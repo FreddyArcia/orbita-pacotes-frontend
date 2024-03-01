@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import { HotelCard } from "./hotelCard";
 import { GridAtom } from "../../../../../atoms";
 import { HotelStays } from "../../../../mainPackage/rendering";
-
+import { FullPackageData } from "../../../..";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -30,15 +30,20 @@ const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
 interface BodyTabViewProps {
   tabValue: any;
   hotel_stays: HotelStays[];
+  fullData: FullPackageData;
 }
 
-export const BodyTabView = ({ tabValue, hotel_stays }: BodyTabViewProps) => {
+export const BodyTabView = ({ tabValue, hotel_stays, fullData }: BodyTabViewProps) => {
   return (
     <GridAtom nameClass="BodyList">
       {hotel_stays.map((hotel_stay: HotelStays, index: number) => {
         return (
           <CustomTabPanel key={hotel_stay.id} value={tabValue} index={index}>
-            <HotelCard hotels={hotel_stay.hotels}/>
+            <HotelCard
+              hotels={hotel_stay.hotels}
+              staysIndex={index}
+              fullData={fullData}
+            />
           </CustomTabPanel>
         );
       })}

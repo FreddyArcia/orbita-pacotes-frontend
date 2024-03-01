@@ -61,12 +61,6 @@ export const RenderSelects = ({
     updateDistributions(updatedDistributions);
   };
 
-  console.log(
-    "\n[fullDistributions]",
-    fullDistributions,
-    "\n[distributions]",
-    distributions
-  );
 
   const creatRoomList = (roonIndex: number) => {
     return fullDistributions[roonIndex].rooms.map((room: Room) => {
@@ -104,7 +98,6 @@ export const RenderSelects = ({
                   let newOpionsList = next_group_ids.map(
                     (index) => nexRoom[index]
                   );
-                  //console.log("[newOpionsList]", newOpionsList);
 
                   handleSelectChange(roomId, 0);
                   setRoom_1_List(newOpionsList);
@@ -136,8 +129,6 @@ export const RenderSelects = ({
                   let newOpionsList = next_group_ids.map(
                     (index) => nexRoom[index]
                   );
-
-                  //console.log("[newOpionsList]", newOpionsList);
                   handleSelectChange(roomId, 1);
                   setRoom_2_List(newOpionsList);
                   setRoom_2_Selected(true);
@@ -161,8 +152,6 @@ export const RenderSelects = ({
           {editRooms ? (
             <SelectAtom
               onChangeCallback={(roomId: number) => {
-                //let next_group_ids = creatNextGroupIds(2, roomId);
-                // console.log("[newOpionsList]", next_group_ids);
                 handleSelectChange(roomId, 2);
               }}
               options={room_2_List}

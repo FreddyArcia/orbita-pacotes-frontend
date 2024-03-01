@@ -16,7 +16,7 @@ const CustomButtonComponent = () => {
 };
 
 const RenderPrice = (e: any) => {
-  return <span>{e.value} €</span>;
+  return <span>{e.value.toFixed(2)} €</span>;
 };
 
 export const defautColDefs = (): ColDefsType[] => [

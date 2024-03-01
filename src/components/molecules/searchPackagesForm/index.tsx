@@ -24,16 +24,9 @@ export const SearchPackagesFormModules = () => {
   const handlePesquisarClick = () => {
     if (!mandatoryFields(fieldsData)) {
       setErrorField(true);
-      console.log(
-        "handlePesquisarClick",
-        fieldsData,
-        "ErrorField:",
-        errorField
-      );
       return;
     }
 
-    console.log("handlePesquisarClick", fieldsData);
     navigateTo('result');
     setErrorField(false);
   };

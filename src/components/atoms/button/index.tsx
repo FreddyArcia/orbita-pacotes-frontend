@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
-import './style.css'
+import "./style.css";
 
 type BtnVariant = "text" | "contained" | "outlined";
 
@@ -10,11 +10,11 @@ export type ButtonAtomProps = {
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   disabled?: boolean;
   variant?: BtnVariant;
-  style?: any
-  ariaDescribedby?: string,
-  startIcon?: any,
-  endIcon?: any,
-  className?: string,
+  style?: any;
+  ariaDescribedby?: string;
+  startIcon?: any;
+  endIcon?: any;
+  className?: string;
 };
 export const ButtonAtom = ({
   type,
@@ -38,11 +38,11 @@ export const ButtonAtom = ({
       disabled={disabled ?? false}
       className={`
         generalBtn 
-        ${variant == "outlined" ? "outlined" : ''} 
+        ${variant == "outlined" ? "outlined" : ""} 
         ${className ?? className}
         `}
       variant={variant ?? "contained"}
-      style={{...style}}
+      style={{ ...style }}
     >
       {children}
     </Button>

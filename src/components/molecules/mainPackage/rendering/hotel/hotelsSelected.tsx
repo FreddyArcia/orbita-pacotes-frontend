@@ -84,8 +84,8 @@ export const HotelsSelected = ({
           starsCuantity={hotels[0].stars}
           title={hotels[0].hotel_name}
         />
-        {hotels[0].hotel_description.length > 0 && (
-          <p style={{ fontSize: 14 }}>{hotels[0].hotel_description}</p>
+        {hotels[0].hotel_address.length > 0 && (
+          <p style={{ fontSize: 14 }}>{hotels[0].hotel_address}</p>
         )}
       </GridAtom>
       <GridAtom gap={1}>

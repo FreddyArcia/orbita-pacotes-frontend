@@ -3,6 +3,7 @@ import {
   CardAtom,
   CheckBoxAtom,
   GridAtom,
+  InputTextAtom,
   LabelAtom,
   TitleAndActionBtnAtom,
 } from "../../../../../atoms";
@@ -18,6 +19,13 @@ export const FiltersSidebar = () => {
             labelBtn="Limpar"
             clickCallBack={() => {}}
           />
+        </GridAtom>
+
+        <GridAtom>
+          <LabelAtom htmlFor="">
+            <strong>Pesquisar termo</strong>
+          </LabelAtom>
+          <InputTextAtom onChangeCallback={()=>{}} placeholder="e.g. 2909924"/>
         </GridAtom>
 
         <GridAtom>

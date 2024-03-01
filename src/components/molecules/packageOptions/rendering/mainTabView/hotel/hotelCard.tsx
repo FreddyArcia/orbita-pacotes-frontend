@@ -110,9 +110,10 @@ export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
               <GridAtom
                 style={{
                   flex: 1,
+                  maxWidth: 130,
                   background: hotelId_ST === hotel.id ? "#397189" : "#ffffff",
                 }}
-                p={3}
+                p={2}
                 alignItems="center"
                 justifyContent="center"
               >
@@ -129,7 +130,7 @@ export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
                   €
                 </TitleAtom>
                 {hotelId_ST === hotel.id && (
-                  <TitleAtom type="span" style={{ color: "#fff" }}>
+                  <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>
                     Selecionado
                   </TitleAtom>
                 )}

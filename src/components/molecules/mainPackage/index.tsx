@@ -34,7 +34,7 @@ export const MainPackageMolecule = ({ data }: MainPackageProps) => {
             <DividingLineAtom />
 
             <GridAtom style={{ flex: 2 }} p={2}>
-              <FlightInfo {...data.flight_info} />
+              <FlightInfo package_flight={data.package_flight} />
             </GridAtom>
 
             <DividingLineAtom />

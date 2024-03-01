@@ -10,13 +10,15 @@ import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
 export interface PackageHotel {
   hotel_stays: HotelStays[];
 }
-
+export interface PackageFlight {
+  id: number;
+  price: number;
+  outbound_flight_data: FlightDetailsBoxProps;
+  return_flight_data: FlightDetailsBoxProps;
+}
 export interface FullPackageData {
   package_hotel: PackageHotel;
-  flight_info: {
-    outbound_flight_data: FlightDetailsBoxProps;
-    return_flight_data: FlightDetailsBoxProps;
-  };
+  package_flight: PackageFlight[];
   services_info: ListDataType[];
   price_info: PriceInfo;
 }
@@ -34,7 +36,7 @@ export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={1}>
-        <FlightGrid />
+        <FlightGrid data={data} />
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={2}>

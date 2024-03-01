@@ -23,12 +23,12 @@ const FlightData = ({
         <strong> {airlineName} </strong>
       </TitleAtom>
       <GridAtom direction="row" alignItems="center" gap={.6}>
-        <GridAtom style={{ flex: 1 }}>
+        <GridAtom style={{ flex: 1, maxWidth: 45  }}>
           <TitleAtom type="h4">
             <strong>{time}</strong>
           </TitleAtom>
         </GridAtom>
-        <GridAtom style={{ flex: 2 }}>
+        <GridAtom style={{ flex: 2, marginTop: 3 }}>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
             {day} {flight_date}
           </TitleAtom>

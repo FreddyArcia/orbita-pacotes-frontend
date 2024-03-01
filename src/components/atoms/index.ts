@@ -21,6 +21,8 @@ export * from './paragraph';
 export * from './paymentMethods';
 export * from './popoverFiltersGrid';
 export * from './popper'
+export * from './range'
+export * from './range/price'
 export * from './roomDistributionAndPension';
 export * from './select';
 export * from './selectCheckmarks';

@@ -1,16 +1,15 @@
 import { GridAtom, TitleAndActionBtnAtom } from "../../../../atoms";
 import FlightBackIcon from "../../../../../assets/icons/flightBackIcon.svg";
 import FlightIcon from "../../../../../assets/icons/flightIcon.svg";
-import { FlightDetailsBox, FlightDetailsBoxProps } from "..";
+import { FlightDetailsBox } from "..";
+import { PackageFlight } from "../../../packageOptions/rendering";
 
 interface FlightInfoProps {
-  outbound_flight_data: FlightDetailsBoxProps;
-  return_flight_data: FlightDetailsBoxProps;
+  package_flight: PackageFlight[]
 }
 
 export const FlightInfo = ({
-  outbound_flight_data,
-  return_flight_data,
+  package_flight
 }: FlightInfoProps) => {
   return (
     <GridAtom gap={4}>
@@ -21,13 +20,13 @@ export const FlightInfo = ({
           console.log("[clickCallBack Alterar]");
         }}
       />
-      <GridAtom gap={4}>
+      <GridAtom gap={8}>
         <GridAtom direction="row" gap={2} alignItems="center">
           <GridAtom style={{ flex: 1.6 }}>
             <img src={FlightIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
-            <FlightDetailsBox {...outbound_flight_data} />
+            <FlightDetailsBox {...package_flight[0].outbound_flight_data} />
           </GridAtom>
         </GridAtom>
         <GridAtom direction="row" gap={2} alignItems="center">
@@ -35,7 +34,7 @@ export const FlightInfo = ({
             <img src={FlightBackIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
-            <FlightDetailsBox {...return_flight_data} />
+            <FlightDetailsBox {...package_flight[0].return_flight_data} />
           </GridAtom>
         </GridAtom>
       </GridAtom>

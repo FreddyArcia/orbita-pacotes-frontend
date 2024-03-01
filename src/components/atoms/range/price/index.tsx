@@ -1,5 +1,4 @@
-import { Slider } from "@mui/material";
-import { GridAtom, InputTextAtom } from "../..";
+import { GridAtom, InputTextAtom, SliderInputAtom } from "../..";
 import { useState } from "react";
 import EuroRoundedIcon from "@mui/icons-material/EuroRounded";
 import "./style.css";
@@ -7,7 +6,7 @@ import DividingLine from "../../dividingLine";
 
 export const RangePriceAtom = () => {
   const minDistance = 100;
-  const maxRangeValue = 7999;
+  const maxRangeValue = 5000;
   const [price, setPrice] = useState<number[]>([0, maxRangeValue]);
 
   const handleChangeRange = (
@@ -18,17 +17,16 @@ export const RangePriceAtom = () => {
     if (!Array.isArray(newValue)) {
       return;
     }
-
     if (newValue[1] - newValue[0] < minDistance) {
       if (activeThumb === 0) {
-        const clamped = Math.min(newValue[0], 9999 - minDistance);
+        const clamped = Math.min(newValue[0], maxRangeValue - minDistance);
         setPrice([clamped, clamped + minDistance]);
       } else {
         const clamped = Math.max(newValue[1], minDistance);
         setPrice([clamped - minDistance, clamped]);
       }
     } else {
-      setPrice(newValue as number[]);
+      setPrice(newValue);
     }
   };
 
@@ -97,16 +95,13 @@ export const RangePriceAtom = () => {
           </span>
         </GridAtom>
       </GridAtom>
-      <GridAtom nameClass="Slider">
-        <Slider
-          getAriaLabel={() => "Minimum distance shift"}
-          value={price} size="medium"
-          onChange={handleChangeRange}
-          disableSwap
-          max={maxRangeValue}
-          style={{ width: "100%" }}
-        />
-      </GridAtom>
+      <SliderInputAtom
+        nameClass="Slider"
+        getAriaLabel={() => "Minimum distance shift"}
+        value={price}
+        onChange={handleChangeRange}
+        max={maxRangeValue}
+      />
     </GridAtom>
   );
 };

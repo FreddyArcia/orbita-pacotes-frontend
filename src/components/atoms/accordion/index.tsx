@@ -6,9 +6,10 @@ import "./style.css";
 type AccordionAtomType = {
   data: [{ id: string; header: React.ReactNode; content: React.ReactNode }];
   initialExpanded: boolean;
+  expandIcon: React.ReactNode
 };
 
-export const AccordionAtom = ({ data, initialExpanded }: AccordionAtomType) => {
+export const AccordionAtom = ({ data, initialExpanded, expandIcon }: AccordionAtomType) => {
   const [expanded, setExpanded] = useState(initialExpanded);
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export const AccordionAtom = ({ data, initialExpanded }: AccordionAtomType) => {
         onChange={() => setExpanded(!expanded)}
       >
         <AccordionSummary
-          expandIcon={<Add />}
+          expandIcon={expandIcon ?? <Add />}
           aria-controls="panel1a-content"
           id="panel1a-header"
         >

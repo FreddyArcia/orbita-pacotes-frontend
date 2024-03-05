@@ -2,7 +2,7 @@ import { GridAtom, InputTextAtom, SliderInputAtom } from "../..";
 import { useState } from "react";
 import EuroRoundedIcon from "@mui/icons-material/EuroRounded";
 import "./style.css";
-import DividingLine from "../../dividingLine";
+import DividingLineAtom from "../../dividingLine";
 
 export const RangePriceAtom = () => {
   const minDistance = 100;
@@ -69,7 +69,7 @@ export const RangePriceAtom = () => {
         alignItems="center"
         justifyContent="center"
       >
-        <DividingLine
+        <DividingLineAtom
           orientation="h"
           style={{ background: "#397189", height: 2 }}
         />

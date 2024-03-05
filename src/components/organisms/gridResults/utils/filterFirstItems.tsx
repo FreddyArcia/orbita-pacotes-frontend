@@ -27,7 +27,9 @@ export const filterFirstItems = (data: FullPackageData): FullPackageData | null 
           package_hotel: {
             ...obj.package_hotel,
             hotel_stays: filteredHotelStays
-          }
+          },
+
+          package_flight: [obj.package_flight[0]]
         };
       }
       

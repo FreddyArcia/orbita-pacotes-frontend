@@ -9,18 +9,36 @@ import {
 import { FullPackageData, PackageFlight } from "../bodyTabView";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import { AccordionTop } from "./accordionTop";
-import './style.css'
+import "./style.css";
 import { AccordionBottom } from "./accordionBottom";
+import { packDataStore } from "../../../../../../store/packDataAtom";
+import { useAtom } from "jotai";
+import { newFlightSelected } from "../../../utils/roomSelected";
 
 interface FlightGridProps {
   data: FullPackageData;
 }
+
+
 export const FlightGrid = ({ data }: FlightGridProps) => {
+  const [packData, setPackData] = useAtom(packDataStore);
+
+  const flightId_ST: number = packData.package_flight[0].id;
+
   const packageFlight = data.package_flight;
 
+  const onCellClicked = (flightId: number) => {
+    if (flightId !== flightId_ST) {
+      const newFlightId: number = flightId;
+
+      setPackData((prev: FullPackageData) => {
+        return newFlightSelected(prev, packageFlight, newFlightId);
+      });
+      
+    } 
+  };
   return (
     <GridAtom nameClass="FlightGrid" direction="row" gap={3}>
-
       <GridAtom
         nameClass="PackageOptions_Sidebar"
         direction="row"
@@ -53,11 +71,11 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
                         {
                           id: "outbound_flight",
                           header: (
-                            <AccordionTop flightData={itemFlight.outbound_flight_data}/>
+                            <AccordionTop
+                              flightData={itemFlight.outbound_flight_data}
+                            />
                           ),
-                          content: (
-                            <AccordionBottom />
-                          ),
+                          content: <AccordionBottom />,
                         },
                       ]}
                     />
@@ -68,11 +86,12 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
                         {
                           id: "return_flight",
                           header: (
-                            <AccordionTop flightData={itemFlight.return_flight_data} returnFlight/>
+                            <AccordionTop
+                              flightData={itemFlight.return_flight_data}
+                              returnFlight
+                            />
                           ),
-                          content: (
-                            <AccordionBottom />
-                          ),
+                          content: <AccordionBottom />,
                         },
                       ]}
                     />
@@ -81,7 +100,8 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
                     style={{
                       flex: 1,
                       maxWidth: 130,
-                      background: "#397189",
+                      background:
+                        flightId_ST === itemFlight.id ? "#397189" : "#fff",
                     }}
                     p={1}
                     alignItems="center"
@@ -91,16 +111,25 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
                     <TitleAtom
                       type="h2"
                       style={{
-                        color: "#ffffff",
+                        color:
+                          flightId_ST === itemFlight.id ? "#ffffff" : "#397189",
                         fontWeight: 700,
                       }}
                     >
                       {itemFlight.price.toFixed(2)} €
                     </TitleAtom>
-                    <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>
-                      Selecionado
-                    </TitleAtom>
-                    <ButtonAtom onClick={()=>{}} variant='outlined'>Selecionar</ButtonAtom>
+                    {flightId_ST === itemFlight.id ? (
+                      <TitleAtom
+                        type="span"
+                        style={{ color: "#fff", fontSize: 14 }}
+                      >
+                        Selecionado
+                      </TitleAtom>
+                    ) : (
+                      <ButtonAtom onClick={() => {onCellClicked(itemFlight.id)}} variant="outlined">
+                        Selecionar
+                      </ButtonAtom>
+                    )}
                   </GridAtom>
                 </GridAtom>
               </CardAtom>

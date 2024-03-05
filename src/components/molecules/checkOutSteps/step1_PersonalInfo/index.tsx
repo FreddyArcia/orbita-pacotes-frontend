@@ -20,6 +20,7 @@ import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { FormContextType } from "../../../organisms/checkOut/type";
 import "./style.css";
 import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
+import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
@@ -119,6 +120,7 @@ const PersonalInfoMolecule = () => {
             )}
 
             <AccordionAtom
+            expandIcon={<KeyboardArrowDownRoundedIcon />}
               initialExpanded={handleDefaultExpanded()}
               data={[
                 {

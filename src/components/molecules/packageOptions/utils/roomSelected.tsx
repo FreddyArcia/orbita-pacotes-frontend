@@ -5,7 +5,7 @@ import {
   Hotels,
   Rooms,
 } from "../../mainPackage/rendering";
-import { FullPackageData } from "../rendering";
+import { FullPackageData, PackageFlight } from "../rendering";
 
 export const newRoomSelected = (
   prev: FullPackageData,
@@ -58,5 +58,37 @@ export const newHotelSelected = (
   const clendData = filterFirstItems(updatedPackageData);
 
   console.log("\n[newHotelSelected]", hotels_ST);
+  return clendData!;
+};
+
+export const flightHotels = (package_flight: PackageFlight[], flightId: number) => {
+  return package_flight.find((flight: PackageFlight) => {
+    return flight.id === flightId;
+  });
+};
+
+export const newFlightSelected = (
+  prev: FullPackageData,
+  package_flight: PackageFlight[],
+  flightId: number
+): FullPackageData => {
+  const updatedPackageData = { ...prev };
+
+  const packageFlight_ST: PackageFlight[] = [
+    ...updatedPackageData.package_flight,
+  ];
+  const flight_ST: PackageFlight[] = [...packageFlight_ST];
+
+  const hotelResult = flightHotels(package_flight, flightId);
+
+  if (hotelResult) {
+    flight_ST[0] = hotelResult;
+  }
+
+  updatedPackageData.package_flight = flight_ST;
+
+  const clendData = filterFirstItems(updatedPackageData);
+
+  console.log("\n[newHotelSelected]", flight_ST);
   return clendData!;
 };

@@ -1,7 +1,7 @@
 import { GridAtom, SliderInputAtom } from "../..";
 import { useState } from "react";
 import "./style.css";
-import DividingLine from "../../dividingLine";
+import DividingLineAtom from "../../dividingLine";
 
 interface RangeScheduleAtomProps {
   label: string;
@@ -54,7 +54,7 @@ export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
             alignItems="center"
             justifyContent="center"
           >
-            <DividingLine
+            <DividingLineAtom
               orientation="h"
               style={{ background: "#397189", height: 2 }}
             />

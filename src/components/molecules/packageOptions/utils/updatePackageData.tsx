@@ -27,9 +27,8 @@ export function updatePackageData(
     for (let i = 0; i < path.length - 1; i++) {
       const key = path[i];
       if (!current[key] && i < path.length - 1) {
-        // Si el siguiente nivel no existe, terminamos la ejecución de esta instrucción
         console.error("Invalid path:", path.slice(0, i + 1).join(" -> "));
-        return; // Salimos del bucle y continuamos con la siguiente instrucción
+        return;
       }
       if (Array.isArray(current[key])) {
         current[key] = [...current[key]];

@@ -11,7 +11,7 @@ import {
   Hotels,
   Rooms,
 } from "../../../../mainPackage/rendering";
-import { defautColDefs } from "../../../data/defautColDefs";
+import { roomsColDefs } from "../../../data/roomsColDefs";
 import { GeneralTable } from "../generalTable";
 import { packDataStore } from "../../../../../../store/packDataAtom";
 import { useEffect, useState } from "react";
@@ -101,7 +101,7 @@ export const HotelDistributions = ({
       </GridAtom>
 
       <GeneralTable
-        mainColDefs={defautColDefs()}
+        mainColDefs={roomsColDefs()}
         rowData={distribution.rooms ?? []}
         onCellClicked={onCellClicked}
         tableStyle="list"

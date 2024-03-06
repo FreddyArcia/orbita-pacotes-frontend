@@ -539,15 +539,106 @@
       }
     }
   ],
-  "services_info": [
-    {
-      "label": "Transferências Aeroporto/Hotel Hotel/Aeroporto"
+  "package_services": [
+    { 
+      "id": 1,
+      "type": "transfer",
+      "title": "Transferências Aeroporto/Hotel Hotel/Aeroporto | included",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 100.789,
+      "option_type": "included",
+      "selection_type": "single"
     },
     {
-      "label": "Seguro de inclusão"
+      "id": 2,
+      "type": "service",
+      "title": "Seguro de inclusão | included",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 200.458,
+      "option_type": "included",
+      "selection_type": "multiple"
     },
     {
-      "label": "Otro item"
+      "id": 3,
+      "type": "service",
+      "title": "Otro item service | included",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 300.63,
+      "option_type": "included",
+      "selection_type": "single"
+    },
+    {
+      "id": 4,
+      "type": "service",
+      "title": "Otro item service 1",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 1000.63,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 5,
+      "type": "transfer",
+      "title": "Otro item transfer 1",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 2000.63,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 6,
+      "type": "transfer",
+      "title": "Otro item transfer 2",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 150.63121,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 7,
+      "type": "transfer",
+      "title": "Otro item transfer 3",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 200.63121,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 8,
+      "type": "transfer",
+      "title": "Otro item transfer 4",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 250.63121,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 9,
+      "type": "insurance",
+      "title": "Otro item Insurance 1",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 1100.63121,
+      "option_type": "optional",
+      "selection_type": "single"
+    },
+    {
+      "id": 10,
+      "type": "insurance",
+      "title": "Otro item Insurance 2",
+      "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
+      "image": "",
+      "price": 800.63121,
+      "option_type": "optional",
+      "selection_type": "single"
     }
   ],
   "price_info": {

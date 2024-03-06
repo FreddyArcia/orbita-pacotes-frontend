@@ -19,33 +19,28 @@ const RenderPrice = (e: any) => {
   return <span>{e.value.toFixed(2)} €</span>;
 };
 
-export const defautColDefs = (): ColDefsType[] => [
+export const servicesColDefs = (): ColDefsType[] => [
+
   {
-    field: "room_type",
+    field: "title",
     sortable: true,
-    headerName: "Tipo de Quarto",
+    headerName: "Descrição",
     cellClass: "customCell",
-    flex: 3,
+    flex: 4,
   },
   {
-    field: "pension_type",
+    field: "price",
     sortable: true,
-    headerName: "Regime",
-    cellClass: "customCell",
-    flex: 2,
-  },
-  {
-    field: "prices",
-    sortable: true,
-    headerName: "Preço Total",
+    headerName: "Preço (Adulto)",
     cellClass: "customCell",
     cellRenderer: RenderPrice,
     flex: 1,
+    maxWidth: 160
   },
   {
     field: "action",
     sortable: false,
-    headerName: "Selecione 1 opção",
+    headerName: "Selecione opções desejadas",
     cellClass: "CellAction",
     cellRenderer: CustomButtonComponent,
     flex: 1,

@@ -1,8 +1,8 @@
-import { filterFirstItems } from "../../../organisms/gridResults/utils/filterFirstItems";
 import {
   Distributions,
   HotelStays,
   Hotels,
+  PackageServices,
   Rooms,
 } from "../../mainPackage/rendering";
 import { FullPackageData, PackageFlight } from "../rendering";
@@ -55,13 +55,12 @@ export const newHotelSelected = (
   hotelStays_ST[staysIndex].hotels = hotels_ST;
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-  const clendData = filterFirstItems(updatedPackageData);
 
-  console.log("\n[newHotelSelected]", hotels_ST);
-  return clendData!;
+
+  return updatedPackageData;
 };
 
-export const flightHotels = (package_flight: PackageFlight[], flightId: number) => {
+export const handleFlight = (package_flight: PackageFlight[], flightId: number) => {
   return package_flight.find((flight: PackageFlight) => {
     return flight.id === flightId;
   });
@@ -79,7 +78,7 @@ export const newFlightSelected = (
   ];
   const flight_ST: PackageFlight[] = [...packageFlight_ST];
 
-  const hotelResult = flightHotels(package_flight, flightId);
+  const hotelResult = handleFlight(package_flight, flightId);
 
   if (hotelResult) {
     flight_ST[0] = hotelResult;
@@ -87,8 +86,45 @@ export const newFlightSelected = (
 
   updatedPackageData.package_flight = flight_ST;
 
-  const clendData = filterFirstItems(updatedPackageData);
 
-  console.log("\n[newHotelSelected]", flight_ST);
-  return clendData!;
+  return updatedPackageData;
+};
+
+export const handleService = (package_services: PackageServices[], flightId: number) => {
+  return package_services.find((flight: PackageServices) => {
+    return flight.id === flightId;
+  });
+};
+
+
+export const newServiceSelected = (
+  prev: FullPackageData,
+  package_services: PackageServices[],
+  serviceId: number
+): FullPackageData => {
+  const updatedPackageData = { ...prev };
+
+  const packageServices_ST: PackageServices[] = [
+    ...updatedPackageData.package_services,
+  ];
+  const service_ST: PackageServices[] = [...packageServices_ST];
+
+  const hotelResult = handleService(package_services, serviceId);
+
+  updatedPackageData.package_services = [...service_ST, hotelResult!];
+
+  return updatedPackageData;
+};
+
+export const removeServiceById = (
+  prev: FullPackageData,
+  serviceId: number
+): FullPackageData => {
+  const updatedPackageData = { ...prev };
+
+  const filteredPackageServices = updatedPackageData.package_services.filter(service => service.id !== serviceId);
+
+  updatedPackageData.package_services = filteredPackageServices;
+
+  return updatedPackageData;
 };

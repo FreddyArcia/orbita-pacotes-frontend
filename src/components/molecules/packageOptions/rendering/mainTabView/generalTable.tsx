@@ -39,7 +39,7 @@ export const GeneralTable = ({
         clearRowsSelected={clearRowsSelected}
         defaultSelectedRowId={defaultData}
       />
-      <DividingLineAtom orientation="h" />
+      {rowData.length > 4  && <DividingLineAtom orientation="h" />}
       {rowData.length > 4 && (
         <GridAtom p={3} direction="row" justifyContent="center">
           <ButtonAtom

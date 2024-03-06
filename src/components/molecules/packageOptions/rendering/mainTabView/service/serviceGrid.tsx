@@ -1,35 +1,36 @@
-import {
-  CardAtom,
-  GridAtom,
-  TitleAndActionBtnAtom,
-} from "../../../../../atoms";
+import { useMemo } from "react";
+import { GridAtom } from "../../../../../atoms";
+import { FullPackageData } from "../bodyTabView";
+import { ServiceCard } from "./serviceCard";
+import { groupedServices } from "../../../utils/groupedServices";
 
-export const ServiceGrid = () => {
+interface ServiceGridProps {
+  data: FullPackageData;
+}
+export const ServiceGrid = ({ data }: ServiceGridProps) => {
+  const packageServices = data.package_services
+
+  const newPackageServices = useMemo(
+    () => Object.entries(groupedServices(packageServices)),
+    [packageServices]
+  );
+
   return (
     <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
-      <GridAtom
-        nameClass="PackageOptions_Sidebar"
-        direction="row"
-        style={{ flex: 1.5 }}
-        alignItems="stretch"
-      >
-        <CardAtom>
-          <GridAtom p={3}>
-            <TitleAndActionBtnAtom
-              title="Filtrar Resultados"
-              labelBtn="Alterar"
-              clickCallBack={() => {}}
-            />
-          </GridAtom>
-        </CardAtom>
-      </GridAtom>
       <GridAtom
         nameClass="PackageOptions_Grid"
         direction="row"
         style={{ flex: 5 }}
         gap={2}
       >
-        <CardAtom>Soy una CardAtom dev ServiceGrid</CardAtom>
+        {newPackageServices.map((services: any, index: number) => {
+          return (
+            <ServiceCard
+              key={`${services[0]}_${index + 1}`}
+              data={services[1]}
+            />
+          );
+        })}
       </GridAtom>
     </GridAtom>
   );

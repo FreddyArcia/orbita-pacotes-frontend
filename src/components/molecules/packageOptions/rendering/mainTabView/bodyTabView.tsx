@@ -2,10 +2,11 @@ import { FlightGrid, HotelGrid, ServiceGrid } from "..";
 import {
   FlightDetailsBoxProps,
   HotelStays,
-  ListDataType,
+  PackageServices,
   PriceInfo,
 } from "../../../mainPackage/rendering";
 import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
+
 
 export interface PackageHotel {
   hotel_stays: HotelStays[];
@@ -19,7 +20,7 @@ export interface PackageFlight {
 export interface FullPackageData {
   package_hotel: PackageHotel;
   package_flight: PackageFlight[];
-  services_info: ListDataType[];
+  package_services: PackageServices[];
   price_info: PriceInfo;
 }
 
@@ -40,7 +41,7 @@ export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={2}>
-        <ServiceGrid />
+        <ServiceGrid data={data} />
       </CustomTabPanel>
     </div>
   );

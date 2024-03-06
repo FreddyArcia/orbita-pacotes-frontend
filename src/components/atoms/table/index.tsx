@@ -53,7 +53,9 @@ export const TableAtom = ({
   const gridRef = useRef<AgGridReact>(null);
 
   const [isGridReady, setIsGridReady] = useState<boolean>(false);
-  const onGridReady = () => {setTimeout(() => setIsGridReady(true), 500)};
+  const onGridReady = () => {
+    setTimeout(() => setIsGridReady(true), 500);
+  };
 
   const [colDefs, setColDefs] = useState<ColDefsType[]>(mainColDefs);
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
@@ -70,7 +72,7 @@ export const TableAtom = ({
   const rowStyle = {
     width: "100%",
   };
-  
+
   const onFilterTextBoxChanged = useCallback((e: any) => {
     if (e) {
       gridRef.current?.api.setQuickFilter(e);
@@ -78,7 +80,10 @@ export const TableAtom = ({
   }, []);
 
   useEffect(() => {
-    clearRowsSelected && gridRef?.current?.api?.deselectAll();
+    if (clearRowsSelected) {
+      console.log("[clearRowsTable]");
+      gridRef?.current?.api?.deselectAll();
+    }
   }, [clearRowsSelected]);
 
   useEffect(() => {
@@ -105,7 +110,6 @@ export const TableAtom = ({
       return rowData.length >= 5 && rowData.length > 5;
     }
   };
-
 
   return (
     <GridAtom gap={3} nameClass="TableAtom">

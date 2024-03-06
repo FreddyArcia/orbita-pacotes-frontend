@@ -25,8 +25,8 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard = ({ data }: ServiceCardProps) => {
-  const [, setPackData] = useAtom(packDataStore);
-
+  const [packData, setPackData] = useAtom(packDataStore);
+  const defaultSelectedRowIds = packData.package_services.map(service => service.id)
   const [expandText, setExpandText] = useState<boolean>(false);
 
   const cleanData = useMemo(() => {return data.filter((item) => item.option_type != "included")}, [data]);
@@ -93,6 +93,7 @@ export const ServiceCard = ({ data }: ServiceCardProps) => {
           onCellClicked={onCellClicked}
           clearRowsSelected={false}
           tableStyle="list"
+          defaultSelectedRowIds={defaultSelectedRowIds}
         />
       </GridAtom>
     </CardAtom>

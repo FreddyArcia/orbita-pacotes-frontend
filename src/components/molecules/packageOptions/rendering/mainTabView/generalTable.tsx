@@ -16,16 +16,24 @@ export const GeneralTable = ({
   onlyOne,
   clearRowsSelected,
   defaultSelectedRowId,
+  defaultSelectedRowIds,
 }: TableAtomProps) => {
   const minRenderItems = 4;
   const [heigthTable, setHeigthTable] = useState(minRenderItems);
   const [defaultData, setDefaultData] = useState(defaultSelectedRowId);
+  const [defaultDatas, setDefaultDatas] = useState(defaultSelectedRowIds);
 
   useEffect(() => {
     if (defaultSelectedRowId) {
       setDefaultData(defaultSelectedRowId);
     }
   }, [defaultSelectedRowId]);
+
+  useEffect(() => {
+    if (defaultSelectedRowIds) {
+      setDefaultDatas(defaultSelectedRowIds);
+    }
+  }, [defaultSelectedRowIds]);
 
   return (
     <GridAtom nameClass="GeneralTableContainer">
@@ -38,6 +46,7 @@ export const GeneralTable = ({
         onlyOne={onlyOne}
         clearRowsSelected={clearRowsSelected}
         defaultSelectedRowId={defaultData}
+        defaultSelectedRowIds={defaultDatas}
       />
       {rowData.length > 4  && <DividingLineAtom orientation="h" />}
       {rowData.length > 4 && (

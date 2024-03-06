@@ -38,6 +38,7 @@ export interface TableAtomProps {
   onlyOne?: boolean;
   clearRowsSelected?: boolean;
   defaultSelectedRowId?: number;
+  defaultSelectedRowIds?: number[]
 }
 
 export const TableAtom = ({
@@ -49,6 +50,7 @@ export const TableAtom = ({
   onlyOne,
   clearRowsSelected,
   defaultSelectedRowId,
+  defaultSelectedRowIds,
 }: TableAtomProps) => {
   const gridRef = useRef<AgGridReact>(null);
 
@@ -93,6 +95,15 @@ export const TableAtom = ({
       }
     });
   }, [rowData, isGridReady, defaultSelectedRowId]);
+
+  useEffect(() => {
+    gridRef.current?.api?.forEachNode((node: any) => {
+      if (defaultSelectedRowIds?.includes(node.data.id)) {
+        node.setSelected(true);
+      }
+    });
+  }, [rowData, isGridReady, defaultSelectedRowIds]);
+  
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);

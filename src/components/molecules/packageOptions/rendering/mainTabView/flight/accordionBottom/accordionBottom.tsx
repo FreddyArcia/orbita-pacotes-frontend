@@ -1,9 +1,9 @@
-import { GridAtom, IconTextAtom, TitleAtom } from "../../../../../../atoms";
-import DividingLineAtom from "../../../../../../atoms/dividingLine";
-import AccessTimeFilledOutlinedIcon from "@mui/icons-material/AccessTimeFilledOutlined";
-import FlightClassRoundedIcon from "@mui/icons-material/FlightClassRounded";
-import LuggageRoundedIcon from "@mui/icons-material/LuggageRounded";
-import LockRoundedIcon from "@mui/icons-material/LockRounded";
+import { GridAtom, TitleAtom } from "@/components/atoms";
+// import DividingLineAtom from "@/components/atoms/dividingLine";
+// import AccessTimeFilledOutlinedIcon from "@mui/icons-material/AccessTimeFilledOutlined";
+// import FlightClassRoundedIcon from "@mui/icons-material/FlightClassRounded";
+// import LuggageRoundedIcon from "@mui/icons-material/LuggageRounded";
+// import LockRoundedIcon from "@mui/icons-material/LockRounded";
 
 export const AccordionBottom = () => {
   return (

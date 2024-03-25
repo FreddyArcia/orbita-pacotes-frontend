@@ -34,7 +34,7 @@ export const FlightDetailsBottom = ({
         <GridAtom style={{ flex: 1, minWidth: '40%'}}>
           <IconTextAtom
             icon={<FlightClassRoundedIcon />}
-            label={flight_class}
+            label={`Classe ${flight_class}`}
             className="Small"
             alignItems="center"
           />

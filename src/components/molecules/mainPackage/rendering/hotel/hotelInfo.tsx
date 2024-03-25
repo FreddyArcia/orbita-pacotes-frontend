@@ -4,7 +4,8 @@ import {
   TitleAndActionBtnAtom,
 } from "../../../../atoms";
 import { useState } from "react";
-import { HotelBodyTabView, HotelHeaderTabView, HotelStays } from "..";
+import { HotelBodyTabView, HotelHeaderTabView } from "..";
+import { HotelStays } from "@/api/packages/type";
 
 
 interface HotelInfoProps {

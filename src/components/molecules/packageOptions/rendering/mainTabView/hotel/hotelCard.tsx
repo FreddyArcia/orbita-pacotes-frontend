@@ -7,19 +7,18 @@ import {
   ImgAtom,
   TitleAtom,
 } from "../../../../../atoms";
-import TestImg from "../../../../../../assets/testResources/testImg.webp";
+import TestImg from "@/assets/testResources/testImg.webp";
 
 import { useState, useEffect } from "react";
-import {
-  Distributions,
-  HotelStays,
-  Hotels,
-} from "../../../../mainPackage/rendering";
 import { HotelDistributions } from "./hotelDistributions";
 import { useAtom } from "jotai";
-import { packDataStore } from "../../../../../../store/packDataAtom";
-import { FullPackageData } from "../bodyTabView";
-
+import {
+  Distributions,
+  FullPackageData,
+  HotelStays,
+  Hotels,
+} from "@/api/packages/type";
+import { packDataStore } from "@/store/packDataAtom";
 
 export interface HotelCardProps {
   hotels: Hotels[];
@@ -130,7 +129,10 @@ export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
                   €
                 </TitleAtom>
                 {hotelId_ST === hotel.id && (
-                  <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>
+                  <TitleAtom
+                    type="span"
+                    style={{ color: "#fff", fontSize: 14 }}
+                  >
                     Selecionado
                   </TitleAtom>
                 )}

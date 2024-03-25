@@ -1,19 +1,44 @@
-import { FlightDetailsBottom, FlightDetailsBottomProps, FlightDetailsTop, FlightDetailsTopProps } from "..";
+import {
+  FlightDetailsBottom,
+  FlightDetailsTop,
+  FlightDetailsTopProps,
+} from "..";
 import { DividingLineAtom, GridAtom } from "../../../../atoms";
 
 export interface FlightDetailsBoxProps {
+  id: number;
+  price: number;
+  currency: string;
+  baggage_weight: string;
+  flight_time: string;
+  flight_class: string;
+  kind_flight_fare: string;
   flight_dates: FlightDetailsTopProps;
-  flight_data: FlightDetailsBottomProps;
 }
 export const FlightDetailsBox = ({
+  id,
+  price,
+  currency,
+  baggage_weight,
+  flight_time,
+  flight_class,
+  kind_flight_fare,
   flight_dates,
-  flight_data,
 }: FlightDetailsBoxProps) => {
+  const flight_data = {
+    id,
+    price,
+    currency,
+    baggage_weight,
+    flight_time,
+    flight_class,
+    kind_flight_fare,
+  };
   return (
     <GridAtom gap={1}>
-      <FlightDetailsTop {...flight_dates}/>
+      <FlightDetailsTop {...flight_dates} />
       <DividingLineAtom orientation="h" style={{ background: "#4992B1" }} />
-      <FlightDetailsBottom {...flight_data}/>
+      <FlightDetailsBottom {...flight_data} />
       <DividingLineAtom orientation="h" style={{ background: "#4992B1" }} />
     </GridAtom>
   );

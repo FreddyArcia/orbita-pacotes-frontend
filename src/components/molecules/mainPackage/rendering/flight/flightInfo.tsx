@@ -1,8 +1,8 @@
 import { GridAtom, TitleAndActionBtnAtom } from "../../../../atoms";
-import FlightBackIcon from "../../../../../assets/icons/flightBackIcon.svg";
-import FlightIcon from "../../../../../assets/icons/flightIcon.svg";
+import FlightBackIcon from "@/assets/icons/flightBackIcon.svg";
+import FlightIcon from "@/assets/icons/flightIcon.svg";
 import { FlightDetailsBox } from "..";
-import { PackageFlight } from "../../../packageOptions/rendering";
+import { PackageFlight } from "@/api/packages/type";
 
 interface FlightInfoProps {
   package_flight: PackageFlight[]
@@ -26,7 +26,7 @@ export const FlightInfo = ({
             <img src={FlightIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
-            <FlightDetailsBox {...package_flight[0].outbound_flight_data} />
+            <FlightDetailsBox {...package_flight[0].outbound_flight} />
           </GridAtom>
         </GridAtom>
         <GridAtom direction="row" gap={2} alignItems="center">
@@ -34,7 +34,7 @@ export const FlightInfo = ({
             <img src={FlightBackIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>
-            <FlightDetailsBox {...package_flight[0].return_flight_data} />
+            <FlightDetailsBox {...package_flight[0].return_flight} />
           </GridAtom>
         </GridAtom>
       </GridAtom>

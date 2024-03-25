@@ -1,11 +1,12 @@
 import {
   Distributions,
+  FullPackageData,
   HotelStays,
   Hotels,
+  PackageFlight,
   PackageServices,
   Rooms,
-} from "../../mainPackage/rendering";
-import { FullPackageData, PackageFlight } from "../rendering";
+} from "@/api/packages/type";
 
 export const newRoomSelected = (
   prev: FullPackageData,
@@ -19,7 +20,7 @@ export const newRoomSelected = (
   ];
   const hotel_ST: Hotels = hotelStays_ST[staysIndex].hotels[0];
   const distribution_ST: Distributions = hotel_ST.distributions[distIndex];
-  
+
   distribution_ST.rooms[0] = newDataRoom;
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
@@ -55,12 +56,13 @@ export const newHotelSelected = (
   hotelStays_ST[staysIndex].hotels = hotels_ST;
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-
-
   return updatedPackageData;
 };
 
-export const handleFlight = (package_flight: PackageFlight[], flightId: number) => {
+export const handleFlight = (
+  package_flight: PackageFlight[],
+  flightId: number
+) => {
   return package_flight.find((flight: PackageFlight) => {
     return flight.id === flightId;
   });
@@ -86,16 +88,17 @@ export const newFlightSelected = (
 
   updatedPackageData.package_flight = flight_ST;
 
-
   return updatedPackageData;
 };
 
-export const handleService = (package_services: PackageServices[], flightId: number) => {
+export const handleService = (
+  package_services: PackageServices[],
+  flightId: number
+) => {
   return package_services.find((flight: PackageServices) => {
     return flight.id === flightId;
   });
 };
-
 
 export const newServiceSelected = (
   prev: FullPackageData,
@@ -122,7 +125,9 @@ export const removeServiceById = (
 ): FullPackageData => {
   const updatedPackageData = { ...prev };
 
-  const filteredPackageServices = updatedPackageData.package_services.filter(service => service.id !== serviceId);
+  const filteredPackageServices = updatedPackageData.package_services.filter(
+    (service) => service.id !== serviceId
+  );
 
   updatedPackageData.package_services = filteredPackageServices;
 

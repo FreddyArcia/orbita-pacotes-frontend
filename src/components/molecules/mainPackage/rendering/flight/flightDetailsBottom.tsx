@@ -16,6 +16,7 @@ export const FlightDetailsBottom = ({
   flight_class,
   kind_flight_fare,
 }: FlightDetailsBottomProps) => {
+  
   return (
     <GridAtom direction="row" gap={0}>
       {flight_time && (
@@ -33,7 +34,7 @@ export const FlightDetailsBottom = ({
         <GridAtom style={{ flex: 1 }}>
           <IconTextAtom
             icon={<FlightClassRoundedIcon />}
-            label={flight_class}
+            label={`Classe ${flight_class}`}
             className="Small"
             alignItems="center"
           />

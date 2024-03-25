@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { GridAtom, TabViewAtom } from "../../atoms";
-import { BodyTabView, FullPackageData, HeaderTabView } from "./rendering";
+import { BodyTabView, HeaderTabView } from "./rendering";
 import "./style.css";
+import { FullPackageData } from "@/api/packages/type";
 
 interface PackageOptionsMolecule {
   data: FullPackageData;

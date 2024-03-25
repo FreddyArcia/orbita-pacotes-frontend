@@ -1,28 +1,6 @@
 import { FlightGrid, HotelGrid, ServiceGrid } from "..";
-import {
-  FlightDetailsBoxProps,
-  HotelStays,
-  PackageServices,
-  PriceInfo,
-} from "../../../mainPackage/rendering";
 import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
-
-
-export interface PackageHotel {
-  hotel_stays: HotelStays[];
-}
-export interface PackageFlight {
-  id: number;
-  price: number;
-  outbound_flight_data: FlightDetailsBoxProps;
-  return_flight_data: FlightDetailsBoxProps;
-}
-export interface FullPackageData {
-  package_hotel: PackageHotel;
-  package_flight: PackageFlight[];
-  package_services: PackageServices[];
-  price_info: PriceInfo;
-}
+import { FullPackageData } from "@/api/packages/type";
 
 interface BodyTabViewProps {
   tabValue: any;

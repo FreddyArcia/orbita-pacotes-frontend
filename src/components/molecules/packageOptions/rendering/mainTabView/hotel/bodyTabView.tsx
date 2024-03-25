@@ -1,8 +1,8 @@
 import { Box } from "@mui/material";
 import { HotelCard } from "./hotelCard";
 import { GridAtom } from "../../../../../atoms";
-import { HotelStays } from "../../../../mainPackage/rendering";
-import { FullPackageData } from "../bodyTabView";
+import { FullPackageData, HotelStays } from "@/api/packages/type";
+
 
 interface TabPanelProps {
   children?: React.ReactNode;

@@ -1,8 +1,8 @@
 import { FiltersSidebar } from ".";
 import { GridAtom, SelectAtom } from "../../../../../atoms";
-import { FullPackageData, PackageFlight } from "../bodyTabView";
 import "./style.css";
 import { FlightCard } from "./flightCard";
+import { FullPackageData, PackageFlight } from "@/api/packages/type";
 
 interface FlightGridProps {
   data: FullPackageData;

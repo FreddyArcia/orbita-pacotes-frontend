@@ -4,9 +4,9 @@ import {
   InputTextAtom,
   SelectAtom,
   TabViewAtom,
-} from "../../../../../atoms";
+} from "@/components/atoms";
 import { BodyTabView, FiltersSidebar, HeaderTabView } from ".";
-import { FullPackageData } from "../bodyTabView";
+import { FullPackageData } from "@/api/packages/type";
 
 
 interface HotelGridProps {

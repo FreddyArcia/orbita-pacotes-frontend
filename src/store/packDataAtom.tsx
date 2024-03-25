@@ -1,5 +1,5 @@
 import { atom } from "jotai"
-import { FullPackageData } from "../components/molecules/packageOptions/rendering"
+import { FullPackageData } from "@/api/packages/type"
 
 // const [packData, setPackData] = useAtom<FullPackageData>(packDataStore);
 

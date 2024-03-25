@@ -46,7 +46,7 @@ export const MainPackageMolecule = () => {
             <DividingLineAtom />
 
             <GridAtom style={{ flex: 0.8 }} p={2}>
-              <PriceInfo price_info={packData.price_info} />
+              <PriceInfo />
             </GridAtom>
           </GridAtom>
         </CardAtom>

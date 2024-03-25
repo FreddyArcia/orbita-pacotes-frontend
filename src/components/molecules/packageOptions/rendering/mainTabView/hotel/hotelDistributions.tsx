@@ -5,18 +5,20 @@ import {
   IconAtom,
   IconTextAtom,
 } from "../../../../../atoms";
-import {
-  Distributions,
-  HotelStays,
-  Hotels,
-  Rooms,
-} from "../../../../mainPackage/rendering";
+
 import { roomsColDefs } from "../../../data/roomsColDefs";
 import { GeneralTable } from "../generalTable";
-import { packDataStore } from "../../../../../../store/packDataAtom";
 import { useEffect, useState } from "react";
 import { newHotelSelected, newRoomSelected } from "../../../utils/roomSelected";
-import { FullPackageData, PackageHotel } from "../bodyTabView";
+import {
+  Distributions,
+  FullPackageData,
+  HotelStays,
+  Hotels,
+  PackageHotel,
+  Rooms,
+} from "@/api/packages/type";
+import { packDataStore } from "@/store/packDataAtom";
 
 export interface HotelDistributionsProps {
   distribution: Distributions;
@@ -55,21 +57,11 @@ export const HotelDistributions = ({
         return newHotelSelected(prev, staysIndex, hotels, newHotelId);
       });
       setPackData((prev: FullPackageData) => {
-        return newRoomSelected(
-          prev,
-          staysIndex,
-          distIndex,
-          params.node.data
-        );
+        return newRoomSelected(prev, staysIndex, distIndex, params.node.data);
       });
     } else {
       setPackData((prev: FullPackageData) => {
-        return newRoomSelected(
-          prev,
-          staysIndex,
-          distIndex,
-          params.node.data
-        );
+        return newRoomSelected(prev, staysIndex, distIndex, params.node.data);
       });
     }
   };

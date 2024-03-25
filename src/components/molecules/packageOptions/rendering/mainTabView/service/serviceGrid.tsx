@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { GridAtom } from "../../../../../atoms";
-import { FullPackageData } from "../bodyTabView";
+import { GridAtom } from "@/components/atoms";
 import { ServiceCard } from "./serviceCard";
 import { groupedServices } from "../../../utils/groupedServices";
+import { FullPackageData } from "@/api/packages/type";
 
 interface ServiceGridProps {
   data: FullPackageData;

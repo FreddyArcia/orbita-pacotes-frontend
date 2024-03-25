@@ -1,4 +1,14 @@
 {
+  "package_details": {
+    "price_pvp": 1000,
+    "price_commitionable": 1000,
+    "price_non_commitionable": 1000,
+    "commition_percentage": 1000,
+    "commition_value": 1000,
+    "committion_taxes": 1000,
+    "net_price": 1000,
+    "total_price": 1000
+  },
   "package_hotel": {
     "hotel_stays": [
       {
@@ -408,112 +418,202 @@
   "package_flight": [
     {
       "id": 1,
+      "option_type": "included",
       "price": 1424.175,
-      "outbound_flight_data": {
+      "currency": "EUR",
+
+      "outbound_flight": {
+        "id": 1,
+        "price": 424.175,
+        "currency": "EUR",
+        "baggage_weight": "1x20kg",
+        "flight_time": "05h 40min",
+        "flight_class": "T",
+        "kind_flight_fare": "Taxa Flexível",
+
         "flight_dates": {
           "take_off_data": {
             "airlineName": "DeLorean Airlines",
             "time": "07:00",
             "day": "qua",
             "flight_date": "15/11/24",
-            "take_off_site": "Porto",
-            "airline_code": "OPorto"
+            "location": "Porto",
+            "airline_code": "OPorto",
+            "flight_class": "T"
           },
           "landing_data": {
             "airlineName": "DeLorean Airlines",
             "time": "11:55",
             "day": "dom",
             "flight_date": "17/09/24",
-            "take_off_site": "Menara",
-            "airline_code": "RAW"
+            "location": "Menara",
+            "airline_code": "RAW",
+            "flight_class": "T"
           },
           "scales": {
             "quantity": 1,
             "waiting_time": "04h 50 min",
             "airline_code": "LIS"
           }
-        },
-        "flight_data": {
-          "baggage_weight": "1x20kg",
-          "flight_time": "05h 40min",
-          "flight_class": "classe T",
-          "kind_flight_fare": "Taxa Flexível"
         }
       },
-      "return_flight_data": {
+      "multi_flight": [
+        {
+          "id": 3,
+          "price": 424.175,
+          "currency": "EUR",
+          "baggage_weight": "1x20kg",
+          "flight_time": "05h 40min",
+          "flight_class": "T",
+          "kind_flight_fare": "Taxa Flexível",
+
+          "flight_dates": {
+            "take_off_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "07:00",
+              "day": "qua",
+              "flight_date": "15/11/24",
+              "location": "Porto",
+              "airline_code": "OPorto",
+              "flight_class": "T"
+            },
+            "landing_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "11:55",
+              "day": "dom",
+              "flight_date": "17/09/24",
+              "location": "Menara",
+              "airline_code": "RAW",
+              "flight_class": "T"
+            },
+            "scales": {
+              "quantity": 1,
+              "waiting_time": "04h 50 min",
+              "airline_code": "LIS"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "price": 424.175,
+          "currency": "EUR",
+          "baggage_weight": "1x20kg",
+          "flight_time": "05h 40min",
+          "flight_class": "T",
+          "kind_flight_fare": "Taxa Flexível",
+
+          "flight_dates": {
+            "take_off_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "07:00",
+              "day": "qua",
+              "flight_date": "15/11/24",
+              "location": "Porto",
+              "airline_code": "OPorto",
+              "flight_class": "T"
+            },
+            "landing_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "11:55",
+              "day": "dom",
+              "flight_date": "17/09/24",
+              "location": "Menara",
+              "airline_code": "RAW",
+              "flight_class": "T"
+            },
+            "scales": {
+              "quantity": 1,
+              "waiting_time": "04h 50 min",
+              "airline_code": "LIS"
+            }
+          }
+        }
+      ],
+      "return_flight": {
+        "id": 4,
+        "price": 424.175,
+        "currency": "EUR",
+        "baggage_weight": "1x20kg",
+        "flight_time": "05h 40min",
+        "flight_class": "T",
+        "kind_flight_fare": "Taxa Flexível",
+
         "flight_dates": {
           "take_off_data": {
             "airlineName": "DeLorean Airlines",
-            "time": "11:55",
-            "day": "qui",
-            "flight_date": "21/09/24",
-            "take_off_site": "Menara",
-            "airline_code": "RAW"
+            "time": "07:00",
+            "day": "qua",
+            "flight_date": "15/11/24",
+            "location": "Porto",
+            "airline_code": "RAW",
+            "flight_class": "T"
           },
           "landing_data": {
             "airlineName": "DeLorean Airlines",
-            "time": "20:00",
-            "day": "sex",
-            "flight_date": "22/09/24",
-            "take_off_site": "Porto",
-            "airline_code": "OPorto"
+            "time": "11:55",
+            "day": "dom",
+            "flight_date": "17/09/24",
+            "location": "Menara",
+            "airline_code": "OPorto",
+            "flight_class": "T"
           },
           "scales": {
             "quantity": 1,
-            "waiting_time": "03h 20 min",
+            "waiting_time": "04h 50 min",
             "airline_code": "LIS"
           }
-        },
-        "flight_data": {
-          "baggage_weight": "1x20kg",
-          "flight_time": "18h 20min",
-          "flight_class": "classe T",
-          "kind_flight_fare": "Taxa Flexível"
         }
       }
     },
     {
       "id": 2,
+      "option_type": "included",
       "price": 1224.57,
-      "outbound_flight_data": {
+      "currency": "EUR",
+
+      "outbound_flight": {
+        "id": 1,
+        "price": 424.175,
+        "currency": "EUR",
+        "baggage_weight": "1x20kg",
+        "flight_time": "05h 40min",
+        "flight_class": "T",
+        "kind_flight_fare": "Taxa Flexível",
+
         "flight_dates": {
           "take_off_data": {
             "airlineName": "DeLorean Airlines",
             "time": "09:30",
             "day": "qua",
             "flight_date": "15/11/24",
-            "take_off_site": "Porto",
-            "airline_code": "OPorto"
+            "location": "Porto",
+            "airline_code": "OPorto",
+            "flight_class": "T"
           },
           "landing_data": {
             "airlineName": "DeLorean Airlines",
             "time": "14:25",
             "day": "dom",
             "flight_date": "17/09/24",
-            "take_off_site": "Menara",
-            "airline_code": "RAW"
+            "location": "Menara",
+            "airline_code": "RAW",
+            "flight_class": "T"
           },
           "scales": {
             "quantity": 1,
             "waiting_time": "04h 50 min",
             "airline_code": "LIS"
           }
-        },
-        "flight_data": {
-          "baggage_weight": "1x20kg",
-          "flight_time": "05h 40min",
-          "flight_class": "classe T",
-          "kind_flight_fare": "Taxa Flexível"
         }
       },
-      "return_flight_data": {
+      "return_flight": {
         "flight_dates": {
           "take_off_data": {
             "airlineName": "DeLorean Airlines",
             "time": "15:55",
             "day": "qui",
             "flight_date": "21/09/24",
-            "take_off_site": "Menara",
+            "location": "Menara",
             "airline_code": "RAW"
           },
           "landing_data": {
@@ -521,7 +621,7 @@
             "time": "22:50",
             "day": "sex",
             "flight_date": "22/09/24",
-            "take_off_site": "Porto",
+            "location": "Porto",
             "airline_code": "OPorto"
           },
           "scales": {
@@ -529,18 +629,12 @@
             "waiting_time": "03h 20 min",
             "airline_code": "LIS"
           }
-        },
-        "flight_data": {
-          "baggage_weight": "1x20kg",
-          "flight_time": "18h 20min",
-          "flight_class": "classe A",
-          "kind_flight_fare": "Taxa Flexível"
         }
       }
     }
   ],
   "package_services": [
-    { 
+    {
       "id": 1,
       "type": "transfer",
       "title": "Transferências Aeroporto/Hotel Hotel/Aeroporto | included",
@@ -640,10 +734,5 @@
       "option_type": "optional",
       "selection_type": "single"
     }
-  ],
-  "price_info": {
-    "price": "4139.61",
-    "price_by_person": "827.92",
-    "included_air_supplements": true
-  }
+  ]
 }

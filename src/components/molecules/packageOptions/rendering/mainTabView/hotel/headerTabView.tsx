@@ -1,5 +1,5 @@
 import { Tab, Tabs } from "@mui/material";
-import { HotelStays } from "../../../../mainPackage/rendering";
+import { HotelStays } from "@/api/packages/type";
 
 
 interface HeaderTabViewProps {

@@ -3,44 +3,13 @@ import {
   HotelOperatorAndStarsAtom,
   IconTextAtom,
 } from "../../../../atoms";
-import TestImg from "../../../../../assets/testResources/testImg.webp";
-import coffeeIcon from "../../../../../assets/icons/coffeeCupIcon.svg";
-import bedIcon from "../../../../../assets/icons/bedIcon.svg";
+import TestImg from "@/assets/testResources/testImg.webp";
+import coffeeIcon from "@/assets/icons/coffeeCupIcon.svg";
+import bedIcon from "@/assets/icons/bedIcon.svg";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import { Distributions, HotelStays } from "@/api/packages/type";
 
-export type Rooms = {
-  id: number | string
-  room_type: string;
-  pension_type: string;
-  prices: number| string;
-};
-
-export interface Distributions {
-  id: number | string;
-  rooms: Rooms[];
-}
-
-export interface Hotels {
-  id: number | string;
-  image: string;
-  hotel_name: string;
-  hotel_state: string;
-  hotel_address: string;
-  hotel_description: string;
-  distributions: Distributions[];
-  operator_name: string;
-  pension_type: string;
-  stars: number;
-}
-
-export interface HotelStays {
-  id: number | string;
-  hotels: Hotels[];
-}
-
-export const HotelsSelected = ({
-  hotels
-}: HotelStays) => {
+export const HotelsSelected = ({ hotels }: HotelStays) => {
   const transformDistributions = (distributions: Distributions[]) => {
     const counts = distributions.reduce(
       (acc: any, { rooms }: Distributions) => {
@@ -57,7 +26,9 @@ export const HotelsSelected = ({
     return result;
   };
 
-  const transformedDistributions = transformDistributions(hotels[0].distributions);
+  const transformedDistributions = transformDistributions(
+    hotels[0].distributions
+  );
 
   const renderDistributions = () => {
     return transformedDistributions.map((item: string, index: number) => {
@@ -93,7 +64,10 @@ export const HotelsSelected = ({
           <IconTextAtom icon={coffeeIcon} label={hotels[0].pension_type} />
         )}
         {hotels[0].hotel_state.length > 0 && (
-          <IconTextAtom icon={<CheckRoundedIcon />} label={hotels[0].hotel_state} />
+          <IconTextAtom
+            icon={<CheckRoundedIcon />}
+            label={hotels[0].hotel_state}
+          />
         )}
 
         <IconTextAtom

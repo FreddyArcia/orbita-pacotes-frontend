@@ -8,10 +8,10 @@ import {
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import { AccordionTop } from "./accordionTop";
 import { AccordionBottom } from "./accordionBottom";
-import { FullPackageData, PackageFlight } from "../bodyTabView";
 import { useAtom } from "jotai";
-import { packDataStore } from "../../../../../../store/packDataAtom";
 import { newFlightSelected } from "../../../utils/roomSelected";
+import { FullPackageData, PackageFlight } from "@/api/packages/type";
+import { packDataStore } from "@/store/packDataAtom";
 
 interface FildhtCardProps {
   itemFlight: PackageFlight;
@@ -47,7 +47,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
               {
                 id: "outbound_flight",
                 header: (
-                  <AccordionTop flightData={itemFlight.outbound_flight_data} />
+                  <AccordionTop flight={itemFlight.outbound_flight} />
                 ),
                 content: <AccordionBottom />,
               },
@@ -61,7 +61,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
                 id: "return_flight",
                 header: (
                   <AccordionTop
-                    flightData={itemFlight.return_flight_data}
+                    flight={itemFlight.return_flight}
                     returnFlight
                   />
                 ),

@@ -5,7 +5,7 @@ interface FlightDataProps {
   time: string;
   day: string;
   flight_date: string;
-  take_off_site: string;
+  location: string;
   airline_code: string;
 }
 
@@ -13,7 +13,7 @@ const FlightData = ({
   airlineName,
   time,
   flight_date,
-  take_off_site,
+  location,
   airline_code,
   day,
 }: FlightDataProps) => {
@@ -35,7 +35,7 @@ const FlightData = ({
         </GridAtom>
       </GridAtom>
       <TitleAtom type="h4">
-        ({airline_code}) {take_off_site}
+        ({airline_code}) {location}
       </TitleAtom>
     </GridAtom>
   );

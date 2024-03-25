@@ -5,20 +5,20 @@ import {
   GridAtom,
   ImgAtom,
   TitleAtom,
-} from "../../../../../atoms";
-import { PackageServices } from "../../../../mainPackage/rendering";
-import TestImg from "../../../../../../assets/testResources/testImg.webp";
+} from "@/components/atoms";
+import TestImg from "@/assets/testResources/testImg.webp";
 import { useMemo, useState } from "react";
 import { servicesColDefs } from "../../../data/servicesColDefs";
 import { GeneralTable } from "../generalTable";
 import { formatingTypeToTitle } from "../../../utils/formatingTypeToTitle";
 import { useAtom } from "jotai";
-import { packDataStore } from "../../../../../../store/packDataAtom";
-import { FullPackageData } from "../bodyTabView";
+import { packDataStore } from "@/store/packDataAtom";
+
 import {
   newServiceSelected,
   removeServiceById,
 } from "../../../utils/roomSelected";
+import { FullPackageData, PackageServices } from "@/api/packages/type";
 
 interface ServiceCardProps {
   data: PackageServices[];
@@ -26,10 +26,14 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ data }: ServiceCardProps) => {
   const [packData, setPackData] = useAtom(packDataStore);
-  const defaultSelectedRowIds = packData.package_services.map(service => service.id)
+  const defaultSelectedRowIds = packData.package_services.map(
+    (service: PackageServices) => service.id
+  );
   const [expandText, setExpandText] = useState<boolean>(false);
 
-  const cleanData = useMemo(() => {return data.filter((item) => item.option_type != "included")}, [data]);
+  const cleanData = useMemo(() => {
+    return data.filter((item) => item.option_type != "included");
+  }, [data]);
 
   const onCellClicked = (params: any) => {
     if (params.node.selected) {

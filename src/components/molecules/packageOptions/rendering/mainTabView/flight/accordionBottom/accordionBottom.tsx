@@ -150,7 +150,10 @@ export const AccordionBottom = () => {
           <DividingLineAtom />
 
           <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
-            <TitleAtom type="span" style={{ fontSize: 12, textAlign: "right", width: "100%" }}>
+            <TitleAtom
+              type="span"
+              style={{ fontSize: 12, textAlign: "right", width: "100%" }}
+            >
               Terminal 3
             </TitleAtom>
           </GridAtom>
@@ -159,40 +162,40 @@ export const AccordionBottom = () => {
           orientation="h"
           style={{ background: "#397189", height: 1 }}
         />
-<GridAtom direction="row" gap={0}>
-        <GridAtom style={{ flex: 1 }}>
-          <IconTextAtom
-            icon={<AccessTimeFilledOutlinedIcon />}
-            label={'18h 20min'}
-            className="Small"
-            alignItems="center"
-          />
+        <GridAtom direction="row" gap={0}>
+          <GridAtom style={{ flex: 1 }}>
+            <IconTextAtom
+              icon={<AccessTimeFilledOutlinedIcon />}
+              label={"18h 20min"}
+              className="Small"
+              alignItems="center"
+            />
+          </GridAtom>
+          <GridAtom style={{ flex: 1 }}>
+            <IconTextAtom
+              icon={<FlightClassRoundedIcon />}
+              label={"classe T"}
+              className="Small"
+              alignItems="center"
+            />
+          </GridAtom>
+          <GridAtom style={{ flex: 1 }}>
+            <IconTextAtom
+              icon={<LuggageRoundedIcon />}
+              label={"1x20kg"}
+              className="Small"
+              alignItems="center"
+            />
+          </GridAtom>
+          <GridAtom style={{ flex: 1 }}>
+            <IconTextAtom
+              icon={<LockRoundedIcon />}
+              label={"Taxa Flexível"}
+              className="Small"
+              alignItems="center"
+            />
+          </GridAtom>
         </GridAtom>
-        <GridAtom style={{ flex: 1 }}>
-          <IconTextAtom
-            icon={<FlightClassRoundedIcon />}
-            label={'classe T'}
-            className="Small"
-            alignItems="center"
-          />
-        </GridAtom>
-        <GridAtom style={{ flex: 1 }}>
-          <IconTextAtom
-            icon={<LuggageRoundedIcon />}
-            label={'1x20kg'}
-            className="Small"
-            alignItems="center"
-          />
-        </GridAtom>
-        <GridAtom style={{ flex: 1 }}>
-          <IconTextAtom
-            icon={<LockRoundedIcon />}
-            label={'Taxa Flexível'}
-            className="Small"
-            alignItems="center"
-          />
-        </GridAtom>
-    </GridAtom>
 
         <DividingLineAtom
           orientation="h"

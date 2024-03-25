@@ -1,4 +1,4 @@
-import { FullPackageData } from "../rendering";
+import { FullPackageData } from "@/api/packages/type";
 
 type Path = [
   "package_hotel",

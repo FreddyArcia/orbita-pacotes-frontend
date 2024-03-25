@@ -1,4 +1,5 @@
-import { HotelStays, HotelsSelected } from "..";
+import { HotelsSelected } from "..";
+import { HotelStays } from "@/api/packages/type";
 import { GridAtom } from "../../../../atoms";
 import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
 

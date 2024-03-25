@@ -1,26 +1,23 @@
+import { FlightDetails } from "@/api/packages/type";
 import {
   FlightDetailsBottom,
-  FlightDetailsBottomProps,
   FlightDetailsTop,
-  FlightDetailsTopProps,
 } from ".";
 import { GridAtom } from "../../../../../../atoms";
 
 export interface FlightDetailsBoxProps {
-  flight_dates: FlightDetailsTopProps;
-  flight_data: FlightDetailsBottomProps;
+  flight: FlightDetails
 }
 export const FlightDetailsBox = ({
-  flight_dates,
-  flight_data,
+  flight
 }: FlightDetailsBoxProps) => {
   return (
     <GridAtom gap={1} direction="row" alignItems="center">
       <GridAtom style={{ flex: 8 }}>
-        <FlightDetailsTop {...flight_dates} />
+        <FlightDetailsTop {...flight.flight_dates} />
       </GridAtom>
       <GridAtom style={{ flex: 4 }}>
-        <FlightDetailsBottom {...flight_data} />
+        <FlightDetailsBottom {...flight} />
       </GridAtom>
     </GridAtom>
   );

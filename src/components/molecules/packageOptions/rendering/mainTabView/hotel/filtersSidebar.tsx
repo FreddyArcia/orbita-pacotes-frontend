@@ -6,8 +6,8 @@ import {
   InputTextAtom,
   LabelAtom,
   TitleAndActionBtnAtom,
-} from "../../../../../atoms";
-import { RangePriceAtom } from "../../../../../atoms/range/price";
+} from "@/components/atoms";
+import { RangePriceAtom } from "@/components/atoms/range/price";
 
 export const FiltersSidebar = () => {
   return (

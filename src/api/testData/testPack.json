@@ -3,11 +3,12 @@
     "price_pvp": 1000,
     "price_commitionable": 1000,
     "price_non_commitionable": 1000,
-    "commition_percentage": 1000,
+    "commition_percentage": 100,
     "commition_value": 1000,
     "committion_taxes": 1000,
     "net_price": 1000,
-    "total_price": 1000
+    "total_price": 6000,
+    "currency": "EUR"
   },
   "package_hotel": {
     "hotel_stays": [
@@ -18,6 +19,7 @@
         "hotels": [
           {
             "id": 1,
+            "code": "",
             "image": "",
             "hotel_name": "1 Hotel Imperial Holiday",
             "hotel_state": "Estado: OK",
@@ -28,20 +30,23 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
-                    "prices": 502.25123
+                    "pension_type": "AI",
+                    "price": 502.25123,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1040.15
+                    "price": 1040.15,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 900
+                    "price": 900,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -52,25 +57,29 @@
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.39123
+                    "price": 1000.39123,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Doble Superior Vista Mar",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -81,25 +90,29 @@
                     "id": 1,
                     "room_type": "Premium Guestroom",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 600.5
+                    "price": 600.5,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Doble Superior",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.5
+                    "price": 1000.5,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               }
@@ -113,7 +126,7 @@
           {
             "id": 2,
             "image": "",
-            "hotel_name": "2 Hotel Imperial Holiday",
+            "hotel_name": "2 Hotel Mi Casa",
             "hotel_state": "Estado: OK",
             "distributions": [
               {
@@ -123,19 +136,22 @@
                     "id": 1,
                     "room_type": "2 Premium Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1080
+                    "price": 1080,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1020.05
+                    "price": 1020.05,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Luna Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 900
+                    "price": 900,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -146,19 +162,22 @@
                     "id": 1,
                     "room_type": "2 Premium Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -169,19 +188,22 @@
                     "id": 1,
                     "room_type": "2 Premium Guestroom",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               }
@@ -202,7 +224,7 @@
           {
             "id": 1,
             "image": "",
-            "hotel_name": "Hotel Imperial",
+            "hotel_name": "1 Hotel Manzana",
             "hotel_state": "Estado: OK",
             "distributions": [
               {
@@ -212,19 +234,22 @@
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1100.25
+                    "price": 1100.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1040.25
+                    "price": 1040.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 900
+                    "price": 900,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -235,31 +260,36 @@
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -270,31 +300,36 @@
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               }
@@ -308,7 +343,7 @@
           {
             "id": 2,
             "image": "",
-            "hotel_name": "2 Hotel Imperial Holiday",
+            "hotel_name": "2 Hotel Pera",
             "hotel_state": "Estado: OK",
             "distributions": [
               {
@@ -318,19 +353,22 @@
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1080
+                    "price": 1080,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1020.05
+                    "price": 1020.05,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 900
+                    "price": 900,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -341,31 +379,36 @@
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               },
@@ -376,31 +419,36 @@
                     "id": 1,
                     "room_type": "Premium Guestroom",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
                     "pension_type": "Pequeno-almoço",
-                    "prices": 1000.25
+                    "price": 1000.25,
+                    "currency": "EUR"
                   }
                 ]
               }
@@ -450,11 +498,34 @@
             "airline_code": "RAW",
             "flight_class": "T"
           },
-          "scales": {
-            "quantity": 1,
-            "waiting_time": "04h 50 min",
-            "airline_code": "LIS"
-          }
+          "scales": [
+            {
+              "id": 1,
+              "baggage_weight": "1x20kg",
+              "flight_time": "05h 40min",
+              "flight_class": "T",
+              "kind_flight_fare": "Taxa Flexível",
+
+              "flight_dates": {
+                "take_off_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "07:00",
+                  "day": "wed",
+                  "flight_date": "15/11/24",
+                  "location": "Porto",
+                  "airline_code": "OPorto"
+                },
+                "landing_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "11:55",
+                  "day": "dom",
+                  "flight_date": "17/09/24",
+                  "location": "Menara",
+                  "airline_code": "RAW"
+                }
+              }
+            }
+          ]
         }
       },
       "multi_flight": [
@@ -486,11 +557,34 @@
               "airline_code": "RAW",
               "flight_class": "T"
             },
-            "scales": {
-              "quantity": 1,
-              "waiting_time": "04h 50 min",
-              "airline_code": "LIS"
+            "scales": [
+            {
+              "id": 1,
+              "baggage_weight": "1x20kg",
+              "flight_time": "05h 40min",
+              "flight_class": "T",
+              "kind_flight_fare": "Taxa Flexível",
+              
+              "flight_dates": {
+                "take_off_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "07:00",
+                  "day": "wed",
+                  "flight_date": "15/11/24",
+                  "location": "Porto",
+                  "airline_code": "OPorto"
+                },
+                "landing_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "11:55",
+                  "day": "dom",
+                  "flight_date": "17/09/24",
+                  "location": "Menara",
+                  "airline_code": "RAW"
+                }
+              }
             }
+          ]
           }
         },
         {
@@ -521,11 +615,34 @@
               "airline_code": "RAW",
               "flight_class": "T"
             },
-            "scales": {
-              "quantity": 1,
-              "waiting_time": "04h 50 min",
-              "airline_code": "LIS"
-            }
+            "scales": [
+              {
+                "id": 1,
+                "baggage_weight": "1x20kg",
+                "flight_time": "05h 40min",
+                "flight_class": "T",
+                "kind_flight_fare": "Taxa Flexível",
+                
+                "flight_dates": {
+                  "take_off_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "07:00",
+                    "day": "wed",
+                    "flight_date": "15/11/24",
+                    "location": "Porto",
+                    "airline_code": "OPorto"
+                  },
+                  "landing_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "11:55",
+                    "day": "dom",
+                    "flight_date": "17/09/24",
+                    "location": "Menara",
+                    "airline_code": "RAW"
+                  }
+                }
+              }
+            ]
           }
         }
       ],
@@ -557,11 +674,34 @@
             "airline_code": "OPorto",
             "flight_class": "T"
           },
-          "scales": {
-            "quantity": 1,
-            "waiting_time": "04h 50 min",
-            "airline_code": "LIS"
-          }
+          "scales": [
+            {
+              "id": 1,
+              "baggage_weight": "1x20kg",
+              "flight_time": "05h 40min",
+              "flight_class": "T",
+              "kind_flight_fare": "Taxa Flexível",
+              
+              "flight_dates": {
+                "take_off_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "07:00",
+                  "day": "wed",
+                  "flight_date": "15/11/24",
+                  "location": "Porto",
+                  "airline_code": "OPorto"
+                },
+                "landing_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "11:55",
+                  "day": "dom",
+                  "flight_date": "17/09/24",
+                  "location": "Menara",
+                  "airline_code": "RAW"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -599,36 +739,212 @@
             "airline_code": "RAW",
             "flight_class": "T"
           },
-          "scales": {
-            "quantity": 1,
-            "waiting_time": "04h 50 min",
-            "airline_code": "LIS"
-          }
+          "scales": [
+            {
+              "id": 1,
+              "baggage_weight": "1x20kg",
+              "flight_time": "05h 40min",
+              "flight_class": "T",
+              "kind_flight_fare": "Taxa Flexível",
+              
+              "flight_dates": {
+                "take_off_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "07:00",
+                  "day": "wed",
+                  "flight_date": "15/11/24",
+                  "location": "Porto",
+                  "airline_code": "OPorto"
+                },
+                "landing_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "11:55",
+                  "day": "dom",
+                  "flight_date": "17/09/24",
+                  "location": "Menara",
+                  "airline_code": "RAW"
+                }
+              }
+            }
+          ]
         }
       },
+
+      "multi_flight": [
+        {
+          "id": 3,
+          "price": 424.175,
+          "currency": "EUR",
+          "baggage_weight": "1x20kg",
+          "flight_time": "05h 40min",
+          "flight_class": "T",
+          "kind_flight_fare": "Taxa Flexível",
+
+          "flight_dates": {
+            "take_off_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "07:00",
+              "day": "qua",
+              "flight_date": "15/11/24",
+              "location": "Porto",
+              "airline_code": "OPorto",
+              "flight_class": "T"
+            },
+            "landing_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "11:55",
+              "day": "dom",
+              "flight_date": "17/09/24",
+              "location": "Menara",
+              "airline_code": "RAW",
+              "flight_class": "T"
+            },
+            "scales": [
+              {
+                "id": 1,
+                "baggage_weight": "1x20kg",
+                "flight_time": "05h 40min",
+                "flight_class": "T",
+                "kind_flight_fare": "Taxa Flexível",
+                
+                "flight_dates": {
+                  "take_off_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "07:00",
+                    "day": "wed",
+                    "flight_date": "15/11/24",
+                    "location": "Porto",
+                    "airline_code": "OPorto"
+                  },
+                  "landing_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "11:55",
+                    "day": "dom",
+                    "flight_date": "17/09/24",
+                    "location": "Menara",
+                    "airline_code": "RAW"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "price": 424.175,
+          "currency": "EUR",
+          "baggage_weight": "1x20kg",
+          "flight_time": "05h 40min",
+          "flight_class": "T",
+          "kind_flight_fare": "Taxa Flexível",
+
+          "flight_dates": {
+            "take_off_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "07:00",
+              "day": "qua",
+              "flight_date": "15/11/24",
+              "location": "Porto",
+              "airline_code": "OPorto",
+              "flight_class": "T"
+            },
+            "landing_data": {
+              "airlineName": "DeLorean Airlines",
+              "time": "11:55",
+              "day": "dom",
+              "flight_date": "17/09/24",
+              "location": "Menara",
+              "airline_code": "RAW",
+              "flight_class": "T"
+            },
+            "scales": [
+              {
+                "id": 1,
+                "baggage_weight": "1x20kg",
+                "flight_time": "05h 40min",
+                "flight_class": "T",
+                "kind_flight_fare": "Taxa Flexível",
+                
+                "flight_dates": {
+                  "take_off_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "07:00",
+                    "day": "wed",
+                    "flight_date": "15/11/24",
+                    "location": "Porto",
+                    "airline_code": "OPorto"
+                  },
+                  "landing_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "11:55",
+                    "day": "dom",
+                    "flight_date": "17/09/24",
+                    "location": "Menara",
+                    "airline_code": "RAW"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+
       "return_flight": {
+        "id": 5,
+        "price": 424.175,
+        "currency": "EUR",
+        "baggage_weight": "1x20kg",
+        "flight_time": "05h 40min",
+        "flight_class": "T",
+        "kind_flight_fare": "Taxa Flexível",
+
         "flight_dates": {
           "take_off_data": {
             "airlineName": "DeLorean Airlines",
-            "time": "15:55",
-            "day": "qui",
-            "flight_date": "21/09/24",
-            "location": "Menara",
-            "airline_code": "RAW"
+            "time": "07:00",
+            "day": "qua",
+            "flight_date": "15/11/24",
+            "location": "Porto",
+            "airline_code": "RAW",
+            "flight_class": "T"
           },
           "landing_data": {
             "airlineName": "DeLorean Airlines",
-            "time": "22:50",
-            "day": "sex",
-            "flight_date": "22/09/24",
-            "location": "Porto",
-            "airline_code": "OPorto"
+            "time": "11:55",
+            "day": "dom",
+            "flight_date": "17/09/24",
+            "location": "Menara",
+            "airline_code": "OPorto",
+            "flight_class": "T"
           },
-          "scales": {
-            "quantity": 1,
-            "waiting_time": "03h 20 min",
-            "airline_code": "LIS"
-          }
+          "scales": [
+            {
+              "id": 1,
+              "baggage_weight": "1x20kg",
+              "flight_time": "05h 40min",
+              "flight_class": "T",
+              "kind_flight_fare": "Taxa Flexível",
+              
+              "flight_dates": {
+                "take_off_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "07:00",
+                  "day": "wed",
+                  "flight_date": "15/11/24",
+                  "location": "Porto",
+                  "airline_code": "OPorto"
+                },
+                "landing_data": {
+                  "airlineName": "DeLorean Airlines",
+                  "time": "11:55",
+                  "day": "dom",
+                  "flight_date": "17/09/24",
+                  "location": "Menara",
+                  "airline_code": "RAW"
+                }
+              }
+            }
+          ]
         }
       }
     }
@@ -641,6 +957,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 100.789,
+      "currency": "EUR",
       "option_type": "included",
       "selection_type": "single"
     },
@@ -651,6 +968,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 200.458,
+      "currency": "EUR",
       "option_type": "included",
       "selection_type": "multiple"
     },
@@ -661,6 +979,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 300.63,
+      "currency": "EUR",
       "option_type": "included",
       "selection_type": "single"
     },
@@ -671,6 +990,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 1000.63,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -681,6 +1001,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 2000.63,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -691,6 +1012,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 150.63121,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -701,6 +1023,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 200.63121,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -711,6 +1034,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 250.63121,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -721,6 +1045,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 1100.63121,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     },
@@ -731,6 +1056,7 @@
       "description": "Embarque em uma jornada emocionante pela natureza intocada, descobrindo paisagens deslumbrantes e vida selvagem exótica. Esta excursão é uma experiência única para os amantes da natureza e aventureiros de todas as idades. Durante esta aventura, os participantes terão a oportunidade de explorar florestas exuberantes, rios cristalinos e trilhas pitorescas, tudo enquanto aprendem sobre a fauna e flora locais com guias especializados. Desde observar aves raras até acampar sob um céu estrelado, cada momento desta expedição promete ser inesquecível e repleto de emoção e descobertas.",
       "image": "",
       "price": 800.63121,
+      "currency": "EUR",
       "option_type": "optional",
       "selection_type": "single"
     }

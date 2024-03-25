@@ -41,7 +41,7 @@ export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
   const handleSetHotelPrice = (hotel: Hotels) => {
     let newHotelPrice: number = 0;
     hotel.distributions.forEach((dist: Distributions) => {
-      const roomPrice = dist.rooms[0].prices as number;
+      const roomPrice = dist.rooms[0].price as number;
       newHotelPrice += roomPrice;
     });
     return newHotelPrice;

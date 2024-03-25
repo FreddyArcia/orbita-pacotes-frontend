@@ -1,4 +1,7 @@
+import { Scales } from "@/api/packages/type";
 import { GridAtom, TitleAtom } from "../../../../atoms";
+// import { packDataStore } from "@/store/packDataAtom";
+// import { useAtom } from "jotai";
 
 interface FlightDataProps {
   airlineName: string;
@@ -22,8 +25,8 @@ const FlightData = ({
       <TitleAtom type="h5" style={{ color: "#397189" }}>
         <strong> {airlineName} </strong>
       </TitleAtom>
-      <GridAtom direction="row" alignItems="center" gap={.6}>
-        <GridAtom style={{ flex: 1, maxWidth: 45  }}>
+      <GridAtom direction="row" alignItems="center" gap={0.6}>
+        <GridAtom style={{ flex: 1, maxWidth: 45 }}>
           <TitleAtom type="h4">
             <strong>{time}</strong>
           </TitleAtom>
@@ -40,39 +43,42 @@ const FlightData = ({
     </GridAtom>
   );
 };
-type Scales = {
-  quantity: number;
-  waiting_time: string;
-  airline_code: string;
-};
-export interface FlightDetailsTopProps {
+
+interface FlightDetailsTopProps {
   take_off_data: FlightDataProps;
   landing_data: FlightDataProps;
-  scales?: Scales;
+  scales?: Scales[];
 }
 export const FlightDetailsTop = ({
   take_off_data,
   landing_data,
-  scales,
+  // scales,
 }: FlightDetailsTopProps) => {
+
+
+
   return (
     <GridAtom direction="row" gap={2}>
       <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
-      {scales && (
+      {/* {scales && (
         <GridAtom style={{ flex: 1 }}>
           <TitleAtom type="h5" style={{ color: "#397189", padding: 5 }}>
             <br />
           </TitleAtom>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {scales.quantity} escala
+            {scales.length} escala
           </TitleAtom>
-          <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {scales.waiting_time} ({scales.airline_code})
-          </TitleAtom>
+          {scales.map((scale: Scales) => {
+            return (
+              <TitleAtom type="h5" style={{ fontSize: 12 }}>
+                5h ({scale.flight_dates.take_off_data.airline_code})
+              </TitleAtom>
+            );
+          })}
         </GridAtom>
-      )}
+      )} */}
       <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...landing_data} />
       </GridAtom>

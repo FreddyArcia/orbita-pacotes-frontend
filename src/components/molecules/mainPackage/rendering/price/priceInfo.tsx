@@ -18,7 +18,7 @@ export const PriceInfo = () => {
     packData.package_hotel.hotel_stays.map((stay: HotelStays) => {
       stay.hotels.map((hotel: Hotels) => {
         hotel.distributions.map((distribution: Distributions) => {
-          priceHotel += distribution.rooms[0].prices;
+          priceHotel += distribution.rooms[0].price;
         });
       });
     });
@@ -29,12 +29,12 @@ export const PriceInfo = () => {
       priceFligth += flight.price;
     });
 
-    let priceServices = 0;
+    let priceervices = 0;
     packData.package_services.map((service: PackageServices) => {
-      priceServices += service.price;
+      priceervices += service.price;
     });
 
-    return priceHotel + priceFligth + priceServices;
+    return priceHotel + priceFligth + priceervices;
   };
 
   const price = useMemo(() => {

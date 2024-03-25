@@ -49,7 +49,7 @@ export interface Rooms {
   id: number | string;
   room_type: string;
   pension_type: string;
-  prices: number;
+  price: number;
 }
 
 // [PackageFlight]
@@ -61,7 +61,7 @@ export interface PackageFlight {
   option_type: string;
 
   outbound_flight: FlightDetails;
-  multi_flight: FlightDetails[];
+  multi_flight?: FlightDetails[];
   return_flight: FlightDetails;
 }
 
@@ -73,22 +73,26 @@ export interface FlightDetails {
   flight_time: string;
   flight_class: string;
   kind_flight_fare: string;
+  
   flight_dates: FlightDates;
 }
 
 export interface FlightDates {
-  take_off_data: FlightDataProps;
-  landing_data: FlightDataProps;
-  scales?: Scales;
+  take_off_data: FlightInfo;
+  landing_data: FlightInfo;
+  scales?: Scales[];
 }
 
 export interface Scales {
-  quantity: number;
-  waiting_time: string;
-  airline_code: string;
+  id: number;
+  baggage_weight: string;
+  flight_time: string;
+  flight_class: string;
+  kind_flight_fare: string;
+  flight_dates: FlightDates
 }
 
-export interface FlightDataProps {
+export interface FlightInfo {
   airlineName: string;
   time: string;
   day: string;

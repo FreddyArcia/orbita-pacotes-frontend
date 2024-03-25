@@ -1,7 +1,7 @@
+import { FlightDates } from "@/api/packages/type";
 import {
   FlightDetailsBottom,
   FlightDetailsTop,
-  FlightDetailsTopProps,
 } from "..";
 import { DividingLineAtom, GridAtom } from "../../../../atoms";
 
@@ -13,7 +13,7 @@ export interface FlightDetailsBoxProps {
   flight_time: string;
   flight_class: string;
   kind_flight_fare: string;
-  flight_dates: FlightDetailsTopProps;
+  flight_dates: FlightDates;
 }
 export const FlightDetailsBox = ({
   id,

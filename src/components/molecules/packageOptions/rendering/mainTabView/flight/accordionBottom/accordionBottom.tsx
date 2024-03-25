@@ -14,7 +14,7 @@ export const AccordionBottom = () => {
       gap={2}
       justifyContent="space-between"
     >
-      <GridAtom gap={1} style={{ flex: 1, maxWidth: 130 }}>
+      <GridAtom gap={1} style={{ flex: 1, maxWidth: 1130 }}>
         <TitleAtom
           type="h4"
           style={{
@@ -35,7 +35,7 @@ export const AccordionBottom = () => {
         </GridAtom>
       </GridAtom>
 
-      <GridAtom gap={1} style={{ flex: 1, maxWidth: 390 }}>
+      {/* <GridAtom gap={1} style={{ flex: 1, maxWidth: 390 }}>
         <TitleAtom
           type="h4"
           style={{
@@ -201,8 +201,8 @@ export const AccordionBottom = () => {
           orientation="h"
           style={{ background: "#397189", height: 1 }}
         />
-      </GridAtom>
-      <GridAtom gap={1} style={{ flex: 1, maxWidth: 130 }}>
+      </GridAtom> */}
+      <GridAtom gap={1} style={{ flex: 1, maxWidth: 1130 }}>
         <TitleAtom
           type="h4"
           style={{

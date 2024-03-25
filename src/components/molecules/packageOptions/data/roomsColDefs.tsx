@@ -35,7 +35,7 @@ export const roomsColDefs = (): ColDefsType[] => [
     flex: 2,
   },
   {
-    field: "prices",
+    field: "price",
     sortable: true,
     headerName: "Preço Total",
     cellClass: "customCell",

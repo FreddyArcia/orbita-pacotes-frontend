@@ -54,14 +54,14 @@ export interface FlightDetailsTopProps {
 export const FlightDetailsTop = ({
   take_off_data,
   landing_data,
-  scales,
+  // scales,
 }: FlightDetailsTopProps) => {
   return (
     <GridAtom direction="row" gap={2} alignItems="center">
       <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
-      {scales && (
+      {/* {scales && (
         <GridAtom style={{ flex: 1 }} gap={1}>
           <TitleAtom type="h5" style={{ fontSize: 12, marginTop: 22 }}>
             {scales.quantity} escala
@@ -70,7 +70,7 @@ export const FlightDetailsTop = ({
             {scales.waiting_time} ({scales.airline_code})
           </TitleAtom>
         </GridAtom>
-      )}
+      )} */}
       <GridAtom style={{ flex: 1.3 }}>
         <FlightData {...landing_data} />
       </GridAtom>

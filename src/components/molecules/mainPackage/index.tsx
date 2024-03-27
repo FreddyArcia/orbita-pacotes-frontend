@@ -9,7 +9,7 @@ import {
 } from "./rendering";
 
 import "./style.css";
-import { packDataStore } from "../../../store/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 
 export const MainPackageMolecule = () => {

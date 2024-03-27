@@ -1,4 +1,4 @@
-import { FieldsDataIt } from "../../../../api/type";
+import { FormDataAtom } from "@/store/packages/formDataAtom";
 import { GridAtom, TitleAtom, AddSubtractControlAtom } from "../../../atoms";
 import useAllocationInfo from "./useAllocationInfo";
 import { useEffect, useState } from "react";
@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export type AllocationInfoModuleType = {
   onChangeCallback: (distribution: Array<any>) => void | undefined;
   cleanValue: boolean;
-  fieldsData: FieldsDataIt;
+  fieldsData: FormDataAtom;
   repeatComparator?: any; 
   disabled?: boolean;
 };

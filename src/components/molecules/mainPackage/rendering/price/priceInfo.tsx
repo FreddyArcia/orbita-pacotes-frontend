@@ -8,10 +8,15 @@ import {
   PackageFlight,
   PackageServices,
 } from "@/api/packages/type";
-import { packDataStore } from "@/store/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
+import { formDataStore } from "@/store/packages/formDataAtom";
+import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
 
 export const PriceInfo = () => {
   const [packData] = useAtom(packDataStore);
+  const [formData] = useAtom(formDataStore);
+  const guestNumber: number = formData?.distribution ? summarizeGuests(formData?.distribution, false) : 0;
+
   const handlePrice = () => {
     let priceHotel = 0;
 
@@ -38,7 +43,12 @@ export const PriceInfo = () => {
   };
 
   const price = useMemo(() => {
-    console.log("[[[[[packData]]]]]", packData);
+    console.log(
+      "\n[[[[[packData]]]]]",
+      packData,
+      "\n[[[[[formData]]]]]",
+      formData
+    );
     return handlePrice();
   }, [packData]);
 
@@ -47,7 +57,10 @@ export const PriceInfo = () => {
       <GridAtom gap={4}>
         <TitleAtom type="h2">Preço</TitleAtom>
         <GridAtom gap={2}>
-          <TitleAtom type="span">{(price)}€ por pessoa</TitleAtom>
+          <TitleAtom type="span">
+            {(price / guestNumber).toFixed(2)}
+            € por pessoa
+          </TitleAtom>
           <GridAtom>
             <TitleAtom type="h1" style={{ fontSize: 32 }}>
               {price.toFixed(2)}€

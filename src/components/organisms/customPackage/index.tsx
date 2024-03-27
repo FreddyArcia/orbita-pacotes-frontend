@@ -2,16 +2,16 @@ import { GridAtom, DividingLineAtom, ContainerAtom } from "../../atoms";
 import {
   PackageOptionsMolecule,
   MainPackageMolecule,
-  SearchRecapMolecule,
+  SearchDetailsMolecule,
 } from "../../molecules";
 import localData from "../../../api/testData/testPack.json";
 import { useEffect, useMemo } from "react";
 import { CircularProgress } from "@mui/material";
 import { useAtom } from "jotai";
-import { packDataStore } from "../../../store/packDataAtom";
+import { packDataStore } from "../../../store/packages/packDataAtom";
 import { filterFirstItems } from "./utils/filterFirstItems";
 
-export const GridResultsOrganisms = () => {
+export const CustomPackageOrganisms = () => {
   const [packData, setPackData] = useAtom(packDataStore);
   const fullData = useMemo(() => localData, []);
 
@@ -32,7 +32,7 @@ export const GridResultsOrganisms = () => {
   return (
     <ContainerAtom>
       <GridAtom gap={6} p={2}>
-        <SearchRecapMolecule />
+        <SearchDetailsMolecule />
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>
           <MainPackageMolecule />
@@ -43,4 +43,4 @@ export const GridResultsOrganisms = () => {
   );
 };
 
-export default GridResultsOrganisms;
+export default CustomPackageOrganisms;

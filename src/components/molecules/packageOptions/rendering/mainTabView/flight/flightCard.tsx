@@ -11,7 +11,8 @@ import { AccordionBottom } from "./accordionBottom";
 import { useAtom } from "jotai";
 import { newFlightSelected } from "../../../utils/roomSelected";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
-import { packDataStore } from "@/store/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
+
 
 interface FildhtCardProps {
   itemFlight: PackageFlight;

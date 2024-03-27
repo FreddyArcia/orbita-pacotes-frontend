@@ -4,30 +4,35 @@ import { useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
 import "./style.css";
 import AllocationInfoModule from "./allocationInfo";
-import { defaultDataForm, mandatoryFields } from "./defaultData";
+import { mandatoryFields } from "./defaultData";
 import { navigateTo } from "../../../utils";
-import { FieldsDataIt } from "../../../api/type";
+import { useAtom } from "jotai";
+import { formDataStore } from "@/store/packages/formDataAtom";
 
 export const SearchPackagesFormModules = () => {
+  const [formData, setFormData] = useAtom(formDataStore)
   const [cleanValue, setCleanValue] = useState(false);
   const [errorField, setErrorField] = useState(false);
-  const [fieldsData, setFieldsData] = useState<FieldsDataIt>(defaultDataForm);
 
   const refreshPage = () => {
     setCleanValue(true);
-    setFieldsData(defaultDataForm);
-
     setInterval(() => {
       setCleanValue(false);
     }, 1000);
   };
+
+  // useEffect(()=>{
+  //   if(cleanValue) {
+  //     setFormData(defaultDataForm);
+  //   } 
+  // },[cleanValue])
+
   const handlePesquisarClick = () => {
-    if (!mandatoryFields(fieldsData)) {
+    if (!mandatoryFields(formData!)) {
       setErrorField(true);
       return;
     }
-
-    navigateTo('result');
+    navigateTo('custom-package');
     setErrorField(false);
   };
 
@@ -52,17 +57,17 @@ export const SearchPackagesFormModules = () => {
           <PackagesInfoModule
             cleanValue={cleanValue}
             error={errorField}
-            setFieldsData={setFieldsData}
-            fieldsData={fieldsData}
+            setFieldsData={setFormData}
+            fieldsData={formData!}
           />
         </GridAtom>
         <GridAtom>
           <AllocationInfoModule
-            disabled={!fieldsData.destination}
-            fieldsData={fieldsData}
+            disabled={!formData?.destination}
+            fieldsData={formData!}
             cleanValue={cleanValue}
             onChangeCallback={(data: Array<any>) =>
-              setFieldsData({ ...fieldsData, distribution: data })
+              setFormData({ ...formData!, distribution: data })
             }
           />
         </GridAtom>
@@ -95,7 +100,7 @@ export const SearchPackagesFormModules = () => {
             </Grid>
             <Grid p={1}>
               <ButtonAtom
-                disabled={!mandatoryFields(fieldsData)}
+                disabled={!mandatoryFields(formData!)}
                 onClick={() => {
                   handlePesquisarClick();
                 }}

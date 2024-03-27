@@ -17,6 +17,7 @@ import testDataAsia from "./data/testData_Asia.json";
 import testDataEuropa from "./data/testData_Europa.json";
 
 
+
 interface DestinationFieldMoleculePropIt {
   error: boolean;
   value: any;
@@ -30,6 +31,8 @@ export const DestinationFieldMolecule = ({
   setValue,
   fullValue,
 }: DestinationFieldMoleculePropIt) => {
+
+  
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [listValue, setListValue] = useState(0);
@@ -51,7 +54,7 @@ export const DestinationFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        {fullValue?.itemLabel ?? 'Destino'}
+        <span className="ellipsisText">{fullValue?.itemLabel ?? 'Destino'}</span>
       </ButtonAtom>
       {error && !value && (
         <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>

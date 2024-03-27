@@ -4,7 +4,7 @@ import {
   DividingLineAtom,
   ContainerAtom,
 } from "../../atoms";
-import { SearchRecapMolecule, OperatorDetailMolecule } from "../../molecules";
+import { OperatorDetailMolecule } from "../../molecules";
 
 export const SearchDetailOrganisms = () => {
   
@@ -12,7 +12,6 @@ export const SearchDetailOrganisms = () => {
     <ContainerAtom>
       <GridAtom gap={7} p={2}>
         <TitleAtom type="h1">{'Nombre del hotel'}</TitleAtom>
-        <SearchRecapMolecule />
         <DividingLineAtom orientation="h" />
         <OperatorDetailMolecule />
       </GridAtom>

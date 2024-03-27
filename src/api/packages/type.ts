@@ -83,6 +83,7 @@ export interface FlightDates {
   scales?: Scales[];
 }
 
+
 export interface Scales {
   id: number;
   baggage_weight: string;

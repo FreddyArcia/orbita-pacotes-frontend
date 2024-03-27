@@ -3,21 +3,24 @@
     "actionLabel": "Angola",
     "itemsList": [
       {
-        "itemLabel": "Pacote 1 Angola",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 2 Angola",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 3 Angola",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 4 Angola",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Visita a la Fortaleza de São Miguel",
+        "itemLabel2": "AngoTours",
+        "value": "visita_fortaleza_sao_miguel"
+      },
+      {
+        "itemLabel": "Excursión a las Cataratas de Kalandula",
+        "itemLabel2": "AngoTours",
+        "value": "excursion_cataratas_kalandula"
+      },
+      {
+        "itemLabel": "Safari en el Parque Nacional de Kissama",
+        "itemLabel2": "AngoTours",
+        "value": "safari_parque_nacional_kissama"
+      },
+      {
+        "itemLabel": "Recorrido por la Isla de Mussulo",
+        "itemLabel2": "AngoTours",
+        "value": "recorrido_isla_mussulo"
       }
     ]
   },
@@ -25,17 +28,19 @@
     "actionLabel": "Benin",
     "itemsList": [
       {
-        "itemLabel": "Pacote 1 Benin",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 2 Benin",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 3 Benin",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Tour por el Parque Nacional de Pendjari",
+        "itemLabel2": "BeninAventuras",
+        "value": "tour_parque_nacional_pendjari"
+      },
+      {
+        "itemLabel": "Visita al Palacio Real de Abomey",
+        "itemLabel2": "BeninAventuras",
+        "value": "visita_palacio_real_abomey"
+      },
+      {
+        "itemLabel": "Excursión a la Puerta del No Retorno en Ouidah",
+        "itemLabel2": "BeninAventuras",
+        "value": "excursion_puerta_no_retorno"
       }
     ]
   },
@@ -43,9 +48,9 @@
     "actionLabel": "Chade",
     "itemsList": [
       {
-        "itemLabel": "Pacote 1 Chade",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Expedición al Lago Chad y al Desierto del Sahara",
+        "itemLabel2": "ChadeExplorers",
+        "value": "expedicion_lago_chad_desierto_sahara"
       }
     ]
   },
@@ -53,29 +58,34 @@
     "actionLabel": "Gana",
     "itemsList": [
       {
-        "itemLabel": "Pacote 1 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 2 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 3 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 4 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 5 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
-      },{
-        "itemLabel": "Pacote 6 Gana",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Tour por el Fuerte de Cape Coast",
+        "itemLabel2": "GhanaTours",
+        "value": "tour_fuerte_cape_coast"
+      },
+      {
+        "itemLabel": "Visita a las Cascadas de Boti",
+        "itemLabel2": "GhanaTours",
+        "value": "visita_cascadas_boti"
+      },
+      {
+        "itemLabel": "Safari en el Parque Nacional Mole",
+        "itemLabel2": "GhanaTours",
+        "value": "safari_parque_nacional_mole"
+      },
+      {
+        "itemLabel": "Excursión a la Playa de Kokrobite",
+        "itemLabel2": "GhanaTours",
+        "value": "excursion_playa_kokrobite"
+      },
+      {
+        "itemLabel": "Recorrido por el Lago Volta",
+        "itemLabel2": "GhanaTours",
+        "value": "recorrido_lago_volta"
+      },
+      {
+        "itemLabel": "Visita al Jardín Botánico de Aburi",
+        "itemLabel2": "GhanaTours",
+        "value": "visita_jardin_botanico_aburi"
       }
     ]
   }

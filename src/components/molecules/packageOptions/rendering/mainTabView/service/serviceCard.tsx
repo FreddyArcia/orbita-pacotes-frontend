@@ -12,13 +12,13 @@ import { servicesColDefs } from "../../../data/servicesColDefs";
 import { GeneralTable } from "../generalTable";
 import { formatingTypeToTitle } from "../../../utils/formatingTypeToTitle";
 import { useAtom } from "jotai";
-import { packDataStore } from "@/store/packDataAtom";
 
 import {
   newServiceSelected,
   removeServiceById,
 } from "../../../utils/roomSelected";
 import { FullPackageData, PackageServices } from "@/api/packages/type";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 interface ServiceCardProps {
   data: PackageServices[];

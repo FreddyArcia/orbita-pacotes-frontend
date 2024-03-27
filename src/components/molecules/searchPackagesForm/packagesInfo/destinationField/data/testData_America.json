@@ -3,9 +3,9 @@
     "actionLabel": "Argentina",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Aventura en la Patagonia",
+        "itemLabel2": "ArgentinaExcursiones",
+        "value": "aventura_en_la_patagonia"
       }
     ]
   },
@@ -13,9 +13,9 @@
     "actionLabel": "Brasil",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Carnaval en Río",
+        "itemLabel2": "BrasilFiestaTours",
+        "value": "carnaval_en_rio"
       }
     ]
   },
@@ -23,9 +23,9 @@
     "actionLabel": "Canadá",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Exploración de las Montañas Rocosas",
+        "itemLabel2": "CanadaAventura",
+        "value": "exploracion_de_las_montanas_rocosas"
       }
     ]
   },
@@ -33,9 +33,9 @@
     "actionLabel": "México",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Descubrimiento de Chichen Itzá",
+        "itemLabel2": "MexicoHistorico",
+        "value": "descubrimiento_de_chichen_itza"
       }
     ]
   },
@@ -43,9 +43,9 @@
     "actionLabel": "Venezuela",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Explora el Salto Ángel - VenezuelaNatural",
+        "itemLabel2": "VenezuelaNatural",
+        "value": "explora_el_salto_angel"
       }
     ]
   }

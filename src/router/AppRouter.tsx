@@ -1,15 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import {
-  BookingResultPage,
-  BookingsPage,
-  CheckOutPage,
-  ComparatorDetailPage,
-  GridResultPage,
+  CustomPackagePage,
   Home,
 } from "../pages";
 import Layout from "../components/layout";
-import { BookingDetailPage } from "../pages/bookingDetail";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -29,7 +24,7 @@ const RouteLists = () => {
     sideBar: undefined,
   });
 
-  const [stepper, setStepper] = useState({
+  const [stepper] = useState({
     stepsLabel: [""],
   });
 
@@ -44,9 +39,9 @@ const RouteLists = () => {
       <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
-        <Route path="result" element={<GridResultPage />} />
-        <Route path="result/detail" element={<ComparatorDetailPage />} />
-        <Route
+        <Route path="custom-package" element={<CustomPackagePage />} />
+        {/* <Route path="result/detail" element={<ComparatorDetailPage />} /> */}
+        {/* <Route
           path="check_out"
           element={
             <CheckOutPage
@@ -58,7 +53,7 @@ const RouteLists = () => {
         />
         <Route path="bookings" element={<BookingsPage />} />
         <Route path="booking/result" element={<BookingResultPage />} />
-        <Route path="booking/detail" element={<BookingDetailPage />} />
+        <Route path="booking/detail" element={<BookingDetailPage />} /> */}
       </Routes>
     </Layout>
   );

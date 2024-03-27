@@ -18,7 +18,7 @@ import {
   HotelStays,
   Hotels,
 } from "@/api/packages/type";
-import { packDataStore } from "@/store/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 export interface HotelCardProps {
   hotels: Hotels[];

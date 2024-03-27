@@ -3,9 +3,9 @@
     "actionLabel": "Afeganistão",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Visita a los Lagos de Band-e Amir",
+        "itemLabel2": "AfghanAdventures",
+        "value": "visita_a_los_lagos_de_band-e_amir"
       }
     ]
   },
@@ -13,9 +13,9 @@
     "actionLabel": "Bangladesh",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Exploración del Sundarbans",
+        "itemLabel2": "BanglaTours",
+        "value": "exploracion_del_sundarbans"
       }
     ]
   },
@@ -23,9 +23,9 @@
     "actionLabel": "Camboja",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Descubrimiento de Angkor Wat",
+        "itemLabel2": "CambojaViajes",
+        "value": "descubrimiento_de_angkor_wat"
       }
     ]
   },
@@ -33,9 +33,9 @@
     "actionLabel": "China",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Aventura en la Gran Muralla",
+        "itemLabel2": "ChinaExplorers",
+        "value": "aventura_en_la_gran_muralla"
       }
     ]
   },
@@ -43,9 +43,9 @@
     "actionLabel": "Egito",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Crucero por el Nilo",
+        "itemLabel2": "EgiptoNavega",
+        "value": "crucero_por_el_nilo"
       }
     ]
   },
@@ -53,9 +53,9 @@
     "actionLabel": "Filipinas",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Inmersión en Palawan",
+        "itemLabel2": "FilipinasParaíso",
+        "value": "inmersion_en_palawan"
       }
     ]
   },
@@ -63,9 +63,9 @@
     "actionLabel": "Índia",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Viaje al Taj Mahal",
+        "itemLabel2": "IndiaDescubre",
+        "value": "viaje_al_taj_mahal"
       }
     ]
   }

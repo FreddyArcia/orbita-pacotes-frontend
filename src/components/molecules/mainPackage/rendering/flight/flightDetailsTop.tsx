@@ -1,7 +1,5 @@
 import { Scales } from "@/api/packages/type";
 import { GridAtom, TitleAtom } from "../../../../atoms";
-// import { packDataStore } from "@/store/packDataAtom";
-// import { useAtom } from "jotai";
 
 interface FlightDataProps {
   airlineName: string;

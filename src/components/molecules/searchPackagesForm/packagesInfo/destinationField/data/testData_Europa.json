@@ -3,9 +3,9 @@
     "actionLabel": "Albânia",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Costas y Castillos de Albania",
+        "itemLabel2": "AlbaniaTours",
+        "value": "costas_y_castillos_de_albania"
       }
     ]
   },
@@ -13,9 +13,9 @@
     "actionLabel": "Armênia",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Monasterios de Armenia",
+        "itemLabel2": "ArmeniaViajes",
+        "value": "monasterios_de_armenia"
       }
     ]
   },
@@ -23,9 +23,9 @@
     "actionLabel": "Azerbaijão",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Descubre Bakú",
+        "itemLabel2": "AzeriAdventures",
+        "value": "descubre_baku"
       }
     ]
   },
@@ -33,9 +33,9 @@
     "actionLabel": "Belarus",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Herencia de Minsk",
+        "itemLabel2": "BelarusExplora",
+        "value": "herencia_de_minsk"
       }
     ]
   },
@@ -43,9 +43,9 @@
     "actionLabel": "Chipre",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Sol y Mar en Chipre",
+        "itemLabel2": "ChipreDestinos",
+        "value": "sol_y_mar_en_chipre"
       }
     ]
   },
@@ -53,9 +53,9 @@
     "actionLabel": "Espanha",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Ruta del Flamenco",
+        "itemLabel2": "EspañaCultural",
+        "value": "ruta_del_flamenco"
       }
     ]
   },
@@ -63,9 +63,9 @@
     "actionLabel": "Mônaco",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Lujo en Mônaco",
+        "itemLabel2": "MonacoExclusivo",
+        "value": "lujo_en_monaco"
       }
     ]
   },
@@ -73,9 +73,9 @@
     "actionLabel": "Portugal",
     "itemsList": [
       {
-        "itemLabel": "Nombre del Pacote",
-        "itemLabel2": "Nombre del Operador",
-        "value": "nombre_de_un_pacote"
+        "itemLabel": "Historias de Lisboa",
+        "itemLabel2": "PortugalPaseos",
+        "value": "historias_de_lisboa"
       }
     ]
   }

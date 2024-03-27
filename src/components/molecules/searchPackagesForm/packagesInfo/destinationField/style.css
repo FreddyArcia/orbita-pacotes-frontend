@@ -9,3 +9,10 @@
 .BodyList .MuiBox-root {
     padding: 0;
 }
+.ellipsisText {
+    text-overflow: ellipsis;
+    text-align: left;
+    text-wrap: nowrap;
+    width: 93%;
+    overflow: hidden;
+}

@@ -1,6 +1,6 @@
 import { GridAtom, LabelAtom, SelectAtom, TitleAtom } from "../../../atoms";
 import InputDate from "../../../atoms/inputDate";
-import { formattedDate, parseDateString } from "../../../atoms/inputDate/hook";
+import { formattedDate, parseDateToDayValue } from "../../../atoms/inputDate/hook";
 import { DayValue } from "../..";
 import { FormHelperText } from "@mui/material";
 import { DestinationFieldMolecule } from "./destinationField";
@@ -8,13 +8,13 @@ import europaCoutriData from "./destinationField/data/testData_exit_point.json";
 import numbersData from "./destinationField/data/testData_number_of_nights.json";
 import { useEffect, useState } from "react";
 import { ItemsListIt } from "../../../atoms/list/item";
-import { FieldsDataIt } from "../../../../api/type";
+import { FormDataAtom } from "@/store/packages/formDataAtom";
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;
   error?: boolean;
   setFieldsData?: any;
-  fieldsData?: FieldsDataIt;
+  fieldsData?: FormDataAtom;
 }
 
 export const PackagesInfoModule = ({
@@ -31,7 +31,7 @@ export const PackagesInfoModule = ({
 
   const handreSetValue = (value: ItemsListIt) => {
     setFullValue(value);
-    setFieldsData({ ...fieldsData, destination: value.value });
+    setFieldsData({ ...fieldsData, destination: {name: value.itemLabel, operator: value.itemLabel2, value: value} });
   };
 
   const idFieldDisabled = !fieldsData?.destination;
@@ -53,7 +53,7 @@ export const PackagesInfoModule = ({
           </LabelAtom>
           <DestinationFieldMolecule
             error={error!}
-            value={fieldsData?.destination}
+            value={fieldsData?.destination!}
             fullValue={fullValue!}
             setValue={(value: ItemsListIt) => {
               handreSetValue(value);
@@ -77,7 +77,7 @@ export const PackagesInfoModule = ({
             }}
             defaultValue={
               fieldsData?.starting_date
-                ? parseDateString(fieldsData?.starting_date)
+                ? parseDateToDayValue(fieldsData?.starting_date)
                 : null
             }
           />
@@ -104,7 +104,7 @@ export const PackagesInfoModule = ({
             id="exit_point"
             placeholder="Destination"
             options={europaCoutriData}
-            defaultValue={fieldsData?.exit_point}
+            defaultValue={fieldsData?.exit_point!}
             onChangeCallback={(value: string) =>
               handleInputChange(value, "exit_point")
             }
@@ -127,9 +127,9 @@ export const PackagesInfoModule = ({
             id="number_of_nights"
             placeholder="Destination"
             options={numbersData}
-            defaultValue={fieldsData?.number_of_nights}
+            defaultValue={fieldsData ? fieldsData?.number_of_nights.toString() : '1'}
             onChangeCallback={(value: string) =>
-              handleInputChange(value, "number_of_nights")
+              handleInputChange(parseInt(value), "number_of_nights")
             }
           />
         </GridAtom>

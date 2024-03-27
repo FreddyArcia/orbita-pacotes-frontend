@@ -18,7 +18,7 @@ import {
   PackageHotel,
   Rooms,
 } from "@/api/packages/type";
-import { packDataStore } from "@/store/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 export interface HotelDistributionsProps {
   distribution: Distributions;

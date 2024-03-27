@@ -2,12 +2,13 @@ import { FlightGrid, HotelGrid, ServiceGrid } from "..";
 import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
 import { FullPackageData } from "@/api/packages/type";
 
-interface BodyTabViewProps {
+export const BodyTabView = ({
+  tabValue,
+  data,
+}: {
   tabValue: any;
   data: FullPackageData;
-}
-
-export const BodyTabView = ({ tabValue, data }: BodyTabViewProps) => {
+}) => {
   return (
     <div className="BodyList">
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={0}>

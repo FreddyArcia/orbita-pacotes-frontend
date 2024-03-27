@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
-import { ListAtom } from "../../../../atoms";
-import { ItemsListIt, ListItemDropdownAtomPropsIt } from "../../../../atoms/list/item";
+
+import { DestinationApiResponse as DestinationAR, DestinationApiResponse, PackagesDestination } from "@/api/packages/detinationField/type";
+import List from "./components/list";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -26,42 +27,33 @@ const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
 
 interface BodyListIt {
   value: any;
-  dataAfrica?: ListItemDropdownAtomPropsIt[];
-  dataAmerica?: ListItemDropdownAtomPropsIt[];
-  dataAsia?: ListItemDropdownAtomPropsIt[];
-  dataEuropa?: ListItemDropdownAtomPropsIt[];
+  data?: DestinationApiResponse[];
   setValue: any;
   setAnchorEl: (anchorEl: null | HTMLElement) => any;
 }
 
 export const BodyList = ({
   value,
+  data,
   setValue,
-  dataAfrica,
-  dataAmerica,
-  dataAsia,
-  dataEuropa,
   setAnchorEl,
 }: BodyListIt) => {
-
-  const handleItemSelected = (value: ItemsListIt) => {
+  const handlePackageSelected = (value: PackagesDestination) => {
     setValue(value)
     setAnchorEl(null)
   }
-  return (
-    <div className="BodyList">
-      <CustomTabPanel value={value} index={0}>
-        <ListAtom dropdownData={dataAfrica} itemSelected={(value: ItemsListIt)=>{handleItemSelected(value)}}/>
-      </CustomTabPanel>
-      <CustomTabPanel value={value} index={1}>
-        <ListAtom dropdownData={dataAmerica} itemSelected={(value: ItemsListIt)=>{handleItemSelected(value)}}/>
-      </CustomTabPanel>
-      <CustomTabPanel value={value} index={2}>
-        <ListAtom dropdownData={dataAsia} itemSelected={(value: ItemsListIt)=>{handleItemSelected(value)}}/>
-      </CustomTabPanel>
-      <CustomTabPanel value={value} index={3}>
-        <ListAtom dropdownData={dataEuropa} itemSelected={(value: ItemsListIt)=>{handleItemSelected(value)}}/>
-      </CustomTabPanel>
-    </div>
-  );
+
+  if(data) {
+    return (
+      <div className="BodyList">
+        {data.map((data: DestinationAR, index: number) => {
+          return (
+            <CustomTabPanel value={value} index={index} key={data.id}>
+              <List dropdownData={data.countries} itemSelected={(value: PackagesDestination)=>{handlePackageSelected(value)}}/>
+            </CustomTabPanel>
+          )
+        })}
+      </div>
+    )
+  }
 };

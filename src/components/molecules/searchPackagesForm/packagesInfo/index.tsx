@@ -7,8 +7,8 @@ import { DestinationFieldMolecule } from "./destinationField";
 import europaCoutriData from "./destinationField/data/testData_exit_point.json";
 import numbersData from "./destinationField/data/testData_number_of_nights.json";
 import { useEffect, useState } from "react";
-import { ItemsListIt } from "../../../atoms/list/item";
 import { FormDataAtom } from "@/store/packages/formDataAtom";
+import { PackagesDestination } from "@/api/packages/detinationField/type";
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;
@@ -23,15 +23,15 @@ export const PackagesInfoModule = ({
   setFieldsData,
   fieldsData,
 }: PackagesInfoModuleProps) => {
-  const [fullValue, setFullValue] = useState<ItemsListIt | null>(null);
+  const [fullValue, setFullValue] = useState<PackagesDestination | null>(null);
 
   const handleInputChange = (newValue: any, label: string) => {
     setFieldsData({ ...fieldsData, [label]: newValue });
   };
 
-  const handreSetValue = (value: ItemsListIt) => {
+  const handreSetValue = (value: PackagesDestination) => {
     setFullValue(value);
-    setFieldsData({ ...fieldsData, destination: {name: value.itemLabel, operator: value.itemLabel2, value: value} });
+    setFieldsData({ ...fieldsData, destination: {name: value.package, operator: value.operator, value: value.id} });
   };
 
   const idFieldDisabled = !fieldsData?.destination;
@@ -55,7 +55,7 @@ export const PackagesInfoModule = ({
             error={error!}
             value={fieldsData?.destination!}
             fullValue={fullValue!}
-            setValue={(value: ItemsListIt) => {
+            setValue={(value: PackagesDestination) => {
               handreSetValue(value);
             }}
           />

@@ -9,20 +9,18 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";
 import { HeaderList } from "./headerList";
-import { ItemsListIt, ListItemDropdownAtomPropsIt } from "../../../../atoms/list/item";
-import './style.css'
-import testDataAfrica from "./data/testData_Africa.json";
-import testDataAmerica from "./data/testData_America.json";
-import testDataAsia from "./data/testData_Asia.json";
-import testDataEuropa from "./data/testData_Europa.json";
-
-
+import "./style.css";
+import {
+  DestinationApiResponse,
+  PackagesDestination,
+} from "@/api/packages/detinationField/type";
+import testData from "@/api/packages/detinationField/testData_destination.json";
 
 interface DestinationFieldMoleculePropIt {
   error: boolean;
   value: any;
-  setValue: (value: ItemsListIt) => void;
-  fullValue: ItemsListIt;
+  setValue: (value: PackagesDestination) => void;
+  fullValue: PackagesDestination;
 }
 
 export const DestinationFieldMolecule = ({
@@ -31,9 +29,6 @@ export const DestinationFieldMolecule = ({
   setValue,
   fullValue,
 }: DestinationFieldMoleculePropIt) => {
-
-  
-
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [listValue, setListValue] = useState(0);
 
@@ -54,7 +49,7 @@ export const DestinationFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        <span className="ellipsisText">{fullValue?.itemLabel ?? 'Destino'}</span>
+        <span className="ellipsisText">{fullValue?.package ?? "Destino"}</span>
       </ButtonAtom>
       {error && !value && (
         <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
@@ -63,7 +58,7 @@ export const DestinationFieldMolecule = ({
       )}
       <PopperAtom
         id="destination"
-        className={'PopperAtom'}
+        className={"PopperAtom"}
         anchorEl={anchorEl}
         setAnchorEl={setAnchorEl}
       >
@@ -72,10 +67,7 @@ export const DestinationFieldMolecule = ({
             body={
               <BodyList
                 value={listValue}
-                dataAfrica={testDataAfrica as ListItemDropdownAtomPropsIt[]}
-                dataAmerica={testDataAmerica as ListItemDropdownAtomPropsIt[]}
-                dataAsia={testDataAsia as ListItemDropdownAtomPropsIt[]}
-                dataEuropa={testDataEuropa as ListItemDropdownAtomPropsIt[]}
+                data={testData as DestinationApiResponse[]}
                 setValue={setValue}
                 setAnchorEl={setAnchorEl}
               />
@@ -83,6 +75,7 @@ export const DestinationFieldMolecule = ({
             header={
               <HeaderList
                 value={listValue}
+                data={testData as DestinationApiResponse[]}
                 handleListChange={handleListChange}
               />
             }

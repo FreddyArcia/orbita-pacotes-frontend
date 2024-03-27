@@ -1,21 +1,12 @@
 interface RowDataType {
-  reserva: string;
-  referencia: string;
-  estado: string;
-  titular: string;
-  check_in: string;
-  check_out: string;
-  cancelamento: string;
+  room_type: string;
+  pension_type: string;
+  price: string;
 }
-
 export const testData: RowDataType[] = [
   {
-    reserva: "Loading...",
-    referencia: "Loading...",
-    estado: "Loading...",
-    titular: "Loading...",
-    check_in: "Loading...",
-    check_out: "Loading...",
-    cancelamento: "Loading...",
+    room_type: "Loading...",
+    pension_type: "Loading...",
+    price: "Loading..."
   },
 ];

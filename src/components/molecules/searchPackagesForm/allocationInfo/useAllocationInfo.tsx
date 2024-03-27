@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  GridAtom,
-  LabelAtom,
-  TitleAtom,
-  InputTextAtom,
-  AddSubtractControlAtom,
-} from "../../../atoms";
 import { AllocationInfoModuleType } from ".";
 import { defaultDistributionData } from "../defaultData";
 import "./style.css";
+import { addChildsAge } from "./utils/addChildsAge";
+import { RoomsCard } from "./render/roomsCard";
 
 const AllocationInfoModule = ({
   onChangeCallback,
@@ -16,7 +11,6 @@ const AllocationInfoModule = ({
   fieldsData,
   repeatComparator,
 }: AllocationInfoModuleType) => {
-
   const [guestDistribution, setGuestDistribution] = useState({
     distribution: defaultDistributionData,
   });
@@ -71,7 +65,7 @@ const AllocationInfoModule = ({
           newGuestList.push({
             guest_id: newGuestList.length + 1,
             type: value,
-            age: 0,
+            age: value === "child" ? 0 : 30,
           });
         }
       } else {
@@ -90,65 +84,6 @@ const AllocationInfoModule = ({
     });
   };
 
-  const handleChildAgeChange = (
-    age: string | number,
-    roomIndex: number,
-    childIndex: number
-  ) => {
-    setGuestDistribution((prevDistribution) => {
-      let newDistribution = [...prevDistribution.distribution];
-      let newGuestlist = [...newDistribution[roomIndex].guests];
-      let childCounter = 0;
-
-      for (const guest of newGuestlist) {
-        if (guest.type === "child") {
-          if (childCounter === childIndex) {
-            guest.age = parseInt(`${age}`);
-            break;
-          }
-          childCounter++;
-        }
-      }
-
-      newDistribution[roomIndex].guests = newGuestlist;
-      return { ...prevDistribution, distribution: newDistribution };
-    });
-  };
-
-  const addChildsAge = (roomIndex: number) => {
-    let roomPerChildList = [];
-
-    if (fieldsData?.distribution[roomIndex]) {
-      const children = fieldsData.distribution[roomIndex].guests.filter(
-        (guest: any) => guest.type === "child"
-      );
-
-      for (let i = 0; i < children.length; i++) {
-        const childAge = children[i].age; // a este nivel ya todos son niños
-        roomPerChildList.push(
-          <GridAtom lg={3.6} md={3.6} sm={3.6} key={i}>
-            <InputTextAtom
-              onChangeCallback={(value) =>
-                handleChildAgeChange(value, roomIndex, i)
-              }
-              type="number"
-              defaultValue={childAge ?? 0}
-              placeholder="00"
-            />
-          </GridAtom>
-        );
-      }
-    }
-    return (
-      <GridAtom gap={1} direction={"row"}>
-        {roomPerChildList.length > 0 && (
-          <TitleAtom type="h4">Idade das Crianças</TitleAtom>
-        )}
-        {roomPerChildList}
-      </GridAtom>
-    );
-  };
-
   const roomsCard = () => {
     let rooms = [];
     for (let i = 0; i < roomQuantity; i++) {
@@ -161,53 +96,17 @@ const AllocationInfoModule = ({
       ).length;
 
       rooms.push(
-        <GridAtom nameClass="roomsCard" key={i} md={3} sm={4} style={{}}>
-          <TitleAtom type="h3"> Quarto {i + 1} </TitleAtom>
-          <GridAtom gap={3}>
-            <AddSubtractControlAtom
-              position={i}
-              label="Adultos"
-              value="adult"
-              setFunction={handleAllocationPerRoom}
-              max={8}
-              min={0}
-              defaultStart={1}
-              resetValue={adultCount}
-              cleanValue={cleanValue}
-            />
-            <AddSubtractControlAtom
-              position={i}
-              label="Crianças"
-              value="child"
-              setFunction={handleAllocationPerRoom}
-              max={3}
-              min={0}
-              defaultStart={0}
-              resetValue={childCount}
-              cleanValue={cleanValue}
-            />
-            <GridAtom lg={12} direction="row" gap={2}>
-              {guestDistribution.distribution[i].guests.find((item:any) => item.type == 'child') && addChildsAge(i)}
-              <GridAtom>
-                <LabelAtom htmlFor="room_type_input">
-                  Tipo de Alojamento
-                </LabelAtom>
-                <InputTextAtom
-                  cleanValue={cleanValue}
-                  id="room_type_input"
-                  placeholder="e.g. Portugal"
-                  defaultValue={guestDistribution.distribution[i].room_type}
-                  onChangeCallback={(value: string | number) =>
-                    setGuestDistribution((prevAllocation) => {
-                      prevAllocation.distribution[i].room_type = value.toString()
-                      return { ...prevAllocation }
-                    })
-                  }
-                />
-              </GridAtom>
-            </GridAtom>
-          </GridAtom>
-        </GridAtom>
+        <RoomsCard
+          key={i}
+          index={i}
+          handleAllocationPerRoom={handleAllocationPerRoom}
+          adultCount={adultCount}
+          cleanValue={cleanValue}
+          childCount={childCount}
+          guestDistribution={guestDistribution}
+          fieldsData={fieldsData}
+          setGuestDistribution={setGuestDistribution}
+        />
       );
     }
     return rooms;
@@ -232,7 +131,7 @@ const AllocationInfoModule = ({
       setRoomQuantity(1);
       let data = { quantity: 0, position: 0, isAdding: false, value: "child" };
       handleAllocationPerRoom(data);
-      addChildsAge(0);
+      addChildsAge(0, fieldsData, setGuestDistribution);
     }
   }, [cleanValue]);
 

@@ -8,12 +8,7 @@ import {
 import { BodyTabView, FiltersSidebar, HeaderTabView } from ".";
 import { FullPackageData } from "@/api/packages/type";
 
-
-interface HotelGridProps {
-  data: FullPackageData;
-}
-
-export const HotelGrid = ({ data }: HotelGridProps) => {
+export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -37,29 +32,27 @@ export const HotelGrid = ({ data }: HotelGridProps) => {
         gap={2}
       >
         <GridAtom direction="row" gap={2}>
-          <GridAtom style={{ flex: 1.5 }}>
+          <GridAtom style={{ flex: 1, maxWidth: 325 }}>
             <InputTextAtom
               id="filter-text-box"
               type="text"
-              onChangeCallback={() => {}}
+              onChangeCallback={(e: any)=> {console.log(e)}}
               placeholder="Pesquisar nos resultados"
             />
           </GridAtom>
-          <GridAtom style={{ flex: 1 }}>
+          <GridAtom style={{ flex: 1, maxWidth: 240 }}>
             <SelectAtom
-              placeholder="Preço: baixo para alto"
-              options={[{ option: "Preço: baixo para alto", value: "1" }]}
+              defaultValue="1"
+              options={[{ option: "Preço: baixo para alto", value: "1" }, { option: "Preço: alto para baixo", value: "2" }]}
+              onChangeCallback={(value: string)=> {console.log(value)}}
             />
           </GridAtom>
 
-          <GridAtom style={{ flex: 1.5 }}>
-            <br />
-          </GridAtom>
         </GridAtom>
         <TabViewAtom
           header={
             <HeaderTabView
-              hotel_stays={data.package_hotel.hotel_stays}
+              hotelStays={hotelsData.package_hotel.hotel_stays}
               tabValue={listValue}
               handleListChange={handleListChange}
             />
@@ -67,8 +60,7 @@ export const HotelGrid = ({ data }: HotelGridProps) => {
           body={
             <BodyTabView
               tabValue={listValue}
-              hotel_stays={data.package_hotel.hotel_stays}
-              fullData={data}
+              hotelStays={hotelsData.package_hotel.hotel_stays}
             />
           }
         />

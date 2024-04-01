@@ -4,23 +4,23 @@ import { FullPackageData } from "@/api/packages/type";
 
 export const BodyTabView = ({
   tabValue,
-  data,
+  bodyData,
 }: {
   tabValue: any;
-  data: FullPackageData;
+  bodyData: FullPackageData;
 }) => {
   return (
     <div className="BodyList">
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={0}>
-        <HotelGrid data={data} />
+        <HotelGrid hotelsData={bodyData} />
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={1}>
-        <FlightGrid data={data} />
+        <FlightGrid data={bodyData} />
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={2}>
-        <ServiceGrid data={data} />
+        <ServiceGrid data={bodyData} />
       </CustomTabPanel>
     </div>
   );

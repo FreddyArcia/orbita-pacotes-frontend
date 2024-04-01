@@ -1,83 +1,84 @@
 import { useAtom } from "jotai";
+import { roomsColDefs } from "../../../data/roomsColDefs";
+import { GeneralTable } from "../generalTable";
+import { useEffect, useMemo, useState } from "react";
+import { Distributions, Rooms } from "@/api/packages/type";
+import { packDataStore } from "@/store/packages/packDataAtom";
 import {
   DividingLineAtom,
   GridAtom,
   IconAtom,
   IconTextAtom,
-} from "../../../../../atoms";
-
-import { roomsColDefs } from "../../../data/roomsColDefs";
-import { GeneralTable } from "../generalTable";
-import { useEffect, useState } from "react";
-import { newHotelSelected, newRoomSelected } from "../../../utils/roomSelected";
-import {
-  Distributions,
-  FullPackageData,
-  HotelStays,
-  Hotels,
-  PackageHotel,
-  Rooms,
-} from "@/api/packages/type";
-import { packDataStore } from "@/store/packages/packDataAtom";
+} from "@/components/atoms";
+import shortcutsPackData from "../../../utils/shortcutsPackData";
 
 export interface HotelDistributionsProps {
   distribution: Distributions;
   staysIndex: number;
-  hotelIndex: number;
   hotelId: number;
   distIndex: number;
   clearRooms: boolean;
-  hotels: Hotels[];
+  setClearRooms: React.Dispatch<React.SetStateAction<boolean>>;
+  onCallBack: (data: {
+    params: any;
+    hotelId: number;
+    distIndex: number;
+  }) => void;
 }
 
 export const HotelDistributions = ({
   distribution,
   staysIndex,
-  hotels,
-  hotelIndex,
   hotelId,
   distIndex,
   clearRooms,
+  setClearRooms,
+  onCallBack,
 }: HotelDistributionsProps) => {
-  const [packData, setPackData] = useAtom(packDataStore);
-  const [isClearRooms, setIsClearRooms] = useState(false);
+  const [packData] = useAtom(packDataStore);
 
-  const packageHotel_ST: PackageHotel = packData.package_hotel;
-  const hotelStays_ST: HotelStays = packageHotel_ST.hotel_stays[staysIndex];
-  const hotels_ST: Hotels = hotelStays_ST?.hotels[0];
-  const distributions_ST: Distributions = hotels_ST?.distributions[distIndex];
-  const room_ST: Rooms = distributions_ST?.rooms[0];
+  const { hotels_ST, room_ST, hotelId_ST } = useMemo(() => {
+    return shortcutsPackData(packData, staysIndex, distIndex);
+  }, [packData]);
 
+  const newRowData = useMemo(() => {
+    return distribution.rooms;
+  }, []);
+
+  const [clearTable, setClearTable] = useState(false);
   const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
 
-  const onCellClicked = (params: any) => {
-    if (hotels_ST.id !== hotelId) {
-      const newHotelId: number = hotelId;
-      setPackData((prev: FullPackageData) => {
-        return newHotelSelected(prev, staysIndex, hotels, newHotelId);
-      });
-      setPackData((prev: FullPackageData) => {
-        return newRoomSelected(prev, staysIndex, distIndex, params.node.data);
-      });
-    } else {
-      setPackData((prev: FullPackageData) => {
-        return newRoomSelected(prev, staysIndex, distIndex, params.node.data);
-      });
-    }
+  // handles the click that is made on a table cell
+  const handleCellClicked = (params: any) => {
+    // Format the data and upload it to the parent
+    const tableData = {
+      params: params,
+      hotelId: hotelId,
+      distIndex: distIndex,
+    };
+    onCallBack(tableData);
   };
 
+  // Cleans the tables
   useEffect(() => {
-    clearRooms
-      ? setIsClearRooms(hotelIndex !== hotels[hotelIndex].id)
-      : setIsClearRooms(clearRooms);
+    if (clearRooms && hotelId_ST !== hotelId) {
+      setClearTable(true);
+      setClearRooms(false);
+    } else {
+      setClearRooms(false);
+      setClearTable(false);
+    }
   }, [clearRooms]);
 
+  // Define rooms that are defaults
   useEffect(() => {
     if (hotelId === hotels_ST.id) {
       setRoomsStore(room_ST);
+      // console.log("[room_ST]", room_ST);
     }
   }, [room_ST]);
 
+  // console.log("[rowData]", rowData)
   return (
     <GridAtom nameClass="HotelGrid_BodyCard_Room">
       <GridAtom p={3} gap={1}>
@@ -94,10 +95,10 @@ export const HotelDistributions = ({
 
       <GeneralTable
         mainColDefs={roomsColDefs()}
-        rowData={distribution.rooms ?? []}
-        onCellClicked={onCellClicked}
+        rowData={newRowData ?? []}
+        onCellClicked={handleCellClicked}
         tableStyle="list"
-        clearRowsSelected={isClearRooms}
+        clearRowsSelected={clearTable}
         defaultSelectedRowId={roomsStore?.id as number}
         onlyOne
       />

@@ -43,12 +43,6 @@ export const PriceInfo = () => {
   };
 
   const price = useMemo(() => {
-    console.log(
-      "\n[[[[[packData]]]]]",
-      packData,
-      "\n[[[[[formData]]]]]",
-      formData
-    );
     return handlePrice();
   }, [packData]);
 

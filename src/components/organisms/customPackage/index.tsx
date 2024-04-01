@@ -15,11 +15,14 @@ export const CustomPackageOrganisms = () => {
   const [packData, setPackData] = useAtom(packDataStore);
   const fullData = useMemo(() => localData, []);
 
+  const fullDataForJotai = useMemo(() => JSON.parse(JSON.stringify(localData)), []);
+
   useEffect(() => {
-    if (fullData) {
-      setPackData(filterFirstItems(fullData)!);
+    if (fullDataForJotai) {
+      setPackData(filterFirstItems(fullDataForJotai)!);
     }
-  }, [fullData]);
+  }, [fullDataForJotai]);
+
 
   if (!packData) {
     return (
@@ -36,7 +39,7 @@ export const CustomPackageOrganisms = () => {
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>
           <MainPackageMolecule />
-          <PackageOptionsMolecule data={fullData} />
+          <PackageOptionsMolecule packageData={fullData} />
         </GridAtom>
       </GridAtom>
     </ContainerAtom>

@@ -41,15 +41,15 @@ const FlightData = ({
     </GridAtom>
   );
 };
-type Scales = {
-  quantity: number;
-  waiting_time: string;
-  airline_code: string;
-};
+// type Scales = {
+//   quantity: number;
+//   waiting_time: string;
+//   airline_code: string;
+// };
 export interface FlightDetailsTopProps {
   take_off_data: FlightDataProps;
   landing_data: FlightDataProps;
-  scales?: Scales;
+  // scales?: Scales[];
 }
 export const FlightDetailsTop = ({
   take_off_data,

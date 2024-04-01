@@ -6,41 +6,36 @@ export const filterFirstItems = (
 ): FullPackageData | null => {
   if (!data) return null;
 
-  const firstItems = (obj: FullPackageData): FullPackageData => {
-    if (obj.package_hotel?.hotel_stays) {
-      const filteredHotelStays = obj.package_hotel.hotel_stays.map((stay) => {
-        const firstHotel = stay.hotels[0];
-
-        const filteredDistributions = firstHotel.distributions.map(
-          (distribution) => ({
-            ...distribution,
-            rooms: [distribution.rooms[0]],
-          })
-        );
-
+    const firstItems = (obj: FullPackageData | null): FullPackageData | null => {
+      if (!obj) return null;
+    
+      const filteredHotelStays = obj.package_hotel?.hotel_stays?.map(stay => {
+        const firstHotel = stay.hotels?.[0];
+        if (!firstHotel) return stay;
+    
+        const filteredDistributions = firstHotel.distributions.map(distribution => ({
+          ...distribution,
+          rooms: distribution.rooms.slice(0, 1),
+        }));
+    
         return {
           ...stay,
-          hotels: [
-            {
-              ...firstHotel,
-              distributions: filteredDistributions,
-            },
-          ],
+          hotels: [{
+            ...firstHotel,
+            distributions: filteredDistributions,
+          }],
         };
-      });
+      }) ?? [];
+    
       return {
         ...obj,
         package_hotel: {
           ...obj.package_hotel,
           hotel_stays: filteredHotelStays,
         },
-
-        package_flight: [obj.package_flight[0]],
+        package_flight: obj.package_flight.slice(0, 1),
       };
-    }
-
-    return obj;
-  };
+    };
 
   const includedServices = (data: FullPackageData) => {
     const includedServices = {
@@ -53,6 +48,6 @@ export const filterFirstItems = (
   };
 
   const newDataByFirstItem = firstItems(data);
-  const newData = includedServices(newDataByFirstItem);
+  const newData = includedServices(newDataByFirstItem!);
   return newData;
 };

@@ -1,48 +1,31 @@
-import { Box } from "@mui/material";
 import { HotelCard } from "./hotelCard";
 import { GridAtom } from "../../../../../atoms";
-import { FullPackageData, HotelStays } from "@/api/packages/type";
+import { HotelStays } from "@/api/packages/type";
+import { CustomTabPanel } from "@/components/atoms/tabView/utils/customTabPanel";
 
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-const CustomTabPanel = (props: Readonly<TabPanelProps>) => {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      className="BodyTabView_Hotel"
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ p: 1 }}>{children}</Box>}
-    </div>
-  );
-};
 
 interface BodyTabViewProps {
   tabValue: any;
-  hotel_stays: HotelStays[];
-  fullData: FullPackageData;
+  hotelStays: HotelStays[];
 }
 
-export const BodyTabView = ({ tabValue, hotel_stays, fullData }: BodyTabViewProps) => {
+export const BodyTabView = ({
+  tabValue,
+  hotelStays,
+}: BodyTabViewProps) => {
   return (
     <GridAtom nameClass="BodyList">
-      {hotel_stays.map((hotel_stay: HotelStays, index: number) => {
+      {hotelStays.map((hotelStay: HotelStays, index: number) => {
         return (
-          <CustomTabPanel key={hotel_stay.id} value={tabValue} index={index}>
+          <CustomTabPanel
+            key={hotelStay.id}
+            value={tabValue}
+            index={index}
+            className='BodyTabView_Hotel'
+          >
             <HotelCard
-              hotels={hotel_stay.hotels}
+              hotels={hotelStay.hotels}
               staysIndex={index}
-              fullData={fullData}
             />
           </CustomTabPanel>
         );

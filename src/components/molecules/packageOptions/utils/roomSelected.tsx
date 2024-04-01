@@ -19,12 +19,14 @@ export const newRoomSelected = (
     ...updatedPackageData.package_hotel.hotel_stays,
   ];
   const hotel_ST: Hotels = hotelStays_ST[staysIndex].hotels[0];
-  const distribution_ST: Distributions = hotel_ST.distributions[distIndex];
 
-  distribution_ST.rooms[0] = newDataRoom;
+  const distribution_ST: Distributions = hotel_ST.distributions[distIndex];
+  
+  distribution_ST.rooms = [newDataRoom];
+  
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-  console.log("\n[newRoomSelected]", distribution_ST);
+  console.log('[newRoomSelected]', updatedPackageData)
   return updatedPackageData;
 };
 
@@ -41,11 +43,10 @@ export const newHotelSelected = (
   hotelId: number
 ): FullPackageData => {
   const updatedPackageData = { ...prev };
-
   const hotelStays_ST: HotelStays[] = [
     ...updatedPackageData.package_hotel.hotel_stays,
   ];
-  const hotels_ST: Hotels[] = [...hotelStays_ST[staysIndex].hotels];
+  const hotels_ST: Hotels[] = hotelStays_ST[staysIndex].hotels;
 
   const hotelResult = handleHotels(hotels, hotelId);
 
@@ -56,6 +57,7 @@ export const newHotelSelected = (
   hotelStays_ST[staysIndex].hotels = hotels_ST;
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
+  // console.log('[newHotelSelected]', updatedPackageData)
   return updatedPackageData;
 };
 

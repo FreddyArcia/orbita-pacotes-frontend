@@ -38,7 +38,7 @@ export interface TableAtomProps {
   onlyOne?: boolean;
   clearRowsSelected?: boolean;
   defaultSelectedRowId?: number;
-  defaultSelectedRowIds?: number[]
+  defaultSelectedRowIds?: number[];
 }
 
 export const TableAtom = ({
@@ -103,7 +103,6 @@ export const TableAtom = ({
       }
     });
   }, [rowData, isGridReady, defaultSelectedRowIds]);
-  
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget);

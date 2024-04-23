@@ -27,19 +27,19 @@ export const MainPackageMolecule = () => {
             gap={1}
             p={2}
           >
-            <GridAtom style={{ flex: 1.3 }} p={2}>
+            <GridAtom style={{ flex: 1.3, minWidth: 150  }} p={2}>
               <HotelInfo hotel_stays={packData.package_hotel.hotel_stays} />
             </GridAtom>
 
             <DividingLineAtom />
 
-            <GridAtom style={{ flex: 2 }} p={2}>
+            <GridAtom style={{ flex: 2, minWidth: 150 }} p={2}>
               <FlightInfo package_flight={packData.package_flight} />
             </GridAtom>
 
             <DividingLineAtom />
 
-            <GridAtom style={{ flex: 1 }} p={2}>
+            <GridAtom style={{ flex: 1, minWidth: 150  }} p={2}>
               <ServiceInfo package_services={packData.package_services} />
             </GridAtom>
 

@@ -1,16 +1,17 @@
-import {
-  DestinationApiResponse as DestinationAR,
-  DestinationApiResponse,
-  PackagesDestination,
-} from "@/api/packages/detinationField/type";
 import List from "./components/list";
 import { CustomTabPanel } from "@/components/atoms/tabView/utils/customTabPanel";
+import {
+  Continent,
+  Destinations,
+  Packages,
+} from "@/api/packages/filterAndSearch/type";
 
 interface BodyListIt {
   value: any;
-  data?: DestinationApiResponse[];
+  data?: Array<Continent>;
   setValue: any;
   setAnchorEl: (anchorEl: null | HTMLElement) => any;
+  callBack: (data: Destinations) => void;
 }
 
 export const BodyList = ({
@@ -18,21 +19,25 @@ export const BodyList = ({
   data,
   setValue,
   setAnchorEl,
+  callBack,
 }: BodyListIt) => {
-  const handlePackageSelected = (value: PackagesDestination) => {
+  const handlePackageSelected = (value: Packages) => {
     setValue(value);
     setAnchorEl(null);
   };
-
+  const handleCallBack = (data: Destinations) => {
+    callBack(data);
+  };
   if (data) {
     return (
       <div className="BodyList">
-        {data.map((data: DestinationAR, index: number) => {
+        {data.map((data: Continent, index: number) => {
           return (
-            <CustomTabPanel value={value} index={index} key={data.id}>
+            <CustomTabPanel value={value} index={index} key={index + 1}>
               <List
-                dropdownData={data.countries}
-                itemSelected={(value: PackagesDestination) => {
+                callback={handleCallBack}
+                dropdownData={data.destinations}
+                itemSelected={(value: Packages) => {
                   handlePackageSelected(value);
                 }}
               />

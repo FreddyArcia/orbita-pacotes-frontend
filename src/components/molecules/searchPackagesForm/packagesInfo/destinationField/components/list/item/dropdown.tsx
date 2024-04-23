@@ -1,4 +1,4 @@
-import { PackagesDestination } from "@/api/packages/detinationField/type";
+import { Packages } from "@/api/packages/filterAndSearch/type";
 import { GridAtom } from "@/components/atoms";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import {
@@ -18,8 +18,8 @@ export interface ItemsListIt {
 
 export interface ListItemDropdownAtomPropsIt {
   actionLabel: string;
-  itemsList: PackagesDestination[];
-  itemSelected: (value: PackagesDestination) => void;
+  itemsList: Array<Packages>;
+  itemSelected: (value: Packages) => void;
 }
 
 export const ListItemDropdownAtom = ({
@@ -46,11 +46,11 @@ export const ListItemDropdownAtom = ({
         className="bottomCollapse"
       >
         <List component="div" disablePadding>
-          {itemsList?.map((item: PackagesDestination, index: number) => {
+          {itemsList?.map((item: Packages, index: number) => {
             return (
               <ListItemButton
                 sx={{ pl: 4 }}
-                key={`${item?.id}_${index + 1}`}
+                key={`${item?.product_id}_${index + 1}`}
               >
                 <Button
                   onClick={() => {
@@ -58,8 +58,8 @@ export const ListItemDropdownAtom = ({
                   }}
                 >
                   <ListItemText
-                    primary={item.package}
-                    secondary={item.operator}
+                    primary={item.product_name}
+                    secondary={`${item.product_operator} | id: ${item.product_id}`}
                   />
                 </Button>
               </ListItemButton>

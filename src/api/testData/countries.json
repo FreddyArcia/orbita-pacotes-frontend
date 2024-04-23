@@ -1,0 +1,217 @@
+[
+    {
+        "car": {
+            "side": "right",
+            "signs": [
+                "MEX"
+            ]
+        },
+        "idd": {
+            "root": "+5",
+            "suffixes": [
+                "2"
+            ]
+        },
+        "tld": [
+            ".mx"
+        ],
+        "area": 1964375,
+        "cca2": "MX",
+        "cca3": "MEX",
+        "ccn3": "484",
+        "cioc": "MEX",
+        "fifa": "MEX",
+        "flag": "🇲🇽",
+        "gini": {
+            "2018": 45.4
+        },
+        "maps": {
+            "googleMaps": "https://goo.gl/maps/s5g7imNPMDEePxzbA",
+            "openStreetMaps": "https://www.openstreetmap.org/relation/114686"
+        },
+        "name": {
+            "common": "Mexico",
+            "official": "United Mexican States",
+            "nativeName": {
+                "spa": {
+                    "common": "México",
+                    "official": "Estados Unidos Mexicanos"
+                }
+            }
+        },
+        "flags": {
+            "alt": "The flag of Mexico is composed of three equal vertical bands of green, white and red, with the national coat of arms centered in the white band.",
+            "png": "https://flagcdn.com/w320/mx.png",
+            "svg": "https://flagcdn.com/mx.svg"
+        },
+        "latlng": [
+            23,
+            -102
+        ],
+        "region": "Americas",
+        "status": "officially-assigned",
+        "borders": [
+            "BLZ",
+            "GTM",
+            "USA"
+        ],
+        "capital": [
+            "Mexico City"
+        ],
+        "demonyms": {
+            "eng": {
+                "f": "Mexican",
+                "m": "Mexican"
+            },
+            "fra": {
+                "f": "Mexicaine",
+                "m": "Mexicain"
+            }
+        },
+        "unMember": true,
+        "languages": {
+            "spa": "Spanish"
+        },
+        "subregion": "North America",
+        "timezones": [
+            "UTC-08:00",
+            "UTC-07:00",
+            "UTC-06:00"
+        ],
+        "coatOfArms": {
+            "png": "https://mainfacts.com/media/images/coats_of_arms/mx.png",
+            "svg": "https://mainfacts.com/media/images/coats_of_arms/mx.svg"
+        },
+        "continents": [
+            "North America"
+        ],
+        "currencies": {
+            "MXN": {
+                "name": "Mexican peso",
+                "symbol": "$"
+            }
+        },
+        "landlocked": false,
+        "population": 128932753,
+        "postalCode": {
+            "regex": "^(\\d{5})$",
+            "format": "#####"
+        },
+        "capitalInfo": {
+            "latlng": [
+                19.43,
+                -99.13
+            ]
+        },
+        "independent": true,
+        "startOfWeek": "monday",
+        "altSpellings": [
+            "MX",
+            "Mexicanos",
+            "United Mexican States",
+            "Estados Unidos Mexicanos"
+        ],
+        "translations": {
+            "ara": {
+                "common": "المسكيك",
+                "official": "الولايات المتحدة المكسيكية"
+            },
+            "bre": {
+                "common": "Mec'hiko",
+                "official": "Stadoù-Unanet Mec'hiko"
+            },
+            "ces": {
+                "common": "Mexiko",
+                "official": "Spojené státy mexické"
+            },
+            "cym": {
+                "common": "Mexico",
+                "official": "United Mexican States"
+            },
+            "deu": {
+                "common": "Mexiko",
+                "official": "Vereinigte Mexikanische Staaten"
+            },
+            "est": {
+                "common": "Mehhiko",
+                "official": "Mehhiko Ühendriigid"
+            },
+            "fin": {
+                "common": "Meksiko",
+                "official": "Meksikon yhdysvallat"
+            },
+            "fra": {
+                "common": "Mexique",
+                "official": "États-Unis du Mexique"
+            },
+            "hrv": {
+                "common": "Meksiko",
+                "official": "Sjedinjene Meksičke Države"
+            },
+            "hun": {
+                "common": "Mexikó",
+                "official": "Mexikói Egyesült Államok"
+            },
+            "ita": {
+                "common": "Messico",
+                "official": "Stati Uniti del Messico"
+            },
+            "jpn": {
+                "common": "メキシコ",
+                "official": "メキシコ合衆国"
+            },
+            "kor": {
+                "common": "멕시코",
+                "official": "멕시코 합중국"
+            },
+            "nld": {
+                "common": "Mexico",
+                "official": "Verenigde Mexicaanse Staten"
+            },
+            "per": {
+                "common": "مکزیک",
+                "official": "ایالات متحد مکزیک"
+            },
+            "pol": {
+                "common": "Meksyk",
+                "official": "Meksykańskie Stany Zjednoczone"
+            },
+            "por": {
+                "common": "México",
+                "official": "Estados Unidos Mexicanos"
+            },
+            "rus": {
+                "common": "Мексика",
+                "official": "Мексиканские Соединённые Штаты"
+            },
+            "slk": {
+                "common": "Mexiko",
+                "official": "Spojené štášy mexické"
+            },
+            "spa": {
+                "common": "México",
+                "official": "Estados Unidos Mexicanos"
+            },
+            "srp": {
+                "common": "Мексико",
+                "official": "Сједињене Мексичке Државе"
+            },
+            "swe": {
+                "common": "Mexiko",
+                "official": "Mexikos förenta stater"
+            },
+            "tur": {
+                "common": "Meksika",
+                "official": "Birleşik Meksika Devletleri"
+            },
+            "urd": {
+                "common": "میکسیکو",
+                "official": "ریاستہائے متحدہ میکسیکو"
+            },
+            "zho": {
+                "common": "墨西哥",
+                "official": "墨西哥合众国"
+            }
+        }
+    }
+]

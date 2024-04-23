@@ -10,17 +10,15 @@ import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";
 import { HeaderList } from "./headerList";
 import "./style.css";
-import {
-  DestinationApiResponse,
-  PackagesDestination,
-} from "@/api/packages/detinationField/type";
-import testData from "@/api/packages/detinationField/testData_destination.json";
+import { PackagesDestination } from "@/api/packages/detinationField/type";
+import { Continent, Destinations } from "@/api/packages/filterAndSearch/type";
 
 interface DestinationFieldMoleculePropIt {
   error: boolean;
   value: any;
   setValue: (value: PackagesDestination) => void;
-  fullValue: PackagesDestination;
+  fullValue: Array<Continent>;
+  callBack: (data: Destinations) => void;
 }
 
 export const DestinationFieldMolecule = ({
@@ -28,6 +26,7 @@ export const DestinationFieldMolecule = ({
   value,
   setValue,
   fullValue,
+  callBack,
 }: DestinationFieldMoleculePropIt) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [listValue, setListValue] = useState(0);
@@ -49,7 +48,7 @@ export const DestinationFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        <span className="ellipsisText">{fullValue?.package ?? "Destino"}</span>
+        <span className="ellipsisText">{value ?? "Destino"}</span>
       </ButtonAtom>
       {error && !value && (
         <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
@@ -66,8 +65,9 @@ export const DestinationFieldMolecule = ({
           <TabViewAtom
             body={
               <BodyList
+                callBack={callBack}
                 value={listValue}
-                data={testData as DestinationApiResponse[]}
+                data={fullValue}
                 setValue={setValue}
                 setAnchorEl={setAnchorEl}
               />
@@ -75,7 +75,7 @@ export const DestinationFieldMolecule = ({
             header={
               <HeaderList
                 value={listValue}
-                data={testData as DestinationApiResponse[]}
+                data={fullValue}
                 handleListChange={handleListChange}
               />
             }

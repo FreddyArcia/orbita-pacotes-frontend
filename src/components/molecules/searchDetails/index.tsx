@@ -25,7 +25,7 @@ export const SearchDetailsMolecule = () => {
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 190, flex: 1 }}
+          style={{ maxWidth: 190, flex: 1, minWidth: 180 }}
           direction="column"
         >
           <TitleAtom type="h6">Destino</TitleAtom>
@@ -35,7 +35,7 @@ export const SearchDetailsMolecule = () => {
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 90, flex: 1 }}
+          style={{ maxWidth: 90, flex: 1, minWidth: 80 }}
           direction="column"
         >
           <TitleAtom type="h6">Datas</TitleAtom>
@@ -45,7 +45,7 @@ export const SearchDetailsMolecule = () => {
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 100, flex: 1 }}
+          style={{ maxWidth: 100, flex: 1, minWidth: 90 }}
           direction="column"
         >
           <TitleAtom type="h6">Número de noites</TitleAtom>

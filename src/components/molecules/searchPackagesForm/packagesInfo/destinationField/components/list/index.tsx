@@ -1,34 +1,26 @@
 import { List, ListSubheader } from "@mui/material";
-import { ListItemDropdownAtom } from "./item";
-import "./style.css";
-import { useEffect, useState } from "react";
 import { GridAtom } from "@/components/atoms";
-import { CountriesDestination, PackagesDestination } from "@/api/packages/detinationField/type";
+import { Destinations, Packages } from "@/api/packages/filterAndSearch/type";
+import "./style.css";
+import { ItemList } from "../item";
 
 export interface ListAtomPropIt {
   subheader?: React.ReactNode;
-  dropdownData?: CountriesDestination[];
-  itemSelected: (value: PackagesDestination) => void;
+  dropdownData?: Array<Destinations>;
+  itemSelected?: (value: Packages) => void;
+  callback: (data: Destinations) => void;
 }
 
-export const ListAtom = ({
-  subheader,
-  dropdownData,
-  itemSelected,
-}: ListAtomPropIt) => {
-  const [listData, setListData] = useState<CountriesDestination[] | null>(null);
-
-  useEffect(() => {
-    setListData(dropdownData!);
-  }, [dropdownData]);
-
+export const ListAtom = ({ subheader, dropdownData, callback }: ListAtomPropIt) => {
   return (
     <List
       sx={{
         width: "100%",
-        maxWidth: 360,
         bgcolor: "background.paper",
         padding: 0,
+        display: "flex",
+        flexDirection: "column",
+        gap: .1,
       }}
       component="nav"
       aria-labelledby="nested-list-subheader"
@@ -40,14 +32,10 @@ export const ListAtom = ({
         )
       }
     >
-      {listData?.map((item: CountriesDestination, index: number) => {
+      {dropdownData?.map((item: Destinations, index: number) => {
         return (
-          <GridAtom key={`${item.id}_${index + 1}`} p={0}>
-            <ListItemDropdownAtom
-              actionLabel={item.country}
-              itemsList={item.packages}
-              itemSelected={(value: PackagesDestination) => {itemSelected(value)}}
-            />
+          <GridAtom key={`${item.sequential_id}_${index + 1}`} p={0}>
+            <ItemList data={item} callBack={callback}/>
           </GridAtom>
         );
       })}

@@ -22,7 +22,7 @@ export const FlightInfo = ({
       />
       <GridAtom gap={8}>
         <GridAtom direction="row" gap={2} alignItems="center">
-          <GridAtom style={{ flex: 1.6 }}>
+          <GridAtom style={{ flex: 1.6}}>
             <img src={FlightIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20 }} gap={1}>

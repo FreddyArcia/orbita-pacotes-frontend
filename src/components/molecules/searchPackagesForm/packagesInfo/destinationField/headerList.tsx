@@ -1,9 +1,9 @@
-import { DestinationApiResponse as DestinationAR } from "@/api/packages/detinationField/type";
+import { Continent } from "@/api/packages/filterAndSearch/type";
 import { Tab, Tabs } from "@mui/material";
 
 interface HeaderListIt {
   value: any;
-  data: DestinationAR[];
+  data: Array<Continent>;
   handleListChange: any;
 }
 
@@ -20,11 +20,11 @@ export const HeaderList = ({ value, data, handleListChange }: HeaderListIt) => {
       onChange={handleListChange}
       aria-label="basic tabs example"
     >
-      {data?.map((destination: DestinationAR, index: number) => {
+      {data?.map((continent: Continent, index: number) => {
         return (
           <Tab
-            key={destination.id}
-            label={destination.continent}
+            key={index + 1}
+            label={continent.continent}
             {...a11yProps(index)}
           />
         );

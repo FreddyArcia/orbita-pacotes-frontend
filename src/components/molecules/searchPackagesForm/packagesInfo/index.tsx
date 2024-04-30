@@ -197,7 +197,7 @@ export const PackagesInfoModule = ({
             cleanValue={cleanValue}
             id="number_of_nights"
             placeholder="Selecionar"
-            options={dataToNights!}
+            options={dataToNights! ?? []}
             onChangeCallback={(value: string) => console.log(parseInt(value))}
           />
         </GridAtom>

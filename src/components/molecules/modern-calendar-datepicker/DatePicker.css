@@ -682,7 +682,6 @@
   color: var(--cl-color-black);
   color: #000;
   position: relative;
-  border: 1px solid var(--cl-color-primary);
 }
 
 .Calendar__day.-today:not(.-selectedStart):not(.-selectedEnd):not(

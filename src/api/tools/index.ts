@@ -35,8 +35,6 @@ export const countries_data = async (data: {
     data: response_result  as CountryDataResponse[],
   };
 
-  console.log('[handleContryCode Despues]', data_result.data[0].name.common, data.country_code)
-
   return data_result;
 };
 

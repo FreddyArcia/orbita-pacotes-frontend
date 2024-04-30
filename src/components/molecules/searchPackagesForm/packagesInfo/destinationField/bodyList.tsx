@@ -1,15 +1,10 @@
 import List from "./components/list";
 import { CustomTabPanel } from "@/components/atoms/tabView/utils/customTabPanel";
-import {
-  Continent,
-  Destinations,
-  Packages,
-} from "@/api/packages/filterAndSearch/type";
+import { Continent, Destinations } from "@/api/packages/filterAndSearch/type";
 
 interface BodyListIt {
   value: any;
   data?: Array<Continent>;
-  setValue: any;
   setAnchorEl: (anchorEl: null | HTMLElement) => any;
   callBack: (data: Destinations) => void;
 }
@@ -17,16 +12,12 @@ interface BodyListIt {
 export const BodyList = ({
   value,
   data,
-  setValue,
   setAnchorEl,
   callBack,
 }: BodyListIt) => {
-  const handlePackageSelected = (value: Packages) => {
-    setValue(value);
-    setAnchorEl(null);
-  };
   const handleCallBack = (data: Destinations) => {
     callBack(data);
+    setAnchorEl(null);
   };
   if (data) {
     return (
@@ -37,9 +28,6 @@ export const BodyList = ({
               <List
                 callback={handleCallBack}
                 dropdownData={data.destinations}
-                itemSelected={(value: Packages) => {
-                  handlePackageSelected(value);
-                }}
               />
             </CustomTabPanel>
           );

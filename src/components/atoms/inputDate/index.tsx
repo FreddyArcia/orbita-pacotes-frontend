@@ -13,9 +13,10 @@ const DateInputsAtom = ({
   minimumDate,
   maximumDate,
   disabled,
+  disabledDays,
+  customDaysClassName
 }: CalendarPorpType) => {
   const toDay = useCurrentDate();
-
   const [selectedDay, setSelectedDay] = useState<DayValue>(null);
   const formatInputValue = () => {
     if (!selectedDay) {
@@ -35,6 +36,8 @@ const DateInputsAtom = ({
       setSelectedDay(defaultValue);
     }
   }, [defaultValue]);
+
+  useEffect(()=>{console.log(maximumDate)}, [maximumDate])
   return (
     <DatePicker
       disabled={disabled!}
@@ -47,7 +50,9 @@ const DateInputsAtom = ({
       formatInputText={formatInputValue}
       minimumDate={minimumDate === "today" ? toDay : minimumDate}
       maximumDate={maximumDate === "today" ? toDay : maximumDate}
+      disabledDays={disabledDays}
       shouldHighlightWeekends
+      customDaysClassName={customDaysClassName}
     />
   );
 };

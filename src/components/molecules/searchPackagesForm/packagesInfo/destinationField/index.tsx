@@ -10,13 +10,11 @@ import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";
 import { HeaderList } from "./headerList";
 import "./style.css";
-import { PackagesDestination } from "@/api/packages/detinationField/type";
 import { Continent, Destinations } from "@/api/packages/filterAndSearch/type";
 
 interface DestinationFieldMoleculePropIt {
   error: boolean;
-  value: any;
-  setValue: (value: PackagesDestination) => void;
+  value: Destinations | null;
   fullValue: Array<Continent>;
   callBack: (data: Destinations) => void;
 }
@@ -24,7 +22,6 @@ interface DestinationFieldMoleculePropIt {
 export const DestinationFieldMolecule = ({
   error,
   value,
-  setValue,
   fullValue,
   callBack,
 }: DestinationFieldMoleculePropIt) => {
@@ -48,7 +45,7 @@ export const DestinationFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        <span className="ellipsisText">{value ?? "Destino"}</span>
+        <span className="ellipsisText">{value?.destination_name ?? "Destino"}</span>
       </ButtonAtom>
       {error && !value && (
         <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
@@ -68,7 +65,6 @@ export const DestinationFieldMolecule = ({
                 callBack={callBack}
                 value={listValue}
                 data={fullValue}
-                setValue={setValue}
                 setAnchorEl={setAnchorEl}
               />
             }

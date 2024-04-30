@@ -12,7 +12,7 @@ export type DayRange = { from: DayValue; to: DayValue };
 
 type Value = DayValue | Day[] | DayRange;
 
-type CustomDayClassNameItem = Day & { className: string };
+export type CustomDayClassNameItem = Day & { className: string };
 
 export interface CalendarProps<TValue extends Value> {
   value: TValue;

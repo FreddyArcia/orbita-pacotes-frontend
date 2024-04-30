@@ -1,0 +1,46 @@
+.AutocompletePackages {
+    background: #ffffff;
+    border: 1px solid #A3ABB0;
+    border-radius: 8px;
+}
+.AutocompletePackages .MuiOutlinedInput-root .MuiAutocomplete-input {
+    padding-left: 16px !important;
+    border: 0;
+    font-size: 16px;
+}
+.AutocompletePackages .MuiInputBase-root.MuiOutlinedInput-root.MuiInputBase-colorPrimary {
+    padding: 0
+}
+.AutocompletePackages.Mui-focused .MuiFormLabel-root,
+.AutocompletePackages.Mui-expanded .MuiFormLabel-root {
+    display: none;
+}
+.base-Popper-root.MuiAutocomplete-popper,
+.MuiPopper-root.MuiAutocomplete-popper {
+    min-width: 370px;
+    max-width: 780px;
+    width: 99vw;
+    padding-top: 16px;
+}
+.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation1.MuiAutocomplete-paper {
+    border-radius: 7px;
+    padding: 16px;
+}
+
+input:not(.windmillapp):focus, input[type="text"]:not(.windmillapp):focus {
+    box-shadow: none;
+}
+.MuiAutocomplete-option[aria-selected="true"] {
+    background-color: transparent !important;
+}
+
+.brotherElementInactive + ul {
+    display: none;
+}
+.btnIconAutocomplete {
+    transform: rotate(0deg);
+    transition: .6s;
+}
+.brotherElementInactive .btnIconAutocomplete {
+    transform: rotate(180deg);
+}

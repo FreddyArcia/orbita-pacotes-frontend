@@ -2,17 +2,13 @@ import { Box, CircularProgress } from "@mui/material";
 import { GridAtom } from "../../atoms";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
-import "./style.css";
 import { mandatoryFields } from "./defaultData";
 import { navigateTo } from "../../../utils";
 import { FormDataAtom } from "@/store/packages/formDataAtom";
 import { display_details } from "@/api/packages/filterAndSearch";
-import {
-  BaseResponseOP,
-  Continent,
-
-} from "@/api/packages/filterAndSearch/type";
+import { BaseResponseOP, Continent } from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
+import "./style.css";
 
 export const SearchPackagesFormModules = () => {
   const [formData, setFormData] = useState<FormDataAtom | null>(null);

@@ -201,3 +201,16 @@ export const hToMS = (h: number): number => h * 3600000;
 export const navigateTo = (path: string) => {
   window.location.hash = `#${path}`;
 };
+
+export function clearStrings(input: string): string {
+  const lowerCaseString = input.toLowerCase();
+
+  const slug = lowerCaseString
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 -]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+
+  return slug;
+}

@@ -51,9 +51,7 @@ export interface DataTofieldsIt {
 }
 
 export const PackagesInfoModule = ({
-  cleanValue,
   error,
-  fieldsData,
   destinyPackData,
 }: PackagesInfoModuleProps) => {
   const [mergedData, loading] = useProcessContinents(destinyPackData);

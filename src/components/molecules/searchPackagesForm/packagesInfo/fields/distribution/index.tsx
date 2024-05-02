@@ -85,11 +85,11 @@ export const DistributionFieldMolecule = ({
 
   return (
     <GridAtom style={{ flex: 2, minWidth: 200 }}>
-      <LabelAtom htmlFor="distribution" important={true} disabled={true}>
+      <LabelAtom htmlFor="distribution" important={true} disabled={!dataToDistri}>
         Distribuição
       </LabelAtom>
       <ButtonAtom
-        className="selectStyle"
+        className={`selectStyle ${!dataToDistri ? 'disabled' : ''}`}
         endIcon={<KeyboardArrowDownIcon />}
         onClick={handleDestinationClick}
         aria-describedby={"destination"}

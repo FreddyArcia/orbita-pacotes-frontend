@@ -1,0 +1,18 @@
+{
+  "distributions": [
+    {
+      "adults": 1,
+      "children": 2,
+      "children_age": [1, 4],
+      "uuid_id": "66908f25-0327-4e77-88c5-7475ef9cbec2"
+    }
+  ],
+  "check_in_dates": {
+    "uuid_id": "b2a9985f-8b23-4bc0-8abd-bf6a68fd7b60"
+  },
+
+  "package_details": {
+    "nights": [7],
+    "uuid_id": "5f263b33-5aff-4a10-b700-364cddd6c1ae"
+  }
+}

@@ -6,17 +6,17 @@ interface BodyListIt {
   value: any;
   data?: Array<Continent>;
   setAnchorEl: (anchorEl: null | HTMLElement) => any;
-  callBack: (data: Destinations) => void;
+  onCallBack: (data: Destinations) => void;
 }
 
 export const BodyList = ({
   value,
   data,
   setAnchorEl,
-  callBack,
+  onCallBack,
 }: BodyListIt) => {
   const handleCallBack = (data: Destinations) => {
-    callBack(data);
+    onCallBack(data);
     setAnchorEl(null);
   };
   if (data) {
@@ -26,7 +26,7 @@ export const BodyList = ({
           return (
             <CustomTabPanel value={value} index={index} key={index + 1}>
               <List
-                callback={handleCallBack}
+                onCallBack={handleCallBack}
                 dropdownData={data.destinations}
               />
             </CustomTabPanel>

@@ -1,38 +1,37 @@
-import { OptionsSelectAtomIt } from "@/components/atoms";
-import { OptionAuto } from "../packagesInfo/destinationField/components/autocomplete/AutocompleteAtom";
+import { OptionAuto } from "../packagesInfo/fields/destination/components/autocomplete/AutocompleteAtom";
 import { product_details } from "@/api/packages/filterAndSearch";
 import {
   BaseResponseOP,
   ProductDetailsResponse,
 } from "@/api/packages/filterAndSearch/type";
 import { clearStrings } from "@/utils";
+import { DataTofieldsIt } from "../packagesInfo";
 
 export const handlePackSelected = (
   data: OptionAuto | null,
-  setDataToExitPoint: React.Dispatch<
-    React.SetStateAction<OptionsSelectAtomIt[] | null>
-  >,
-  setDataToNights: React.Dispatch<
-  React.SetStateAction<OptionsSelectAtomIt[] | null>
->,
-  setPackSelected: React.Dispatch<React.SetStateAction<ProductDetailsResponse | null>>
+  setDataToFields: React.Dispatch<React.SetStateAction<DataTofieldsIt | null>>
 ): any => {
-  console.log("[handlePackSelected]", data);
+  setDataToFields((pref: DataTofieldsIt | null) => {
+    return {
+      ...pref,
+      dataToExitPoint: null,
+      dataToNights: null,
+    };
+  });
 
-  setDataToExitPoint(null);
-  setDataToNights(null);
   product_details(data?.uuid_id!)
     .then((response: BaseResponseOP) => {
       const newData = response.data as ProductDetailsResponse | string;
-      
-      console.log("[product_details]", newData);
       if (typeof newData === "string") {
-        setDataToExitPoint(null);
-        setDataToNights(null);
+        setDataToFields((pref: DataTofieldsIt | null) => {
+          return {
+            ...pref,
+            dataToExitPoint: null,
+            dataToNights: null,
+          };
+        });
         return null;
       }
-
-      setPackSelected(newData)
 
       const uniqueOrigins: { [key: string]: boolean } = {};
       const dataToExitPoint = newData.check_in_dates
@@ -49,16 +48,29 @@ export const handlePackSelected = (
           value: clearStrings(item.origin),
         }));
 
-      setDataToExitPoint(dataToExitPoint);
+      const formatingNights = newData.package_details.nights.map(
+        (item: number) => ({
+          option: item.toString(),
+          value: item,
+        })
+      );
 
-      const formatingNights = newData.package_details.nights.map((item: number)=>({
-        option: item.toString(),
-        value: item,
-      }) )
-
-      setDataToNights(formatingNights)
-
-      return dataToExitPoint
+      setDataToFields((pref: DataTofieldsIt | null) => {
+        return {
+          ...pref,
+          dataPack: newData,
+          dataToExitPoint: dataToExitPoint,
+          dataToNights: formatingNights,
+          dataSelected: {
+            ...pref?.dataSelected,
+            package_details: {
+              ...pref?.dataSelected?.package_details,
+              uuid_id: newData.package_details.uuid_id,
+            },
+          },
+        };
+      });
+      return dataToExitPoint;
     })
     .catch((error) => console.error(error));
 };

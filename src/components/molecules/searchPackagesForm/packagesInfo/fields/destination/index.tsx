@@ -2,9 +2,10 @@ import { useState } from "react";
 import {
   ButtonAtom,
   GridAtom,
+  LabelAtom,
   PopperAtom,
   TabViewAtom,
-} from "../../../../atoms";
+} from "../../../../../atoms";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";
@@ -16,14 +17,14 @@ interface DestinationFieldMoleculePropIt {
   error: boolean;
   value: Destinations | null;
   fullValue: Array<Continent>;
-  callBack: (data: Destinations) => void;
+  onCallBack: (data: Destinations) => void;
 }
 
 export const DestinationFieldMolecule = ({
   error,
   value,
   fullValue,
-  callBack,
+  onCallBack,
 }: DestinationFieldMoleculePropIt) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [listValue, setListValue] = useState(0);
@@ -37,7 +38,10 @@ export const DestinationFieldMolecule = ({
   };
 
   return (
-    <>
+    <GridAtom style={{ flex: 1, minWidth: 200 }}>
+      <LabelAtom htmlFor="destination" important={true}>
+        Destino
+      </LabelAtom>
       <ButtonAtom
         className="selectStyle"
         endIcon={<KeyboardArrowDownIcon />}
@@ -45,7 +49,9 @@ export const DestinationFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        <span className="ellipsisText">{value?.destination_name ?? "Destino"}</span>
+        <span className="ellipsisText">
+          {value?.destination_name ?? "Selecionar"}
+        </span>
       </ButtonAtom>
       {error && !value && (
         <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
@@ -62,7 +68,7 @@ export const DestinationFieldMolecule = ({
           <TabViewAtom
             body={
               <BodyList
-                callBack={callBack}
+                onCallBack={onCallBack}
                 value={listValue}
                 data={fullValue}
                 setAnchorEl={setAnchorEl}
@@ -78,6 +84,6 @@ export const DestinationFieldMolecule = ({
           />
         </GridAtom>
       </PopperAtom>
-    </>
+    </GridAtom>
   );
 };

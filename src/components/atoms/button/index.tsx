@@ -30,15 +30,15 @@ export const ButtonAtom = ({
 }: ButtonAtomProps): ReactElement => {
   return (
     <Button
-      startIcon={startIcon ?? startIcon}
-      endIcon={endIcon ?? endIcon}
-      aria-describedby={ariaDescribedby ?? ariaDescribedby}
+      startIcon={startIcon!}
+      endIcon={endIcon!}
+      aria-describedby={ariaDescribedby!}
       type={type ?? "button"}
       onClick={onClick}
       disabled={disabled ?? false}
       className={`
         generalBtn 
-        ${variant == "outlined" ? "outlined" : ""} 
+        ${variant ?? ""} 
         ${className ?? className}
         `}
       variant={variant ?? "contained"}

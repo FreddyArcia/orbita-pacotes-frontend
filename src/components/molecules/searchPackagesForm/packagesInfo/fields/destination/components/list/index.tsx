@@ -7,13 +7,13 @@ import { ItemList } from "../item";
 export interface ListAtomPropIt {
   subheader?: React.ReactNode;
   dropdownData?: Array<Destinations>;
-  callback: (data: Destinations) => void;
+  onCallBack: (data: Destinations) => void;
 }
 
 export const ListAtom = ({
   subheader,
   dropdownData,
-  callback,
+  onCallBack,
 }: ListAtomPropIt) => {
   return (
     <List
@@ -38,7 +38,7 @@ export const ListAtom = ({
       {dropdownData?.map((item: Destinations, index: number) => {
         return (
           <GridAtom key={`${item.sequential_id}_${index + 1}`} p={0}>
-            <ItemList data={item} callBack={callback} />
+            <ItemList data={item} onCallBack={onCallBack} />
           </GridAtom>
         );
       })}

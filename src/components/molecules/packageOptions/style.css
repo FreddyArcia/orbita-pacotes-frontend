@@ -17,8 +17,7 @@
   color: var(--mainBtnColor);
 }
 .ag-row-selected .generalBtn span.noSelected,
-.generalBtn span.Selected,
-.generalBtn .MuiButton-startIcon {
+.generalBtn span.Selected {
   display: none;
 }
 .ag-row-selected .generalBtn span.Selected,

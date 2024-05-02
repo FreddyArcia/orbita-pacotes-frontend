@@ -1,0 +1,6 @@
+export * from './destination'
+export * from './distribution'
+export * from './exitPoint'
+export * from './numberOfNights'
+export * from './packages'
+export * from './startingDay'

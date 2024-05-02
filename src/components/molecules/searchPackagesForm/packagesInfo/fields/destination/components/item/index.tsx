@@ -3,10 +3,10 @@ import { ButtonAtom, GridAtom } from "@/components/atoms";
 
 export const ItemList = ({
   data,
-  callBack,
+  onCallBack,
 }: {
   data: Destinations;
-  callBack: (data: Destinations) => void;
+  onCallBack: (data: Destinations) => void;
 }) => {
   return (
     <GridAtom p={0}>
@@ -20,7 +20,7 @@ export const ItemList = ({
           padding: "8px 16px",
         }}
         onClick={() => {
-          callBack(data);
+          onCallBack(data);
         }}
       >
         <p>{`${data.destination_name}`}</p>

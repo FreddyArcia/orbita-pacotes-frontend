@@ -6,34 +6,81 @@ import {
   PopperAtom,
 } from "@/components/atoms";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import AddIcon from "@mui/icons-material/Add";
 import { useState } from "react";
 import "./style.css";
-import { ItemComponent } from "./components/rooms";
-
+import { RoomsDist } from "./components/rooms";
+import { AcctionsBtn } from "./components/acctionsBnt";
 export const DistributionFieldMolecule = ({
   dataToDistri,
+  onCallBack,
 }: {
   dataToDistri: Array<Distributions>;
+  onCallBack: (data: any) => void;
 }) => {
+  const wd = [
+    {
+      adults: 0,
+      children: 0,
+      uuid_id: "NA",
+      serial_id: 0,
+      request_time: "",
+      children_max_age: 11,
+      children_min_age: 0,
+      product_serial_id: 0,
+    },
+  ];
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [nRooms, setNRooms] = useState(1);
+  const [roomsExtra, setRoomsExtra] = useState([
+    { id: 1, data: dataToDistri?.length > 0 ? dataToDistri : wd },
+    { id: 2, data: dataToDistri?.length > 0 ? dataToDistri : wd },
+  ]);
 
   const handleDestinationClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
-  const handleMoreRoom = () => {
-    if (nRooms < 3) setNRooms(nRooms + 1);
+  const handleFirstRoom = (selectData: Array<Distributions>) => {
+
+    const filteredData = selectData.reduce((closest, current) => {
+      return !closest || current.adults < closest.adults ? current : closest;
+    }, null as (typeof selectData)[0] | null);
+
+    setNRooms(1)
+    onCallBack(filteredData);
+
+    const newData = dataToDistri.filter((item: Distributions) => {
+      return item !== filteredData;
+    });
+    setRoomsExtra([
+      { id: 1, data: newData },
+      { id: 2, data: newData },
+    ]);
   };
 
-  const renderRoom = [];
+  const handleExtraRoom = (selectData: Array<Distributions>, id: number) => {
+    const filteredData = selectData.reduce((closest, current) => {
+      return !closest || current.adults < closest.adults ? current : closest;
+    }, null as (typeof selectData)[0] | null);
 
-  for (let i = 0; i < nRooms; i++) {
-    renderRoom.push(
-      <ItemComponent key={i} nRoom={i + 1} apiData={dataToDistri} />
-    );
-  }
+    setNRooms(id + 1)
+    onCallBack(filteredData);
+
+    if (dataToDistri.length > 0) {
+      setRoomsExtra((pre) => {
+        return pre.map((item) => {
+          if (item.id === id + 1) {
+            const newData = item.data.filter((item: Distributions) => {
+              return item !== filteredData;
+            });
+            return { id: id + 1, data: newData };
+          }
+          return item;
+        });
+      });
+    } else {
+    }
+  };
 
   return (
     <GridAtom style={{ flex: 2, minWidth: 200 }}>
@@ -59,26 +106,29 @@ export const DistributionFieldMolecule = ({
         anchorEl={anchorEl}
         setAnchorEl={setAnchorEl}
       >
-        <GridAtom p={2} style={{ width: "100vw", maxWidth: 390 }}>
-          <GridAtom>
-            <ButtonAtom
-              className="linkStyle"
-              onClick={handleMoreRoom}
-              startIcon={<AddIcon />}
-            >
-              <strong>Quarto</strong>
-            </ButtonAtom>
-          </GridAtom>
-          <GridAtom p={2} gap={2}>
-            <ItemComponent nRoom={nRooms} apiData={dataToDistri} />
-            <ButtonAtom
-              onClick={handleMoreRoom}
-              variant="outlined"
-              style={{ width: "100%" }}
-            >
-              Guardar
-            </ButtonAtom>
-          </GridAtom>
+        <GridAtom p={4} style={{ width: "100vw", maxWidth: 390 }}>
+          <AcctionsBtn nRooms={nRooms} setNRooms={setNRooms}>
+            <GridAtom gap={2}>
+              <RoomsDist
+                nRoom={1}
+                apiData={dataToDistri}
+                onCallBack={handleFirstRoom}
+              />
+              {roomsExtra?.map((item) => {
+                if (item.id <= nRooms - 1) {
+                  return (
+                    <GridAtom key={item.id}>
+                      <RoomsDist
+                        nRoom={item.id + 1}
+                        apiData={item.data}
+                        onCallBack={(data) => handleExtraRoom(data, item.id)}
+                      />
+                    </GridAtom>
+                  );
+                }
+              })}
+            </GridAtom>
+          </AcctionsBtn>
         </GridAtom>
       </PopperAtom>
     </GridAtom>

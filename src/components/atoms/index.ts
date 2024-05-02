@@ -28,6 +28,7 @@ export * from './select';
 export * from './selectCheckmarks';
 export * from './sideBar';
 export * from './sortedLists';
+export * from './space';
 export * from './stepper';
 export * from './table';
 export * from './tabView'

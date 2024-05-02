@@ -7,7 +7,7 @@ export const ChildSelect = ({
   onCallBack,
 }: {
   nRoom: number;
-  apiData: Array<Distributions> | null;
+  apiData: Array<Distributions>;
   onCallBack: (data: any) => void;
 }) => {
   const [cleanValue, setCleanValue] = useState(false);
@@ -22,7 +22,7 @@ export const ChildSelect = ({
       return max;
     }, 0);
 
-    const maxChild = maxFromData ? (maxFromData > 0 ? maxFromData : 6) : 6;
+    const maxChild = maxFromData ? maxFromData : 4;
 
     if (!maxChild) {
       return null;
@@ -34,8 +34,26 @@ export const ChildSelect = ({
     return listOption;
   }, [apiData]);
 
-  const handleSelect = (data: number) => {
-    onCallBack(data);
+  const handleSelected = (nSelected: number) => {
+    if (apiData[0].uuid_id === "NA") {
+      onCallBack([
+        {
+          adults: apiData[0].adults,
+          children: nSelected,
+          uuid_id: "NA",
+          serial_id: 0,
+          request_time: "",
+          children_max_age: 11,
+          children_min_age: 0,
+          product_serial_id: 0,
+        },
+      ]);
+    } else {
+      const filteredData = apiData?.filter(
+        (distribution) => distribution?.children! === nSelected
+      );
+      onCallBack(filteredData);
+    }
   };
 
   useEffect(() => {
@@ -46,7 +64,7 @@ export const ChildSelect = ({
 
     return () => clearTimeout(timer);
   }, [apiData]);
-  
+
   if (!childList) {
     return (
       <SelectAtom
@@ -62,7 +80,7 @@ export const ChildSelect = ({
       options={childList!}
       placeholder="0 criança"
       cleanValue={cleanValue}
-      onChangeCallback={handleSelect}
+      onChangeCallback={handleSelected}
     />
   );
 };

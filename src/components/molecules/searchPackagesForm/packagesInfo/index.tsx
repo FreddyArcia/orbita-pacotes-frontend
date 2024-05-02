@@ -118,6 +118,7 @@ export const PackagesInfoModule = ({
 
         <DistributionFieldMolecule
           dataToDistri={dataToFields?.dataPack?.distributions!}
+          onCallBack={(data) => console.log('DistributionFieldMolecule',data)}
         />
       </GridAtom>
     </GridAtom>

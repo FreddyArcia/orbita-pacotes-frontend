@@ -1,7 +1,7 @@
 import { Grid, GridDirection } from "@mui/material"
 
 export type GridAtomProps = {
-    children: React.ReactNode
+    children?: React.ReactNode
     xs?: number
     sm?: number
     md?: number

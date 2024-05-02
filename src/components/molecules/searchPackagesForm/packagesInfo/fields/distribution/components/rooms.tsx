@@ -4,22 +4,39 @@ import { AdultSelect } from "./adultSelect";
 import { ChildSelect } from "./childSelect";
 import { useState } from "react";
 
-export const ItemComponent = ({
+export const RoomsDist = ({
   nRoom,
   apiData,
+  onCallBack,
 }: {
   nRoom: number;
   apiData: Array<Distributions>;
+  onCallBack: (data: Array<Distributions>, nAdults: number) => void;
 }) => {
   const [childSelectorData, setChildSelectorData] =
     useState<Array<Distributions> | null>(null);
 
-  const handleAdultSelected = (data: Array<Distributions> | null) => {
-    setChildSelectorData(data)
+  const [adults, setAdults] = useState(0);
+
+  const handleAdultSelected = (
+    data: Array<Distributions>,
+    nAdults: number
+  ) => {
+    onCallBack(data, adults);
+    setChildSelectorData(data);
+    setAdults(nAdults);
   };
 
-  const handleChildSelected = (data: any) => {
-    console.log("handleDataSelected", data);
+  const handleChildSelected = (data: Array<Distributions>) => {
+    if (data[0].uuid_id === "NA") {
+      onCallBack(data, adults);
+    } else {
+      const filteredData = data.reduce((closest, current) => {
+        return !closest || current.adults < closest.adults ? current : closest;
+      }, null as (typeof data)[0] | null);
+
+      onCallBack([filteredData!], adults);
+    }
   };
   return (
     <GridAtom

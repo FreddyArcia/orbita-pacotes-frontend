@@ -12,9 +12,9 @@ import { CustomDayClassNameItem } from "@/components/molecules";
 import { clearStrings } from "@/utils";
 interface ExitPointFieldProps {
   dataToExitPoint: OptionsSelectAtomIt[] | null;
-  packForm: ProductDetailsResponse | null
+  packForm: ProductDetailsResponse | null;
   setDataStartingDay: (
-    value: React.SetStateAction<CustomDayClassNameItem[] | null>
+    value: React.SetStateAction<Array<CustomDayClassNameItem & { uuid: string }> | null>
   ) => void;
   setMissingDays: React.Dispatch<
     React.SetStateAction<CustomDayClassNameItem[]>
@@ -23,6 +23,7 @@ interface ExitPointFieldProps {
     inputDays: CustomDayClassNameItem[],
     setMissingDays: any
   ): void;
+  onCallBack?: (data: any) => void;
 }
 export const ExitPointFieldMolecule = ({
   dataToExitPoint,
@@ -30,8 +31,9 @@ export const ExitPointFieldMolecule = ({
   setDataStartingDay,
   calculateMissingDays,
   setMissingDays,
+  onCallBack,
 }: ExitPointFieldProps) => {
-
+  
   const handleExitPoint = (data: string, packForm: ProductDetailsResponse) => {
     const newData = packForm.check_in_dates
       .filter((item: CheckInDates) => clearStrings(item.origin) === data)
@@ -44,12 +46,13 @@ export const ExitPointFieldMolecule = ({
           month,
           day,
           className: "PossibleDay",
+          uuid: item.uuid_id
         };
       });
     setDataStartingDay(newData);
     calculateMissingDays(newData, setMissingDays);
   };
-  
+
   return (
     <GridAtom style={{ flex: 1, minWidth: 200 }}>
       <LabelAtom
@@ -66,6 +69,7 @@ export const ExitPointFieldMolecule = ({
         options={dataToExitPoint ?? []}
         onChangeCallback={(data: string) => {
           handleExitPoint(data, packForm!);
+          onCallBack!(data);
         }}
       />
     </GridAtom>

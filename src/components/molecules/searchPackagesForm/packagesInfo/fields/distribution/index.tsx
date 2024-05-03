@@ -15,7 +15,7 @@ export const DistributionFieldMolecule = ({
   onCallBack,
 }: {
   dataToDistri: Array<Distributions>;
-  onCallBack: (data: any) => void;
+  onCallBack: (data: Distributions | null) => void;
 }) => {
   const wd = [
     {

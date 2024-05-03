@@ -1,11 +1,11 @@
 import { GridAtom, OptionsSelectAtomIt, TitleAtom } from "../../../atoms";
-import { CustomDayClassNameItem } from "../..";
+import { CustomDayClassNameItem, DayValue } from "../..";
 import { CircularProgress } from "@mui/material";
-import { useEffect, useState } from "react";
-import { FormDataAtom } from "@/store/packages/formDataAtom";
+import { useState } from "react";
 import {
   Continent,
   Destinations,
+  Distributions,
   ProductDetailsResponse,
 } from "@/api/packages/filterAndSearch/type";
 import useProcessContinents from "../hooks/useProcessContinents";
@@ -19,12 +19,15 @@ import {
   StartingDayFieldMolecule,
 } from "./fields";
 import "./style.css";
+import { OptionAuto } from "./fields/destination/components/autocomplete/AutocompleteAtom";
+
+export interface FormData {}
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;
   error?: boolean;
   setFieldsData?: any;
-  fieldsData?: FormDataAtom;
+  fieldsData?: FormData;
   destinyPackData: Array<Continent>;
 }
 
@@ -50,6 +53,16 @@ export interface DataTofieldsIt {
   dataSelected?: DataSelected;
 }
 
+type StartingDayData = CustomDayClassNameItem & { uuid: string };
+
+type SwitchData =
+  | Distributions
+  | OptionAuto
+  | StartingDayData
+  | string
+  | number
+  | null;
+
 export const PackagesInfoModule = ({
   error,
   destinyPackData,
@@ -57,19 +70,34 @@ export const PackagesInfoModule = ({
   const [mergedData, loading] = useProcessContinents(destinyPackData);
   const [dataToFields, setDataToFields] = useState<DataTofieldsIt | null>(null);
 
-  const [dataToStartingDay, setDataToStartingDay] = useState<
-    CustomDayClassNameItem[] | null
-  >(null);
+  const [dataToStartingDay, setDataToStartingDay] = useState<StartingDayData[] | null>(
+    null
+  );
 
   const [dataMissingDays, setDataMissingDays] = useState<
     CustomDayClassNameItem[]
   >([]);
 
-  useEffect(() => {
-    if (dataToFields) {
-      console.log("[dataToFields]", dataToFields);
+  const handleDataToSearsh = (data: SwitchData, field: string) => {
+    switch (field) {
+      case "PACK":
+        const packData = data as OptionAuto;
+        console.log("[PACK]", packData.uuid_id);
+        break;
+      case "STDA":
+        const stdaData = data as StartingDayData;
+        console.log("[STDA]", stdaData.uuid);
+        break;
+      case "NIGH":
+        const nighData = data as number;
+        console.log("[NIGH]", nighData);
+        break;
+      case "DIST":
+        const distData = data as Distributions;
+        console.log("[DIST]", distData.uuid_id);
+        break;
     }
-  }, [dataToFields]);
+  };
 
   if (loading) {
     return (
@@ -94,12 +122,12 @@ export const PackagesInfoModule = ({
           value={dataToFields?.dataDestiny!}
           fullValue={mergedData}
         />
-
+        {/* PACK */}
         <PackagesFieldMolecule
           packages={dataToFields?.dataDestiny?.packages!}
           setDataToFields={setDataToFields}
+          onCallBack={(data) => handleDataToSearsh(data, "PACK")}
         />
-
         <ExitPointFieldMolecule
           dataToExitPoint={dataToFields?.dataToExitPoint!}
           packForm={dataToFields?.dataPack!}
@@ -107,18 +135,21 @@ export const PackagesInfoModule = ({
           calculateMissingDays={calculateMissingDays}
           setMissingDays={setDataMissingDays}
         />
-
+        {/* STDA */}
         <StartingDayFieldMolecule
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
-          onCallBack={() => {}}
+          onCallBack={(data) => handleDataToSearsh(data, "STDA")}
         />
-
-        <NightsFieldMolecule dataToNights={dataToFields?.dataToNights!} />
-
+        {/* NIGH */}
+        <NightsFieldMolecule
+          dataToNights={dataToFields?.dataToNights!}
+          onCallBack={(data) => handleDataToSearsh(data, "NIGH")}
+        />
+        {/* DIST */}
         <DistributionFieldMolecule
           dataToDistri={dataToFields?.dataPack?.distributions!}
-          onCallBack={(data) => console.log('DistributionFieldMolecule',data)}
+          onCallBack={(data) => handleDataToSearsh(data, "DIST")}
         />
       </GridAtom>
     </GridAtom>

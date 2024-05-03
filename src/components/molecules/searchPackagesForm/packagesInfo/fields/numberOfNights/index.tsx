@@ -6,9 +6,11 @@ import {
 } from "@/components/atoms";
 interface NightsFieldProps {
   dataToNights: OptionsSelectAtomIt[] | null;
+  onCallBack: (data: string) => void;
 }
 export const NightsFieldMolecule = ({
   dataToNights,
+  onCallBack,
 }: NightsFieldProps) => {
   return (
     <GridAtom style={{ flex: 1, minWidth: 200 }}>
@@ -25,7 +27,7 @@ export const NightsFieldMolecule = ({
         id="number_of_nights"
         placeholder="Selecionar"
         options={dataToNights! ?? []}
-        onChangeCallback={(value: string) => console.log(parseInt(value))}
+        onChangeCallback={onCallBack}
       />
     </GridAtom>
   );

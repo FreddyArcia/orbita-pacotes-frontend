@@ -36,8 +36,6 @@ const DateInputsAtom = ({
       setSelectedDay(defaultValue);
     }
   }, [defaultValue]);
-
-  useEffect(()=>{console.log(maximumDate)}, [maximumDate])
   return (
     <DatePicker
       disabled={disabled!}

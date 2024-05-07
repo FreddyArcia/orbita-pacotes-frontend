@@ -1,21 +1,39 @@
 import { ButtonAtom, GridAtom, SpaceAtom } from "@/components/atoms";
 import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
+import { MouseEventHandler } from "react";
 
 export const AcctionsBtn = ({
-  nRooms,
-  setNRooms,
   children,
+  nRooms,
+  onClick,
+  setAdults,
+  setChildren,
+  setNRooms,
+  handleRemoveRoom
 }: {
   children: React.ReactNode;
   nRooms: number;
+  onClick: MouseEventHandler<HTMLButtonElement>;
+  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
+  setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   setNRooms: (value: React.SetStateAction<number>) => void;
+  handleRemoveRoom: (id: number) => void
 }) => {
   const handleMoreRoom = () => {
     if (nRooms < 3) setNRooms(nRooms + 1);
   };
   const handleLessRoom = () => {
     if (nRooms > 1) setNRooms(nRooms - 1);
+    setAdults((prev) => {
+      const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
+      return newValue!;
+    });
+    setChildren((prev) => {
+      const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
+      return newValue!;
+    });
+    handleRemoveRoom(nRooms)
   };
   return (
     <GridAtom gap={2}>
@@ -42,7 +60,7 @@ export const AcctionsBtn = ({
       </GridAtom>
       {children}
       <ButtonAtom
-        onClick={() => {}}
+        onClick={onClick}
         variant="outlined"
         style={{ width: "100%" }}
       >

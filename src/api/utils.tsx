@@ -1,3 +1,4 @@
+import { DistributionsToSeach } from "@/components/molecules/searchPackagesForm/packagesInfo/type";
 import { ApiResponse, TransformedData } from "./type";
 
 export const pension_type_options = [
@@ -55,8 +56,12 @@ export const decoderBookingType = (bookingType: string) => {
   return { bookingTypeDecoded };
 };
 
-export const convertDateFormat = (dateStr: string): string => {
+export const convertDateFormat = (dateStr: string, resume?: boolean): string => {
+  //dateStr YYYY-MM-DD
   const dateParts = dateStr?.split("-");
+  if(resume) {
+    return `${dateParts[2]}/${dateParts[1]}/${dateParts[0].replace('20', '')}`;
+  }
   return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 };
 
@@ -125,4 +130,22 @@ export const numberOfNights = (checkinCheckout: string) => {
   const diffInMs = endTimestamp - startTimestamp;
 
   return diffInMs / (1000 * 60 * 60 * 24);
+};
+
+export const handleLabelDistText = (
+  distributions?: DistributionsToSeach[],
+  adults?: number[] | null,
+  children?: number[] | null
+) => {
+  const nDist = distributions?.length;
+  const nAdults = adults?.reduce((acc, curr) => acc + curr, 0);
+  const nChildren = children?.reduce((acc, curr) => acc + curr, 0);
+  const textRooms = `${nDist} quarto${nDist! > 1 ? "s" : ""}`;
+  const textAdults =
+    nAdults! > 0 ? `; ${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
+  const textChildren =
+    nChildren! > 0
+      ? `; ${nChildren} criança${nChildren! > 1 ? "s" : ""}`
+      : "";
+  return textRooms + textAdults + textChildren;
 };

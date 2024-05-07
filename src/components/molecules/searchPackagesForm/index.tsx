@@ -2,40 +2,30 @@ import { Box, CircularProgress } from "@mui/material";
 import { GridAtom } from "../../atoms";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
-import { mandatoryFields } from "./defaultData";
-import { navigateTo } from "../../../utils";
-import { FormDataAtom } from "@/store/packages/formDataAtom";
 import { display_details } from "@/api/packages/filterAndSearch";
 import { BaseResponseOP, Continent } from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
 import "./style.css";
+import { FormDataToSeach } from "./packagesInfo/type";
+import { navigateTo } from "@/utils";
 
 export const SearchPackagesFormModules = () => {
-  const [formData, setFormData] = useState<FormDataAtom | null>(null);
+  const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [destinyPackData, setDestinyPackData] =
     useState<Array<Continent> | null>(null);
-  const [errorField, setErrorField] = useState<boolean | null>(false);
+  const [errorField] = useState<boolean | null>(false);
 
-  const refreshPage = () => {
-    if (formData) {
-      setFormData(null);
-    }
-  };
+  const refreshPage = () => window.location.reload();
 
   const handleSearchPackage = () => {
-    if (!mandatoryFields(formData!)) {
-      setErrorField(null);
-      return;
-    }
+    console.log("[PRE DATA FORM]", formData);
     navigateTo("custom-package");
-    setErrorField(null);
   };
 
   useEffect(() => {
     if (!destinyPackData) {
       display_details()
         .then((response: BaseResponseOP) => {
-          console.log("[display_details]", response);
           setDestinyPackData(response.data as Array<Continent>);
         })
         .catch((error) => console.log("[display_details]", error));
@@ -69,9 +59,9 @@ export const SearchPackagesFormModules = () => {
       <GridAtom gap={4}>
         <GridAtom>
           <PackagesInfoModule
+            formData={formData}
             error={errorField!}
             setFieldsData={setFormData}
-            fieldsData={formData!}
             destinyPackData={destinyPackData}
           />
         </GridAtom>

@@ -1,13 +1,13 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { FormDataAtom } from "@/store/packages/formDataAtom";
 import { Alert, Grid } from "@mui/material";
 import { mandatoryFields } from "../defaultData";
+import { FormDataToSeach } from "../packagesInfo/type";
 
 interface ActionsFormProps {
   error: boolean | null;
   refreshPage: () => void;
   callBack: () => void;
-  formData: FormDataAtom | null;
+  formData: FormDataToSeach | null;
 }
 
 export const FormActions = ({

@@ -4,7 +4,7 @@ import { handlePackSelected } from "../../../lib/handlePackSelected";
 import {
   Packages,
 } from "@/api/packages/filterAndSearch/type";
-import { DataTofieldsIt } from "../..";
+import { DataTofieldsIt } from "../../type";
 
 interface PackagesFieldProps {
   packages: Array<Packages>;

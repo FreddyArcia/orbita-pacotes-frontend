@@ -1,6 +1,7 @@
 {
   "distributions": [
     {
+      "id": 0,
       "adults": 1,
       "children": 2,
       "children_age": [1, 4],

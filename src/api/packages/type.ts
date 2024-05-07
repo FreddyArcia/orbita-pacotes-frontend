@@ -14,6 +14,16 @@ export interface PackageDetails {
   committion_taxes: number;
   net_price: number;
   total_price: number;
+  currency: string;
+  destination: string;
+  check_in_dates: string;
+  check_out_dates: string;
+  nights: number[];
+  distributions: {
+    id: number;
+    adults: number;
+    children: number;
+  }[];
 }
 
 // [PackageHotel]
@@ -73,7 +83,7 @@ export interface FlightDetails {
   flight_time: string;
   flight_class: string;
   kind_flight_fare: string;
-  
+
   flight_dates: FlightDates;
 }
 
@@ -83,14 +93,13 @@ export interface FlightDates {
   scales?: Scales[];
 }
 
-
 export interface Scales {
   id: number;
   baggage_weight: string;
   flight_time: string;
   flight_class: string;
   kind_flight_fare: string;
-  flight_dates: FlightDates
+  flight_dates: FlightDates;
 }
 
 export interface FlightInfo {

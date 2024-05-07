@@ -1,13 +1,19 @@
 import { Distributions } from "@/api/packages/filterAndSearch/type";
 import { SelectAtom } from "@/components/atoms";
+import { noDistribution } from "@/components/molecules/searchPackagesForm/lib/noDistribution";
 import { useMemo } from "react";
 
 export const AdultSelect = ({
+  nRoom,
   apiData,
   onCallBack,
+  adults,
+  setAdults,
 }: {
   nRoom: number;
   apiData: Array<Distributions>;
+  adults: number[] | null
+  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   onCallBack: (data: Array<Distributions>, nAdults: number) => void;
 }) => {
   const adultList = useMemo(() => {
@@ -27,27 +33,34 @@ export const AdultSelect = ({
     }));
   }, [apiData]);
 
-  const handleSelected = (nSelected: number) => {
-    const newData = [
-      {
-        adults: nSelected,
-        uuid_id: "NA",
-        children: 0,
-        serial_id: 0,
-        request_time: "",
-        children_max_age: 11,
-        children_min_age: 0,
-        product_serial_id: 0,
-      },
-    ];
+  const handleSelected = (nSelected: number | string) => {
+    const value: number = nSelected === "" ? 0 : (nSelected as number);
+    const newData = [{ ...noDistribution, adults: value }];
     if (apiData.length === 0) {
-      onCallBack(newData, nSelected);
+      onCallBack(newData, value);
     } else {
       const filteredData = apiData.filter(
-        (distribution) => distribution?.adults! >= nSelected
+        (distribution) => distribution?.adults! >= value
       );
-      onCallBack(filteredData, nSelected);
+      onCallBack(filteredData, value);
     }
+
+    setAdults((prev) => {
+      if (!prev) {
+        let newArr = new Array(nRoom).fill(0);
+        newArr[nRoom - 1] = value;
+        return newArr;
+      }
+
+      const updatedAdults = prev.slice(0, nRoom - 1);
+      updatedAdults.push(value);
+
+      if (updatedAdults.length === 1 && updatedAdults[0] === 0) {
+        return [];
+      }
+
+      return updatedAdults;
+    });
   };
 
   if (!adultList) {
@@ -56,8 +69,10 @@ export const AdultSelect = ({
 
   return (
     <SelectAtom
+      name="adults"
+      defaultValue={!!adults ? adults![nRoom -1]?.toString() : ''}
       options={adultList}
-      placeholder="0 adultos"
+      placeholder="Selecionar"
       onChangeCallback={handleSelected}
     />
   );

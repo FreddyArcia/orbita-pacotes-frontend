@@ -3,41 +3,57 @@ import { GridAtom } from "@/components/atoms";
 import { AdultSelect } from "./adultSelect";
 import { ChildSelect } from "./childSelect";
 import { useState } from "react";
+import { FormDataToSeach } from "../../../type";
 
 export const RoomsDist = ({
+  formData,
   nRoom,
   apiData,
   onCallBack,
+  adults,
+  setAdults,
+  children,
+  setChildren,
 }: {
+  formData: FormDataToSeach | null;
   nRoom: number;
   apiData: Array<Distributions>;
-  onCallBack: (data: Array<Distributions>, nAdults: number) => void;
+  adults: number[] | null;
+  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
+  children: number[] | null;
+  setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
+  onCallBack: (selectData: Distributions & { children_age?: Array<number> }, isChildSelect: boolean) => void;
 }) => {
   const [childSelectorData, setChildSelectorData] =
     useState<Array<Distributions> | null>(null);
 
-  const [adults, setAdults] = useState(0);
-
-  const handleAdultSelected = (
-    data: Array<Distributions>,
-    nAdults: number
-  ) => {
-    onCallBack(data, adults);
+  const handleAdultSelected = (data: Array<Distributions>) => {
     setChildSelectorData(data);
-    setAdults(nAdults);
+    setChildren((prev) => {
+      if (!prev) {
+        let newArr = new Array(nRoom).fill(0);
+        newArr[nRoom - 1] = data[0].children;
+        return newArr;
+      }
+
+      const updatedChildren = prev.slice(0, nRoom - 1);
+      updatedChildren.push(data[0].children);
+
+      if (updatedChildren.length === 1 && updatedChildren[0] === 0) {
+        return [];
+      }
+
+      return updatedChildren;
+    });
+    onCallBack(data[0], false);
   };
 
-  const handleChildSelected = (data: Array<Distributions>) => {
-    if (data[0].uuid_id === "NA") {
-      onCallBack(data, adults);
-    } else {
-      const filteredData = data.reduce((closest, current) => {
-        return !closest || current.adults < closest.adults ? current : closest;
-      }, null as (typeof data)[0] | null);
-
-      onCallBack([filteredData!], adults);
-    }
+  const handleChildSelected = (
+    data: Distributions & { children_age?: Array<number> }
+  ) => {
+    onCallBack(data!, true);
   };
+
   return (
     <GridAtom
       style={{ width: "100%", border: "1px solid #C1C7CA", borderRadius: 8 }}
@@ -50,11 +66,16 @@ export const RoomsDist = ({
           apiData={apiData}
           nRoom={nRoom}
           onCallBack={handleAdultSelected}
+          adults={adults}
+          setAdults={setAdults}
         />
         <ChildSelect
+          formData={formData}
           apiData={childSelectorData!}
           nRoom={nRoom}
           onCallBack={handleChildSelected}
+          children={children}
+          setChildren={setChildren}
         />
       </GridAtom>
     </GridAtom>

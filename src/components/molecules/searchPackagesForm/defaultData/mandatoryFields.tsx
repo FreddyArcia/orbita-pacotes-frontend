@@ -1,12 +1,12 @@
-import { FormDataAtom } from "@/store/packages/formDataAtom";
 
-export const mandatoryFields = (formData: FormDataAtom) => {
+import { FormDataToSeach } from "../packagesInfo/type";
+
+export const mandatoryFields = (formData: FormDataToSeach) => {
   if (
-    formData?.destination &&
-    formData?.starting_date &&
-    formData?.exit_point &&
-    formData?.number_of_nights &&
-    formData?.distribution
+    formData?.check_in_dates?.uuid_id &&
+    formData?.package_details?.uuid_id &&
+    formData?.package_details.nights &&
+    formData?.distributions?.length! > 0
   ) {
     return true;
   } else {

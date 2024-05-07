@@ -1,21 +1,10 @@
-import { useAtom } from "jotai";
+import { convertDateFormat, handleLabelDistText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
-import { formDataStore } from "@/store/packages/formDataAtom";
-import { useEffect } from "react";
-import { summarizeGuests } from "./utils/summarizeGuests";
-import { parseDateToUx } from "@/components/atoms/inputDate/hook/parseDateToUx";
-import { navigateTo } from "@/utils";
-
-export const SearchDetailsMolecule = () => {
-  const [formData] = useAtom(formDataStore)
-
-  useEffect(() => {
-    !formData?.destination && navigateTo('/')
-  }, [])
-
-  if(!formData?.destination) {
-    return <>...</>
+import { PackageDetails } from "@/api/packages/type";
+export const SearchDetailsMolecule = ({ data }: { data: PackageDetails }) => {
+  if (!data) {
+    return <>...</>;
   }
 
   return (
@@ -25,21 +14,24 @@ export const SearchDetailsMolecule = () => {
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 190, flex: 1, minWidth: 180 }}
+          style={{ maxWidth: 140, flex: 1, minWidth: 100 }}
           direction="column"
         >
           <TitleAtom type="h6">Destino</TitleAtom>
-          <TitleAtom type="h3">{formData.destination && formData.destination?.name}</TitleAtom>
+          <TitleAtom type="h3">{data.destination}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 90, flex: 1, minWidth: 80 }}
+          style={{ maxWidth: 150, flex: 1, minWidth: 90 }}
           direction="column"
         >
           <TitleAtom type="h6">Datas</TitleAtom>
-          <TitleAtom type="h3">{parseDateToUx(formData.starting_date!)}</TitleAtom>
+          <TitleAtom type="h3">
+            {convertDateFormat(data.check_in_dates, true)} -{" "}
+            {convertDateFormat(data.check_out_dates, true)}
+          </TitleAtom>
         </GridAtom>
         <DividingLineAtom />
         <GridAtom
@@ -49,7 +41,7 @@ export const SearchDetailsMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Número de noites</TitleAtom>
-          <TitleAtom type="h3">{formData.number_of_nights!} noites</TitleAtom>
+          <TitleAtom type="h3">{data.nights[0]!} noites</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noMd noSm" />
         <GridAtom
@@ -59,7 +51,13 @@ export const SearchDetailsMolecule = () => {
           direction="column"
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>
-          <TitleAtom type="h3">{summarizeGuests(formData.distribution!, true)}</TitleAtom>
+          <TitleAtom type="h3">
+            {handleLabelDistText(
+              data.distributions,
+              [data.distributions.reduce((sum, item) => sum + item.adults, 0)],
+              [data.distributions.reduce((sum, item) => sum + item.children, 0)]
+            )}
+          </TitleAtom>
         </GridAtom>
       </GridAtom>
     </GridAtom>

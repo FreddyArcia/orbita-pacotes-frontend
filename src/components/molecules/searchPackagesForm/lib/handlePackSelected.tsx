@@ -5,7 +5,7 @@ import {
   ProductDetailsResponse,
 } from "@/api/packages/filterAndSearch/type";
 import { clearStrings } from "@/utils";
-import { DataTofieldsIt } from "../packagesInfo";
+import { DataTofieldsIt } from "../packagesInfo/type";
 
 export const handlePackSelected = (
   data: OptionAuto | null,

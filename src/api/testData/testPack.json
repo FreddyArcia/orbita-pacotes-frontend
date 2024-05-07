@@ -8,7 +8,20 @@
     "committion_taxes": 1000,
     "net_price": 1000,
     "total_price": 6000,
-    "currency": "EUR"
+    "currency": "EUR",
+    "destination": "Região, País",
+    "check_in_dates": "2024-09-16",
+    "check_out_dates": "2024-09-16",
+    "nights": [5],
+    "distributions": [{
+      "id": 1,
+      "adults": 2,
+      "children": 1
+    },{
+      "id": 2,
+      "adults": 2,
+      "children": 5
+    }]
   },
   "package_hotel": {
     "hotel_stays": [
@@ -558,33 +571,33 @@
               "flight_class": "T"
             },
             "scales": [
-            {
-              "id": 1,
-              "baggage_weight": "1x20kg",
-              "flight_time": "05h 40min",
-              "flight_class": "T",
-              "kind_flight_fare": "Taxa Flexível",
-              
-              "flight_dates": {
-                "take_off_data": {
-                  "airlineName": "DeLorean Airlines",
-                  "time": "07:00",
-                  "day": "wed",
-                  "flight_date": "15/11/24",
-                  "location": "Porto",
-                  "airline_code": "OPorto"
-                },
-                "landing_data": {
-                  "airlineName": "DeLorean Airlines",
-                  "time": "11:55",
-                  "day": "dom",
-                  "flight_date": "17/09/24",
-                  "location": "Menara",
-                  "airline_code": "RAW"
+              {
+                "id": 1,
+                "baggage_weight": "1x20kg",
+                "flight_time": "05h 40min",
+                "flight_class": "T",
+                "kind_flight_fare": "Taxa Flexível",
+
+                "flight_dates": {
+                  "take_off_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "07:00",
+                    "day": "wed",
+                    "flight_date": "15/11/24",
+                    "location": "Porto",
+                    "airline_code": "OPorto"
+                  },
+                  "landing_data": {
+                    "airlineName": "DeLorean Airlines",
+                    "time": "11:55",
+                    "day": "dom",
+                    "flight_date": "17/09/24",
+                    "location": "Menara",
+                    "airline_code": "RAW"
+                  }
                 }
               }
-            }
-          ]
+            ]
           }
         },
         {
@@ -622,7 +635,7 @@
                 "flight_time": "05h 40min",
                 "flight_class": "T",
                 "kind_flight_fare": "Taxa Flexível",
-                
+
                 "flight_dates": {
                   "take_off_data": {
                     "airlineName": "DeLorean Airlines",
@@ -681,7 +694,7 @@
               "flight_time": "05h 40min",
               "flight_class": "T",
               "kind_flight_fare": "Taxa Flexível",
-              
+
               "flight_dates": {
                 "take_off_data": {
                   "airlineName": "DeLorean Airlines",
@@ -746,7 +759,7 @@
               "flight_time": "05h 40min",
               "flight_class": "T",
               "kind_flight_fare": "Taxa Flexível",
-              
+
               "flight_dates": {
                 "take_off_data": {
                   "airlineName": "DeLorean Airlines",
@@ -806,7 +819,7 @@
                 "flight_time": "05h 40min",
                 "flight_class": "T",
                 "kind_flight_fare": "Taxa Flexível",
-                
+
                 "flight_dates": {
                   "take_off_data": {
                     "airlineName": "DeLorean Airlines",
@@ -864,7 +877,7 @@
                 "flight_time": "05h 40min",
                 "flight_class": "T",
                 "kind_flight_fare": "Taxa Flexível",
-                
+
                 "flight_dates": {
                   "take_off_data": {
                     "airlineName": "DeLorean Airlines",
@@ -924,7 +937,7 @@
               "flight_time": "05h 40min",
               "flight_class": "T",
               "kind_flight_fare": "Taxa Flexível",
-              
+
               "flight_dates": {
                 "take_off_data": {
                   "airlineName": "DeLorean Airlines",

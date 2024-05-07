@@ -13,6 +13,7 @@ import { clearStrings } from "@/utils";
 interface ExitPointFieldProps {
   dataToExitPoint: OptionsSelectAtomIt[] | null;
   packForm: ProductDetailsResponse | null;
+  onCallBack: (data: CustomDayClassNameItem & {uuid: string}) => void;
   setDataStartingDay: (
     value: React.SetStateAction<Array<CustomDayClassNameItem & { uuid: string }> | null>
   ) => void;
@@ -23,15 +24,14 @@ interface ExitPointFieldProps {
     inputDays: CustomDayClassNameItem[],
     setMissingDays: any
   ): void;
-  onCallBack?: (data: any) => void;
 }
 export const ExitPointFieldMolecule = ({
   dataToExitPoint,
   packForm,
+  onCallBack,
   setDataStartingDay,
   calculateMissingDays,
   setMissingDays,
-  onCallBack,
 }: ExitPointFieldProps) => {
   
   const handleExitPoint = (data: string, packForm: ProductDetailsResponse) => {
@@ -51,6 +51,8 @@ export const ExitPointFieldMolecule = ({
       });
     setDataStartingDay(newData);
     calculateMissingDays(newData, setMissingDays);
+    console.log(newData[0])
+    onCallBack(newData[0])
   };
 
   return (
@@ -69,7 +71,6 @@ export const ExitPointFieldMolecule = ({
         options={dataToExitPoint ?? []}
         onChangeCallback={(data: string) => {
           handleExitPoint(data, packForm!);
-          onCallBack!(data);
         }}
       />
     </GridAtom>

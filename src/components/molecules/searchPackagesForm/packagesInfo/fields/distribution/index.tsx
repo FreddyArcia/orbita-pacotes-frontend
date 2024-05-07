@@ -6,81 +6,82 @@ import {
   PopperAtom,
 } from "@/components/atoms";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./style.css";
 import { RoomsDist } from "./components/rooms";
 import { AcctionsBtn } from "./components/acctionsBnt";
+import { noDistribution } from "../../../lib/noDistribution";
+import { FormDataToSeach } from "../../type";
+import { handleLabelDistText } from "@/api/utils";
+
 export const DistributionFieldMolecule = ({
+  formData,
   dataToDistri,
   onCallBack,
 }: {
+  formData: FormDataToSeach | null;
   dataToDistri: Array<Distributions>;
-  onCallBack: (data: Distributions | null) => void;
+  onCallBack: (
+    data: (Distributions & { children_age?: Array<number> }) | null,
+    index: number
+  ) => void;
 }) => {
-  const wd = [
-    {
-      adults: 0,
-      children: 0,
-      uuid_id: "NA",
-      serial_id: 0,
-      request_time: "",
-      children_max_age: 11,
-      children_min_age: 0,
-      product_serial_id: 0,
-    },
-  ];
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [nRooms, setNRooms] = useState(1);
+  const [adults, setAdults] = useState<Array<number> | null>(null);
+  const [children, setChildren] = useState<Array<number> | null>(null);
+
   const [roomsExtra, setRoomsExtra] = useState([
-    { id: 1, data: dataToDistri?.length > 0 ? dataToDistri : wd },
-    { id: 2, data: dataToDistri?.length > 0 ? dataToDistri : wd },
+    { id: 1, data: dataToDistri?.length > 0 ? dataToDistri : [noDistribution] },
+    { id: 2, data: dataToDistri?.length > 0 ? dataToDistri : [noDistribution] },
   ]);
 
   const handleDestinationClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
-  const handleFirstRoom = (selectData: Array<Distributions>) => {
-
-    const filteredData = selectData.reduce((closest, current) => {
-      return !closest || current.adults < closest.adults ? current : closest;
-    }, null as (typeof selectData)[0] | null);
-
-    setNRooms(1)
-    onCallBack(filteredData);
-
+  const handleFirstRoom = (
+    selectData: Distributions,
+    _isChildSelect: boolean
+  ) => {
+    setNRooms(1);
+    onCallBack(selectData, 1);
     const newData = dataToDistri.filter((item: Distributions) => {
-      return item !== filteredData;
+      return item !== selectData;
     });
+
     setRoomsExtra([
-      { id: 1, data: newData },
-      { id: 2, data: newData },
+      { id: 1, data: dataToDistri ?? newData },
+      { id: 2, data: dataToDistri ?? newData },
     ]);
   };
 
-  const handleExtraRoom = (selectData: Array<Distributions>, id: number) => {
-    const filteredData = selectData.reduce((closest, current) => {
-      return !closest || current.adults < closest.adults ? current : closest;
-    }, null as (typeof selectData)[0] | null);
-
-    setNRooms(id + 1)
-    onCallBack(filteredData);
+  const handleExtraRoom = (selectData: Distributions, id: number) => {
+    setNRooms(id + 1);
+    onCallBack(selectData, id + 1);
 
     if (dataToDistri.length > 0) {
       setRoomsExtra((pre) => {
         return pre.map((item) => {
           if (item.id === id + 1) {
             const newData = item.data.filter((item: Distributions) => {
-              return item !== filteredData;
+              return item !== selectData;
             });
-            return { id: id + 1, data: newData };
+            return { id: id + 1, data: dataToDistri ?? newData };
           }
           return item;
         });
       });
-    } else {
     }
   };
+
+  const handleRemoveRoom = (id: number) => {
+    onCallBack(null, id)
+  }
+
+  useEffect(() => {
+    if (children) console.log("[children]", children);
+  }, [children]);
 
   return (
     <GridAtom style={{ flex: 2, minWidth: 200 }}>
@@ -98,7 +99,11 @@ export const DistributionFieldMolecule = ({
         aria-describedby={"destination"}
         variant="outlined"
       >
-        <span className="ellipsisText">Selecionar</span>
+        <span className="ellipsisText">
+          {formData?.distributions
+            ? handleLabelDistText(formData?.distributions, adults, children)
+            : "Selecionar"}
+        </span>
       </ButtonAtom>
       <PopperAtom
         id="destination"
@@ -106,22 +111,39 @@ export const DistributionFieldMolecule = ({
         anchorEl={anchorEl}
         setAnchorEl={setAnchorEl}
       >
-        <GridAtom p={4} style={{ width: "100vw", maxWidth: 390 }}>
-          <AcctionsBtn nRooms={nRooms} setNRooms={setNRooms}>
+        <GridAtom p={4} style={{ width: "83vw", maxWidth: 390 }}>
+          <AcctionsBtn
+            nRooms={nRooms}
+            setNRooms={setNRooms}
+            onClick={handleDestinationClick}
+            setAdults={setAdults}
+            setChildren={setChildren}
+            handleRemoveRoom={handleRemoveRoom}
+          >
             <GridAtom gap={2}>
               <RoomsDist
+                formData={formData}
                 nRoom={1}
                 apiData={dataToDistri}
                 onCallBack={handleFirstRoom}
+                adults={adults}
+                setAdults={setAdults}
+                children={children}
+                setChildren={setChildren}
               />
               {roomsExtra?.map((item) => {
                 if (item.id <= nRooms - 1) {
                   return (
                     <GridAtom key={item.id}>
                       <RoomsDist
+                        formData={formData}
                         nRoom={item.id + 1}
                         apiData={item.data}
                         onCallBack={(data) => handleExtraRoom(data, item.id)}
+                        adults={adults}
+                        setAdults={setAdults}
+                        children={children}
+                        setChildren={setChildren}
                       />
                     </GridAtom>
                   );

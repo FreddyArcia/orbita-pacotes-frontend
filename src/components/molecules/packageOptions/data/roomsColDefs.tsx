@@ -1,5 +1,5 @@
+import { ColDefsType } from "@/components/atoms/table/type";
 import { ButtonAtom } from "../../../atoms";
-import { ColDefsType } from "../../../atoms/table";
 import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
 
 const CustomButtonComponent = () => {

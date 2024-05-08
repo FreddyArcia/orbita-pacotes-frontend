@@ -35,7 +35,7 @@ export const CustomPackageOrganisms = () => {
 
   return (
     <ContainerAtom>
-      <GridAtom gap={6} p={2}>
+      <GridAtom gap={6} p={2} p_xs={1}>
         <SearchDetailsMolecule data={fullDataForJotai.package_details} />
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>

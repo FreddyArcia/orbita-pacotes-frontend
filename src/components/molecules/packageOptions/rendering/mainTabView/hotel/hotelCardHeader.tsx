@@ -11,6 +11,7 @@ import { useMemo, useState } from "react";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import shortcutsPackData from "../../../utils/shortcutsPackData";
+import { formatNumberWithCommas } from "@/utils";
 
 export const HotelCardHeader = ({
   hotel,
@@ -35,15 +36,22 @@ export const HotelCardHeader = ({
     });
     return newHotelPrice;
   };
-  
+
   return (
     <GridAtom
       nameClass="HotelGrid_HeaderCard"
       direction="row"
       alignItems="stretch"
+      style={{flexFlow: "wrap"}}
     >
-      <GridAtom direction="row" style={{ flex: 5 }} p={3} gap={5}>
-        <GridAtom style={{ flex: 2 }}>
+      <GridAtom
+        direction="row"
+        style={{ flex: 5, flexFlow: "wrap", minWidth: 220}}
+        p={3}
+        p_xs={2}
+        gap={5}
+      >
+        <GridAtom style={{ flex: 2, minWidth: 150 }}>
           <ImgAtom
             url={hotel.image.length !== 0 ? hotel.image : TestImg}
             alt="Hotel Img"
@@ -86,7 +94,7 @@ export const HotelCardHeader = ({
       <GridAtom
         style={{
           flex: 1,
-          maxWidth: 130,
+          minWidth: 130,
           background: hotelId_ST === hotel.id ? "#397189" : "#ffffff",
         }}
         p={2}
@@ -100,9 +108,13 @@ export const HotelCardHeader = ({
             fontWeight: 700,
           }}
         >
-          {handleSetHotelPrice(
-            hotelId_ST === hotel.id ? hotels_ST : hotel
-          ).toFixed(2)}{" "}
+          {formatNumberWithCommas(
+            Number(
+              handleSetHotelPrice(
+                hotelId_ST === hotel.id ? hotels_ST : hotel
+              ).toFixed(2)
+            )
+          )}{" "}
           €
         </TitleAtom>
         {hotelId_ST === hotel.id && (

@@ -11,6 +11,7 @@ import {
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { formDataStore } from "@/store/packages/formDataAtom";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
+import { formatNumberWithCommas } from "@/utils";
 
 export const PriceInfo = () => {
   const [packData] = useAtom(packDataStore);
@@ -52,12 +53,12 @@ export const PriceInfo = () => {
         <TitleAtom type="h2">Preço</TitleAtom>
         <GridAtom gap={2}>
           <TitleAtom type="span">
-            {(price / guestNumber).toFixed(2)}
+            {formatNumberWithCommas(Number((price / guestNumber).toFixed(2)))}
             € por pessoa
           </TitleAtom>
           <GridAtom>
             <TitleAtom type="h1" style={{ fontSize: 32 }}>
-              {price.toFixed(2)}€
+              {formatNumberWithCommas(Number(price.toFixed(2)))}€
             </TitleAtom>
             <TitleAtom
               type="span"

@@ -4,9 +4,9 @@ import {
   DividingLineAtom,
   GridAtom,
   TableAtom,
-  TableAtomProps,
 } from "../../../../atoms";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
+import { TableAtomProps } from "@/components/atoms/table/type";
 
 export const GeneralTable = ({
   rowData,

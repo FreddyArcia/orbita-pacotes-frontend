@@ -35,7 +35,7 @@ export const IconTextAtom = ({
       <GridAtom alignItems="center" justifyContent="center" nameClass="icon">
         {isIconByUrl ? <img src={icon} alt={label} /> : icon}
       </GridAtom>
-      <GridAtom nameClass={`text ${bold ? "bold" : ""}`}>{labelNode ?? label}</GridAtom>
+      <GridAtom nameClass={`text ${bold ? "bold" : ""}`}><p style={{lineHeight: '1.2em'}}>{labelNode ?? label}</p></GridAtom>
     </GridAtom>
   );
 };

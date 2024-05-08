@@ -1,19 +1,5 @@
-import { SortDirection } from "ag-grid-community";
+import { ColDefsType } from "@/components/atoms/table/type";
 
-type FieldType = 'reserva' | 'referencia' | 'estado' | 'titular' | 'check_in' | 'check_out' | 'cancelamento'; 
-
-export interface ColDefsType {
-  field: FieldType;
-  cellRenderer?: ()=>{};
-  cellStyle?: (params: any)=>{};
-  maxWidth?: number;
-  sort?: SortDirection;
-  initialSort?: SortDirection;
-  sortable: boolean;
-  headerName: string;
-  minWidth?: number;
-  cellClass?: string
-}
 
 export const defautColDefs: ColDefsType[] = [
   {

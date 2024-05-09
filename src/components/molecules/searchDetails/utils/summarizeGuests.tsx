@@ -1,4 +1,5 @@
-import { DistributionForm } from "@/store/packages/formDataAtom";
+import { DistributionForm } from "@/api/packages/type";
+
 
 export const summarizeGuests = (
   distributions: DistributionForm[],
@@ -10,13 +11,8 @@ export const summarizeGuests = (
 
   distributions.forEach((distribution) => {
     totalRooms += 1;
-    distribution.guests.forEach((guest) => {
-      if (guest.type === "adult") {
-        totalAdults += 1;
-      } else if (guest.type === "child") {
-        totalChildren += 1;
-      }
-    });
+        totalAdults += distribution.adults;
+        totalChildren += distribution.children;
   });
   if (!allDistribution) {
     return totalAdults + totalChildren;

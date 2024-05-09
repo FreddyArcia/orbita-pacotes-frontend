@@ -75,6 +75,7 @@ export const RoomsDist = ({
           nRoom={nRoom}
           onCallBack={handleChildSelected}
           children={children}
+          adults={adults!}
           setChildren={setChildren}
         />
       </GridAtom>

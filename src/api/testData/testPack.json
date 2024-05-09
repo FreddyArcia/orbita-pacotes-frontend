@@ -8,20 +8,27 @@
     "committion_taxes": 1000,
     "net_price": 1000,
     "total_price": 6000,
-    "currency": "EUR",
+    "currency": "EUR"
+  },
+  "package_search": {
     "destination": "Região, País",
     "check_in_dates": "2024-09-16",
     "check_out_dates": "2024-09-16",
     "nights": [5],
-    "distributions": [{
-      "id": 1,
-      "adults": 2,
-      "children": 1
-    },{
-      "id": 2,
-      "adults": 2,
-      "children": 5
-    }]
+    "distributions": [
+      {
+        "id": 1,
+        "adults": 2,
+        "children": 1,
+        "children_age": [5]
+      },
+      {
+        "id": 2,
+        "adults": 1,
+        "children": 2,
+        "children_age": [2, 11]
+      }
+    ]
   },
   "package_hotel": {
     "hotel_stays": [
@@ -50,14 +57,14 @@
                   {
                     "id": 2,
                     "room_type": "Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1040.15,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "HB",
                     "price": 900,
                     "currency": "EUR"
                   }
@@ -69,28 +76,28 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "FB",
                     "price": 1000.39123,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "RO",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Doble Superior Vista Mar",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -102,28 +109,28 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 600.5,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Doble Superior",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.5,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -133,7 +140,7 @@
             "hotel_description": "Localização - O moderno hotel urbano situa-se em frente ao estádio Charlety perto do centro de congressos. Até ao centro de Paris são apenas 20 minutos por meio de comboios urbanos (RER) e os transportes públicos encontram-se a 500 metros. Até ao aeroporto de Orly são cerca de 8 km.. Instalações - Este hotel foi criado em 1978. Os hóspedes podem descontrair confortavelmente num dos 277 quartos. As comodidades incluem um restaurante, uma sala de refeições, um bar e uma sala de conferências. Os hóspedes que viajem de automóvel poderão deixá-lo na garagem (mediante taxa extra) ou no parque de estacionamento.. Habitações - Nos quartos há ar condicionado e uma casa de banho. Haverá também um cofre. Para umas férias muito confortáveis haverá também ao dispor acesso à Internet, um telefone e uma televisão. O estabelecimento oferece quartos familiares e quartos para não-fumadores.",
             "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
             "operator_name": "Operadora",
-            "pension_type": "Pequeno-almoço",
+            "pension_type": "LOCO",
             "stars": 5
           },
           {
@@ -148,21 +155,21 @@
                   {
                     "id": 1,
                     "room_type": "2 Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1080,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1020.05,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Luna Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 900,
                     "currency": "EUR"
                   }
@@ -174,21 +181,21 @@
                   {
                     "id": 1,
                     "room_type": "2 Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -200,21 +207,21 @@
                   {
                     "id": 1,
                     "room_type": "2 Premium Guestroom",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "2 Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -224,7 +231,7 @@
             "hotel_description": "Localização - O moderno hotel urbano situa-se em frente ao estádio Charlety perto do centro de congressos. Até ao centro de Paris são apenas 20 minutos por meio de comboios urbanos (RER) e os transportes públicos encontram-se a 500 metros. Até ao aeroporto de Orly são cerca de 8 km.. Instalações - Este hotel foi criado em 1978. Os hóspedes podem descontrair confortavelmente num dos 277 quartos. As comodidades incluem um restaurante, uma sala de refeições, um bar e uma sala de conferências. Os hóspedes que viajem de automóvel poderão deixá-lo na garagem (mediante taxa extra) ou no parque de estacionamento.. Habitações - Nos quartos há ar condicionado e uma casa de banho. Haverá também um cofre. Para umas férias muito confortáveis haverá também ao dispor acesso à Internet, um telefone e uma televisão. O estabelecimento oferece quartos familiares e quartos para não-fumadores.",
             "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
             "operator_name": "Operadora",
-            "pension_type": "Pequeno-almoço",
+            "pension_type": "BB",
             "stars": 5
           }
         ]
@@ -246,21 +253,21 @@
                   {
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1100.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1040.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 900,
                     "currency": "EUR"
                   }
@@ -272,35 +279,35 @@
                   {
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -312,35 +319,35 @@
                   {
                     "id": 1,
                     "room_type": "Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -350,7 +357,7 @@
             "hotel_description": "Localização - O moderno hotel urbano situa-se em frente ao estádio Charlety perto do centro de congressos. Até ao centro de Paris são apenas 20 minutos por meio de comboios urbanos (RER) e os transportes públicos encontram-se a 500 metros. Até ao aeroporto de Orly são cerca de 8 km.. Instalações - Este hotel foi criado em 1978. Os hóspedes podem descontrair confortavelmente num dos 277 quartos. As comodidades incluem um restaurante, uma sala de refeições, um bar e uma sala de conferências. Os hóspedes que viajem de automóvel poderão deixá-lo na garagem (mediante taxa extra) ou no parque de estacionamento.. Habitações - Nos quartos há ar condicionado e uma casa de banho. Haverá também um cofre. Para umas férias muito confortáveis haverá também ao dispor acesso à Internet, um telefone e uma televisão. O estabelecimento oferece quartos familiares e quartos para não-fumadores.",
             "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
             "operator_name": "Operadora",
-            "pension_type": "Pequeno-almoço",
+            "pension_type": "BB",
             "stars": 5
           },
           {
@@ -365,21 +372,21 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1080,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1020.05,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "Luna Room",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 900,
                     "currency": "EUR"
                   }
@@ -391,35 +398,35 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom Panoramic",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -431,35 +438,35 @@
                   {
                     "id": 1,
                     "room_type": "Premium Guestroom",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 2,
                     "room_type": "Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 3,
                     "room_type": "2 Doble Superior",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 4,
                     "room_type": "Clasica room with extras + Royal Suite Vista Mar 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   },
                   {
                     "id": 5,
                     "room_type": "2 Sol Room 2",
-                    "pension_type": "Pequeno-almoço",
+                    "pension_type": "BB",
                     "price": 1000.25,
                     "currency": "EUR"
                   }
@@ -469,7 +476,7 @@
             "hotel_description": "Localização - O moderno hotel urbano situa-se em frente ao estádio Charlety perto do centro de congressos. Até ao centro de Paris são apenas 20 minutos por meio de comboios urbanos (RER) e os transportes públicos encontram-se a 500 metros. Até ao aeroporto de Orly são cerca de 8 km.. Instalações - Este hotel foi criado em 1978. Os hóspedes podem descontrair confortavelmente num dos 277 quartos. As comodidades incluem um restaurante, uma sala de refeições, um bar e uma sala de conferências. Os hóspedes que viajem de automóvel poderão deixá-lo na garagem (mediante taxa extra) ou no parque de estacionamento.. Habitações - Nos quartos há ar condicionado e uma casa de banho. Haverá também um cofre. Para umas férias muito confortáveis haverá também ao dispor acesso à Internet, um telefone e uma televisão. O estabelecimento oferece quartos familiares e quartos para não-fumadores.",
             "hotel_address": "30 Avenue Moulay، Moulay R Chid، Gueliz Marrakech 40000, Marrocos",
             "operator_name": "Operadora",
-            "pension_type": "Pequeno-almoço",
+            "pension_type": "BB",
             "stars": 5
           }
         ]

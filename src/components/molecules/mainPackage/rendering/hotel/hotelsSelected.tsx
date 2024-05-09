@@ -6,38 +6,68 @@ import {
 import TestImg from "@/assets/testResources/testImg.webp";
 import coffeeIcon from "@/assets/icons/coffeeCupIcon.svg";
 import bedIcon from "@/assets/icons/bedIcon.svg";
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import { Distributions, HotelStays } from "@/api/packages/type";
+import { decoderPensionType } from "@/api/utils";
 
 export const HotelsSelected = ({ hotels }: HotelStays) => {
-  const transformDistributions = (distributions: Distributions[]) => {
-    const counts = distributions.reduce(
-      (acc: any, { rooms }: Distributions) => {
-        acc[rooms[0].room_type] = (acc[rooms[0].room_type] || 0) + 1;
-        return acc;
-      },
-      {}
-    );
+  const transformDistributions = (
+    distributions: Distributions[],
+    type: string
+  ) => {
+    if (type === "room_type") {
+      const counts = distributions.reduce(
+        (acc: any, { rooms }: Distributions) => {
+          acc[rooms[0].room_type] = (acc[rooms[0].room_type] || 0) + 1;
+          return acc;
+        },
+        {}
+      );
 
-    const result = Object.entries(counts).map(([type, count]) => {
-      return `${count}x ${type}`;
-    });
+      const result = Object.entries(counts).map(([type, count]) => {
+        return `${count}x ${type}`;
+      });
 
-    return result;
+      return result;
+    }
+    if (type === "pension_type") {
+      const counts = distributions.reduce(
+        (acc: any, { rooms }: Distributions) => {
+          acc[rooms[0].pension_type] = (acc[rooms[0].pension_type] || 0) + 1;
+          return acc;
+        },
+        {}
+      );
+
+      const result = Object.entries(counts).map(([type, count]) => {
+        return `${count}x ${decoderPensionType(type)}`;
+      });
+
+      return result;
+    }
   };
 
-  const transformedDistributions = transformDistributions(
-    hotels[0].distributions
-  );
-
   const renderDistributions = () => {
-    return transformedDistributions.map((item: string, index: number) => {
-      return (
-        <span style={{ display: "block" }} key={`${item}_${index + 1}`}>
-          {item}
-        </span>
-      );
-    });
+    return transformDistributions(hotels[0].distributions, "room_type")?.map(
+      (item: string, index: number) => {
+        return (
+          <span style={{ display: "block" }} key={`${item}_${index + 1}`}>
+            {item}
+          </span>
+        );
+      }
+    );
+  };
+  const renderPensionType = () => {
+    return transformDistributions(hotels[0].distributions, "pension_type")?.map(
+      (item: string, index: number) => {
+        return (
+          <span style={{ display: "block" }} key={`${item}_${index + 1}`}>
+            {item}
+          </span>
+        );
+      }
+    );
   };
 
   return (
@@ -61,11 +91,16 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
       </GridAtom>
       <GridAtom gap={1}>
         {hotels[0].pension_type.length > 0 && (
-          <IconTextAtom icon={coffeeIcon} label={hotels[0].pension_type} />
+          <IconTextAtom
+            icon={coffeeIcon}
+            labelNode={
+              <span style={{ lineHeight: 1.4 }}>{renderPensionType()}</span>
+            }
+          />
         )}
         {hotels[0].hotel_state.length > 0 && (
           <IconTextAtom
-            icon={<CheckRoundedIcon />}
+            icon={<VerifiedRoundedIcon />}
             label={hotels[0].hotel_state}
           />
         )}
@@ -73,7 +108,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
         <IconTextAtom
           icon={bedIcon}
           labelNode={
-            <div style={{ lineHeight: 1.4 }}>{renderDistributions()}</div>
+            <span style={{ lineHeight: 1.4 }}>{renderDistributions()}</span>
           }
         />
       </GridAtom>

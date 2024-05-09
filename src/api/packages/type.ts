@@ -3,6 +3,7 @@ export interface FullPackageData {
   package_hotel: PackageHotel;
   package_flight: PackageFlight[];
   package_services: PackageServices[];
+  package_search: PackageSearch;
 }
 
 export interface PackageDetails {
@@ -15,17 +16,28 @@ export interface PackageDetails {
   net_price: number;
   total_price: number;
   currency: string;
+}
+
+export interface PackageSearch {
   destination: string;
   check_in_dates: string;
   check_out_dates: string;
   nights: number[];
-  distributions: {
-    id: number;
-    adults: number;
-    children: number;
-  }[];
+  distributions: DistributionForm[];
 }
 
+export interface DistributionForm {
+  id: number;
+  children_age: number[];
+  adults: number;
+  children: number;
+}
+
+export interface GuestsForm {
+  guest_id: number;
+  type: string;
+  age: number;
+}
 // [PackageHotel]
 
 export interface PackageHotel {

@@ -8,8 +8,11 @@ import { FormActions } from "./formActions";
 import "./style.css";
 import { FormDataToSeach } from "./packagesInfo/type";
 import { navigateTo } from "@/utils";
+import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
+import { useAtom } from "jotai";
 
 export const SearchPackagesFormModules = () => {
+  const [, setSearchFormData] = useAtom(searchFormDataStore)
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [destinyPackData, setDestinyPackData] =
     useState<Array<Continent> | null>(null);
@@ -18,7 +21,7 @@ export const SearchPackagesFormModules = () => {
   const refreshPage = () => window.location.reload();
 
   const handleSearchPackage = () => {
-    console.log("[PRE DATA FORM]", formData);
+    setSearchFormData(formData)
     navigateTo("custom-package");
   };
 

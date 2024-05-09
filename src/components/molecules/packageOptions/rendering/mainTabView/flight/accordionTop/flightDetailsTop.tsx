@@ -57,8 +57,8 @@ export const FlightDetailsTop = ({
   // scales,
 }: FlightDetailsTopProps) => {
   return (
-    <GridAtom direction="row" gap={2} alignItems="center">
-      <GridAtom style={{ flex: 1.3 }}>
+    <GridAtom direction="row" gap={2} alignItems="center" style={{flexFlow: 'wrap'}}>
+      <GridAtom style={{ flex: 1.3, minWidth: 120 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
       {/* {scales && (
@@ -71,7 +71,7 @@ export const FlightDetailsTop = ({
           </TitleAtom>
         </GridAtom>
       )} */}
-      <GridAtom style={{ flex: 1.3 }}>
+      <GridAtom style={{ flex: 1.3, minWidth: 120 }}>
         <FlightData {...landing_data} />
       </GridAtom>
     </GridAtom>

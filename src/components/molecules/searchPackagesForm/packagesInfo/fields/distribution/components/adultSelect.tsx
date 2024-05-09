@@ -35,7 +35,7 @@ export const AdultSelect = ({
 
   const handleSelected = (nSelected: number | string) => {
     const value: number = nSelected === "" ? 0 : (nSelected as number);
-    const newData = [{ ...noDistribution, adults: value }];
+    const newData = [{ ...noDistribution, adults: value, uuid_id: "NA"}];
     if (apiData.length === 0) {
       onCallBack(newData, value);
     } else {

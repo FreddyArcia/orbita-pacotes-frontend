@@ -1,8 +1,8 @@
 import { convertDateFormat, handleLabelDistText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
-import { PackageDetails } from "@/api/packages/type";
-export const SearchDetailsMolecule = ({ data }: { data: PackageDetails }) => {
+import { PackageSearch } from "@/api/packages/type";
+export const SearchDetailsMolecule = ({ data }: { data: PackageSearch }) => {
   if (!data) {
     return <>...</>;
   }

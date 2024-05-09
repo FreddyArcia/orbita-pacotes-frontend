@@ -9,14 +9,12 @@ import {
   PackageServices,
 } from "@/api/packages/type";
 import { packDataStore } from "@/store/packages/packDataAtom";
-import { formDataStore } from "@/store/packages/formDataAtom";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
 import { formatNumberWithCommas } from "@/utils";
 
 export const PriceInfo = () => {
   const [packData] = useAtom(packDataStore);
-  const [formData] = useAtom(formDataStore);
-  const guestNumber: number = formData?.distribution ? summarizeGuests(formData?.distribution, false) : 0;
+  const guestNumber: number = packData.package_search.distributions ? summarizeGuests(packData.package_search.distributions, false) : 0;
 
   const handlePrice = () => {
     let priceHotel = 0;

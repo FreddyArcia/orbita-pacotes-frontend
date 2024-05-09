@@ -14,7 +14,7 @@ export const AccordionBottom = () => {
       gap={2}
       justifyContent="space-between"
     >
-      <GridAtom gap={1} style={{ flex: 1, maxWidth: 1130 }}>
+      <GridAtom gap={1} style={{ flex: 1, maxWidth: 1130, minWidth: 120 }}>
         <TitleAtom
           type="h4"
           style={{

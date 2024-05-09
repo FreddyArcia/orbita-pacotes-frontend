@@ -21,19 +21,19 @@ export const FlightInfo = ({
         }}
       />
       <GridAtom gap={8}>
-        <GridAtom direction="row" gap={2} alignItems="center">
+        <GridAtom direction="row" gap={3} alignItems="center">
           <GridAtom style={{ flex: 1.6, minWidth: 30 }}>
             <img src={FlightIcon} alt="icon Flight" />
           </GridAtom>
-          <GridAtom style={{ flex: 20 }} gap={1}>
+          <GridAtom style={{ flex: 20, minWidth: 260 }} gap={1}>
             <FlightDetailsBox {...package_flight[0].outbound_flight} />
           </GridAtom>
         </GridAtom>
-        <GridAtom direction="row" gap={2} alignItems="center">
+        <GridAtom direction="row" gap={3} alignItems="center">
           <GridAtom style={{ flex: 1.6, minWidth: 30 }}>
             <img src={FlightBackIcon} alt="icon Flight" />
           </GridAtom>
-          <GridAtom style={{ flex: 20 }} gap={1}>
+          <GridAtom style={{ flex: 20, minWidth: 260 }} gap={1}>
             <FlightDetailsBox {...package_flight[0].return_flight} />
           </GridAtom>
         </GridAtom>

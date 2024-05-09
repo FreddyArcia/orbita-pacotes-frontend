@@ -98,7 +98,7 @@ export const RoomDistributionAndPensionAtom = ({
 
   return (
     <GridAtom gap={2}>
-      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={decoderPensionType(pensionType).pensionTypeDecoded} />}
+      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={decoderPensionType(pensionType)} />}
       {showResume && (
         <IconTextAtom
           icon={<PersonIcon />}

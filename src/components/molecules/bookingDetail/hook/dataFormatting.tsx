@@ -63,7 +63,7 @@ export const setDataRI = (data: Room) => {
     { name: "ID DataSync do quarto", itemText: "" },
     {
       name: "Regime",
-      itemText: decoderPensionType(data?.pension_type).pensionTypeDecoded,
+      itemText: decoderPensionType(data?.pension_type),
     },
     {
       name: "Preço",

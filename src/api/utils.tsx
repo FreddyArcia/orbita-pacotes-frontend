@@ -59,6 +59,7 @@ export const decoderBookingType = (bookingType: string) => {
 export const convertDateFormat = (dateStr: string, resume?: boolean): string => {
   //dateStr YYYY-MM-DD
   const dateParts = dateStr?.split("-");
+  if (!dateParts) {return dateStr}
   if(resume) {
     return `${dateParts[2]}/${dateParts[1]}/${dateParts[0].replace('20', '')}`;
   }
@@ -74,7 +75,7 @@ export const decoderPensionType = (pensionType: string) => {
     }
   });
 
-  return { pensionTypeDecoded };
+  return pensionTypeDecoded;
 };
 
 export const decoderGuestType = (guestType: string) => {
@@ -100,7 +101,6 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
     );
     const { statusDecoded } = decoderStatus(item.status ?? "");
     const { bookingTypeDecoded } = decoderBookingType(item.booking_type ?? "");
-    const { pensionTypeDecoded } = decoderPensionType(item.pension_type ?? "");
     // Asegúrate de que todas las propiedades de TransformedData estén aquí
     return {
       action: item.id,
@@ -108,7 +108,7 @@ export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
       estado: statusDecoded,
       hotel: item.hotel,
       local: `${item.region}, ${item.country}`,
-      pensao: `${pensionTypeDecoded ?? ""}`,
+      pensao: `${decoderPensionType(item.pension_type ?? "") ?? ""}`,
       reserva: bookingTypeDecoded,
       checkinCheckout: `${convertDateFormat(
         item.check_in

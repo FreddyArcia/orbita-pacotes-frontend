@@ -37,7 +37,6 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     }
   };
 
-
   const filteredRooms: Distribution[] = useFilteredRooms(dataToRender?.hotel);
 
   const futureCancellationDates = useNearestCancellationDate(filteredRooms);
@@ -49,18 +48,14 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     operator: dataToRender.operator,
     search_result_id: dataToRender.id,
     hotel: {
+      ...dataToRender.hotel,
       hotel_id: dataToRender.hotel.id,
-      hotel_name: dataToRender.hotel.hotel_name,
       image: useSecureUrl(dataToRender.hotel.image),
-      localization: dataToRender.hotel.localization,
-      description: dataToRender.hotel.description,
       distributions: filteredRooms,
       fullDistributions: dataToRender?.hotel?.distributions,
-      stars: dataToRender.hotel.stars,
       price: totalPrice,
     },
-    pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type)
-      .pensionTypeDecoded,
+    pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type),
     checkinCheckout: '1999-02-02',
     cancellationDate: futureCancellationDates!,
   };

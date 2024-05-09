@@ -52,8 +52,8 @@ export const ServiceCard = ({ data }: ServiceCardProps) => {
 
   return (
     <CardAtom>
-      <GridAtom direction="row" gap={5} p={3}>
-        <GridAtom style={{ flex: 1.6 }}>
+      <GridAtom direction="row" gap={5} p={3} p_xs={2} style={{flexFlow: 'wrap'}}>
+        <GridAtom style={{ flex: 1.6, minWidth: 130 }}>
           <ImgAtom
             url={data[0].image.length !== 0 ? data[0].image : TestImg}
             alt="Hotel Img"
@@ -61,7 +61,7 @@ export const ServiceCard = ({ data }: ServiceCardProps) => {
             height={168}
           />
         </GridAtom>
-        <GridAtom style={{ flex: 6.1 }} gap={1}>
+        <GridAtom style={{ flex: 6.1, minWidth: 160 }} gap={1}>
           <TitleAtom type="h3" style={{}}>
             {formatingTypeToTitle(data[0].type)}
           </TitleAtom>

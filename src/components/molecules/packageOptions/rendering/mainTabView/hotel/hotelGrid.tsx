@@ -20,7 +20,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
       <GridAtom
         nameClass="PackageOptions_Sidebar"
         direction="row"
-        style={{ flex: 1.5 }}
+        style={{ flex: 1.5, minWidth: 260  }}
         alignItems="stretch"
       >
         <FiltersSidebar />
@@ -28,7 +28,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
       <GridAtom
         nameClass="PackageOptions_Grid HotelGrid_Card"
         direction="row"
-        style={{ flex: 5 }}
+        style={{ flex: 5, minWidth: 300  }}
         gap={2}
       >
         <GridAtom direction="row" gap={2}>

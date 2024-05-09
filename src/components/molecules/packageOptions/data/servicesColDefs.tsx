@@ -26,6 +26,7 @@ export const servicesColDefs = (): ColDefsType[] => [
     sortable: true,
     headerName: "Descrição",
     cellClass: "customCell",
+    minWidth: 200,
     flex: 4,
   },
   {
@@ -33,6 +34,7 @@ export const servicesColDefs = (): ColDefsType[] => [
     sortable: true,
     headerName: "Preço (Adulto)",
     cellClass: "customCell",
+    minWidth: 140,
     cellRenderer: RenderPrice,
     flex: 1,
     maxWidth: 160
@@ -42,6 +44,7 @@ export const servicesColDefs = (): ColDefsType[] => [
     sortable: false,
     headerName: "Selecione opções desejadas",
     cellClass: "CellAction",
+    minWidth: 180,
     cellRenderer: CustomButtonComponent,
     flex: 1,
   },

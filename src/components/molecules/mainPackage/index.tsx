@@ -16,15 +16,17 @@ export const MainPackageMolecule = () => {
         <CardAtom>
           <GridAtom
             direction="row"
-            justifyContent="space-between"
+            justifyContent="flex-start"
             alignItems="stretch"
             gap={1}
             p={2}
+            p_sm={3}
             p_xs={1}
           >
             <GridAtom
-              style={{ flex: 1, minWidth: 200, maxWidth: 320 }}
+              style={{ flex: 1, minWidth: 250, maxWidth: 320 }}
               p={2}
+              p_sm={3}
               p_xs={1}
             >
               <HotelInfo hotel_stays={packData.package_hotel.hotel_stays} />
@@ -32,15 +34,21 @@ export const MainPackageMolecule = () => {
 
             <DividingLineAtom />
 
-            <GridAtom style={{ flex: 2, minWidth: 200 }} p={2} p_xs={1}>
+            <GridAtom
+              style={{ flex: 2, minWidth: 280 }}
+              p={2}
+              p_sm={3}
+              p_xs={1}
+            >
               <FlightInfo package_flight={packData.package_flight} />
             </GridAtom>
 
             <DividingLineAtom />
 
             <GridAtom
-              style={{ flex: 1, minWidth: 200, maxWidth: 250 }}
+              style={{ flex: 1, minWidth: 250, maxWidth: 250 }}
               p={2}
+              p_sm={3}
               p_xs={1}
             >
               <ServiceInfo package_services={packData.package_services} />
@@ -49,8 +57,9 @@ export const MainPackageMolecule = () => {
             <DividingLineAtom className="" />
 
             <GridAtom
-              style={{ flex: 1, minWidth: 200, maxWidth: 250 }}
+              style={{ flex: 1, minWidth: 220, maxWidth: 250 }}
               p={2}
+              p_sm={3}
               p_xs={1}
             >
               <PriceInfo />

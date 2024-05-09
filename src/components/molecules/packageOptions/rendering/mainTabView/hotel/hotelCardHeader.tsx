@@ -46,7 +46,7 @@ export const HotelCardHeader = ({
     >
       <GridAtom
         direction="row"
-        style={{ flex: 5, flexFlow: "wrap", minWidth: 220}}
+        style={{ flex: 10, flexFlow: "wrap", minWidth: 220}}
         p={3}
         p_xs={2}
         gap={5}

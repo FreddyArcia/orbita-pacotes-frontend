@@ -8,8 +8,22 @@ import {
   TitleAndActionBtnAtom,
 } from "@/components/atoms";
 import { RangePriceAtom } from "@/components/atoms/range/price";
+import { useEffect, useState } from "react";
 
 export const FiltersSidebar = () => {
+  const [windowSize, setWindowSize] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize(window.innerWidth);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  if (windowSize <= 768) {
+    return;
+  }
   return (
     <CardAtom>
       <GridAtom p={3} gap={4}>
@@ -25,7 +39,10 @@ export const FiltersSidebar = () => {
           <LabelAtom htmlFor="">
             <strong>Pesquisar termo</strong>
           </LabelAtom>
-          <InputTextAtom onChangeCallback={()=>{}} placeholder="e.g. 2909924"/>
+          <InputTextAtom
+            onChangeCallback={() => {}}
+            placeholder="e.g. 2909924"
+          />
         </GridAtom>
 
         <GridAtom>

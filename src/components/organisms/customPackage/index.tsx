@@ -11,8 +11,10 @@ import { useAtom } from "jotai";
 import { packDataStore } from "../../../store/packages/packDataAtom";
 import { filterFirstItems } from "./utils/filterFirstItems";
 import { FullPackageData } from "@/api/packages/type";
+import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 
 export const CustomPackageOrganisms = () => {
+  const [searchFormData] = useAtom(searchFormDataStore)
   const [packData, setPackData] = useAtom(packDataStore);
   const fullData: FullPackageData = useMemo(() => localData, []);
 
@@ -24,6 +26,11 @@ export const CustomPackageOrganisms = () => {
     }
   }, [fullDataForJotai]);
 
+  useEffect(() => {
+    if (searchFormData) {
+      console.log('[searchFormData]', searchFormData);
+    }
+  }, [searchFormData]);
 
   if (!packData) {
     return (
@@ -36,7 +43,7 @@ export const CustomPackageOrganisms = () => {
   return (
     <ContainerAtom>
       <GridAtom gap={6} p={2} p_xs={1}>
-        <SearchDetailsMolecule data={fullDataForJotai.package_details} />
+        <SearchDetailsMolecule data={fullDataForJotai.package_search} />
         <DividingLineAtom orientation="h" />
         <GridAtom gap={2}>
           <MainPackageMolecule />

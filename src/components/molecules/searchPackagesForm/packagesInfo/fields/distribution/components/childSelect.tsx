@@ -1,7 +1,6 @@
 import { Distributions } from "@/api/packages/filterAndSearch/type";
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import InputText from "@/components/atoms/inputText";
-import { noDistribution } from "@/components/molecules/searchPackagesForm/lib/noDistribution";
 import { useMemo, useState } from "react";
 import { FormDataToSeach } from "../../../type";
 
@@ -10,6 +9,7 @@ export const ChildSelect = ({
   nRoom,
   apiData,
   children,
+  adults,
   onCallBack,
   setChildren,
 }: {
@@ -17,6 +17,7 @@ export const ChildSelect = ({
   nRoom: number;
   apiData: Array<Distributions>;
   children: number[] | null;
+  adults: number[];
   onCallBack: (data: Distributions & { children_age?: Array<number> }) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }) => {
@@ -49,18 +50,15 @@ export const ChildSelect = ({
   }, [apiData]);
 
   const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
-    if (apiData?.length === 0) {
-      onCallBack({
-        ...noDistribution,
-        children: nSelected,
-        children_age: arrayChildAges,
-      });
-    } else {
-      const filteredData = apiData?.find(
-        (distribution) => distribution?.children! === nSelected
-      );
-      onCallBack({ ...filteredData!, children_age: arrayChildAges });
-    }
+    const filteredData = apiData?.find(
+      (distribution) => distribution?.children! === nSelected
+    );
+    onCallBack({
+      ...filteredData!,
+      adults: adults[nRoom - 1],
+      children: nSelected,
+      children_age: arrayChildAges,
+    });
   };
 
   const handleSelected = (nSelected: number | string) => {
@@ -94,7 +92,7 @@ export const ChildSelect = ({
     setChildAges(newAges);
     pushData(nChildren, newAges);
   };
-  
+
   const handleSetDefaultValue = (nField?: number) => {
     if (!nField) return "NA";
     if (formData?.distributions) {
@@ -108,7 +106,7 @@ export const ChildSelect = ({
       }
     }
   };
-  
+
   if (!childList) {
     return (
       <SelectAtom
@@ -123,7 +121,9 @@ export const ChildSelect = ({
     <>
       <SelectAtom
         name="children"
-        defaultValue={!!children ? nChildren?.toString() : childList[0].value?.toString()}
+        defaultValue={
+          !!children ? nChildren?.toString() : childList[0].value?.toString()
+        }
         options={childList}
         onChangeCallback={handleSelected}
       />

@@ -9,8 +9,22 @@ import {
   TitleAndActionBtnAtom,
 } from "../../../../../atoms";
 import { RangeScheduleAtom } from "../../../../../atoms/range/schedule";
+import { useEffect, useState } from "react";
 
 export const FiltersSidebar = () => {
+  const [windowSize, setWindowSize] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize(window.innerWidth);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  if (windowSize <= 768) {
+    return;
+  }
   return (
     <CardAtom>
       <GridAtom p={3} gap={4}>

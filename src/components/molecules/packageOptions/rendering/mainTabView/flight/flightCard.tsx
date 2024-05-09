@@ -12,7 +12,7 @@ import { useAtom } from "jotai";
 import { newFlightSelected } from "../../../utils/roomSelected";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
 import { packDataStore } from "@/store/packages/packDataAtom";
-
+import { formatNumberWithCommas } from "@/utils";
 
 interface FildhtCardProps {
   itemFlight: PackageFlight;
@@ -40,16 +40,14 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
         direction="row"
         alignItems="stretch"
       >
-        <GridAtom style={{ flex: 5 }}>
+        <GridAtom style={{ flex: 10 }}>
           <AccordionAtom
             expandIcon={<KeyboardArrowDownRoundedIcon />}
             initialExpanded={false}
             data={[
               {
                 id: "outbound_flight",
-                header: (
-                  <AccordionTop flight={itemFlight.outbound_flight} />
-                ),
+                header: <AccordionTop flight={itemFlight.outbound_flight} />,
                 content: <AccordionBottom />,
               },
             ]}
@@ -74,7 +72,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
         <GridAtom
           style={{
             flex: 1,
-            maxWidth: 130,
+            minWidth: 130,
             background: flightId_ST === itemFlight.id ? "#397189" : "#fff",
           }}
           p={1}
@@ -89,7 +87,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
               fontWeight: 700,
             }}
           >
-            {itemFlight.price.toFixed(2)} €
+            {formatNumberWithCommas(Number(itemFlight.price.toFixed(2)))} €
           </TitleAtom>
           {flightId_ST === itemFlight.id ? (
             <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>

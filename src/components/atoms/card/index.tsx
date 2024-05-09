@@ -10,7 +10,7 @@ import {
   styled,
 } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import "./index.css";
+import "./style.css";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
@@ -19,31 +19,7 @@ interface ExpandMoreProps extends IconButtonProps {
   expand: boolean;
 }
 
-interface CollapseData {
-  cardActions?: boolean;
-  inHeader?: boolean;
-  body: React.ReactNode;
-  fullAction?: boolean;
-}
-
-interface Header {
-  action?: React.ReactNode;
-  haveMenu?: boolean;
-  title?: React.ReactNode;
-  subheader?: string;
-  active: boolean;
-}
-
-interface CardAtomPropsIt {
-  type?: "card" | "box";
-  className?: string;
-  header?: Header;
-  children: React.ReactNode;
-  collapseData?: CollapseData;
-  extraStyle?: any;
-}
-
-const ExpandMore = styled((props: ExpandMoreProps) => {
+export const ExpandMore = styled((props: ExpandMoreProps) => {
   const { expand, ...other } = props;
   return <IconButton {...other} />;
 })(({ theme, expand }) => ({

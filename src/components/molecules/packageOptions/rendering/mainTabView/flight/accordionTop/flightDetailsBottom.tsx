@@ -20,45 +20,45 @@ export const FlightDetailsBottom = ({
   return (
     <GridAtom direction="row" gap={1}>
       {flight_time && (
-        <GridAtom style={{ flex: 1, minWidth: '40%'}}>
+        <GridAtom style={{ flex: 1, minWidth: 90}}>
           <IconTextAtom
             icon={<AccessTimeFilledOutlinedIcon />}
             label={flight_time}
             className="Small"
-            alignItems="center"
+            alignItems="flex-start"
           />
         </GridAtom>
       )}
 
       {flight_class && (
-        <GridAtom style={{ flex: 1, minWidth: '40%'}}>
+        <GridAtom style={{ flex: 1, minWidth: 90}}>
           <IconTextAtom
             icon={<FlightClassRoundedIcon />}
             label={`Classe ${flight_class}`}
             className="Small"
-            alignItems="center"
+            alignItems="flex-start"
           />
         </GridAtom>
       )}
 
       {baggage_weight && (
-        <GridAtom style={{ flex: 1, minWidth: '40%'}}>
+        <GridAtom style={{ flex: 1, minWidth: 90}}>
           <IconTextAtom
             icon={<LuggageRoundedIcon />}
             label={baggage_weight}
             className="Small"
-            alignItems="center"
+            alignItems="flex-start"
           />
         </GridAtom>
       )}
 
       {
-        <GridAtom style={{ flex: 1, minWidth: '40%'}}>
+        <GridAtom style={{ flex: 1, minWidth: 90}}>
           <IconTextAtom
             icon={<LockRoundedIcon />}
             label={kind_flight_fare}
             className="Small"
-            alignItems="center"
+            alignItems="flex-start"
           />
         </GridAtom>
       }

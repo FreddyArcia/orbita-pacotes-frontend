@@ -36,7 +36,8 @@ export const HotelDistributions = ({
   onCallBack,
 }: HotelDistributionsProps) => {
   const [packData] = useAtom(packDataStore);
-
+  const [clearTable, setClearTable] = useState(false);
+  const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
   const { hotels_ST, room_ST, hotelId_ST } = useMemo(() => {
     return shortcutsPackData(packData, staysIndex, distIndex);
   }, [packData]);
@@ -45,12 +46,7 @@ export const HotelDistributions = ({
     return distribution.rooms;
   }, []);
 
-  const [clearTable, setClearTable] = useState(false);
-  const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
-
-  // handles the click that is made on a table cell
   const handleCellClicked = (params: any) => {
-    // Format the data and upload it to the parent
     const tableData = {
       params: params,
       hotelId: hotelId,
@@ -59,7 +55,6 @@ export const HotelDistributions = ({
     onCallBack(tableData);
   };
 
-  // Cleans the tables
   useEffect(() => {
     if (clearRooms && hotelId_ST !== hotelId) {
       setClearTable(true);
@@ -70,15 +65,12 @@ export const HotelDistributions = ({
     }
   }, [clearRooms]);
 
-  // Define rooms that are defaults
   useEffect(() => {
     if (hotelId === hotels_ST.id) {
       setRoomsStore(room_ST);
-      // console.log("[room_ST]", room_ST);
     }
   }, [room_ST]);
 
-  // console.log("[rowData]", rowData)
   return (
     <GridAtom nameClass="HotelGrid_BodyCard_Room">
       <GridAtom p={3} gap={1}>

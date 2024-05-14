@@ -17,7 +17,7 @@
     min-width: var(--iconSize);
     flex: var(--iconSize);
     height: var(--iconSize);
-    min-height: var(--iconSize);
+    min-height: calc(var(--iconSize) + 2);
     text-align: center;
     align-items: center;
     justify-content: center;

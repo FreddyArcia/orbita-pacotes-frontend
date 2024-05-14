@@ -2,7 +2,7 @@ import { OptionAuto } from "../fields/destination/components/autocomplete/Autoco
 import { DistributionsData, FormDataToSeach, StartingDayData as DayData, SwitchData } from "../type";
 
 const padWithZero = (date: number) => {
-  return date ? date.toString().padStart(2, '0') : '01'
+  return date.toString().padStart(2, '0')
 }
 
 export const handleDataToSearsh = (
@@ -31,7 +31,7 @@ export const handleDataToSearsh = (
             provider: expoData.provider,
             check_in_dates: {
               ...prev!.check_in_dates,
-              date: `${expoData.year}-${padWithZero(expoData.month)}-${padWithZero(expoData.day)}`,
+              date: expoData.day ? `${expoData.year}-${padWithZero(expoData.month)}-${padWithZero(expoData.day)}` : '',
               uuid_id: expoData?.uuid ?? "",
             },
           };

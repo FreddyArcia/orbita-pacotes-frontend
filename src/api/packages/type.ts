@@ -69,7 +69,7 @@ export interface AvailabilityDistribution {
   product_serial_id: number
 }
 
-export interface FullPackageData {
+export interface FullPackageData { // packData
   package_details: PackageDetails;
   package_hotel: PackageHotel;
   package_flight: PackageFlight[];

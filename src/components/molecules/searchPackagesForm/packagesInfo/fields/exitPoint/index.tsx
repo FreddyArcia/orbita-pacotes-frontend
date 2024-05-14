@@ -23,7 +23,7 @@ interface ExitPointFieldProps {
     React.SetStateAction<CustomDayClassNameItem[]>
   >;
   calculateMissingDays(
-    inputDays: CustomDayClassNameItem[],
+    inputDays: CustomDayClassNameItem[] | null,
     setMissingDays: any
   ): void;
 }
@@ -53,8 +53,8 @@ export const ExitPointFieldMolecule = ({
           provider: packForm.package_details.provider
         };
       });
-    setDataStartingDay(newData);
-    calculateMissingDays(newData, setMissingDays);
+    setDataStartingDay(newData[0].day ? newData : null);
+    calculateMissingDays(newData[0].day ? newData : null, setMissingDays);
 
     onCallBack(newData[0])
   };

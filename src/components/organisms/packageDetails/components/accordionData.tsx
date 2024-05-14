@@ -5,7 +5,6 @@ import {
   SpaceAtom,
   TitleAtom,
 } from "@/components/atoms";
-import { PriceInfo } from "@/components/molecules";
 import {
   Commition,
   CommitionPercentage,
@@ -16,10 +15,19 @@ import {
   PVP,
 } from "./itemsList";
 import { PackageDetails } from "@/api/packages/type";
+import { useMemo } from "react";
+import { handlePackFullPrice } from "@/api/utils";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
+import { formatNumberWithCommas } from "@/utils";
 
-export const priceData = (data: PackageDetails) => ({
-  id: "Informações de Hóspedes",
-  header: (
+const Header = () => {
+  const [packData] = useAtom(packDataStore);
+  const price = useMemo(() => {
+    const { fullPrice } = handlePackFullPrice(packData);
+    return fullPrice;
+  }, [packData]);
+  return (
     <GridAtom
       direction="row"
       justifyContent="space-between"
@@ -40,14 +48,15 @@ export const priceData = (data: PackageDetails) => ({
           IVA incluído
         </TitleAtom>
       </TitleAtom>
-      <PriceInfo
-        style={{ flex: "none", width: "auto" }}
-        textColor="var(--mainBtnColor)"
-        small
-        step={2}
-      />
+      <TitleAtom type="h1" style={{ color: "#4992B1" }}>
+        {formatNumberWithCommas(Number(price.toFixed(2)))}€
+      </TitleAtom>
     </GridAtom>
-  ),
+  );
+};
+export const priceData = (data: PackageDetails) => ({
+  id: "Informações de Hóspedes",
+  header: <Header />,
   content: (
     <GridAtom gap={3}>
       <SpaceAtom />
@@ -61,7 +70,9 @@ export const priceData = (data: PackageDetails) => ({
             <NonCommitionable value={data.noncommissionable_price!} />,
             <CommitionPercentage value={data.commition_percentage!} />,
             <Commition value={data.commition_value!} />,
-            data.committion_taxes && <CommittionTaxes value={data.committion_taxes!} />,
+            data.committion_taxes && (
+              <CommittionTaxes value={data.committion_taxes!} />
+            ),
             <NetPrice value={data.net_price!} />,
           ]}
         />

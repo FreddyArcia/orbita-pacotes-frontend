@@ -97,9 +97,9 @@ export const availability_packages = async (
       return data_result;
     }
 
-    const request = response_result[0] as FullAvailabilityRequest; // 
-    const result = response_result[1] as FullPackageData;
-    const originalData = response_result[2] as FullPackageData;
+    const request = response_result[0] as FullAvailabilityRequest; // Enviar en nueva pesquiza
+    const result = response_result[1] as FullPackageData; // Enviar como un solo objeto selecionado
+    const originalData = response_result[2] as FullPackageData; // Enviar en nueva pesquiza
 
     const data_result = {
       status: 200,
@@ -107,7 +107,8 @@ export const availability_packages = async (
       // data: response_result as ResponseAvailabilityApi,
       data: {
         result: {...result, package_search: request},
-        request: request,
+        request: request, // Esata Data esta duplicadia dentro de result.package_search busca refactorizar esta data.
+        originalData: originalData // Esata Data se envia directo sin modificaciones
       },
     };
     console.log('[availability_packages response]', data_result)

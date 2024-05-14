@@ -1,5 +1,13 @@
 import { DistributionsToSeach } from "@/components/molecules/searchPackagesForm/packagesInfo/type";
 import { ApiResponse, TransformedData } from "./type";
+import {
+  Distributions,
+  FullPackageData,
+  HotelStays,
+  Hotels,
+  PackageFlight,
+  PackageServices,
+} from "./packages/type";
 
 export const pension_type_options = [
   { option: "Só alojamento", value: "RO" },
@@ -57,12 +65,17 @@ export const decoderBookingType = (bookingType: string) => {
   return { bookingTypeDecoded };
 };
 
-export const convertDateFormat = (dateStr: string, resume?: boolean): string => {
+export const convertDateFormat = (
+  dateStr: string,
+  resume?: boolean
+): string => {
   //dateStr YYYY-MM-DD
   const dateParts = dateStr?.split("-");
-  if (!dateParts) {return dateStr}
-  if(resume) {
-    return `${dateParts[2]}/${dateParts[1]}/${dateParts[0].replace('20', '')}`;
+  if (!dateParts) {
+    return dateStr;
+  }
+  if (resume) {
+    return `${dateParts[2]}/${dateParts[1]}/${dateParts[0].replace("20", "")}`;
   }
   return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 };
@@ -73,7 +86,9 @@ export const decoderPensionType = (pensionType: string) => {
   pension_type_options.forEach((item) => {
     if (item.value === pensionType) {
       pensionTypeDecoded = item.option;
-    } else {item.value}
+    } else {
+      item.value;
+    }
   });
 
   return pensionTypeDecoded;
@@ -145,8 +160,37 @@ export const handleLabelDistText = (
   const textAdults =
     nAdults! > 0 ? `; ${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
   const textChildren =
-    nChildren! > 0
-      ? `; ${nChildren} criança${nChildren! > 1 ? "s" : ""}`
-      : "";
+    nChildren! > 0 ? `; ${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
   return textRooms + textAdults + textChildren;
+};
+
+export const handlePackFullPrice = (packData: FullPackageData) => {
+  let priceHotel = 0;
+
+  packData.package_hotel.hotel_stays.map((stay: HotelStays) => {
+    stay.hotels.map((hotel: Hotels) => {
+      hotel.distributions.map((distribution: Distributions) => {
+        priceHotel += distribution.rooms[0].price;
+      });
+    });
+  });
+
+  let priceFligth = 0;
+
+  packData.package_flight.map((flight: PackageFlight) => {
+    priceFligth += flight.price;
+  });
+
+  let priceervices = 0;
+  packData.package_services.map((service: PackageServices) => {
+    priceervices += service.price;
+  });
+  if (packData.package_details.total_price) {
+    const fullPrice =
+      packData.package_details.total_price +
+      (priceHotel + priceFligth + priceervices);
+    return { fullPrice, priceHotel, priceFligth, priceervices };
+  }
+  const fullPrice = priceHotel + priceFligth + priceervices;
+  return { fullPrice, priceHotel, priceFligth, priceervices };
 };

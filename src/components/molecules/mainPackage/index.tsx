@@ -1,10 +1,12 @@
 import { useAtom } from "jotai";
 import { CardAtom, DividingLineAtom, GridAtom, TitleAtom } from "../../atoms";
 
-import { FlightInfo, HotelInfo, PriceInfo, ServiceInfo } from "./rendering";
+import { FlightInfo, HotelInfo, ServiceInfo } from "./rendering";
 
 import "./style.css";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { PriceInfo } from "../packagePrice";
+
 
 export const MainPackageMolecule = ({
   step,

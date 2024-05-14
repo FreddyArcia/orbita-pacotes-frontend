@@ -37,7 +37,14 @@ export const HotelOperatorAndStarsAtom = ({
         gap={1}
         style={{ flexFlow: "wrap" }}
       >
-        <GridAtom style={{ flex: "none"}}>
+        <GridAtom
+          style={{
+            flex: "initial",
+            width: "auto",
+            maxWidth: "initial",
+            minWidth: "inherit",
+          }}
+        >
           <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
         </GridAtom>
         <GridAtom

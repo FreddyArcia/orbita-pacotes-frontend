@@ -13,6 +13,8 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import { useEffect } from "react";
 import { PackPriceDetail } from "./components/packPriceDetail";
 import { PackHotelDetail } from "./components/packHotelDetail";
+import { PackFlightDetail } from "./components/packFlightDetail";
+
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
 
@@ -57,8 +59,12 @@ export const PackageDetailsOrganisms = () => {
             step={2} 
             onCallBack={() => console.log("[packData]", packData)}
           />
+
           <PackPriceDetail />
+
           <PackHotelDetail /> 
+
+          <PackFlightDetail /> 
         </GridAtom>
       </GridAtom>
     </ContainerAtom>

@@ -20,11 +20,10 @@ import { renderPensionType } from "@/components/molecules/mainPackage/rendering/
 export const PackHotelDetail = () => {
   const [packData] = useAtom(packDataStore);
 
-  const packHotelsStays = useMemo(() => {
-    if (packData) {
-      return packData.package_hotel.hotel_stays;
-    }
-  }, [packData]);
+  const packHotelsStays = useMemo(
+    () => packData.package_hotel.hotel_stays,
+    [packData]
+  );
 
   return (
     <CardAtom>
@@ -33,22 +32,26 @@ export const PackHotelDetail = () => {
         {packHotelsStays?.map((stays: HotelStays, index: number) => {
           const hotelDetails: Hotels = stays.hotels[0];
           return (
-            <GridAtom gap={3}>
+            <GridAtom gap={3} key={index + 1}>
               <HotelOperatorAndStarsAtom
                 starsCuantity={hotelDetails.stars}
                 useTag={index === 0}
-                tagLabel={hotelDetails.operator_name}
+                tagLabel={
+                  packData.package_search?.availability_request.provider
+                }
                 title={hotelDetails.hotel_name}
               />
               <GridAtom gap={2}>
-                <IconTextAtom
-                  icon={<LocationOnIcon />}
-                  labelNode={
-                    <span style={{ lineHeight: 1.4 }}>
-                      {hotelDetails.hotel_address}
-                    </span>
-                  }
-                />
+                {hotelDetails.hotel_address && (
+                  <IconTextAtom
+                    icon={<LocationOnIcon />}
+                    labelNode={
+                      <span style={{ lineHeight: 1.4 }}>
+                        {hotelDetails.hotel_address}
+                      </span>
+                    }
+                  />
+                )}
                 <IconTextAtom
                   icon={calendarIcon}
                   labelNode={

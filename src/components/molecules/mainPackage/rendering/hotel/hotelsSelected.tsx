@@ -11,8 +11,11 @@ import { HotelStays } from "@/api/packages/type";
 
 import { renderDistributions } from "./lib/renderDistributions";
 import { renderPensionType } from "./lib/renderPensionType";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 export const HotelsSelected = ({ hotels }: HotelStays) => {
+  const [packData] = useAtom(packDataStore);
   return (
     <GridAtom gap={2} nameClass="HotelStay">
       <GridAtom nameClass="ImgContent" style={{ marginTop: 16 }}>
@@ -23,8 +26,8 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
       </GridAtom>
       <GridAtom gap={1}>
         <HotelOperatorAndStarsAtom
-          useTag={false}
-          tagLabel={hotels[0].operator_name}
+          useTag={true}
+          tagLabel={packData.package_search?.availability_request.provider}
           starsCuantity={hotels[0].stars}
           title={hotels[0].hotel_name}
         />

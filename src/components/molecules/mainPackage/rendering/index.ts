@@ -7,5 +7,4 @@ export * from './hotel/hotelHeaderTabView';
 export * from './hotel/hotelInfo';
 export * from './hotel/hotelsSelected';
 export * from './service/serviceInfo';
-export * from './price/priceInfo';
 

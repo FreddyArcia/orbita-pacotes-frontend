@@ -9,7 +9,7 @@ type InconTextAtomType = {
   style?: any;
   className?: string;
   alignItems?: "center" | "flex-start" | "flex-end" | "stretch";
-  big?: boolean
+  big?: boolean;
 };
 
 export const IconTextAtom = ({
@@ -29,13 +29,15 @@ export const IconTextAtom = ({
       direction="row"
       alignItems={alignItems ?? "flex-start"}
       justifyContent="flex-start"
-      nameClass={"iconTextAtom " + (className ?? "") + (big ? 'Big_item' : '')}
+      nameClass={"iconTextAtom " + (className ?? "") + (big ? "Big_item" : "")}
       style={{ ...style }}
     >
       <GridAtom alignItems="center" justifyContent="center" nameClass="icon">
         {isIconByUrl ? <img src={icon} alt={label} /> : icon}
       </GridAtom>
-      <GridAtom nameClass={`text ${bold ? "bold" : ""}`}><p style={{lineHeight: '1.2em'}}>{labelNode ?? label}</p></GridAtom>
+      <GridAtom nameClass={`text ${bold ? "bold" : ""}`}>
+        <p style={{ lineHeight: "1.2em", marginTop: 1 }}>{labelNode ?? label}</p>
+      </GridAtom>
     </GridAtom>
   );
 };

@@ -28,6 +28,7 @@ export const RoomsDist = ({
     useState<Array<Distributions> | null>(null);
 
   const handleAdultSelected = (data: Array<Distributions>) => {
+    console.log('[handleAdultSelected]', data)
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
@@ -37,7 +38,7 @@ export const RoomsDist = ({
       }
 
       const updatedChildren = prev.slice(0, nRoom - 1);
-      updatedChildren.push(data[0].children);
+      updatedChildren.push(data[0].children as number);
 
       if (updatedChildren.length === 1 && updatedChildren[0] === 0) {
         return [];
@@ -51,8 +52,10 @@ export const RoomsDist = ({
   const handleChildSelected = (
     data: Distributions & { children_age?: Array<number> }
   ) => {
+    console.log('[handleChildSelected]', data)
     onCallBack(data!, true);
   };
+  
 
   return (
     <GridAtom

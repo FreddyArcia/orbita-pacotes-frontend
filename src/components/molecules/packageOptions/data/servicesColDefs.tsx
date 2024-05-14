@@ -2,7 +2,10 @@ import { ColDefsType } from "@/components/atoms/table/type";
 import { ButtonAtom } from "../../../atoms";
 import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
 
-const CustomButtonComponent = () => {
+const CustomButtonComponent = (e: any) => {
+  if(e.data.option_type === 'included') {
+    return <span>Serviços Incluído</span>
+  }
   return (
     <ButtonAtom
       variant="outlined"
@@ -16,23 +19,31 @@ const CustomButtonComponent = () => {
 };
 
 const RenderPrice = (e: any) => {
-  return <span>{e.value.toFixed(2)} €</span>;
+  if(e.data.option_type === 'included') {
+    return <span></span>
+  }
+  return <span>+{e.value.toFixed(2)} €</span>;
 };
+const Description = (e: any) => {
+  return <span>{e.value}</span>;
+};
+
 
 export const servicesColDefs = (): ColDefsType[] => [
 
   {
-    field: "title",
+    field: "description",
     sortable: true,
     headerName: "Descrição",
     cellClass: "customCell",
     minWidth: 200,
+    cellRenderer: Description,
     flex: 4,
   },
   {
     field: "price",
     sortable: true,
-    headerName: "Preço (Adulto)",
+    headerName: "Preço",
     cellClass: "customCell",
     minWidth: 140,
     cellRenderer: RenderPrice,

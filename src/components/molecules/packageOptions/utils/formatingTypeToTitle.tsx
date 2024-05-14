@@ -10,7 +10,7 @@ export const formatingTypeToTitle = (type: string) => {
       return "Seguros";
     }
     default: {
-      return "Otros Serviços";
+      return type;
     }
   }
 };

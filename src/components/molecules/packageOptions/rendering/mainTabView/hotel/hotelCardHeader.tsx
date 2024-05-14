@@ -34,7 +34,10 @@ export const HotelCardHeader = ({
       const roomPrice = dist.rooms[0].price as number;
       newHotelPrice += roomPrice;
     });
-    return newHotelPrice;
+
+    return newHotelPrice > 0
+      ? `+${newHotelPrice.toFixed(2)}`
+      : newHotelPrice.toFixed(2).toString();
   };
 
   return (
@@ -42,16 +45,16 @@ export const HotelCardHeader = ({
       nameClass="HotelGrid_HeaderCard"
       direction="row"
       alignItems="stretch"
-      style={{flexFlow: "wrap"}}
+      style={{ flexFlow: "wrap" }}
     >
       <GridAtom
         direction="row"
-        style={{ flex: 10, flexFlow: "wrap", minWidth: 220}}
+        style={{ flex: 10, flexFlow: "wrap", minWidth: 220 }}
         p={3}
         p_xs={2}
         gap={5}
       >
-        <GridAtom style={{ flex: 2, minWidth: 150 }}>
+        <GridAtom style={{ flex: 2, minWidth: 150, maxHeight: 170 }}>
           <ImgAtom
             url={hotel.image.length !== 0 ? hotel.image : TestImg}
             alt="Hotel Img"
@@ -110,9 +113,7 @@ export const HotelCardHeader = ({
         >
           {formatNumberWithCommas(
             Number(
-              handleSetHotelPrice(
-                hotelId_ST === hotel.id ? hotels_ST : hotel
-              ).toFixed(2)
+              handleSetHotelPrice(hotelId_ST === hotel.id ? hotels_ST : hotel)
             )
           )}{" "}
           €

@@ -1,7 +1,7 @@
 import "./style.css";
 
 type DividingLineAtomType = {
-  orientation?: string;
+  orientation?: 'h' | 'v';
   style?: any;
   className?: string;
 };
@@ -14,7 +14,7 @@ export const DividingLineAtom = ({
   return (
     <span
       className={`dividingLineAtom ${
-        orientation === "h" ? "horizontalOrientation" : ""
+        orientation === "h" ? "horizontalOrientation" : "vertivalOrientation"
       } ${className}`}
       style={{ ...style }}
     ></span>

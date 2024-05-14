@@ -31,34 +31,31 @@ export const ChildSelect = ({
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
 
     const maxFromData = apiData?.reduce((max, item) => {
-      if (item && item.children > max) {
-        return item.children;
+      if (item && item.children as number > max) {
+        return item.children as number;
       }
       return max;
     }, 0);
 
-    const maxChild = maxFromData ? maxFromData : 4;
-
-    if (!maxChild) {
-      return null;
-    }
-    const listOption = Array.from({ length: maxChild }, (_, i) => ({
-      value: i + 1,
-      option: formatOption(i + 1),
+    const maxChild = maxFromData > 0 ? maxFromData : 4;
+    return Array.from({ length: maxChild }, (_, i) => ({
+      value: i,
+      option: formatOption(i),
     }));
-    return listOption;
   }, [apiData]);
 
   const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
-    const filteredData = apiData?.find(
-      (distribution) => distribution?.children! === nSelected
-    );
-    onCallBack({
-      ...filteredData!,
-      adults: adults[nRoom - 1],
-      children: nSelected,
-      children_age: arrayChildAges,
-    });
+      console.log('[pushData]', apiData)
+      const filteredData = apiData?.find(
+        (distribution) => distribution?.children! === nSelected || apiData
+      );
+      onCallBack({
+        ...filteredData!,
+        adults: adults[nRoom - 1],
+        children: nSelected,
+        children_age: arrayChildAges,
+      });
+    
   };
 
   const handleSelected = (nSelected: number | string) => {

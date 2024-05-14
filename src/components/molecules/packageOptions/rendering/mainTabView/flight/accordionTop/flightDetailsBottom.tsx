@@ -52,7 +52,7 @@ export const FlightDetailsBottom = ({
         </GridAtom>
       )}
 
-      {
+      {kind_flight_fare &&
         <GridAtom style={{ flex: 1, minWidth: 90}}>
           <IconTextAtom
             icon={<LockRoundedIcon />}

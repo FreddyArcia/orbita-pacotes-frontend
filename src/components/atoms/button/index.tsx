@@ -3,6 +3,15 @@ import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
 import "./style.css";
 
 type BtnVariant = "text" | "contained" | "outlined";
+type BtnSize = "small" | "large" | "medium";
+type BtnColor =
+  | "inherit"
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "info"
+  | "warning";
 
 export type ButtonAtomProps = {
   children?: React.ReactNode;
@@ -10,11 +19,13 @@ export type ButtonAtomProps = {
   type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   disabled?: boolean;
   variant?: BtnVariant;
-  style?: any;
+  style?: React.CSSProperties;
   ariaDescribedby?: string;
   startIcon?: any;
   endIcon?: any;
   className?: string;
+  size?: BtnSize;
+  color?: BtnColor;
 };
 export const ButtonAtom = ({
   type,
@@ -27,9 +38,13 @@ export const ButtonAtom = ({
   startIcon,
   className,
   endIcon,
+  size,
+  color,
 }: ButtonAtomProps): ReactElement => {
   return (
     <Button
+      color={color}
+      size={size}
       startIcon={startIcon!}
       endIcon={endIcon!}
       aria-describedby={ariaDescribedby!}

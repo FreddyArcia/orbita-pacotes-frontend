@@ -5,29 +5,207 @@
             {
                 "packages": [
                     {
-                        "uuid_id": "5bb33aaf-dee8-46ce-a493-806b9090174e",
+                        "uuid_id": "74afba0e-5287-456d-8b02-69bcb479472c",
+                        "product_id": "RVMJOLMKUP",
+                        "product_name": "Estancias en Riviera Maya Jolidey ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 115
+                    },
+                    {
+                        "uuid_id": "916cd6f3-9eac-4353-8147-bee28fa31833",
+                        "product_id": "RVMJOLUP",
+                        "product_name": "Estancias en Riviera Maya Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 115
+                    },
+                    {
+                        "uuid_id": "6ffbc8cd-f6e7-49ac-af65-800313a00ec8",
+                        "product_id": "RVMJOLESPT",
+                        "product_name": "Estancias en Riviera Maya con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 115
+                    },
+                    {
+                        "uuid_id": "295c4af2-d79c-449f-b6c1-246e9ad52913",
+                        "product_id": "RVMLISJOLUP",
+                        "product_name": "Estancias en Riviera Maya con salidas desde Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 115
+                    },
+                    {
+                        "uuid_id": "58e1c6b9-b042-4181-bb9b-490a73c41742",
                         "product_id": "RVMLISJOLPT",
                         "product_name": "Estadias em Riviera Maya com partidas de Lisboa",
                         "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 2
+                        "destination_serial_id": 115
                     },
                     {
-                        "uuid_id": "09acdab8-b167-4c8a-bd14-f1d14cd0e34b",
+                        "uuid_id": "9fd7066e-ed1d-4ecb-baa5-5ff6c9112f9a",
+                        "product_id": "RVMJOLPTUP",
+                        "product_name": "Estadias em Riviera Maya com partidas de Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 115
+                    },
+                    {
+                        "uuid_id": "c09ca022-cfdc-4638-b9c3-631984b410c3",
                         "product_id": "RVMMKJOLPTJ",
                         "product_name": "Estadias em Riviera Maya com partidas de Madrid Jolidey",
                         "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 2
+                        "destination_serial_id": 115
                     },
                     {
-                        "uuid_id": "ae14ee7d-8ff7-45ce-a618-e8c8a6716f73",
+                        "uuid_id": "cbfb3630-c761-4301-ac1e-0e18d40a739b",
                         "product_id": "RVMMADJOLPTUP",
                         "product_name": "Estadias em Riviera Maya com partidas de Madrid Jolidey ULTIMA HORA",
                         "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 2
+                        "destination_serial_id": 115
                     }
                 ],
                 "sequential_id": 1,
-                "destination_name": "MEX"
+                "destination_name": "MX"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "9766c7c8-f51c-4c5d-9dec-72f3bed19043",
+                        "product_id": "JOLSNUTRI",
+                        "product_name": "Estancias en Trinidad Jolidey ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 123
+                    },
+                    {
+                        "uuid_id": "d1ab2208-00ed-4d8c-87f6-c5f49446ae22",
+                        "product_id": "JOLSNUTRILIS",
+                        "product_name": "Estancias en Trinidad con salidas de Lisboa Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 123
+                    },
+                    {
+                        "uuid_id": "d9aaf1b1-c11d-448b-afa9-6fb0b8de6fcc",
+                        "product_id": "JOLPTSNUTRI",
+                        "product_name": "Estadias em Trinidad Jolidey ",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 123
+                    },
+                    {
+                        "uuid_id": "4274afba-7287-4d75-87e9-d4d6ef10f6ab",
+                        "product_id": "JOLPTSNUTRIMAD",
+                        "product_name": "Estadias em Trinidad com partidas de Madrid Jolidey",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 123
+                    }
+                ],
+                "sequential_id": 2,
+                "destination_name": "TT"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "c0607c90-48f0-4181-92f9-79419203289a",
+                        "product_id": "JOLPTBYHLRM",
+                        "product_name": "Estadias em Bayahíbe com partidas de Lisboa (Aeroporto La Romana)",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "14ffc39c-37eb-4ab7-b57d-d1cfd3feadbc",
+                        "product_id": "BAYMKJOLMADPT",
+                        "product_name": "Estadias em Bayahíbe com partidas de Madrid Jolidey",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "b135148f-a033-4198-ba46-6bfefa0f046a",
+                        "product_id": "BYHMADJOLPTUP",
+                        "product_name": "Estadias em Bayahíbe com partidas de Madrid Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "19295436-2443-406b-ac8a-497f43f1a0ac",
+                        "product_id": "FOLVERBAYJOL",
+                        "product_name": "Estancias en Bayahibe Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "544dc9b0-2633-44ce-89ca-a046716e43ba",
+                        "product_id": "BYHJOLUP",
+                        "product_name": "Estancias en Bayahibe Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "220d31f8-5259-4c98-a030-1f5f0ee984a5",
+                        "product_id": "BHYJOLBCN7",
+                        "product_name": "Estancias en Bayahibe Jolidey desde Barcelona",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "147085f6-25aa-4492-9070-8b0a1336357c",
+                        "product_id": "BAYJOLESPT",
+                        "product_name": "Estancias en Bayahíbe con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "f00e945d-2131-4358-a387-79f579527509",
+                        "product_id": "BHYLISJOLUP",
+                        "product_name": "Estancias en Bayahíbe con salidas desde Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "5ae2f2c3-8b2c-420f-9d1e-43d8ca3a9eb1",
+                        "product_id": "BHYJOLPTMK",
+                        "product_name": "Estadias em Bayahíbe com partidas de Lisboa ",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 6
+                    },
+                    {
+                        "uuid_id": "420b45d4-5d3d-49d9-9b74-f52d05581514",
+                        "product_id": "BYHJOLPTUP",
+                        "product_name": "Estadias em Bayahíbe com partidas de Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 6
+                    }
+                ],
+                "sequential_id": 3,
+                "destination_name": "DO"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "7d7c1e45-3642-4c5c-913f-fae836bed17f",
+                        "product_id": "ESTHAVPTINV",
+                        "product_name": "Estadias em Havana de Lisboa Jolidey",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 8
+                    },
+                    {
+                        "uuid_id": "b55d5472-bce6-41e7-80fa-fa69a9c2d23c",
+                        "product_id": "JOLHAVLISPT14N",
+                        "product_name": "Estadias em Havana de Lisboa Jolidey Verão",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 8
+                    }
+                ],
+                "sequential_id": 4,
+                "destination_name": "CU"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "89ecf10b-c30c-442f-8e08-cc9c2a27440c",
+                        "product_id": "HOLJOLPT",
+                        "product_name": "Estadias em Praias de Holguin com Partidas de Lisboa",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 1691
+                    }
+                ],
+                "sequential_id": 5,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -58,10 +236,31 @@
                         "product_name": "Estancias en Costa Mujeres / Playa Mujeres Jolidey",
                         "product_operator": "JOLIDEY - Booking MAD",
                         "destination_serial_id": 3
+                    },
+                    {
+                        "uuid_id": "978b375c-78f6-48b6-ad24-eae329d93dd7",
+                        "product_id": "CMUJOLUP",
+                        "product_name": "Estancias en Costa Mujeres / Playa Mujeres Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 3
+                    },
+                    {
+                        "uuid_id": "719c5bdc-05b3-49ce-9c5d-c4d520d5be27",
+                        "product_id": "CMUJOLPTUP",
+                        "product_name": "Estadias em Costa Mujeres ou Praia Mujeres com partidas de Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 3
+                    },
+                    {
+                        "uuid_id": "efa6b998-33d5-4c92-ae9f-043ac4855d5a",
+                        "product_id": "CMULISJOLUP",
+                        "product_name": "Estancias en Costa Mujeres / Playa Mujeres con salida desde Lisboa u Oporto ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 3
                     }
                 ],
-                "sequential_id": 2,
-                "destination_name": "MEX"
+                "sequential_id": 6,
+                "destination_name": "MX"
             },
             {
                 "packages": [
@@ -78,10 +277,17 @@
                         "product_name": "Contrastes de Cuba",
                         "product_operator": "NORTRAVEL",
                         "destination_serial_id": 7
+                    },
+                    {
+                        "uuid_id": "eb81a63a-703e-4f6a-997a-fc2269d6b7b5",
+                        "product_id": "JOLCICOLOCSMA",
+                        "product_name": "Ciudades Coloniales y Cayo Santa María Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 7
                     }
                 ],
-                "sequential_id": 3,
-                "destination_name": "CUB"
+                "sequential_id": 7,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -105,10 +311,24 @@
                         "product_name": "Spartacus Art & Music Festival Jolidey PT",
                         "product_operator": "JOLIDEY PT",
                         "destination_serial_id": 10
+                    },
+                    {
+                        "uuid_id": "c9a825a1-4e71-4e2c-ab7a-7b0fd715354c",
+                        "product_id": "JOLSNUCSM",
+                        "product_name": "Estancias en Cayo Santa Maria Jolidey ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 10
+                    },
+                    {
+                        "uuid_id": "0e93d1dd-3b60-4b0b-bd6b-e0960ce1fece",
+                        "product_id": "JOLSNUCSMLIS",
+                        "product_name": "Estancias en Cayo Santa Maria con salidas de Lisboa Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 10
                     }
                 ],
-                "sequential_id": 4,
-                "destination_name": "CUB"
+                "sequential_id": 8,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -176,8 +396,84 @@
                         "destination_serial_id": 111
                     }
                 ],
-                "sequential_id": 5,
-                "destination_name": "MEX"
+                "sequential_id": 9,
+                "destination_name": "MX"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "1a55a123-77e6-4b3f-b086-413b182f9ab6",
+                        "product_id": "ESTANPLAMK",
+                        "product_name": "Estancias en Punta Cana Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "76c5e53f-8071-41e1-a92d-8d62753ef738",
+                        "product_id": "PUJJOLUP",
+                        "product_name": "Estancias en Punta Cana Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "f31bd6f4-3b55-41b6-8856-7dad29759f56",
+                        "product_id": "PUJJOLBCN7",
+                        "product_name": "Estancias en Punta Cana Jolidey desde Barcelona",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "70b2a3de-b837-408a-9759-4735f17db5d6",
+                        "product_id": "PUJJOLESPT",
+                        "product_name": "Estancias en Punta Cana con salidas desde Lisboa",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "5ee9c285-5096-4d43-a6b1-ae771350d297",
+                        "product_id": "PUJLISJOLUP",
+                        "product_name": "Estancias en Punta Cana con salidas desde Lisboa  ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "0c02554a-bc53-4b02-97d0-a050dccdd039",
+                        "product_id": "PLAYJOLPTLISMK",
+                        "product_name": "Estadias em Punta Cana com partidas de Lisboa",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "db6109ab-b495-4cf2-99d1-2890dbdac340",
+                        "product_id": "JOLPTPUJLRM",
+                        "product_name": "Estadias em Punta Cana com partidas de Lisboa (Aeroporto La Romana)",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "66fbc372-ab50-4974-b076-d947b45d7808",
+                        "product_id": "PUJJOLPTUP",
+                        "product_name": "Estadias em Punta Cana com partidas de Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "f6bb9c4f-4fbf-413a-b2dd-9a844f4fe631",
+                        "product_id": "PUJJOLPTMADJOL",
+                        "product_name": "Estadias em Punta Cana com partidas de Madrid Jolidey",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 117
+                    },
+                    {
+                        "uuid_id": "efec0f9e-7eeb-45b9-972f-4c0a3de43826",
+                        "product_id": "PUJMADJOLPTUP",
+                        "product_name": "Estadias em Punta Cana com partidas de Madrid Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 117
+                    }
+                ],
+                "sequential_id": 10,
+                "destination_name": "DO"
             },
             {
                 "packages": [
@@ -201,10 +497,45 @@
                         "product_name": "Estadias em Cancun com partidas de Madrid Jolidey ULTIMA HORA",
                         "product_operator": "JOLIDEY PT",
                         "destination_serial_id": 1
+                    },
+                    {
+                        "uuid_id": "68457cea-c2c7-469f-b941-23e61b87596e",
+                        "product_id": "FOLVERCUNJOL",
+                        "product_name": "Estancias en Cancún Jolidey",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 1
+                    },
+                    {
+                        "uuid_id": "5614c825-494e-4256-a8bf-76f3579dc9cd",
+                        "product_id": "CUNJOLUP",
+                        "product_name": "Estancias en Cancún Jolidey ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 1
+                    },
+                    {
+                        "uuid_id": "47c5af5c-6d93-46b2-8131-af35ce39f4af",
+                        "product_id": "CUNJOLESPT",
+                        "product_name": "Estancias en Cancún con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 1
+                    },
+                    {
+                        "uuid_id": "198b1cc6-9dd8-40d3-a0b8-9cbe6987b7ae",
+                        "product_id": "CUNLISJOLUP",
+                        "product_name": "Estancias en Cancún con salidas desde Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 1
+                    },
+                    {
+                        "uuid_id": "19c0a1bd-aef1-46a8-be48-ee3b7e3fe7b5",
+                        "product_id": "CUNJOLPTUP",
+                        "product_name": "Estadias em Cancun com partidas de Lisboa ULTIMA HORA",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 1
                     }
                 ],
-                "sequential_id": 6,
-                "destination_name": "MEX"
+                "sequential_id": 11,
+                "destination_name": "MX"
             },
             {
                 "packages": [
@@ -258,8 +589,8 @@
                         "destination_serial_id": 82
                     }
                 ],
-                "sequential_id": 7,
-                "destination_name": "DOM"
+                "sequential_id": 12,
+                "destination_name": "DO"
             },
             {
                 "packages": [
@@ -320,8 +651,8 @@
                         "destination_serial_id": 83
                     }
                 ],
-                "sequential_id": 8,
-                "destination_name": "CUB"
+                "sequential_id": 13,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -403,95 +734,62 @@
                         "destination_serial_id": 84
                     }
                 ],
-                "sequential_id": 9,
-                "destination_name": "DOM"
+                "sequential_id": 14,
+                "destination_name": "DO"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "18d05503-1c61-439a-8144-6d3d9ea0d54d",
-                        "product_id": "PLAYJOLPTLISMK",
-                        "product_name": "Estadias em Punta Cana com partidas de Lisboa",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 5
-                    },
-                    {
-                        "uuid_id": "f271327d-84b6-45f0-b807-554720eb9d1c",
-                        "product_id": "JOLPTPUJLRM",
-                        "product_name": "Estadias em Punta Cana com partidas de Lisboa (Aeroporto La Romana)",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 5
-                    },
-                    {
-                        "uuid_id": "1358d514-6ca2-404e-b49d-0195158ef97c",
-                        "product_id": "PUJJOLPTMADJOL",
-                        "product_name": "Estadias em Punta Cana com partidas de Madrid Jolidey",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 5
-                    },
-                    {
-                        "uuid_id": "af9ba30e-7ec9-48bd-a96d-426ab0009a7b",
-                        "product_id": "PUJMADJOLPTUP",
-                        "product_name": "Estadias em Punta Cana com partidas de Madrid Jolidey ULTIMA HORA",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 5
+                        "uuid_id": "1ea26a01-97da-4c1c-a857-03989a2fd4e4",
+                        "product_id": "HAVJOLESPT",
+                        "product_name": "Estancias en La Habana con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 120
                     }
                 ],
-                "sequential_id": 10,
-                "destination_name": "DOM"
+                "sequential_id": 15,
+                "destination_name": "CU"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "cab4f7e2-5e2d-466f-b2dd-1d73615aaa42",
-                        "product_id": "JOLPTSNUTRI",
-                        "product_name": "Estadias em Trinidad Jolidey ",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 11
+                        "uuid_id": "8ee304c5-d10c-4579-b4aa-d74328299e97",
+                        "product_id": "VRAJOLESPT8N",
+                        "product_name": "\tEstancias en Varadero con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 121
                     },
                     {
-                        "uuid_id": "5195d8c7-02e7-4e9e-86db-fd6d3e4bba90",
-                        "product_id": "JOLPTSNUTRIMAD",
-                        "product_name": "Estadias em Trinidad com partidas de Madrid Jolidey",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 11
-                    }
-                ],
-                "sequential_id": 11,
-                "destination_name": "CUB"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "26391ad5-8d04-417f-bf94-aac6a9a1f941",
-                        "product_id": "JOLPTSDQLRM",
-                        "product_name": "Estadias em Santo Domingo com partidas de Lisboa (Aeroporto La Romana)",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 4
-                    }
-                ],
-                "sequential_id": 12,
-                "destination_name": "DOM"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "7d7c1e45-3642-4c5c-913f-fae836bed17f",
-                        "product_id": "ESTHAVPTINV",
-                        "product_name": "Estadias em Havana de Lisboa Jolidey",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 8
+                        "uuid_id": "8c4e171d-542d-48dc-8dd8-383e4ba928a8",
+                        "product_id": "VRAJOLESPT",
+                        "product_name": "Estancias en Varadero con salidas desde Lisboa ",
+                        "product_operator": "JOLIDEY - Booking MAD",
+                        "destination_serial_id": 121
                     },
                     {
-                        "uuid_id": "b55d5472-bce6-41e7-80fa-fa69a9c2d23c",
-                        "product_id": "JOLHAVLISPT14N",
-                        "product_name": "Estadias em Havana de Lisboa Jolidey Verão",
+                        "uuid_id": "dac97b1d-bf24-4f09-bc05-f16a4bde1c51",
+                        "product_id": "VRAMKJOLPT8N",
+                        "product_name": "Estadias em Varadero partidas de Lisboa Jolidey PT",
                         "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 8
+                        "destination_serial_id": 121
+                    },
+                    {
+                        "uuid_id": "24f1f7ce-a106-4ea6-a84d-dfd3f79a01c5",
+                        "product_id": "VRAMKJOLPT",
+                        "product_name": "Estadias em Varadero partidas de Lisboa Jolidey PT",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 121
+                    },
+                    {
+                        "uuid_id": "703eb2a7-81b9-4fef-bfd3-88881437b9c5",
+                        "product_id": "JOLVRALISPT14N",
+                        "product_name": "Estadias em Varadero partidas de Lisboa Verão ",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 121
                     }
                 ],
-                "sequential_id": 13,
-                "destination_name": "CUB"
+                "sequential_id": 16,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -559,8 +857,8 @@
                         "destination_serial_id": 96
                     }
                 ],
-                "sequential_id": 14,
-                "destination_name": "MEX"
+                "sequential_id": 17,
+                "destination_name": "MX"
             },
             {
                 "packages": [
@@ -600,8 +898,8 @@
                         "destination_serial_id": 97
                     }
                 ],
-                "sequential_id": 15,
-                "destination_name": "CUB"
+                "sequential_id": 18,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -627,8 +925,76 @@
                         "destination_serial_id": 100
                     }
                 ],
-                "sequential_id": 16,
-                "destination_name": "DOM"
+                "sequential_id": 19,
+                "destination_name": "DO"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "26391ad5-8d04-417f-bf94-aac6a9a1f941",
+                        "product_id": "JOLPTSDQLRM",
+                        "product_name": "Estadias em Santo Domingo com partidas de Lisboa (Aeroporto La Romana)",
+                        "product_operator": "JOLIDEY PT",
+                        "destination_serial_id": 4
+                    }
+                ],
+                "sequential_id": 20,
+                "destination_name": "DO"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "ae480070-46aa-4f6b-b53d-bb93bcea5db1",
+                        "product_id": "24",
+                        "product_name": "Playa Mujeres y Costa Mujeres - Essence",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "b4725299-adc4-45a4-bc43-f6fe946b0fa1",
+                        "product_id": "61",
+                        "product_name": "Playa Mujeres y Costa Mujeres - Quality",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "26a68b3b-78da-4e06-985c-1eba781d31f8",
+                        "product_id": "62",
+                        "product_name": "Playa Mujeres y Costa Mujeres - Absolut",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "3b9a4412-628b-4baf-a674-2e96f6adbf05",
+                        "product_id": "76",
+                        "product_name": "Only Two - Playa Mujeres y Costa Mujeres",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "a9c7d041-6c5d-4b4e-8d56-c679bf06ce4b",
+                        "product_id": "154",
+                        "product_name": "The Hotel - Playa Mujeres y Costa Mujeres",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "0d5943b1-c92a-4be6-8155-2439f295a519",
+                        "product_id": "508",
+                        "product_name": "Kids&Me - Playa Mujeres y Costa Mujeres",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    },
+                    {
+                        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+                        "product_id": "93",
+                        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 93
+                    }
+                ],
+                "sequential_id": 21,
+                "destination_name": "MX"
             },
             {
                 "packages": [
@@ -675,83 +1041,8 @@
                         "destination_serial_id": 88
                     }
                 ],
-                "sequential_id": 17,
-                "destination_name": "CUB"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "ad4e965a-93a7-4846-8d64-35523e61f997",
-                        "product_id": "24",
-                        "product_name": "Playa Mujeres y Costa Mujeres - Essence",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "82e67a70-f54a-44b3-926c-810c55edcfd5",
-                        "product_id": "61",
-                        "product_name": "Playa Mujeres y Costa Mujeres - Quality",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "415d6cb1-8dd1-400a-94d9-077cb2ba761d",
-                        "product_id": "62",
-                        "product_name": "Playa Mujeres y Costa Mujeres - Absolut",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "fab97623-552e-419c-954f-34756e736564",
-                        "product_id": "76",
-                        "product_name": "Only Two - Playa Mujeres y Costa Mujeres",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "626f7c1e-36ee-4546-9f32-603aaeb0ef0a",
-                        "product_id": "93",
-                        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "be3914c8-68d6-4b89-b935-c4e243ae1a01",
-                        "product_id": "154",
-                        "product_name": "The Hotel - Playa Mujeres y Costa Mujeres",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    },
-                    {
-                        "uuid_id": "fe2af61a-7b0e-41f1-84b4-ab88c0227036",
-                        "product_id": "508",
-                        "product_name": "Kids&Me - Playa Mujeres y Costa Mujeres",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 91
-                    }
-                ],
-                "sequential_id": 18,
-                "destination_name": null
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "33caea27-773c-4a84-b7ab-4958b7462cb6",
-                        "product_id": "VRAMKJOLPT",
-                        "product_name": "Estadias em Varadero partidas de Lisboa Jolidey PT",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 9
-                    },
-                    {
-                        "uuid_id": "d758077e-fe43-4414-b791-ab26b064c51d",
-                        "product_id": "JOLVRALISPT14N",
-                        "product_name": "Estadias em Varadero partidas de Lisboa Verão ",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 9
-                    }
-                ],
-                "sequential_id": 19,
-                "destination_name": "CUB"
+                "sequential_id": 22,
+                "destination_name": "CU"
             },
             {
                 "packages": [
@@ -784,8 +1075,8 @@
                         "destination_serial_id": 65
                     }
                 ],
-                "sequential_id": 20,
-                "destination_name": "CRI"
+                "sequential_id": 23,
+                "destination_name": "CR"
             },
             {
                 "packages": [
@@ -804,7 +1095,7 @@
                         "destination_serial_id": 19
                     }
                 ],
-                "sequential_id": 21,
+                "sequential_id": 24,
                 "destination_name": null
             },
             {
@@ -824,468 +1115,14 @@
                         "destination_serial_id": 73
                     }
                 ],
-                "sequential_id": 22,
-                "destination_name": "USA"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "5ae2f2c3-8b2c-420f-9d1e-43d8ca3a9eb1",
-                        "product_id": "BHYJOLPTMK",
-                        "product_name": "Estadias em Bayahíbe com partidas de Lisboa ",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 6
-                    },
-                    {
-                        "uuid_id": "c0607c90-48f0-4181-92f9-79419203289a",
-                        "product_id": "JOLPTBYHLRM",
-                        "product_name": "Estadias em Bayahíbe com partidas de Lisboa (Aeroporto La Romana)",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 6
-                    },
-                    {
-                        "uuid_id": "14ffc39c-37eb-4ab7-b57d-d1cfd3feadbc",
-                        "product_id": "BAYMKJOLMADPT",
-                        "product_name": "Estadias em Bayahíbe com partidas de Madrid Jolidey",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 6
-                    },
-                    {
-                        "uuid_id": "b135148f-a033-4198-ba46-6bfefa0f046a",
-                        "product_id": "BYHMADJOLPTUP",
-                        "product_name": "Estadias em Bayahíbe com partidas de Madrid Jolidey ULTIMA HORA",
-                        "product_operator": "JOLIDEY PT",
-                        "destination_serial_id": 6
-                    }
-                ],
-                "sequential_id": 23,
-                "destination_name": "DOM"
-            }
-        ]
-    },
-    {
-        "continent": "Africa",
-        "destinations": [
-            {
-                "packages": [
-                    {
-                        "uuid_id": "8ad6c745-1318-4e47-8dc5-ef968c177710",
-                        "product_id": "1561",
-                        "product_name": "Sal - Vuelos Especiales",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 113
-                    }
-                ],
-                "sequential_id": 1,
-                "destination_name": "CPV"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "a4b2d9b9-1a16-4a58-9902-07841eaad947",
-                        "product_id": "ESTTUNTARTVP",
-                        "product_name": "Estancias en Túnez (Vuelos Tunisair)",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "dbf1c504-b38f-4d42-9920-c07c5a0a88ba",
-                        "product_id": "ESTTUNTVPCH",
-                        "product_name": "Estancias en Túnez Vuelos Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "c69881e8-dd8a-48bc-ba2d-66e30bf85647",
-                        "product_id": "GTTUNEZTARTVP",
-                        "product_name": "Gran Tour de Túnez (Vuelos Tunisair)",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "eb7f6297-60ac-45f7-898a-4c4af3bbc70b",
-                        "product_id": "GTTUNEZTVPCH",
-                        "product_name": "Gran Tour de Túnez Vuelos Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "bd4dcfa3-feca-41cd-b101-b98190b6b4fd",
-                        "product_id": "TUNMISTARTVP",
-                        "product_name": "Túnez Misterioso (Vuelos Tunisair)",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "fd0d85f3-2ff2-4a86-becb-885ed894cefb",
-                        "product_id": "TUNMISTVPCH",
-                        "product_name": "Túnez Misterioso Vuelos Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "181a1a3f-b164-43d6-a4ef-b3a48a97129e",
-                        "product_id": "TUNTVPPTENT",
-                        "product_name": "Estadias em Tunísia ",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 67
-                    },
-                    {
-                        "uuid_id": "6efd8d34-fd9d-4e9b-a8d1-94e3982027e1",
-                        "product_id": "ESTTUNTARTVPPT",
-                        "product_name": "Estadias em Tunísia (Tunisair)",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 67
-                    }
-                ],
-                "sequential_id": 2,
-                "destination_name": "TUN"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "2443066c-02ba-40a1-9813-1af8edf2ef10",
-                        "product_id": "2292",
-                        "product_name": "Túnez – Mahdia",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 677
-                    }
-                ],
-                "sequential_id": 3,
-                "destination_name": "TUN"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "fbb317ac-c723-48e8-b70c-57073b11b13c",
-                        "product_id": "1678",
-                        "product_name": "Zanzibar - Essence",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "ed741149-9f90-4bd6-9e1e-8d8ce98a8ab5",
-                        "product_id": "1681",
-                        "product_name": "Zanzibar - Quality",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "b48b4c1e-813e-4241-80d7-893ad0cd1e5a",
-                        "product_id": "1977",
-                        "product_name": "Safari de 3 días/2 noches en Selous con Estancia en Zanzibar – Essence",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "30b783a4-782e-4b49-ad4b-17fdf7545e6e",
-                        "product_id": "1978",
-                        "product_name": "Safari de 3 días/2 noches en Selous con Estancia en Zanzibar – Quality",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "09d044af-c25f-4490-ac8d-cd5443d8b484",
-                        "product_id": "2018",
-                        "product_name": "Safari de 3 días/2 noches en Saadani con Estancia en Zanzibar – Essence\t",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "f0cb52d3-66a8-4479-ab09-2a4e404c7586",
-                        "product_id": "2019",
-                        "product_name": "Safari de 3 días/2 noches en Saadani con Estancia en Zanzibar – Quality\t",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "d3014795-5552-419f-b981-cccbe2858789",
-                        "product_id": "2020",
-                        "product_name": "Safari de 2 días/1 noche en Saadani con Estancia en Zanzibar – Essence\t",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    },
-                    {
-                        "uuid_id": "1e0e6f43-2148-4279-aed3-ff29f0bdb46a",
-                        "product_id": "2021",
-                        "product_name": "Safari de 2 días/1 noche en Saadani con Estancia en Zanzibar – Quality\t",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 85
-                    }
-                ],
-                "sequential_id": 4,
-                "destination_name": "TZA"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "a4276fb5-916c-4696-ac54-a8905a44ea6e",
-                        "product_id": "1443",
-                        "product_name": "Egipto al Completo - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "ae0d5673-d131-4aa3-8651-d50e3321f991",
-                        "product_id": "2258",
-                        "product_name": "Túnez - Hammamet",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "8d109155-c04a-413f-9168-8181275364f9",
-                        "product_id": "1441",
-                        "product_name": "Descubre Egipto - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "b29a5d51-9302-4174-97b0-22fcc43f0a71",
-                        "product_id": "1442",
-                        "product_name": "Egipto Imprescindible - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "e898101b-1a89-4442-b6eb-51cac2e9c249",
-                        "product_id": "2293",
-                        "product_name": "Túnez – Hammamet con circuito de 3 noches",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "739d9354-5bca-4583-b3fc-871b192ffcca",
-                        "product_id": "2290",
-                        "product_name": "Túnez - Sousse / Port El Kantaoui",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "7f4bbffd-b6b1-4316-bd00-f588d17b8b72",
-                        "product_id": "2294",
-                        "product_name": "Túnez – Sousse / Port El Kantaoui con circuito de 3 noches",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "96408a21-beed-47d0-8208-e5df31080bf6",
-                        "product_id": "2295",
-                        "product_name": "Túnez – Skanes / Monastir con circuito de 3 noches",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    },
-                    {
-                        "uuid_id": "8bbcd794-e66f-4209-8ce8-82eca3a68835",
-                        "product_id": "2291",
-                        "product_name": "Túnez – Skanes / Monastir",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 95
-                    }
-                ],
-                "sequential_id": 5,
-                "destination_name": null
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "c3a7cc2b-c055-4364-98a6-0f6fe063e50c",
-                        "product_id": "NT7210Y24VN",
-                        "product_name": "Ilha do Sal - Partidas do Porto às Quintas-Feiras (VN)",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 16
-                    },
-                    {
-                        "uuid_id": "17c15b2e-eb10-4b35-af19-7e4e7721e6e1",
-                        "product_id": "NT7210Y24",
-                        "product_name": "Ilha do Sal - Partidas do Porto às Sextas-Feiras",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 16
-                    },
-                    {
-                        "uuid_id": "9aa830b3-87fe-44d8-9dd0-4851d9453192",
-                        "product_id": "TVPCVISALCH",
-                        "product_name": "Estancias en Isla de Sal Vuelo Especial",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 16
-                    },
-                    {
-                        "uuid_id": "9d5c72c2-603b-4449-9d96-28ed4a94ec49",
-                        "product_id": "TVPCVISALCHNOV",
-                        "product_name": "Estancias en Isla de Sal Vuelo Especial Novios",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 16
-                    }
-                ],
-                "sequential_id": 6,
-                "destination_name": "CPV"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "d59ba30a-656c-4fa4-8fc7-020d51de84af",
-                        "product_id": "TVPKARCLAIBJPT",
-                        "product_name": "Karnak Classico Iberojet",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 71
-                    },
-                    {
-                        "uuid_id": "88110a07-f34a-4291-a915-143c83c2ea66",
-                        "product_id": "TVPKARCOMIBJPT",
-                        "product_name": "Karnak Completo Iberojet",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 71
-                    },
-                    {
-                        "uuid_id": "fb365869-1273-460c-a384-1cd9a43d935e",
-                        "product_id": "TVPKNCOMIBJPTNV",
-                        "product_name": "Karnak Completo Iberojet Especial Novios",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 71
-                    },
-                    {
-                        "uuid_id": "ef0eda9e-e254-45be-95c3-9500d2f7f23a",
-                        "product_id": "TVPKARESEIBJPT",
-                        "product_name": "Karnak Essencial Iberojet",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 71
-                    },
-                    {
-                        "uuid_id": "72b80de3-6aad-43ae-ad4f-b47286b30db4",
-                        "product_id": "KARCOMNOVTVPT",
-                        "product_name": "Karnak al Completo Especial Novios Portugal",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 71
-                    }
-                ],
-                "sequential_id": 7,
-                "destination_name": "EGY"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "153d53e8-380e-4a18-ad2d-4acd57ec8932",
-                        "product_id": "ESTASAIDIATVP",
-                        "product_name": "Estadias em Saidia de Porto",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 76
-                    }
-                ],
-                "sequential_id": 8,
-                "destination_name": "MAR"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "353868bf-d7d6-4d14-b224-91ef8ee04c52",
-                        "product_id": "TVPCVBOAVIS",
-                        "product_name": "Estancias en Boa Vista Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 62
-                    },
-                    {
-                        "uuid_id": "16e7e270-55ca-407d-a5f4-ffc890cd9a17",
-                        "product_id": "TVPCVBOAVNOV",
-                        "product_name": "Estancias en Boa Vista Iberojet Especial Novios",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 62
-                    }
-                ],
-                "sequential_id": 9,
-                "destination_name": "CPV"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "e372e672-4ebf-4253-86ae-684415edeb2f",
-                        "product_id": "DESMRUTVP",
-                        "product_name": "Descubre Mauricio Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "f6ee820a-234a-4f7a-92fc-56652ed13a33",
-                        "product_id": "MRUTVPNOV",
-                        "product_name": "Estancias en Mauricio Especial Novios",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "bc168340-bc29-49f8-9dbd-f6ec5d2845ca",
-                        "product_id": "MRUTVP",
-                        "product_name": "Estancias en Mauricio Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "b35c67b9-f740-485d-afc9-8da44eb2217f",
-                        "product_id": "MRUTVPRIU",
-                        "product_name": "Estancias en Mauricio Iberojet Exclusivo RIU",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "796c38c3-c6dd-4e3c-bb67-6ba00537e317",
-                        "product_id": "FDMAURICIO",
-                        "product_name": "Mauricio Fly & Drive Iberojet",
-                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "0017df72-8239-4804-8232-d246f100ccd5",
-                        "product_id": "DESMRUTVPPT",
-                        "product_name": "Descubre Mauricio",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "05fc2563-7bda-4115-81a3-4b024826deaa",
-                        "product_id": "MRUTVPPT",
-                        "product_name": "Estadias em Maurícias",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 66
-                    },
-                    {
-                        "uuid_id": "8ad814d4-7260-41fa-b0ad-8a18c92830eb",
-                        "product_id": "FDMAURICIOPT",
-                        "product_name": "Mauricio Fly & Drive Travelplan PT",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 66
-                    }
-                ],
-                "sequential_id": 10,
-                "destination_name": "MUS"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "9882da01-583b-4647-a182-96f4ec5b37cd",
-                        "product_id": "EstDjerba",
-                        "product_name": "Estadias em Djerba",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 79
-                    }
-                ],
-                "sequential_id": 11,
-                "destination_name": "TUN"
+                "sequential_id": 25,
+                "destination_name": "US"
             }
         ]
     },
     {
         "continent": "Europe",
         "destinations": [
-            {
-                "packages": [
-                    {
-                        "uuid_id": "85cbadbb-a150-4c57-b139-553e175e8882",
-                        "product_id": "1757",
-                        "product_name": "Budapest - Especial San Prudencio",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 112
-                    }
-                ],
-                "sequential_id": 1,
-                "destination_name": "HUN"
-            },
             {
                 "packages": [
                     {
@@ -1296,42 +1133,62 @@
                         "destination_serial_id": 12
                     }
                 ],
-                "sequential_id": 2,
-                "destination_name": "ESP"
+                "sequential_id": 1,
+                "destination_name": "ES"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "24bb4519-1c01-4d4f-adb6-b4e5d20ff39e",
-                        "product_id": "NT20041Y24",
-                        "product_name": "Picos da Europa e Galiza | Partidas de Lisboa ou Coimbra",
+                        "uuid_id": "77082e61-9396-4e52-8c16-4a8169c200d5",
+                        "product_id": "NT20040Y24",
+                        "product_name": "Andaluzia e Pueblos Blancos",
                         "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 14
+                        "destination_serial_id": 13
                     },
                     {
-                        "uuid_id": "338e48b0-c988-4e05-95c2-ef0e4a861855",
+                        "uuid_id": "70dea9b3-925e-47fd-ab44-7b171fda0553",
                         "product_id": "NT20041PY24",
                         "product_name": "Picos da Europa e Galiza | Partida do Porto",
                         "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 14
+                        "destination_serial_id": 13
+                    },
+                    {
+                        "uuid_id": "88f7dbbf-842f-45ca-a99a-cc18125360b2",
+                        "product_id": "NT20041Y24",
+                        "product_name": "Picos da Europa e Galiza | Partidas de Lisboa ou Coimbra",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 13
                     }
                 ],
-                "sequential_id": 3,
-                "destination_name": "ESP"
+                "sequential_id": 2,
+                "destination_name": "ES"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "b822fe19-38ca-4c40-990f-62530fdcc0e9",
-                        "product_id": "NT20133LISY24",
-                        "product_name": "Turquia Mágica - Partidas de Lisboa",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 17
-                    },
+                        "uuid_id": "85cbadbb-a150-4c57-b139-553e175e8882",
+                        "product_id": "1757",
+                        "product_name": "Budapest - Especial San Prudencio",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 112
+                    }
+                ],
+                "sequential_id": 3,
+                "destination_name": "HUN"
+            },
+            {
+                "packages": [
                     {
                         "uuid_id": "97addd6f-5a88-4622-b726-a44d95249b3a",
                         "product_id": "NT20133OPOY24",
                         "product_name": "Turquia Mágica - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 17
+                    },
+                    {
+                        "uuid_id": "b822fe19-38ca-4c40-990f-62530fdcc0e9",
+                        "product_id": "NT20133LISY24",
+                        "product_name": "Turquia Mágica - Partidas de Lisboa",
                         "product_operator": "NORTRAVEL",
                         "destination_serial_id": 17
                     }
@@ -1357,7 +1214,210 @@
                     }
                 ],
                 "sequential_id": 5,
-                "destination_name": "MNE"
+                "destination_name": "ME"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "00cbb538-b193-4919-acee-0abd13c2888a",
+                        "product_id": "NT20057LISY24",
+                        "product_name": "Grécia - O Berço da Civilização - Partidas de Lisboa",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "0236aaf4-0e6b-41bb-9d37-63d945bd7a56",
+                        "product_id": "NT20057OPOY24",
+                        "product_name": "Grécia - O Berço da Civilização - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "8c42c6b1-51fd-43e9-a71c-23d5028587b1",
+                        "product_id": "TVPATHCREIBJ",
+                        "product_name": "Combinado Atenas y Creta (en avión) Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "a30ed045-95d1-454b-ab0b-96cf260200be",
+                        "product_id": "TVPATSANMYIBJCE",
+                        "product_name": "Combinado Atenas, Mykonos y Santorini en ferry Opción Roulette con Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "e5d5c7b8-762f-4daf-bbbb-ef9885adc093",
+                        "product_id": "TVPATHPARNAXIBJ",
+                        "product_name": "Combinado Atenas, Naxos y Paros (en ferry) Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "93e27ce3-7cca-4d58-b4de-4f921cfc11e5",
+                        "product_id": "TVPATHSANMYKIBJ",
+                        "product_name": "Combinado Atenas, Santorini y Mykonos (en ferry) Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 24
+                    },
+                    {
+                        "uuid_id": "fd0a3c50-61ab-4aca-9aec-d4b8010c83df",
+                        "product_id": "TVPATHSANNAXIBJ",
+                        "product_name": "Combinado Atenas, Santorini y Naxos (en ferry) Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 24
+                    }
+                ],
+                "sequential_id": 6,
+                "destination_name": "GR"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "6ffe1832-feb8-4884-b48a-e3118a3476f8",
+                        "product_id": "MALTACOMPLETVP",
+                        "product_name": "Malta al Completo",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 1885
+                    },
+                    {
+                        "uuid_id": "41d0f72d-8218-4df4-9257-0b457fc1d442",
+                        "product_id": "NTMTMLAY24",
+                        "product_name": "Malta - Voo especial do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 1885
+                    },
+                    {
+                        "uuid_id": "186bee74-10a1-4973-864a-b1b4de4c5008",
+                        "product_id": "NTMTMLACY24",
+                        "product_name": "Malta - Voo especial do Porto.",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 1885
+                    }
+                ],
+                "sequential_id": 7,
+                "destination_name": "MT"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "80770c40-0011-4dda-a0b2-1ff9aa8b4729",
+                        "product_id": "NT7408UY24",
+                        "product_name": "Praias Sicília - Região Cefalú - Partidas do Porto aos Domingos",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 27
+                    },
+                    {
+                        "uuid_id": "89e8d91e-253c-4f27-98da-9d7223764487",
+                        "product_id": "NT7408SY24",
+                        "product_name": "Praias Sicília - Região de Siracusa - Partidas do Porto aos Domingos",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 27
+                    },
+                    {
+                        "uuid_id": "c57faba6-cf51-4963-a75d-2ca314099c1a",
+                        "product_id": "NT7408Y24",
+                        "product_name": "Praias Sicília - Taormina - Partidas do Porto aos Domingos",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 27
+                    }
+                ],
+                "sequential_id": 8,
+                "destination_name": "IT"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "3cdf0c06-85cd-4f61-945f-2ba0b4530b97",
+                        "product_id": "NT20058AOPOY24",
+                        "product_name": "Encantos da Croácia e da Eslovénia (DBV-LJU) - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 30
+                    },
+                    {
+                        "uuid_id": "c9611dc9-b763-46ee-933c-83ced1338704",
+                        "product_id": "NT20058BOPOY24",
+                        "product_name": "Encantos da Croácia e da Eslovénia (LJU-DBV) - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 30
+                    }
+                ],
+                "sequential_id": 9,
+                "destination_name": "SI"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "c55ceeb7-4d6e-4d9f-92e0-3d994e50b91b",
+                        "product_id": "NT20055AY24",
+                        "product_name": "Maravilhas da Sicília I - Voos Especiais",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 33
+                    },
+                    {
+                        "uuid_id": "37f08043-c002-4e5a-93eb-deb74ce232be",
+                        "product_id": "NT20055BY24",
+                        "product_name": "Maravilhas da Sicília II - Voos Especiais",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 33
+                    }
+                ],
+                "sequential_id": 10,
+                "destination_name": "IT"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "c30caa9c-0b43-453a-bb5e-ba0f39a08442",
+                        "product_id": "NT20073Y24",
+                        "product_name": "Albânia, Bósnia e Montenegro",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 34
+                    },
+                    {
+                        "uuid_id": "bcf04cb4-cd1a-4660-bfa0-0b9fea7de001",
+                        "product_id": "NT20073BY24",
+                        "product_name": "Albânia, Bósnia e Montenegro (Kotor - Mostar)",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 34
+                    }
+                ],
+                "sequential_id": 11,
+                "destination_name": "HR"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "7b5f7715-4c7c-47b9-9f86-c81788cfbdaf",
+                        "product_id": "NT20045Y24",
+                        "product_name": "Estrada Nacional 2 - À descoberta do interior de Portugal",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 36
+                    },
+                    {
+                        "uuid_id": "9a31dc95-e272-449d-89c1-52f6f01576b0",
+                        "product_id": "NT20048Y24",
+                        "product_name": "Por Terras do Minho e Gerês",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 36
+                    },
+                    {
+                        "uuid_id": "a2db111b-f5ce-4849-a604-a47b91c5b949",
+                        "product_id": "NT20044Y24",
+                        "product_name": "Serra da Estrela e Passadiços do Mondego - Partidas de Lisboa e Coimbra",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 36
+                    },
+                    {
+                        "uuid_id": "9c83dcd3-48ca-471e-a2f5-22950dfccf44",
+                        "product_id": "NT20044PY24",
+                        "product_name": "Serra da Estrela e Passadiços do Mondego - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 36
+                    }
+                ],
+                "sequential_id": 12,
+                "destination_name": "PT"
             },
             {
                 "packages": [
@@ -1432,8 +1492,35 @@
                         "destination_serial_id": 46
                     }
                 ],
-                "sequential_id": 6,
+                "sequential_id": 13,
                 "destination_name": "HUN"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "56e407b6-bdca-485b-b704-86617176d726",
+                        "product_id": "NTDBV001A",
+                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 22
+                    },
+                    {
+                        "uuid_id": "575a967f-6507-4051-9a9d-ca1ca4182a02",
+                        "product_id": "NTDBV001B",
+                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 22
+                    },
+                    {
+                        "uuid_id": "9449ae0b-2fc2-4c04-8602-e847bf8c665d",
+                        "product_id": "NTDBV002",
+                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 22
+                    }
+                ],
+                "sequential_id": 14,
+                "destination_name": "HR"
             },
             {
                 "packages": [
@@ -1466,8 +1553,42 @@
                         "destination_serial_id": 41
                     }
                 ],
-                "sequential_id": 7,
+                "sequential_id": 15,
                 "destination_name": "BIH"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "b3a5a268-9100-49ce-b0c1-dd434b6782b2",
+                        "product_id": "SP_M543-2",
+                        "product_name": "IRLANDA TIERRA CELTA (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 52
+                    },
+                    {
+                        "uuid_id": "dc8c2a01-b480-4de0-bf95-6b74596e5ecc",
+                        "product_id": "SP_M543S-2",
+                        "product_name": "IRLANDA TIERRA CELTA Senior (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 52
+                    },
+                    {
+                        "uuid_id": "aab6d95f-63a8-4d7e-bf30-3e7e96c36df3",
+                        "product_id": "SP_M541-2",
+                        "product_name": "PAISAJES DE IRLANDA (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 52
+                    },
+                    {
+                        "uuid_id": "824c3a49-1180-42b9-9168-7b1c021a6345",
+                        "product_id": "SP_M541S-2",
+                        "product_name": "PAISAJES DE IRLANDA Senior (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 52
+                    }
+                ],
+                "sequential_id": 16,
+                "destination_name": "IRL"
             },
             {
                 "packages": [
@@ -1479,48 +1600,8 @@
                         "destination_serial_id": 59
                     }
                 ],
-                "sequential_id": 8,
+                "sequential_id": 17,
                 "destination_name": "GRC"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "56e407b6-bdca-485b-b704-86617176d726",
-                        "product_id": "NTDBV001A",
-                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 22
-                    },
-                    {
-                        "uuid_id": "575a967f-6507-4051-9a9d-ca1ca4182a02",
-                        "product_id": "NTDBV001B",
-                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 22
-                    },
-                    {
-                        "uuid_id": "9449ae0b-2fc2-4c04-8602-e847bf8c665d",
-                        "product_id": "NTDBV002",
-                        "product_name": "Estadas em Dubrovnik - Voos Especiais do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 22
-                    }
-                ],
-                "sequential_id": 9,
-                "destination_name": "HRV"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "21a4cd7a-5f5d-4b9d-9930-643a758c1da4",
-                        "product_id": "MALTACOMPLETVP",
-                        "product_name": "Malta al Completo",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 61
-                    }
-                ],
-                "sequential_id": 10,
-                "destination_name": "MLT"
             },
             {
                 "packages": [
@@ -1546,63 +1627,8 @@
                         "destination_serial_id": 81
                     }
                 ],
-                "sequential_id": 11,
-                "destination_name": "ESP"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "00cbb538-b193-4919-acee-0abd13c2888a",
-                        "product_id": "NT20057LISY24",
-                        "product_name": "Grécia - O Berço da Civilização - Partidas de Lisboa",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "0236aaf4-0e6b-41bb-9d37-63d945bd7a56",
-                        "product_id": "NT20057OPOY24",
-                        "product_name": "Grécia - O Berço da Civilização - Partidas do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "8c42c6b1-51fd-43e9-a71c-23d5028587b1",
-                        "product_id": "TVPATHCREIBJ",
-                        "product_name": "Combinado Atenas y Creta (en avión) Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "a30ed045-95d1-454b-ab0b-96cf260200be",
-                        "product_id": "TVPATSANMYIBJCE",
-                        "product_name": "Combinado Atenas, Mykonos y Santorini en ferry Opción Roulette con Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "e5d5c7b8-762f-4daf-bbbb-ef9885adc093",
-                        "product_id": "TVPATHPARNAXIBJ",
-                        "product_name": "Combinado Atenas, Naxos y Paros (en ferry) Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "93e27ce3-7cca-4d58-b4de-4f921cfc11e5",
-                        "product_id": "TVPATHSANMYKIBJ",
-                        "product_name": "Combinado Atenas, Santorini y Mykonos (en ferry) Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 24
-                    },
-                    {
-                        "uuid_id": "fd0a3c50-61ab-4aca-9aec-d4b8010c83df",
-                        "product_id": "TVPATHSANNAXIBJ",
-                        "product_name": "Combinado Atenas, Santorini y Naxos (en ferry) Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 24
-                    }
-                ],
-                "sequential_id": 12,
-                "destination_name": "GRC"
+                "sequential_id": 18,
+                "destination_name": "ES"
             },
             {
                 "packages": [
@@ -1614,75 +1640,8 @@
                         "destination_serial_id": 26
                     }
                 ],
-                "sequential_id": 13,
+                "sequential_id": 19,
                 "destination_name": "ROU"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "80770c40-0011-4dda-a0b2-1ff9aa8b4729",
-                        "product_id": "NT7408UY24",
-                        "product_name": "Praias Sicília - Região Cefalú - Partidas do Porto aos Domingos",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 27
-                    },
-                    {
-                        "uuid_id": "89e8d91e-253c-4f27-98da-9d7223764487",
-                        "product_id": "NT7408SY24",
-                        "product_name": "Praias Sicília - Região de Siracusa - Partidas do Porto aos Domingos",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 27
-                    },
-                    {
-                        "uuid_id": "c57faba6-cf51-4963-a75d-2ca314099c1a",
-                        "product_id": "NT7408Y24",
-                        "product_name": "Praias Sicília - Taormina - Partidas do Porto aos Domingos",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 27
-                    }
-                ],
-                "sequential_id": 14,
-                "destination_name": "ITA"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "3cdf0c06-85cd-4f61-945f-2ba0b4530b97",
-                        "product_id": "NT20058AOPOY24",
-                        "product_name": "Encantos da Croácia e da Eslovénia (DBV-LJU) - Partidas do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 30
-                    },
-                    {
-                        "uuid_id": "c9611dc9-b763-46ee-933c-83ced1338704",
-                        "product_id": "NT20058BOPOY24",
-                        "product_name": "Encantos da Croácia e da Eslovénia (LJU-DBV) - Partidas do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 30
-                    }
-                ],
-                "sequential_id": 15,
-                "destination_name": "SVN"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "c55ceeb7-4d6e-4d9f-92e0-3d994e50b91b",
-                        "product_id": "NT20055AY24",
-                        "product_name": "Maravilhas da Sicília I - Voos Especiais",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 33
-                    },
-                    {
-                        "uuid_id": "37f08043-c002-4e5a-93eb-deb74ce232be",
-                        "product_id": "NT20055BY24",
-                        "product_name": "Maravilhas da Sicília II - Voos Especiais",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 33
-                    }
-                ],
-                "sequential_id": 16,
-                "destination_name": "ITA"
             },
             {
                 "packages": [
@@ -1694,38 +1653,24 @@
                         "destination_serial_id": 94
                     }
                 ],
-                "sequential_id": 17,
-                "destination_name": "CZE"
+                "sequential_id": 20,
+                "destination_name": "CZ"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "c30caa9c-0b43-453a-bb5e-ba0f39a08442",
-                        "product_id": "NT20073Y24",
-                        "product_name": "Albânia, Bósnia e Montenegro",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 34
-                    },
-                    {
-                        "uuid_id": "bcf04cb4-cd1a-4660-bfa0-0b9fea7de001",
-                        "product_id": "NT20073BY24",
-                        "product_name": "Albânia, Bósnia e Montenegro (Kotor - Mostar)",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 34
+                        "uuid_id": "14cc7bbe-57f8-431c-b4f2-a6a07714cb6d",
+                        "product_id": "2333",
+                        "product_name": "Fuerteventura - Salidas Especiales desde Madrid",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 98
                     }
                 ],
-                "sequential_id": 18,
-                "destination_name": "HRV"
+                "sequential_id": 21,
+                "destination_name": "ES"
             },
             {
                 "packages": [
-                    {
-                        "uuid_id": "d9dfe4e0-3230-42ed-a44f-084df72e9641",
-                        "product_id": "997",
-                        "product_name": "Albania - Essence",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 99
-                    },
                     {
                         "uuid_id": "fcce0495-7573-4fa6-9c9e-6ae18cf7470f",
                         "product_id": "199",
@@ -1746,57 +1691,92 @@
                         "product_name": "Estambul - Puente del Pilar",
                         "product_operator": "NewBlue",
                         "destination_serial_id": 99
+                    },
+                    {
+                        "uuid_id": "d9dfe4e0-3230-42ed-a44f-084df72e9641",
+                        "product_id": "997",
+                        "product_name": "Albania - Essence",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 99
+                    },
+                    {
+                        "uuid_id": "2ab24338-72d7-4b88-b6ae-a3d242e93de0",
+                        "product_id": "2348",
+                        "product_name": "Albania - con Iberia desde Madrid",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 99
                     }
                 ],
-                "sequential_id": 19,
+                "sequential_id": 22,
                 "destination_name": null
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "77082e61-9396-4e52-8c16-4a8169c200d5",
-                        "product_id": "NT20040Y24",
-                        "product_name": "Andaluzia e Pueblos Blancos",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 13
+                        "uuid_id": "fa43adbf-2d35-46ea-afb7-b51aa89b1006",
+                        "product_id": "SP_M416-2",
+                        "product_name": "FIORDOS Y ESTOCOMO (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 45
+                    },
+                    {
+                        "uuid_id": "0c13a2ef-f061-4c51-9bde-05896351bd3a",
+                        "product_id": "SP_M416S-2",
+                        "product_name": "FIORDOS Y ESTOCOMO Senior  (Vuelos Especiales)",
+                        "product_operator": "SPECIAL TOURS LEO",
+                        "destination_serial_id": 45
                     }
                 ],
-                "sequential_id": 20,
-                "destination_name": "ESP"
+                "sequential_id": 23,
+                "destination_name": "SWE"
             },
             {
                 "packages": [
                     {
-                        "uuid_id": "7b5f7715-4c7c-47b9-9f86-c81788cfbdaf",
-                        "product_id": "NT20045Y24",
-                        "product_name": "Estrada Nacional 2 - À descoberta do interior de Portugal",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 36
+                        "uuid_id": "eed56b6b-1100-431c-a3b4-229717bdd87c",
+                        "product_id": "ESTBULGARIA",
+                        "product_name": "Estancias en el Mar Negro Iberojet (Bulgaria)",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 23
                     },
                     {
-                        "uuid_id": "9a31dc95-e272-449d-89c1-52f6f01576b0",
-                        "product_id": "NT20048Y24",
-                        "product_name": "Por Terras do Minho e Gerês",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 36
+                        "uuid_id": "70f03742-bec7-4066-a226-5679e6f13414",
+                        "product_id": "DESMARNEGROPT",
+                        "product_name": "Descubra Costa do Mar Negro",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 23
                     },
                     {
-                        "uuid_id": "a2db111b-f5ce-4849-a604-a47b91c5b949",
-                        "product_id": "NT20044Y24",
-                        "product_name": "Serra da Estrela e Passadiços do Mondego - Partidas de Lisboa e Coimbra",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 36
+                        "uuid_id": "356f04cb-398c-4766-9349-5c8aabfc252a",
+                        "product_id": "BULGTVPPT",
+                        "product_name": "Estadias em Mar Negro (Bulgaria)",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 23
                     },
                     {
-                        "uuid_id": "9c83dcd3-48ca-471e-a2f5-22950dfccf44",
-                        "product_id": "NT20044PY24",
-                        "product_name": "Serra da Estrela e Passadiços do Mondego - Partidas do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 36
+                        "uuid_id": "1fbc2a89-0f9e-4ee5-b4da-b2b40a55bcbb",
+                        "product_id": "DESMARNEGRO",
+                        "product_name": "Descubre Costa del Mar Negro Iberojet",
+                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
+                        "destination_serial_id": 23
+                    },
+                    {
+                        "uuid_id": "aa6d5ffa-3621-45d5-86cb-938455b63131",
+                        "product_id": "TVPDESBOJPT",
+                        "product_name": "Descubra Costa do Mar Negro",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 23
+                    },
+                    {
+                        "uuid_id": "56fe074c-dc19-4546-bd7c-92072403c529",
+                        "product_id": "TVPBOJPT",
+                        "product_name": "Estadias em Mar Negro",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 23
                     }
                 ],
-                "sequential_id": 21,
-                "destination_name": null
+                "sequential_id": 24,
+                "destination_name": "BGR"
             },
             {
                 "packages": [
@@ -1829,42 +1809,8 @@
                         "destination_serial_id": 47
                     }
                 ],
-                "sequential_id": 22,
+                "sequential_id": 25,
                 "destination_name": "ROU"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "1fbc2a89-0f9e-4ee5-b4da-b2b40a55bcbb",
-                        "product_id": "DESMARNEGRO",
-                        "product_name": "Descubre Costa del Mar Negro Iberojet",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 23
-                    },
-                    {
-                        "uuid_id": "eed56b6b-1100-431c-a3b4-229717bdd87c",
-                        "product_id": "ESTBULGARIA",
-                        "product_name": "Estancias en el Mar Negro Iberojet (Bulgaria)",
-                        "product_operator": "TRAVELPLAN (BAL, PEN y EUR comunit.)",
-                        "destination_serial_id": 23
-                    },
-                    {
-                        "uuid_id": "70f03742-bec7-4066-a226-5679e6f13414",
-                        "product_id": "DESMARNEGROPT",
-                        "product_name": "Descubra Costa do Mar Negro",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 23
-                    },
-                    {
-                        "uuid_id": "356f04cb-398c-4766-9349-5c8aabfc252a",
-                        "product_id": "BULGTVPPT",
-                        "product_name": "Estadias em Mar Negro (Bulgaria)",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 23
-                    }
-                ],
-                "sequential_id": 23,
-                "destination_name": "BGR"
             },
             {
                 "packages": [
@@ -1911,28 +1857,8 @@
                         "destination_serial_id": 48
                     }
                 ],
-                "sequential_id": 24,
+                "sequential_id": 26,
                 "destination_name": "POL"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "fa43adbf-2d35-46ea-afb7-b51aa89b1006",
-                        "product_id": "SP_M416-2",
-                        "product_name": "FIORDOS Y ESTOCOMO (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 45
-                    },
-                    {
-                        "uuid_id": "0c13a2ef-f061-4c51-9bde-05896351bd3a",
-                        "product_id": "SP_M416S-2",
-                        "product_name": "FIORDOS Y ESTOCOMO Senior  (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 45
-                    }
-                ],
-                "sequential_id": 25,
-                "destination_name": "SWE"
             },
             {
                 "packages": [
@@ -1951,7 +1877,7 @@
                         "destination_serial_id": 51
                     }
                 ],
-                "sequential_id": 26,
+                "sequential_id": 27,
                 "destination_name": "BGR"
             },
             {
@@ -1964,7 +1890,7 @@
                         "destination_serial_id": 55
                     }
                 ],
-                "sequential_id": 27,
+                "sequential_id": 28,
                 "destination_name": "ESP"
             },
             {
@@ -1984,8 +1910,8 @@
                         "destination_serial_id": 68
                     }
                 ],
-                "sequential_id": 28,
-                "destination_name": "ESP"
+                "sequential_id": 29,
+                "destination_name": "ES"
             },
             {
                 "packages": [
@@ -2004,8 +1930,8 @@
                         "destination_serial_id": 69
                     }
                 ],
-                "sequential_id": 29,
-                "destination_name": "ESP"
+                "sequential_id": 30,
+                "destination_name": "ES"
             },
             {
                 "packages": [
@@ -2024,8 +1950,8 @@
                         "destination_serial_id": 70
                     }
                 ],
-                "sequential_id": 30,
-                "destination_name": "ESP"
+                "sequential_id": 31,
+                "destination_name": "ES"
             },
             {
                 "packages": [
@@ -2058,7 +1984,7 @@
                         "destination_serial_id": 43
                     }
                 ],
-                "sequential_id": 31,
+                "sequential_id": 32,
                 "destination_name": "HRV"
             },
             {
@@ -2162,42 +2088,8 @@
                         "destination_serial_id": 44
                     }
                 ],
-                "sequential_id": 32,
-                "destination_name": "NOR"
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "b3a5a268-9100-49ce-b0c1-dd434b6782b2",
-                        "product_id": "SP_M543-2",
-                        "product_name": "IRLANDA TIERRA CELTA (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 52
-                    },
-                    {
-                        "uuid_id": "dc8c2a01-b480-4de0-bf95-6b74596e5ecc",
-                        "product_id": "SP_M543S-2",
-                        "product_name": "IRLANDA TIERRA CELTA Senior (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 52
-                    },
-                    {
-                        "uuid_id": "aab6d95f-63a8-4d7e-bf30-3e7e96c36df3",
-                        "product_id": "SP_M541-2",
-                        "product_name": "PAISAJES DE IRLANDA (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 52
-                    },
-                    {
-                        "uuid_id": "824c3a49-1180-42b9-9168-7b1c021a6345",
-                        "product_id": "SP_M541S-2",
-                        "product_name": "PAISAJES DE IRLANDA Senior (Vuelos Especiales)",
-                        "product_operator": "SPECIAL TOURS LEO",
-                        "destination_serial_id": 52
-                    }
-                ],
                 "sequential_id": 33,
-                "destination_name": "IRL"
+                "destination_name": "NOR"
             },
             {
                 "packages": [
@@ -2327,32 +2219,461 @@
                     }
                 ],
                 "sequential_id": 36,
-                "destination_name": "GRC"
+                "destination_name": "GR"
             }
         ]
     },
     {
-        "continent": "South America",
+        "continent": "Africa",
         "destinations": [
             {
                 "packages": [
                     {
-                        "uuid_id": "d9d18c4e-5141-4cc8-83b6-397ca8e2341f",
-                        "product_id": "NT20123Y24",
-                        "product_name": "Perú Mágico - Partidas de Lisboa",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 20
-                    },
-                    {
-                        "uuid_id": "b3a1b0a4-bdff-450e-828c-4fca93de0d3e",
-                        "product_id": "NT20123OPOY24",
-                        "product_name": "Perú Mágico - Partidas do Porto",
-                        "product_operator": "NORTRAVEL",
-                        "destination_serial_id": 20
+                        "uuid_id": "8ad6c745-1318-4e47-8dc5-ef968c177710",
+                        "product_id": "1561",
+                        "product_name": "Sal - Vuelos Especiales",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 113
                     }
                 ],
                 "sequential_id": 1,
-                "destination_name": "PER"
+                "destination_name": "CV"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "dd59258c-6822-48af-b182-b0993cceb1f8",
+                        "product_id": "NT7212Y24S",
+                        "product_name": "Ilha da Boa Vista - Partidas do Porto às Sextas-Feiras",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 236
+                    },
+                    {
+                        "uuid_id": "3767ea95-8df6-48cb-a7f0-3a88e133853e",
+                        "product_id": "NT7212Y24T",
+                        "product_name": "Ilha da Boa Vista - Partidas do Porto às Terças-Feiras",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 236
+                    }
+                ],
+                "sequential_id": 2,
+                "destination_name": "CV"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "a4b2d9b9-1a16-4a58-9902-07841eaad947",
+                        "product_id": "ESTTUNTARTVP",
+                        "product_name": "Estancias en Túnez (Vuelos Tunisair)",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "dbf1c504-b38f-4d42-9920-c07c5a0a88ba",
+                        "product_id": "ESTTUNTVPCH",
+                        "product_name": "Estancias en Túnez Vuelos Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "c69881e8-dd8a-48bc-ba2d-66e30bf85647",
+                        "product_id": "GTTUNEZTARTVP",
+                        "product_name": "Gran Tour de Túnez (Vuelos Tunisair)",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "eb7f6297-60ac-45f7-898a-4c4af3bbc70b",
+                        "product_id": "GTTUNEZTVPCH",
+                        "product_name": "Gran Tour de Túnez Vuelos Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "bd4dcfa3-feca-41cd-b101-b98190b6b4fd",
+                        "product_id": "TUNMISTARTVP",
+                        "product_name": "Túnez Misterioso (Vuelos Tunisair)",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "fd0d85f3-2ff2-4a86-becb-885ed894cefb",
+                        "product_id": "TUNMISTVPCH",
+                        "product_name": "Túnez Misterioso Vuelos Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "181a1a3f-b164-43d6-a4ef-b3a48a97129e",
+                        "product_id": "TUNTVPPTENT",
+                        "product_name": "Estadias em Tunísia ",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 67
+                    },
+                    {
+                        "uuid_id": "6efd8d34-fd9d-4e9b-a8d1-94e3982027e1",
+                        "product_id": "ESTTUNTARTVPPT",
+                        "product_name": "Estadias em Tunísia (Tunisair)",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 67
+                    }
+                ],
+                "sequential_id": 3,
+                "destination_name": "TN"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "2443066c-02ba-40a1-9813-1af8edf2ef10",
+                        "product_id": "2292",
+                        "product_name": "Túnez – Mahdia",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 677
+                    }
+                ],
+                "sequential_id": 4,
+                "destination_name": "TN"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "353868bf-d7d6-4d14-b224-91ef8ee04c52",
+                        "product_id": "TVPCVBOAVIS",
+                        "product_name": "Estancias en Boa Vista Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 62
+                    },
+                    {
+                        "uuid_id": "16e7e270-55ca-407d-a5f4-ffc890cd9a17",
+                        "product_id": "TVPCVBOAVNOV",
+                        "product_name": "Estancias en Boa Vista Iberojet Especial Novios",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 62
+                    }
+                ],
+                "sequential_id": 5,
+                "destination_name": "CV"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "fbb317ac-c723-48e8-b70c-57073b11b13c",
+                        "product_id": "1678",
+                        "product_name": "Zanzibar - Essence",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "ed741149-9f90-4bd6-9e1e-8d8ce98a8ab5",
+                        "product_id": "1681",
+                        "product_name": "Zanzibar - Quality",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "b48b4c1e-813e-4241-80d7-893ad0cd1e5a",
+                        "product_id": "1977",
+                        "product_name": "Safari de 3 días/2 noches en Selous con Estancia en Zanzibar – Essence",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "30b783a4-782e-4b49-ad4b-17fdf7545e6e",
+                        "product_id": "1978",
+                        "product_name": "Safari de 3 días/2 noches en Selous con Estancia en Zanzibar – Quality",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "09d044af-c25f-4490-ac8d-cd5443d8b484",
+                        "product_id": "2018",
+                        "product_name": "Safari de 3 días/2 noches en Saadani con Estancia en Zanzibar – Essence\t",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "f0cb52d3-66a8-4479-ab09-2a4e404c7586",
+                        "product_id": "2019",
+                        "product_name": "Safari de 3 días/2 noches en Saadani con Estancia en Zanzibar – Quality\t",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "d3014795-5552-419f-b981-cccbe2858789",
+                        "product_id": "2020",
+                        "product_name": "Safari de 2 días/1 noche en Saadani con Estancia en Zanzibar – Essence\t",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    },
+                    {
+                        "uuid_id": "1e0e6f43-2148-4279-aed3-ff29f0bdb46a",
+                        "product_id": "2021",
+                        "product_name": "Safari de 2 días/1 noche en Saadani con Estancia en Zanzibar – Quality\t",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 85
+                    }
+                ],
+                "sequential_id": 6,
+                "destination_name": "TZ"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "e372e672-4ebf-4253-86ae-684415edeb2f",
+                        "product_id": "DESMRUTVP",
+                        "product_name": "Descubre Mauricio Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "f6ee820a-234a-4f7a-92fc-56652ed13a33",
+                        "product_id": "MRUTVPNOV",
+                        "product_name": "Estancias en Mauricio Especial Novios",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "bc168340-bc29-49f8-9dbd-f6ec5d2845ca",
+                        "product_id": "MRUTVP",
+                        "product_name": "Estancias en Mauricio Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "b35c67b9-f740-485d-afc9-8da44eb2217f",
+                        "product_id": "MRUTVPRIU",
+                        "product_name": "Estancias en Mauricio Iberojet Exclusivo RIU",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "796c38c3-c6dd-4e3c-bb67-6ba00537e317",
+                        "product_id": "FDMAURICIO",
+                        "product_name": "Mauricio Fly & Drive Iberojet",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "0017df72-8239-4804-8232-d246f100ccd5",
+                        "product_id": "DESMRUTVPPT",
+                        "product_name": "Descubre Mauricio",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "05fc2563-7bda-4115-81a3-4b024826deaa",
+                        "product_id": "MRUTVPPT",
+                        "product_name": "Estadias em Maurícias",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 66
+                    },
+                    {
+                        "uuid_id": "8ad814d4-7260-41fa-b0ad-8a18c92830eb",
+                        "product_id": "FDMAURICIOPT",
+                        "product_name": "Mauricio Fly & Drive Travelplan PT",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 66
+                    }
+                ],
+                "sequential_id": 7,
+                "destination_name": "MUS"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "94845101-1f95-46db-869b-969d7f9bbf51",
+                        "product_id": "PTDESSALYIBJTVP",
+                        "product_name": "Descubra Senegal com Iberojet",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 1730
+                    },
+                    {
+                        "uuid_id": "78861523-ba6e-4d48-926b-e0be54f03fbe",
+                        "product_id": "PTSALYIBJTVP",
+                        "product_name": "Estadias em Saly com Iberojet",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 1730
+                    }
+                ],
+                "sequential_id": 8,
+                "destination_name": "SN"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "a4276fb5-916c-4696-ac54-a8905a44ea6e",
+                        "product_id": "1443",
+                        "product_name": "Egipto al Completo - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "ae0d5673-d131-4aa3-8651-d50e3321f991",
+                        "product_id": "2258",
+                        "product_name": "Túnez - Hammamet",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "8d109155-c04a-413f-9168-8181275364f9",
+                        "product_id": "1441",
+                        "product_name": "Descubre Egipto - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "b29a5d51-9302-4174-97b0-22fcc43f0a71",
+                        "product_id": "1442",
+                        "product_name": "Egipto Imprescindible - Salidas Lunes y Sábados (Crucero de 4 noches y 3 noches en El Cairo)",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "e898101b-1a89-4442-b6eb-51cac2e9c249",
+                        "product_id": "2293",
+                        "product_name": "Túnez – Hammamet con circuito de 3 noches",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "739d9354-5bca-4583-b3fc-871b192ffcca",
+                        "product_id": "2290",
+                        "product_name": "Túnez - Sousse / Port El Kantaoui",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "7f4bbffd-b6b1-4316-bd00-f588d17b8b72",
+                        "product_id": "2294",
+                        "product_name": "Túnez – Sousse / Port El Kantaoui con circuito de 3 noches",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "96408a21-beed-47d0-8208-e5df31080bf6",
+                        "product_id": "2295",
+                        "product_name": "Túnez – Skanes / Monastir con circuito de 3 noches",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "8bbcd794-e66f-4209-8ce8-82eca3a68835",
+                        "product_id": "2291",
+                        "product_name": "Túnez – Skanes / Monastir",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    },
+                    {
+                        "uuid_id": "efe529ca-10c1-43c6-82a8-cb0f3026a81c",
+                        "product_id": "2363",
+                        "product_name": "Egipto al Completo - Salidas Domingos (3 noches en El Cairo, Crucero de 3 noches y 1 noche en Luxor)",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 95
+                    }
+                ],
+                "sequential_id": 9,
+                "destination_name": null
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "c3a7cc2b-c055-4364-98a6-0f6fe063e50c",
+                        "product_id": "NT7210Y24VN",
+                        "product_name": "Ilha do Sal - Partidas do Porto às Quintas-Feiras (VN)",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 16
+                    },
+                    {
+                        "uuid_id": "17c15b2e-eb10-4b35-af19-7e4e7721e6e1",
+                        "product_id": "NT7210Y24",
+                        "product_name": "Ilha do Sal - Partidas do Porto às Sextas-Feiras",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 16
+                    },
+                    {
+                        "uuid_id": "9aa830b3-87fe-44d8-9dd0-4851d9453192",
+                        "product_id": "TVPCVISALCH",
+                        "product_name": "Estancias en Isla de Sal Vuelo Especial",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 16
+                    },
+                    {
+                        "uuid_id": "9d5c72c2-603b-4449-9d96-28ed4a94ec49",
+                        "product_id": "TVPCVISALCHNOV",
+                        "product_name": "Estancias en Isla de Sal Vuelo Especial Novios",
+                        "product_operator": "TRAVELPLAN (CAN, EUR no comunit. y Resto MUNDO)",
+                        "destination_serial_id": 16
+                    }
+                ],
+                "sequential_id": 10,
+                "destination_name": "CV"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "d59ba30a-656c-4fa4-8fc7-020d51de84af",
+                        "product_id": "TVPKARCLAIBJPT",
+                        "product_name": "Karnak Classico Iberojet",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 71
+                    },
+                    {
+                        "uuid_id": "88110a07-f34a-4291-a915-143c83c2ea66",
+                        "product_id": "TVPKARCOMIBJPT",
+                        "product_name": "Karnak Completo Iberojet",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 71
+                    },
+                    {
+                        "uuid_id": "fb365869-1273-460c-a384-1cd9a43d935e",
+                        "product_id": "TVPKNCOMIBJPTNV",
+                        "product_name": "Karnak Completo Iberojet Especial Novios",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 71
+                    },
+                    {
+                        "uuid_id": "ef0eda9e-e254-45be-95c3-9500d2f7f23a",
+                        "product_id": "TVPKARESEIBJPT",
+                        "product_name": "Karnak Essencial Iberojet",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 71
+                    },
+                    {
+                        "uuid_id": "72b80de3-6aad-43ae-ad4f-b47286b30db4",
+                        "product_id": "KARCOMNOVTVPT",
+                        "product_name": "Karnak al Completo Especial Novios Portugal",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 71
+                    }
+                ],
+                "sequential_id": 11,
+                "destination_name": "EG"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "153d53e8-380e-4a18-ad2d-4acd57ec8932",
+                        "product_id": "ESTASAIDIATVP",
+                        "product_name": "Estadias em Saidia de Porto",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 76
+                    }
+                ],
+                "sequential_id": 12,
+                "destination_name": "MA"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "9882da01-583b-4647-a182-96f4ec5b37cd",
+                        "product_id": "EstDjerba",
+                        "product_name": "Estadias em Djerba",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 79
+                    }
+                ],
+                "sequential_id": 13,
+                "destination_name": "TN"
             }
         ]
     },
@@ -2370,7 +2691,7 @@
                     }
                 ],
                 "sequential_id": 1,
-                "destination_name": "TUR"
+                "destination_name": "TR"
             },
             {
                 "packages": [
@@ -2383,7 +2704,7 @@
                     }
                 ],
                 "sequential_id": 2,
-                "destination_name": "JPN"
+                "destination_name": "JP"
             },
             {
                 "packages": [
@@ -2396,7 +2717,7 @@
                     }
                 ],
                 "sequential_id": 3,
-                "destination_name": "UZB"
+                "destination_name": "UZ"
             },
             {
                 "packages": [
@@ -2409,7 +2730,20 @@
                     }
                 ],
                 "sequential_id": 4,
-                "destination_name": "ARE"
+                "destination_name": "AE"
+            },
+            {
+                "packages": [
+                    {
+                        "uuid_id": "793fe8db-1f6d-49e5-88a9-b406b719205f",
+                        "product_id": "1981",
+                        "product_name": "Estambul - Puente del Pilar",
+                        "product_operator": "NewBlue",
+                        "destination_serial_id": 106
+                    }
+                ],
+                "sequential_id": 5,
+                "destination_name": "TR"
             },
             {
                 "packages": [
@@ -2442,21 +2776,8 @@
                         "destination_serial_id": 31
                     }
                 ],
-                "sequential_id": 5,
-                "destination_name": null
-            },
-            {
-                "packages": [
-                    {
-                        "uuid_id": "f36ba653-c797-4cb5-ac75-9d0b495edb48",
-                        "product_id": "1981",
-                        "product_name": "Estambul - Puente del Pilar",
-                        "product_operator": "NewBlue",
-                        "destination_serial_id": 107
-                    }
-                ],
                 "sequential_id": 6,
-                "destination_name": "TUR"
+                "destination_name": null
             },
             {
                 "packages": [
@@ -2471,13 +2792,6 @@
                         "uuid_id": "b98b43c2-e3b1-4c31-9769-7e4e089afab9",
                         "product_id": "TVPPTBKKKRA",
                         "product_name": "Bangkok e Krabi",
-                        "product_operator": "TRAVELPLAN PORTUGAL",
-                        "destination_serial_id": 80
-                    },
-                    {
-                        "uuid_id": "a6639aba-2c3a-4d97-b3ea-5632fea767f3",
-                        "product_id": "TVPPTBKKPKT",
-                        "product_name": "Bangkok e Phuket",
                         "product_operator": "TRAVELPLAN PORTUGAL",
                         "destination_serial_id": 80
                     },
@@ -2571,15 +2885,43 @@
                         "product_name": "Vietnam e Camboja de Bangkok",
                         "product_operator": "TRAVELPLAN PORTUGAL",
                         "destination_serial_id": 80
+                    },
+                    {
+                        "uuid_id": "a6639aba-2c3a-4d97-b3ea-5632fea767f3",
+                        "product_id": "TVPPTBKKPKT",
+                        "product_name": "Bangkok e Phuket",
+                        "product_operator": "TRAVELPLAN PORTUGAL",
+                        "destination_serial_id": 80
                     }
                 ],
                 "sequential_id": 7,
-                "destination_name": "THA"
+                "destination_name": "TH"
             }
         ]
     },
     {
-        "continent": "Other",
-        "destinations": []
+        "continent": "South America",
+        "destinations": [
+            {
+                "packages": [
+                    {
+                        "uuid_id": "d9d18c4e-5141-4cc8-83b6-397ca8e2341f",
+                        "product_id": "NT20123Y24",
+                        "product_name": "Perú Mágico - Partidas de Lisboa",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 20
+                    },
+                    {
+                        "uuid_id": "b3a1b0a4-bdff-450e-828c-4fca93de0d3e",
+                        "product_id": "NT20123OPOY24",
+                        "product_name": "Perú Mágico - Partidas do Porto",
+                        "product_operator": "NORTRAVEL",
+                        "destination_serial_id": 20
+                    }
+                ],
+                "sequential_id": 1,
+                "destination_name": "PE"
+            }
+        ]
     }
 ]

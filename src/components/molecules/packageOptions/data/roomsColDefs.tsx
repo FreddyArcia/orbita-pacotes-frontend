@@ -20,7 +20,7 @@ const RenderPensionType = (e: any) => {
   return <span>{decoderPensionType(e.value)}</span>;
 };
 const RenderPrice = (e: any) => {
-  return <span>{e.value.toFixed(2)} €</span>;
+  return <span>{e.value > 0 ? '+' + e.value.toFixed(2) : e.value.toFixed(2)} €</span>;
 };
 
 export const roomsColDefs = (): ColDefsType[] => [

@@ -1,6 +1,10 @@
 import { OptionAuto } from "../fields/destination/components/autocomplete/AutocompleteAtom";
 import { DistributionsData, FormDataToSeach, StartingDayData as DayData, SwitchData } from "../type";
 
+const padWithZero = (date: number) => {
+  return date ? date.toString().padStart(2, '0') : '01'
+}
+
 export const handleDataToSearsh = (
     onCallBack: React.Dispatch<React.SetStateAction<FormDataToSeach | null>>,
     data: SwitchData,
@@ -24,9 +28,10 @@ export const handleDataToSearsh = (
         onCallBack((prev: FormDataToSeach | null) => {
           return {
             ...prev!,
+            provider: expoData.provider,
             check_in_dates: {
               ...prev!.check_in_dates,
-              data: `${expoData.day}-${expoData.month}-${expoData.year}`,
+              date: `${expoData.year}-${padWithZero(expoData.month)}-${padWithZero(expoData.day)}`,
               uuid_id: expoData?.uuid ?? "",
             },
           };
@@ -39,7 +44,7 @@ export const handleDataToSearsh = (
             ...prev!,
             check_in_dates: {
               ...prev!.check_in_dates,
-              data: `${stdaData.day}-${stdaData.month}-${stdaData.year}`,
+              date: `${stdaData.year}-${padWithZero(stdaData.month)}-${padWithZero(stdaData.day)}`,
               uuid_id: stdaData?.uuid ?? "",
             },
           };

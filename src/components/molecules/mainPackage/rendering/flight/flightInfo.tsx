@@ -34,7 +34,7 @@ export const FlightInfo = ({
             <img src={FlightBackIcon} alt="icon Flight" />
           </GridAtom>
           <GridAtom style={{ flex: 20, minWidth: 260 }} gap={1}>
-            <FlightDetailsBox {...package_flight[0].return_flight} />
+            <FlightDetailsBox {...package_flight[0].inbound_flight} />
           </GridAtom>
         </GridAtom>
       </GridAtom>

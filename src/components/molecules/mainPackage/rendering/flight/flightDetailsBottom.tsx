@@ -16,11 +16,10 @@ export const FlightDetailsBottom = ({
   flight_class,
   kind_flight_fare,
 }: FlightDetailsBottomProps) => {
-  
   return (
     <GridAtom direction="row" gap={1}>
       {flight_time && (
-        <GridAtom style={{ flex: 1, minWidth: 80  }}>
+        <GridAtom style={{ flex: 1, minWidth: 80 }}>
           <IconTextAtom
             icon={<AccessTimeFilledOutlinedIcon />}
             label={flight_time}
@@ -31,7 +30,7 @@ export const FlightDetailsBottom = ({
       )}
 
       {flight_class && (
-        <GridAtom style={{ flex: 1, minWidth: 80  }}>
+        <GridAtom style={{ flex: 1, minWidth: 80 }}>
           <IconTextAtom
             icon={<FlightClassRoundedIcon />}
             label={`Classe ${flight_class}`}
@@ -42,7 +41,7 @@ export const FlightDetailsBottom = ({
       )}
 
       {baggage_weight && (
-        <GridAtom style={{ flex: 1, minWidth: 80  }}>
+        <GridAtom style={{ flex: 1, minWidth: 80 }}>
           <IconTextAtom
             icon={<LuggageRoundedIcon />}
             label={baggage_weight}
@@ -52,8 +51,8 @@ export const FlightDetailsBottom = ({
         </GridAtom>
       )}
 
-      {
-        <GridAtom style={{ flex: 1, minWidth: 80  }}>
+      {kind_flight_fare && (
+        <GridAtom style={{ flex: 1, minWidth: 80 }}>
           <IconTextAtom
             icon={<LockRoundedIcon />}
             label={kind_flight_fare}
@@ -61,7 +60,7 @@ export const FlightDetailsBottom = ({
             alignItems="flex-start"
           />
         </GridAtom>
-      }
+      )}
     </GridAtom>
   );
 };

@@ -4,7 +4,11 @@ import "./style.css";
 import { FullPackageData } from "@/api/packages/type";
 import { GridAtom, TabViewAtom } from "@/components/atoms";
 
-export const PackageOptionsMolecule = ({ packageData }: { packageData: FullPackageData }) => {
+export const PackageOptionsMolecule = ({
+  packageData,
+}: {
+  packageData: FullPackageData;
+}) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {

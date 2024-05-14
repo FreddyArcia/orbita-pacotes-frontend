@@ -1,57 +1,31 @@
-import { List, ListSubheader } from "@mui/material";
-import { ItemsListIt, ListItemDropdownAtom, ListItemDropdownAtomPropsIt } from "./item";
+import { List } from "@mui/material";
 import "./style.css";
-import { useEffect, useState } from "react";
 import { GridAtom } from "..";
 
 export interface ListAtomPropIt {
-  subheader?: React.ReactNode;
-  dropdownData?: ListItemDropdownAtomPropsIt[];
-  itemSelected: (value: ItemsListIt) => void;
+  listData?: React.ReactNode[];
+  style?: React.CSSProperties;
+  gap?: number;
 }
 
-export const ListAtom = ({
-  subheader,
-  dropdownData,
-  itemSelected,
-}: ListAtomPropIt) => {
-  const [listData, setListData] = useState<ListItemDropdownAtomPropsIt[] | null>(null);
-
-  useEffect(() => {
-    setListData(dropdownData!);
-  }, [dropdownData]);
-
+export const ListAtom = ({ listData, style, gap }: ListAtomPropIt) => {
   return (
     <List
+      style={style}
       sx={{
         width: "100%",
-        maxWidth: 360,
         bgcolor: "background.paper",
         padding: 0,
+        gap: 8,
       }}
       component="nav"
       aria-labelledby="nested-list-subheader"
-      subheader={
-        subheader && (
-          <ListSubheader component="div" id="nested-list-subheader">
-            {subheader}
-          </ListSubheader>
-        )
-      }
     >
-      {listData?.map((item: ListItemDropdownAtomPropsIt, index: number) => {
-        return (
-          <GridAtom key={`${item.actionLabel}_${index + 1}`} p={0}>
-            <ListItemDropdownAtom
-              key={item?.actionLabel}
-              actionLabel={item.actionLabel}
-              actionLabel2={item.actionLabel2}
-              itemsList={item.itemsList}
-              itemSelected={(value: ItemsListIt) => {itemSelected(value)}}
-            />
-          </GridAtom>
-        );
-      })}
+      <GridAtom gap={gap}>
+      {listData?.map((item: React.ReactNode, index: number) => (
+        <GridAtom key={index + 1}>{item}</GridAtom>
+      ))}
+      </GridAtom>
     </List>
   );
 };

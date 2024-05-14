@@ -24,7 +24,6 @@
 
 .generalBtn .MuiButton-startIcon {
     margin-right: 4px;
-    color: #78858b;
 }
 
 .generalBtn  .MuiButton-endIcon {
@@ -52,9 +51,7 @@
     transition: .3s ease-in-out;
 }
 
-.generalBtn.linkStyle * {
-    color: var(--hoverBtnColor);
-}
+
 .resetStyles.MuiButtonBase-root {
     background: transparent;
     background-color: transparent;

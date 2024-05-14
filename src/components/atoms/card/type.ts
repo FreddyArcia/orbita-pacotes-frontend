@@ -17,7 +17,7 @@ interface CardAtomPropsIt {
   type?: "card" | "box";
   className?: string;
   header?: Header;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   collapseData?: CollapseData;
-  extraStyle?: any;
+  style?: React.CSSProperties
 }

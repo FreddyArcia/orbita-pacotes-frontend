@@ -1,5 +1,6 @@
 import { Scales } from "@/api/packages/type";
 import { GridAtom, TitleAtom } from "../../../../atoms";
+import { convertDateFormat } from "@/api/utils";
 
 interface FlightDataProps {
   airlineName: string;
@@ -7,7 +8,7 @@ interface FlightDataProps {
   day: string;
   flight_date: string;
   location: string;
-  airline_code: string;
+  airport_code: string;
 }
 
 const FlightData = ({
@@ -15,7 +16,7 @@ const FlightData = ({
   time,
   flight_date,
   location,
-  airline_code,
+  airport_code,
   day,
 }: FlightDataProps) => {
   return (
@@ -26,17 +27,17 @@ const FlightData = ({
       <GridAtom direction="row" alignItems="center" gap={0.6}>
         <GridAtom style={{ flex: 1, maxWidth: 45 }}>
           <TitleAtom type="h4">
-            <strong>{time}</strong>
+            <strong>{time.split(':')[0]}:{time.split(':')[1]}</strong>
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ flex: 2, marginTop: 3 }}>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {day} {flight_date}
+            {day} {convertDateFormat(flight_date, true)}
           </TitleAtom>
         </GridAtom>
       </GridAtom>
       <TitleAtom type="h4">
-        ({airline_code}) {location}
+        ({airport_code}) {location}
       </TitleAtom>
     </GridAtom>
   );
@@ -71,7 +72,7 @@ export const FlightDetailsTop = ({
           {scales.map((scale: Scales) => {
             return (
               <TitleAtom type="h5" style={{ fontSize: 12 }}>
-                5h ({scale.flight_dates.take_off_data.airline_code})
+                5h ({scale.flight_dates.take_off_data.airport_code})
               </TitleAtom>
             );
           })}

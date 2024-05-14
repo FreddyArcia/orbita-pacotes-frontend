@@ -56,7 +56,7 @@ export const ServiceTable = ({ onCallBack, data }: ServiceTableProps) => {
           startIcon={
             <DoneRoundedIcon style={{ color: "var(--mainBtnColor)" }} />
           }
-          style={{borderWidth: isActive && '0px'}}
+          style={{borderWidth: isActive ? '0px' : ''}}
         >
           {!isActive && <span>Selecionar</span>}
           {isActive && <span>Selecionado</span>}

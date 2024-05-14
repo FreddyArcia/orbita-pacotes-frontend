@@ -36,7 +36,7 @@ export const CardAtom = ({
   header,
   children,
   collapseData,
-  extraStyle,
+  style,
 }: CardAtomPropsIt) => {
   const [expanded, setExpanded] = useState(false);
   const [haveImg, setHaveImg] = useState(false);
@@ -50,7 +50,7 @@ export const CardAtom = ({
     <Card
       className={`${className} CardAtom ${type ? "Card_" + type : ""}`}
       elevation={0}
-      style={{ ...extraStyle }}
+      style={{ ...style }}
     >
       {header?.active && (
         <CardHeader

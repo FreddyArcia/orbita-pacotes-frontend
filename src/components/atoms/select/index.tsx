@@ -23,7 +23,7 @@ export type SelectAtomType = {
   options: OptionsSelectAtomIt[];
   onChangeCallback?: any;
   IconComponent?: any;
-  defaultValue?: string;
+  defaultValue?: string | number;
   important?: boolean;
   erroForm?: boolean;
 };
@@ -44,16 +44,26 @@ export const SelectAtom = ({
   const [error, setError] = useState(false);
 
   const [otionList, setOtionList] = useState(
-    !defaultValue || defaultValue === "" ? "NA" : defaultValue
+    !defaultValue || defaultValue === "" || defaultValue == 0
+      ? "NA"
+      : defaultValue
   );
 
   useEffect(() => {
-    setOtionList(!defaultValue || defaultValue === "" ? "NA" : defaultValue);
+    setOtionList(
+      !defaultValue || defaultValue === "" || defaultValue == 0
+        ? "NA"
+        : defaultValue
+    );
   }, [defaultValue]);
 
   const handleChange = (event: SelectChangeEvent) => {
     setOtionList(event.target.value);
-    onChangeCallback(event.target.value === "NA" ? "" : event.target.value);
+    onChangeCallback(
+      event.target.value === "NA" || Number(event.target.value) == 0
+        ? ""
+        : event.target.value
+    );
   };
 
   useEffect(() => {
@@ -76,7 +86,7 @@ export const SelectAtom = ({
         error={error}
         id={id}
         name={name ?? id}
-        value={otionList}
+        value={otionList.toString()}
         disabled={disabled ?? false}
         onChange={handleChange}
         IconComponent={KeyboardArrowDownIcon}
@@ -91,7 +101,11 @@ export const SelectAtom = ({
           </MenuItem>
         ))}
       </Select>
-      {error && otionList == 'NA' && <FormHelperText style={{color: 'rgb(211, 47, 47)'}}>Error</FormHelperText>}
+      {error && otionList == "NA" && (
+        <FormHelperText style={{ color: "rgb(211, 47, 47)" }}>
+          Error
+        </FormHelperText>
+      )}
     </GridAtom>
   );
 };

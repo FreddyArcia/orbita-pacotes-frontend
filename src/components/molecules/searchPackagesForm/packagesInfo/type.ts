@@ -8,6 +8,7 @@ import { CustomDayClassNameItem } from "../..";
 import { OptionAuto } from "./fields/destination/components/autocomplete/AutocompleteAtom";
 
 export interface FormDataToSeach {
+  provider?: string;
   distributions?: Array<DistributionsToSeach>;
   check_in_dates?: {
     date?: string;
@@ -22,7 +23,7 @@ export interface FormDataToSeach {
 export interface DistributionsToSeach {
   id?: number;
   adults?: number;
-  children?: number;
+  children?: number | string;
   children_age?: Array<number>;
   uuid_id?: string;
 }
@@ -48,7 +49,8 @@ export interface DataTofieldsIt {
   dataSelected?: DataSelected;
 }
 
-export type StartingDayData = CustomDayClassNameItem & { uuid: string };
+export type StartingDayData = CustomDayClassNameItem & { uuid: string, provider: string};
+
 export type DistributionsData = Distributions & {
   children_age?: Array<number>;
 };

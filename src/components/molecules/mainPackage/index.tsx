@@ -6,12 +6,20 @@ import { FlightInfo, HotelInfo, PriceInfo, ServiceInfo } from "./rendering";
 import "./style.css";
 import { packDataStore } from "@/store/packages/packDataAtom";
 
-export const MainPackageMolecule = () => {
+export const MainPackageMolecule = ({
+  step,
+  onCallBack,
+  allServicesInclided
+}: {
+  step: number
+  onCallBack: (step: number) => void;
+  allServicesInclided?: boolean
+}) => {
   const [packData] = useAtom(packDataStore);
 
   return (
     <GridAtom gap={3} direction="row">
-      <TitleAtom type="h2">Pacote Recomendado</TitleAtom>
+      {step === 1 && <TitleAtom type="h2">Pacote Recomendado</TitleAtom>}
       <GridAtom direction="row" gap={2}>
         <CardAtom>
           <GridAtom
@@ -51,7 +59,7 @@ export const MainPackageMolecule = () => {
               p_sm={3}
               p_xs={1}
             >
-              <ServiceInfo package_services={packData.package_services} />
+              <ServiceInfo package_services={packData.package_services} allServicesInclided={allServicesInclided!} />
             </GridAtom>
 
             <DividingLineAtom className="" />
@@ -62,7 +70,7 @@ export const MainPackageMolecule = () => {
               p_sm={3}
               p_xs={1}
             >
-              <PriceInfo />
+              <PriceInfo step={step} onCallBack={onCallBack} />
             </GridAtom>
           </GridAtom>
         </CardAtom>

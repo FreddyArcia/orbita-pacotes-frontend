@@ -1,21 +1,93 @@
+export interface ResponseAvailabilityApi {
+  result: FullPackageData
+  request?: FullAvailabilityRequest
+}
+
+export interface FullAvailabilityRequest {
+  distributions: AvailabilityDistribution[]
+  check_in_dates: AvailabilityCheckInDates
+  package_details: AvailabilityPackageDetails
+  availability_request: AvailabilityRequest
+}
+
+export interface AvailabilityCheckInDates {
+  date: string
+  origin: string
+  uuid_id: string
+  request_time: string
+  create_timestamp: string
+  product_serial_id: number
+}
+
+export interface AvailabilityPackageDetails {
+  zone: string
+  nights: number[]
+  user_id: string
+  uuid_id: string
+  operator: string
+  provider: string
+  product_id: string
+  product_name: string
+  request_time: string
+  destination_id: string
+  create_timestamp: string
+  destination_serial_id: number
+}
+
+export interface AvailabilityRequest {
+  provider: string
+  distributions: AvailabilityDistribution2[]
+  check_in_dates: AvailabilityCheckInDates2
+  package_details: AvailabilityPackageDetails2
+}
+
+export interface AvailabilityDistribution2 {
+  adults: number
+  uuid_id: string
+  children: number
+  children_age: number[]
+}
+
+export interface AvailabilityCheckInDates2 {
+  date: string
+  uuid_id: string
+}
+
+export interface AvailabilityPackageDetails2 {
+  nights: number[]
+  uuid_id: string
+}
+
+export interface AvailabilityDistribution {
+  adults: number
+  uuid_id: string
+  children: number
+  request_time: string
+  childrenageto: number
+  childrenagefrom: number
+  create_timestamp: string
+  product_serial_id: number
+}
+
 export interface FullPackageData {
   package_details: PackageDetails;
   package_hotel: PackageHotel;
   package_flight: PackageFlight[];
   package_services: PackageServices[];
-  package_search: PackageSearch;
+  package_search?: FullAvailabilityRequest;
 }
 
 export interface PackageDetails {
   price_pvp: number;
-  price_commitionable: number;
-  price_non_commitionable: number;
+  commissionable_price: number;
+  noncommissionable_price: number;
   commition_percentage: number;
   commition_value: number;
   committion_taxes: number;
   net_price: number;
   total_price: number;
   currency: string;
+  productCode: string;
 }
 
 export interface PackageSearch {
@@ -46,6 +118,8 @@ export interface PackageHotel {
 
 export interface HotelStays {
   id: number;
+  check_in: string;
+  check_out: string;
   hotels: Hotels[];
 }
 
@@ -84,19 +158,19 @@ export interface PackageFlight {
 
   outbound_flight: FlightDetails;
   multi_flight?: FlightDetails[];
-  return_flight: FlightDetails;
+  inbound_flight: FlightDetails;
 }
 
 export interface FlightDetails {
   id: number;
   price: number;
   currency: string;
-  baggage_weight: string;
   flight_time: string;
   flight_class: string;
+  flight_dates: FlightDates;
+  baggage_weight: string;
   kind_flight_fare: string;
 
-  flight_dates: FlightDates;
 }
 
 export interface FlightDates {
@@ -120,7 +194,8 @@ export interface FlightInfo {
   day: string;
   flight_date: string;
   location: string;
-  airline_code: string;
+  airport_code: string;
+  flight_number?: number;
 }
 
 // [PackageServices]

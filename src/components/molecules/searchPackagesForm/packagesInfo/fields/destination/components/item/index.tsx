@@ -15,7 +15,7 @@ export const ItemList = ({
         style={{
           border: 0,
           width: "100%",
-          textAlign: "Left",
+          textAlign: "left",
           justifyContent: "flex-start",
           padding: "8px 16px",
         }}

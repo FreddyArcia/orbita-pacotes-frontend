@@ -1,7 +1,14 @@
+import { FullPackageData, ResponseAvailabilityApi } from "../type";
+
 export interface BaseResponseOP {
   status: number;
   message: string;
-  data: Array<Continent> | ProductDetailsResponse | string;
+  data:
+    | Array<Continent>
+    | ProductDetailsResponse
+    | FullPackageData
+    | ResponseAvailabilityApi
+    | string;
 }
 
 export interface Continent {
@@ -23,6 +30,8 @@ export interface Packages {
   product_operator: string;
 }
 
+// ProductDetailsResponse
+
 export interface ProductDetailsResponse {
   check_in_dates: Array<CheckInDates>;
   distributions: Array<Distributions>;
@@ -41,7 +50,7 @@ export interface CheckInDates {
 export interface Distributions {
   adults: number;
   uuid_id: string;
-  children: number;
+  children: number | string;
   serial_id: number;
   request_time: string;
   children_max_age: number;

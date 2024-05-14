@@ -11,9 +11,9 @@ export const handlePackSelected = (
   data: OptionAuto | null,
   setDataToFields: React.Dispatch<React.SetStateAction<DataTofieldsIt | null>>
 ): any => {
-  setDataToFields((pref: DataTofieldsIt | null) => {
+  setDataToFields((prev: DataTofieldsIt | null) => {
     return {
-      ...pref,
+      ...prev,
       dataToExitPoint: null,
       dataToNights: null,
     };
@@ -23,9 +23,9 @@ export const handlePackSelected = (
     .then((response: BaseResponseOP) => {
       const newData = response.data as ProductDetailsResponse | string;
       if (typeof newData === "string") {
-        setDataToFields((pref: DataTofieldsIt | null) => {
+        setDataToFields((prev: DataTofieldsIt | null) => {
           return {
-            ...pref,
+            ...prev,
             dataToExitPoint: null,
             dataToNights: null,
           };

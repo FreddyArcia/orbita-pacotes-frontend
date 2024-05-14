@@ -7,6 +7,7 @@ export const pension_type_options = [
   { option: "Meia pensão", value: "HB" },
   { option: "Pensão completa", value: "FB" },
   { option: "Tudo incluído", value: "AI" },
+  { option: "Tudo incluído", value: "TI" },
 ];
 
 export const countAdultsAndChildren = (
@@ -72,7 +73,7 @@ export const decoderPensionType = (pensionType: string) => {
   pension_type_options.forEach((item) => {
     if (item.value === pensionType) {
       pensionTypeDecoded = item.option;
-    }
+    } else {item.value}
   });
 
   return pensionTypeDecoded;

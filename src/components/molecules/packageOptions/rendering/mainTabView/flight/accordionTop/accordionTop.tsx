@@ -6,7 +6,7 @@ import { FlightDetailsBox } from ".";
 import { FlightDetails } from "@/api/packages/type";
 
 interface AccordionTopProps {
-  flight: FlightDetails
+  flight: FlightDetails;
   returnFlight?: boolean;
 }
 

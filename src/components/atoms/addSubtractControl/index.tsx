@@ -71,10 +71,6 @@ export const AddSubtractControlAtom = ({
     justContent: "center",
   };
 
-  const btnActive = {
-    background: "#ededed",
-  };
-
   useEffect(() => {
     quantity === min ? setLessValue(true) : setLessValue(false);
     quantity === max ? setHigherValue(true) : setHigherValue(false);
@@ -103,7 +99,7 @@ export const AddSubtractControlAtom = ({
     >
       <LabelAtom className="mainLabel">{label}</LabelAtom>
       <ButtonAtom
-        style={{ ...btnStyle, btnActive }}
+        style={{ ...btnStyle }}
         onClick={() => handleCallback(0)}
         disabled={lessValue}
       >

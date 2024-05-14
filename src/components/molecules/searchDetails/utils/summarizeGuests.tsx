@@ -1,8 +1,8 @@
-import { DistributionForm } from "@/api/packages/type";
+import { AvailabilityDistribution } from "@/api/packages/type";
 
 
 export const summarizeGuests = (
-  distributions: DistributionForm[],
+  distributions: AvailabilityDistribution[],
   allDistribution?: boolean
 ): any => {
   let totalRooms = 0;

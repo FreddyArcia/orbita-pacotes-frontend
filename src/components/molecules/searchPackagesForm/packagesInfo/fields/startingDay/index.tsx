@@ -1,11 +1,12 @@
 import { GridAtom, LabelAtom } from "@/components/atoms";
 import InputDate from "@/components/atoms/inputDate";
 import { CustomDayClassNameItem, DayValue } from "@/components/molecules";
+import { StartingDayData } from "../../type";
 
 interface StartingDayFieldProps {
-  startingDay: Array<CustomDayClassNameItem & {uuid: string}>;
-  missingDays: CustomDayClassNameItem[];
-  onCallBack: (data: CustomDayClassNameItem & {uuid: string}) => void;
+  startingDay?: Array<StartingDayData>;
+  missingDays?: CustomDayClassNameItem[];
+  onCallBack: (data: StartingDayData) => void;
 }
 export const StartingDayFieldMolecule = ({
   startingDay,
@@ -13,7 +14,7 @@ export const StartingDayFieldMolecule = ({
   onCallBack,
 }: StartingDayFieldProps) => {
   const handleStartingDay = (data: DayValue) => {
-    const newData = startingDay.find((item) => {
+    const newData = startingDay?.find((item) => {
       if (
         item.year === data?.year &&
         item.month === data?.month &&

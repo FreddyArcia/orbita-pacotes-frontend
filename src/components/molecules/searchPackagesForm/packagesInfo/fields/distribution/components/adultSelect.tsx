@@ -35,8 +35,9 @@ export const AdultSelect = ({
 
   const handleSelected = (nSelected: number | string) => {
     const value: number = nSelected === "" ? 0 : (nSelected as number);
-    const newData = [{ ...noDistribution, adults: value, uuid_id: "NA"}];
     if (apiData.length === 0) {
+      console.log('[handleSelected]', apiData)
+      const newData = [{ ...noDistribution, adults: value }];
       onCallBack(newData, value);
     } else {
       const filteredData = apiData.filter(
@@ -77,3 +78,7 @@ export const AdultSelect = ({
     />
   );
 };
+
+
+// Mui-selected Mui-selected
+// 

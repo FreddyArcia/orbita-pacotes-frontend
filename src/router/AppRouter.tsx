@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import {
   CustomPackagePage,
   Home,
+  PackageDetailsPage,
 } from "../pages";
 import Layout from "../components/layout";
 
@@ -40,7 +41,7 @@ const RouteLists = () => {
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="custom-package" element={<CustomPackagePage />} />
-        {/* <Route path="result/detail" element={<ComparatorDetailPage />} /> */}
+        <Route path="package-details" element={<PackageDetailsPage />} />
         {/* <Route
           path="check_out"
           element={

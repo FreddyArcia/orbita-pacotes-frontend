@@ -57,8 +57,8 @@ const PersonalInfoMolecule = () => {
         const updatedFormData = {
           ...propsContext?.formData,
           room_detail: newGuestList,
-          search_result_id: hotelSelectedData?.search_result_id, 
-          hotel_id: hotelSelectedData?.hotel?.hotel_id, 
+          search_result_id: hotelSelectedData?.search_result_id,
+          hotel_id: hotelSelectedData?.hotel?.hotel_id,
         };
 
         propsContext?.upDateFormData(updatedFormData);
@@ -67,7 +67,7 @@ const PersonalInfoMolecule = () => {
   }, [distributions, hotelSelectedData]);
 
   const handleDefaultExpanded = () => {
-    const room_detail = propsContext?.formData?.room_detail!
+    const room_detail = propsContext?.formData?.room_detail!;
     if (room_detail[0]?.guests?.length) {
       return true;
     }
@@ -120,7 +120,7 @@ const PersonalInfoMolecule = () => {
             )}
 
             <AccordionAtom
-            expandIcon={<KeyboardArrowDownRoundedIcon />}
+              expandIcon={<KeyboardArrowDownRoundedIcon />}
               initialExpanded={handleDefaultExpanded()}
               data={[
                 {

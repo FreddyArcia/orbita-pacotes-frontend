@@ -7,7 +7,7 @@ div.searchRecapMolecule.MuiGrid-root {
   text-align: left;
   min-width: 320px;
   width: inherit;
-  max-width: 804px;
+  max-width: 1024px;
   gap: calc(8px * 3);
   padding: 16px;
   flex-flow: wrap;

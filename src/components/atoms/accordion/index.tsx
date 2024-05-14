@@ -6,10 +6,16 @@ import "./style.css";
 type AccordionAtomType = {
   data: [{ id: string; header: React.ReactNode; content: React.ReactNode }];
   initialExpanded: boolean;
-  expandIcon: React.ReactNode
+  expandIcon: React.ReactNode;
+  style?: React.CSSProperties;
 };
 
-export const AccordionAtom = ({ data, initialExpanded, expandIcon }: AccordionAtomType) => {
+export const AccordionAtom = ({
+  data,
+  initialExpanded,
+  expandIcon,
+  style,
+}: AccordionAtomType) => {
   const [expanded, setExpanded] = useState(initialExpanded);
 
   useEffect(() => {
@@ -19,6 +25,7 @@ export const AccordionAtom = ({ data, initialExpanded, expandIcon }: AccordionAt
   const renderItemsAccordion = () => {
     return data.map((item) => (
       <Accordion
+        style={style}
         key={item.id}
         className="accordionAtom"
         expanded={expanded}

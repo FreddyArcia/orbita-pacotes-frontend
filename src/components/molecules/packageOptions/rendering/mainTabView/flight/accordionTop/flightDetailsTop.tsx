@@ -1,5 +1,5 @@
+import { convertDateFormat } from "@/api/utils";
 import { GridAtom, TitleAtom } from "../../../../../../atoms";
-
 
 export interface FlightDataProps {
   airlineName: string;
@@ -7,7 +7,7 @@ export interface FlightDataProps {
   day: string;
   flight_date: string;
   location: string;
-  airline_code: string;
+  airport_code: string;
 }
 
 const FlightData = ({
@@ -15,7 +15,7 @@ const FlightData = ({
   time,
   flight_date,
   location,
-  airline_code,
+  airport_code,
   day,
 }: FlightDataProps) => {
   return (
@@ -23,20 +23,22 @@ const FlightData = ({
       <TitleAtom type="h5" style={{ color: "#397189" }}>
         <strong> {airlineName} </strong>
       </TitleAtom>
-      <GridAtom direction="row" alignItems="center" gap={.6}>
+      <GridAtom direction="row" alignItems="center" gap={0.6}>
         <GridAtom style={{ flex: 1, maxWidth: 45 }}>
           <TitleAtom type="h4">
-            <strong>{time}</strong>
+            <strong>
+              {time.split(":")[0]}:{time.split(":")[1]}
+            </strong>
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ flex: 2, marginTop: 3 }}>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {day} {flight_date}
+            {day} {convertDateFormat(flight_date, true)}
           </TitleAtom>
         </GridAtom>
       </GridAtom>
       <TitleAtom type="h4">
-        ({airline_code}) {location}
+        ({airport_code}) {location}
       </TitleAtom>
     </GridAtom>
   );
@@ -44,7 +46,7 @@ const FlightData = ({
 // type Scales = {
 //   quantity: number;
 //   waiting_time: string;
-//   airline_code: string;
+//   airport_code: string;
 // };
 export interface FlightDetailsTopProps {
   take_off_data: FlightDataProps;
@@ -54,10 +56,15 @@ export interface FlightDetailsTopProps {
 export const FlightDetailsTop = ({
   take_off_data,
   landing_data,
-  // scales,
-}: FlightDetailsTopProps) => {
+}: // scales,
+FlightDetailsTopProps) => {
   return (
-    <GridAtom direction="row" gap={2} alignItems="center" style={{flexFlow: 'wrap'}}>
+    <GridAtom
+      direction="row"
+      gap={2}
+      alignItems="center"
+      style={{ flexFlow: "wrap" }}
+    >
       <GridAtom style={{ flex: 1.3, minWidth: 120 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
@@ -67,7 +74,7 @@ export const FlightDetailsTop = ({
             {scales.quantity} escala
           </TitleAtom>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {scales.waiting_time} ({scales.airline_code})
+            {scales.waiting_time} ({scales.airport_code})
           </TitleAtom>
         </GridAtom>
       )} */}

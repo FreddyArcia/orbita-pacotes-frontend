@@ -1,8 +1,8 @@
 import { convertDateFormat, handleLabelDistText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
-import { PackageSearch } from "@/api/packages/type";
-export const SearchDetailsMolecule = ({ data }: { data: PackageSearch }) => {
+import { FullAvailabilityRequest } from "@/api/packages/type";
+export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest }) => {
   if (!data) {
     return <>...</>;
   }
@@ -18,7 +18,17 @@ export const SearchDetailsMolecule = ({ data }: { data: PackageSearch }) => {
           direction="column"
         >
           <TitleAtom type="h6">Destino</TitleAtom>
-          <TitleAtom type="h3">{data.destination}</TitleAtom>
+          <TitleAtom type="h3">{data.check_in_dates.origin}</TitleAtom>
+        </GridAtom>
+        <DividingLineAtom className="noSm" />
+        <GridAtom
+          nameClass="SRM_item"
+          gap={0.5}
+          style={{flex: 2, minWidth: 120 }}
+          direction="column"
+        >
+          <TitleAtom type="h6">Pacote</TitleAtom>
+          <TitleAtom type="h3">{data.package_details.product_name}</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
@@ -29,8 +39,7 @@ export const SearchDetailsMolecule = ({ data }: { data: PackageSearch }) => {
         >
           <TitleAtom type="h6">Datas</TitleAtom>
           <TitleAtom type="h3">
-            {convertDateFormat(data.check_in_dates, true)} -{" "}
-            {convertDateFormat(data.check_out_dates, true)}
+            {convertDateFormat(data.check_in_dates.date, true)}
           </TitleAtom>
         </GridAtom>
         <DividingLineAtom />
@@ -41,13 +50,13 @@ export const SearchDetailsMolecule = ({ data }: { data: PackageSearch }) => {
           direction="column"
         >
           <TitleAtom type="h6">Número de noites</TitleAtom>
-          <TitleAtom type="h3">{data.nights[0]!} noites</TitleAtom>
+          <TitleAtom type="h3">{data.availability_request.package_details.nights[0]} noites</TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noMd noSm" />
         <GridAtom
           nameClass="SRM_item"
           gap={0.5}
-          style={{ flex: 1 }}
+          style={{ flex: 2 }}
           direction="column"
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>

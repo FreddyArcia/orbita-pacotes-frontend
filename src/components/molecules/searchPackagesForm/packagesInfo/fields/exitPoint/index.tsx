@@ -10,12 +10,14 @@ import {
 } from "@/components/atoms";
 import { CustomDayClassNameItem } from "@/components/molecules";
 import { clearStrings } from "@/utils";
+import { StartingDayData } from "../../type";
+
 interface ExitPointFieldProps {
   dataToExitPoint: OptionsSelectAtomIt[] | null;
   packForm: ProductDetailsResponse | null;
-  onCallBack: (data: CustomDayClassNameItem & {uuid: string}) => void;
+  onCallBack: (data: StartingDayData) => void;
   setDataStartingDay: (
-    value: React.SetStateAction<Array<CustomDayClassNameItem & { uuid: string }> | null>
+    value: React.SetStateAction<Array<StartingDayData> | null>
   ) => void;
   setMissingDays: React.Dispatch<
     React.SetStateAction<CustomDayClassNameItem[]>
@@ -25,6 +27,7 @@ interface ExitPointFieldProps {
     setMissingDays: any
   ): void;
 }
+
 export const ExitPointFieldMolecule = ({
   dataToExitPoint,
   packForm,
@@ -46,12 +49,13 @@ export const ExitPointFieldMolecule = ({
           month,
           day,
           className: "PossibleDay",
-          uuid: item.uuid_id
+          uuid: item.uuid_id,
+          provider: packForm.package_details.provider
         };
       });
     setDataStartingDay(newData);
     calculateMissingDays(newData, setMissingDays);
-    console.log(newData[0])
+
     onCallBack(newData[0])
   };
 

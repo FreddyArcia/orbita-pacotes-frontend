@@ -21,14 +21,16 @@ export interface PackageServices {
 
 interface ServiceInfoProps {
   package_services: PackageServices[];
+  allServicesInclided: boolean
 }
 
-export const ServiceInfo = ({ package_services }: ServiceInfoProps) => {
+export const ServiceInfo = ({ package_services, allServicesInclided }: ServiceInfoProps) => {
   return (
     <GridAtom gap={4}>
       <TitleAtom type="h2">Serviços Incluídos</TitleAtom>
       <GridAtom gap={2}>
         {package_services?.map((services: PackageServices, index: number) => {
+          if(index > 4) return;
           return (
             <div key={`${index + 1}`}>
               <IconTextAtom
@@ -47,7 +49,7 @@ export const ServiceInfo = ({ package_services }: ServiceInfoProps) => {
           }}
           variant="outlined"
         >
-          Adicionar/Alterar
+          {allServicesInclided ? 'Ver todos' : 'Adicionar/Alterar'} 
         </ButtonAtom>
       </GridAtom>
     </GridAtom>

@@ -4,7 +4,7 @@ export const calculateMissingDays = (
   inputDays: CustomDayClassNameItem[],
   setMissingDays: React.Dispatch<React.SetStateAction<CustomDayClassNameItem[]>>
 ) => {
-  if (inputDays.length === 0) return;
+  if (!inputDays || inputDays.length === 0) return null;
 
   // Ordena por fecha
   const sortedDays = [...inputDays].sort(

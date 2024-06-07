@@ -122,7 +122,7 @@
   border-radius: 12px;
   position: relative;
   user-select: none;
-  padding: 32px;
+  padding: 24px 32px;
   display: flex;
   flex-direction: column;
   width: 33em;
@@ -157,7 +157,7 @@
 .Calendar__header {
   display: flex;
   color: var(--cl-color-black);
-  padding-bottom: 16px;
+  padding-bottom: 10px;
   align-items: center;
   overflow: hidden;
   margin-bottom: 16px;
@@ -527,7 +527,7 @@
 
 .Calendar__sectionWrapper {
   position: relative;
-  min-height: 25.8em;
+  min-height: 23.8em;
   overflow: hidden;
 }
 
@@ -582,12 +582,12 @@
 .Calendar__day {
   width: calc(100% / 7);
   text-align: center;
-  padding: calc(0.25em - 1px) 0;
+  padding: calc(0.2em - 1px) 0;
   font-size: 1.6em;
   border-radius: 5px;
   transition: 0.2s;
   border: 1px solid transparent;
-  margin-bottom: 0.3em;
+  margin-bottom: 0.1em;
   color: rgba(0, 0, 0, 0.8);
   display: flex;
   justify-content: center;

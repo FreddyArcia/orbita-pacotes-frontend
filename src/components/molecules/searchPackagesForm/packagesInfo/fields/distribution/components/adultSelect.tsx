@@ -12,7 +12,7 @@ export const AdultSelect = ({
 }: {
   nRoom: number;
   apiData: Array<Distributions>;
-  adults: number[] | null
+  adults: number[] | null;
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   onCallBack: (data: Array<Distributions>, nAdults: number) => void;
 }) => {
@@ -34,10 +34,13 @@ export const AdultSelect = ({
   }, [apiData]);
 
   const handleSelected = (nSelected: number | string) => {
-    const value: number = nSelected === "" ? 0 : (nSelected as number);
+    const value: number =
+      nSelected === "" ? 0 : nSelected === "NA" ? 0 : (nSelected as number);
     if (apiData.length === 0) {
-      console.log('[handleSelected]', apiData)
-      const newData = [{ ...noDistribution, adults: value }];
+      const newData =
+        value === 0
+          ? [{ ...noDistribution, adults: value, children: 0 }]
+          : [{ ...noDistribution, adults: value }];
       onCallBack(newData, value);
     } else {
       const filteredData = apiData.filter(
@@ -71,7 +74,7 @@ export const AdultSelect = ({
   return (
     <SelectAtom
       name="adults"
-      defaultValue={!!adults ? adults![nRoom -1]?.toString() : ''}
+      defaultValue={!!adults ? adults![nRoom - 1]?.toString() : ""}
       options={adultList}
       placeholder="Selecionar"
       onChangeCallback={handleSelected}
@@ -79,6 +82,5 @@ export const AdultSelect = ({
   );
 };
 
-
 // Mui-selected Mui-selected
-// 
+//

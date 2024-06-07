@@ -17,9 +17,11 @@ export const DistributionFieldMolecule = ({
   formData,
   dataToDistri,
   onCallBack,
+  disabled,
 }: {
   formData: FormDataToSeach | null;
   dataToDistri: Array<Distributions>;
+  disabled: boolean;
   onCallBack: (
     data: (Distributions & { children_age?: Array<number> }) | null,
     index: number
@@ -62,7 +64,7 @@ export const DistributionFieldMolecule = ({
     <GridAtom style={{ flex: 2, minWidth: 200 }}>
       <LabelAtom
         important={true}
-        disabled={!dataToDistri}
+        disabled={disabled}
       >
         Distribuição
       </LabelAtom>

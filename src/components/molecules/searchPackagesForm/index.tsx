@@ -1,5 +1,5 @@
 import { Box, CircularProgress } from "@mui/material";
-import { GridAtom } from "../../atoms";
+import { GridAtom, SpaceAtom } from "../../atoms";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
 import { display_details } from "@/api/packages/filterAndSearch";
@@ -12,7 +12,7 @@ import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { useAtom } from "jotai";
 
 export const SearchPackagesFormModules = () => {
-  const [, setSearchFormData] = useAtom(searchFormDataStore)
+  const [, setSearchFormData] = useAtom(searchFormDataStore);
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [destinyPackData, setDestinyPackData] =
     useState<Array<Continent> | null>(null);
@@ -57,25 +57,24 @@ export const SearchPackagesFormModules = () => {
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          handleSearchPackage();
+          console.log('[PREV formData]',formData)
         }
       }}
     >
-      <GridAtom gap={4}>
-        <GridAtom>
-          <PackagesInfoModule
-            formData={formData}
-            error={errorField!}
-            setFieldsData={setFormData}
-            destinyPackData={destinyPackData}
-          />
-        </GridAtom>
+      <GridAtom gap={8}>
+        <PackagesInfoModule
+          formData={formData}
+          error={errorField!}
+          setFieldsData={setFormData}
+          destinyPackData={destinyPackData}
+        />
         <FormActions
           formData={formData}
           error={errorField}
           refreshPage={refreshPage}
           callBack={handleSearchPackage}
         />
+        <SpaceAtom v={75}/>
       </GridAtom>
     </Box>
   );

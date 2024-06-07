@@ -27,15 +27,17 @@ export const RoomsDist = ({
   const [childSelectorData, setChildSelectorData] =
     useState<Array<Distributions> | null>(null);
 
-  const handleAdultSelected = (data: Array<Distributions>) => {
-    console.log('[handleAdultSelected]', data)
+  const handleAdultSelected = (data: Array<Distributions>, nAdults: number) => {
+    console.log('[handleAdultSelected]', data, nAdults)
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
+        console.log('[handleAdultSelected setChildren !prev]', data)
         let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = data[0].children;
+        newArr[nRoom - 1] = 'NA';
         return newArr;
       }
+      console.log('[handleAdultSelected setChildren prev]', data)
 
       const updatedChildren = prev.slice(0, nRoom - 1);
       updatedChildren.push(data[0].children as number);
@@ -52,7 +54,6 @@ export const RoomsDist = ({
   const handleChildSelected = (
     data: Distributions & { children_age?: Array<number> }
   ) => {
-    console.log('[handleChildSelected]', data)
     onCallBack(data!, true);
   };
   

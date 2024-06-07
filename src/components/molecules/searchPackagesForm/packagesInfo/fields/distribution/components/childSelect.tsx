@@ -1,7 +1,7 @@
 import { Distributions } from "@/api/packages/filterAndSearch/type";
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import InputText from "@/components/atoms/inputText";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FormDataToSeach } from "../../../type";
 
 export const ChildSelect = ({
@@ -21,17 +21,16 @@ export const ChildSelect = ({
   onCallBack: (data: Distributions & { children_age?: Array<number> }) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }) => {
-  const nChildren = useMemo(
-    () => (children ? children![nRoom - 1] : 0),
-    [children]
-  );
+  const nChildren = useMemo(() => {
+    return children ? children![nRoom - 1] : 0;
+  }, [children]);
   const [childAges, setChildAges] = useState<Array<number>>([]);
 
   const childList = useMemo(() => {
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
 
     const maxFromData = apiData?.reduce((max, item) => {
-      if (item && item.children as number > max) {
+      if (item && (item.children as number) > max) {
         return item.children as number;
       }
       return max;
@@ -45,21 +44,20 @@ export const ChildSelect = ({
   }, [apiData]);
 
   const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
-      console.log('[pushData]', apiData)
-      const filteredData = apiData?.find(
-        (distribution) => distribution?.children! === nSelected || apiData
-      );
-      onCallBack({
-        ...filteredData!,
-        adults: adults[nRoom - 1],
-        children: nSelected,
-        children_age: arrayChildAges,
-      });
-    
+    const filteredData = apiData?.find(
+      (distribution) => distribution?.children! === nSelected || apiData
+    );
+    onCallBack({
+      ...filteredData!,
+      adults: !adults ? 0 : adults[nRoom - 1],
+      children: nSelected,
+      children_age: arrayChildAges,
+    });
   };
 
   const handleSelected = (nSelected: number | string) => {
-    const value: number = nSelected === "" ? 0 : (nSelected as number);
+    const value: number =
+      nSelected === "" ? 0 : nSelected === "NA" ? 0 : (nSelected as number);
     setChildAges(new Array(value).fill(0));
 
     const arrayChildAges = new Array(value).fill(0);
@@ -103,29 +101,41 @@ export const ChildSelect = ({
       }
     }
   };
+  useEffect(() => {
+    if (!adults || !adults[nRoom - 1]) {
+      handleSelected(0);
+    }
+  }, [nChildren, adults]);
 
-  if (!childList) {
-    return (
-      <SelectAtom
-        disabled={true}
-        options={[{ option: "NA", value: "NA" }]}
-        placeholder="Selecionar"
-      />
-    );
+  if (!childList || !adults || !adults[nRoom - 1]) {
+    return; // <SelectAtom
+    //   disabled={true}
+    //   options={[{ option: "NA", value: "NA" }]}
+    //   placeholder="Selecionar"
+    // />
   }
 
   return (
     <>
       <SelectAtom
         name="children"
+        placeholder="Selecionar"
         defaultValue={
-          !!children ? nChildren?.toString() : childList[0].value?.toString()
+          !!children
+            ? !nChildren
+              ? "NA"
+              : nChildren === 0
+              ? "NA"
+              : nChildren?.toString()
+            : childList[0].value === 0
+            ? "NA"
+            : childList[0].value?.toString()
         }
         options={childList}
         onChangeCallback={handleSelected}
       />
       <GridAtom direction="row" gap={0} style={{ flexFlow: "wrap" }}>
-        {nChildren !== 0 && (
+        {!!nChildren && nChildren !== 0 && (
           <LabelAtom style={{ flex: 1, minWidth: "100%" }}>
             Idades das Crianças (0 - 11)
           </LabelAtom>

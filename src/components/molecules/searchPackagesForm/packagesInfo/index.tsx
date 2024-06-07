@@ -1,7 +1,7 @@
 import { GridAtom, TitleAtom } from "../../../atoms";
 import { CustomDayClassNameItem as DayClass } from "../..";
 import { CircularProgress } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Continent } from "@/api/packages/filterAndSearch/type";
 import useProcessContinents from "../hooks/useProcessContinents";
 import { calculateMissingDays } from "../lib/calculateMissingDays";
@@ -41,13 +41,17 @@ export const PackagesInfoModule = ({
   const [dataToStartingDay, setDataToStartingDay] = useState<DayData[] | null>(
     null
   );
+  const [exitPointData, setExitPointData] = useState<DayData | null>(null);
+  useEffect(() => {
+    if (dataToFields) console.log("[dataToFields]", dataToFields, exitPointData);
+  }, [dataToFields, exitPointData]);
 
   if (loading) {
     return <CircularProgress />;
   }
 
   return (
-    <GridAtom direction="row" gap={3}>
+    <GridAtom direction="row" gap={6}>
       <GridAtom xs={12}>
         <TitleAtom type="h2">Pacotes</TitleAtom>
       </GridAtom>
@@ -71,18 +75,28 @@ export const PackagesInfoModule = ({
           setDataStartingDay={setDataToStartingDay}
           calculateMissingDays={calculateMissingDays}
           setMissingDays={setDataMissingDays}
-          onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "EXPO")}
+          onCallBack={(data) => {
+            if (!data) {
+              setExitPointData(null);
+            } else {
+              setExitPointData(data);
+              handleDataToSearsh(setFieldsData, data, "EXPO");
+            }
+          }}
         />
         <StartingDayFieldMolecule
+          disabled={!exitPointData}
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
           onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "STDA")}
         />
         <NightsFieldMolecule
+          disabled={!exitPointData}
           dataToNights={dataToFields?.dataToNights!}
           onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "NIGH")}
         />
         <DistributionFieldMolecule
+          disabled={!exitPointData}
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
           onCallBack={(data, index) =>

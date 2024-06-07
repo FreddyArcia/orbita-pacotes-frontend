@@ -12,7 +12,7 @@ export interface FormDataToSeach {
   distributions?: Array<DistributionsToSeach>;
   check_in_dates?: {
     date?: string;
-    uuid_id: string;
+    uuid_id?: string;
   };
   package_details?: {
     nights?: Array<number>;

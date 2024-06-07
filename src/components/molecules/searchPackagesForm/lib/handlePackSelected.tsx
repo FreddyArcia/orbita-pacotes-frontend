@@ -50,7 +50,7 @@ export const handlePackSelected = (
 
       const formatingNights = newData.package_details.nights.map(
         (item: number) => ({
-          option: item.toString(),
+          option: `# noites ${item}`,
           value: item,
         })
       );

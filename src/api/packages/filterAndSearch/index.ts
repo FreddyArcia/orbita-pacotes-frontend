@@ -101,6 +101,14 @@ export const availability_packages = async (
     const result = response_result[1] as FullPackageData; // Enviar como un solo objeto selecionado
     const originalData = response_result[2] as FullPackageData; // Enviar en nueva pesquiza
 
+    if(!originalData) {
+      return {
+        status: 401,
+        message: "originalData undefined",
+        data: request.toString(),
+      };
+    }
+    
     const data_result = {
       status: 200,
       message: "availability_packages",

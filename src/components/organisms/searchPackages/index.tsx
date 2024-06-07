@@ -4,10 +4,8 @@ import SearchPackagesFormModules from "../../molecules/searchPackagesForm";
 export const SearchPackagesOrganism = () => {
   return (
     <ContainerAtom>
-      <GridAtom p={2} gap={6}>
-        <GridAtom>
-          <TitleAtom type="h1">Pesquisa</TitleAtom>
-        </GridAtom>
+      <GridAtom p={2} gap={8}>
+        <TitleAtom type="h1">Pesquisa</TitleAtom>
         <SearchPackagesFormModules />
       </GridAtom>
     </ContainerAtom>

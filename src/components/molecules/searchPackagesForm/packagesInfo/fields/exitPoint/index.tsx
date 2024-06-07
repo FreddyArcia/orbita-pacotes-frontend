@@ -15,7 +15,7 @@ import { StartingDayData } from "../../type";
 interface ExitPointFieldProps {
   dataToExitPoint: OptionsSelectAtomIt[] | null;
   packForm: ProductDetailsResponse | null;
-  onCallBack: (data: StartingDayData) => void;
+  onCallBack: (data: StartingDayData | null) => void;
   setDataStartingDay: (
     value: React.SetStateAction<Array<StartingDayData> | null>
   ) => void;
@@ -36,27 +36,30 @@ export const ExitPointFieldMolecule = ({
   calculateMissingDays,
   setMissingDays,
 }: ExitPointFieldProps) => {
-  
   const handleExitPoint = (data: string, packForm: ProductDetailsResponse) => {
-    const newData = packForm.check_in_dates
-      .filter((item: CheckInDates) => clearStrings(item.origin) === data)
-      .map((item) => {
-        const parts = item.date.split("-");
-        const [year, month, day] = parts.map(Number);
+    if (!data || data.length === 0) {
+      onCallBack(null);
+    } else {
+      const newData = packForm.check_in_dates
+        .filter((item: CheckInDates) => clearStrings(item.origin) === data)
+        .map((item) => {
+          const parts = item.date.split("-");
+          const [year, month, day] = parts.map(Number);
 
-        return {
-          year,
-          month,
-          day,
-          className: "PossibleDay",
-          uuid: item.uuid_id,
-          provider: packForm.package_details.provider
-        };
-      });
-    setDataStartingDay(newData[0].day ? newData : null);
-    calculateMissingDays(newData[0].day ? newData : null, setMissingDays);
+          return {
+            year,
+            month,
+            day,
+            className: "PossibleDay",
+            uuid: item.uuid_id,
+            provider: packForm.package_details.provider,
+          };
+        });
+      setDataStartingDay(newData[0].day ? newData : null);
+      calculateMissingDays(newData[0].day ? newData : null, setMissingDays);
 
-    onCallBack(newData[0])
+      onCallBack(newData[0]);
+    }
   };
 
   return (

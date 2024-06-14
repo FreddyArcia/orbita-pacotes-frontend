@@ -1,12 +1,15 @@
 // context.ts
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
-interface Courier {
+export interface Courier {
   severity?: "error" | "info" | "success" | "warning";
+  type?: "snackbar" | "alert" | "modal" | "dialog";
   isOpen: boolean;
-  message: string;
-  duration: number;
-  type: "snackbar" | "alert" | "modal";
+  title?: string;
+  message?: string;
+  contentNode?: React.ReactNode;
+  actionDialog?: React.ReactNode;
+  duration?: number;
 }
 
 interface CourierContextType {
@@ -21,8 +24,6 @@ export const CourierProvider: React.FC<{ children: ReactNode }> = ({
 }) => {
   const [courier, setCourier] = useState<Courier>({
     isOpen: false,
-    message: "",
-    duration: 0,
     type: "snackbar",
   });
 

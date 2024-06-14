@@ -10,6 +10,7 @@ export const TableAtom = ({
   rowData,
   onCellClicked,
   tableStyle,
+  filter,
   length,
   onlyOne,
   clearRowsSelected,
@@ -25,7 +26,7 @@ export const TableAtom = ({
   const containerStyle = useMemo(
     () => ({
       width: "100%",
-      height: tableStyle === "table" ? "410px" : 48 + 60 * length! + "px",
+      height: tableStyle === "table" ? "410px" : 48 + 60 * length + "px",
     }),
     [length]
   );
@@ -54,13 +55,14 @@ export const TableAtom = ({
     if (tableStyle === "table") {
       return rowData.length > 5;
     }
+    return false;
   };
 
   const onGridReady = () => setTimeout(() => setIsGridReady(true), 500);
 
   return (
     <GridAtom gap={3} nameClass="TableAtom">
-      {tableStyle === "table" && (
+      {filter && (
         <TopActions
           gridRef={gridRef}
           mainColDefs={mainColDefs}

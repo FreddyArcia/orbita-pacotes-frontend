@@ -2,16 +2,18 @@ import { GridAtom, TitleAtom, DialogAtom } from "../../../atoms";
 import "./style.css";
 import { useContext, useEffect, useState } from "react";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
-import { apiReserveCheckOut } from "../../../../api/apiQuery";
+import { apiReserveCheckOut } from "@/api/apiQuery";
 import { useAtom } from "jotai";
 import {
   HotelSelectedType,
   hotelSelectedDataAtom,
-} from "../../../../store/hotelSelectedAtom";
-import { navigateTo } from "../../../../utils";
-import { newReserveDataCollectedAtom } from "../../../../store/reserveDataCollected";
+} from "@/store/hotelSelectedAtom";
+import { navigateTo } from "@/utils";
+import { newReserveDataCollectedAtom } from "@/store/reserveDataCollected";
 import { LoadingAnimation } from "./render/loagingAnimation";
 import { dialogContent } from "./hooks";
+import { AlertColor } from "@mui/material";
+import { ActionDialog } from "./components/ActionDialog";
 
 const FinalStep = () => {
   const [, setReserveDataCollected] = useAtom(newReserveDataCollectedAtom);
@@ -23,14 +25,12 @@ const FinalStep = () => {
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const [typeDialog, setTypeDialog] = useState("info");
+  const [typeDialog, setTypeDialog] = useState<AlertColor>("info");
   const [errorMessage, setErrorMessage] = useState("");
 
   const [newPrice, setNewPrice] = useState(0);
 
   const handleResearch = async () => {
-    console.info("\n[FinalStep handleResearch]", propsContext?.formData!, "\n");
-
     const newData = propsContext?.formData!;
 
     setReserveDataCollected(newData);
@@ -85,6 +85,20 @@ const FinalStep = () => {
       forced: newPaymentType,
     });
   };
+  const handleOnCallBack = (inst: string) => {
+    if (inst === "continue") {
+      handleChangeValue(true);
+      navigateTo("/check_out");
+    }
+    if (inst === "try_again") {
+      navigateTo("/check_out");
+    }
+    if (inst === "go_back") {
+      navigateTo("/");
+    }
+    setIsDialogOpen(false);
+  };
+
   return (
     <GridAtom nameClass="finalStep" gap={12}>
       <LoadingAnimation />
@@ -101,19 +115,8 @@ const FinalStep = () => {
         )}
         type={typeDialog}
         isDialogOpen={isDialogOpen}
-        setIsDialogOpen={setIsDialogOpen}
-        callBackGoBack={() => {
-          navigateTo("/");
-        }}
-        callBackGoTryAgain={() => {
-          navigateTo("/check_out");
-        }}
-        callBackContinue={() => {
-          handleChangeValue(true);
-          navigateTo("/check_out");
-        }}
-        ctaLabel1={'Finalizar Reserva'}
-        ctaLabel2={'Voltar para Resultados'}
+        onCallBack={handleOnCallBack}
+        actionDialog={<ActionDialog onCallBack={handleOnCallBack} />}
       />
     </GridAtom>
   );

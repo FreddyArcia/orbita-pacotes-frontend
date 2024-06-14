@@ -7,6 +7,7 @@
     padding: 4px 16px;
     box-shadow: none;
     text-transform: initial;
+    font-weight: 600;
 }
 .MuiButtonBase-root.generalBtn.outlined {
     background: transparent;
@@ -44,7 +45,7 @@
     color: var(--hoverBtnColor);
     text-decoration: underline;
     background: transparent;
-    font-weight: 400;
+    font-weight: 600;
 }
 .generalBtn.linkStyle svg {
     transform: translateX(0px);

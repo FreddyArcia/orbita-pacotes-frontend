@@ -38,33 +38,39 @@ export const TopActions = ({
     setAnchorEl(event.currentTarget);
   };
   return (
-    <GridAtom direction="row" gap={2}>
-      <GridAtom lg={2.6} md={3} sm={3}>
-        <InputTextAtom
-          id="filter-text-box"
-          type="text"
-          onChangeCallback={onFilterTextBoxChanged}
-          placeholder="Pesquisar nos resultados"
-        />
+    <GridAtom direction="row" gap={2} style={{ width: "100%" }}>
+      <GridAtom
+        direction="row"
+        gap={2}
+        style={{ flex: "initial", width: "auto" }}
+      >
+        <GridAtom style={{ flex: "initial", width: "auto" }}>
+          <InputTextAtom
+            id="filter-text-box"
+            type="text"
+            onChangeCallback={onFilterTextBoxChanged}
+            placeholder="Pesquisar nos resultados"
+          />
+        </GridAtom>
+        {/* <GridAtom style={{ flex: "initial", width: "auto" }}>
+          <ButtonAtom
+            className="customBtnStyles"
+            startIcon={<FilterAltIcon />}
+            endIcon={<KeyboardArrowDownIcon />}
+            onClick={handleClick}
+            aria-describedby={"simple-popover"}
+            variant="outlined"
+          >
+            Filtros
+          </ButtonAtom>
+          <PopoverFiltersGrigAtom
+            anchorEl={anchorEl}
+            setAnchorEl={setAnchorEl}
+            id={"simple-popover"}
+          />
+        </GridAtom> */}
       </GridAtom>
-      <GridAtom lg={1.2} md={2} sm={2}>
-        <ButtonAtom
-          className="customBtnStyles"
-          startIcon={<FilterAltIcon />}
-          endIcon={<KeyboardArrowDownIcon />}
-          onClick={handleClick}
-          aria-describedby={"simple-popover"}
-          variant="outlined"
-        >
-          Filtros
-        </ButtonAtom>
-        <PopoverFiltersGrigAtom
-          anchorEl={anchorEl}
-          setAnchorEl={setAnchorEl}
-          id={"simple-popover"}
-        />
-      </GridAtom>
-      <GridAtom lg={1.5} md={2} sm={2}>
+      <GridAtom style={{ flex: "initial", width: "auto" }}>
         <SelectCheckmarksAtom
           options={mainColDefs}
           placeholder="Columnas"

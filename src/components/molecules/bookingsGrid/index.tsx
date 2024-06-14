@@ -101,6 +101,7 @@ export const BookingsGridMolecule = () => {
           rowData={rowData ?? []}
           onCellClicked={onCellClicked}
           tableStyle="table"
+          length={5}
         />
       </GridAtom>
     </GridAtom>

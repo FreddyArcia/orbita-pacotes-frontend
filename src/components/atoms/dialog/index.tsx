@@ -1,8 +1,8 @@
 import {
+  AlertColor,
   Dialog,
   DialogActions,
   DialogContent,
-  DialogContentText,
   DialogTitle,
 } from "@mui/material";
 import TitleAtom from "../title";
@@ -12,46 +12,21 @@ import { GridAtom } from "..";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
-  setIsDialogOpen: any;
-  type: string;
+  type: AlertColor;
   title: string;
-  description: any;
-
-  ctaLabel1?: string;
-  ctaLabel2?: string;
-  callBackGoBack: () => void;
-  callBackGoTryAgain: () => void;
-  callBackContinue: () => void;
+  onCallBack: (instruction: string) => void;
+  description: React.ReactNode;
+  actionDialog: React.ReactNode;
 };
 
 export const DialogAtom = ({
   isDialogOpen,
-  setIsDialogOpen,
   type,
   title,
   description,
-  ctaLabel1,
-  ctaLabel2,
-  callBackGoBack,
-  callBackGoTryAgain,
-  callBackContinue,
+  onCallBack,
+  actionDialog,
 }: DialogAtomType) => {
-  const handleCloseDialog = () => {
-    setIsDialogOpen(false);
-  };
-  const handleGoBack = () => {
-    callBackGoBack();
-    handleCloseDialog();
-  };
-  const handleGoTryAgain = () => {
-    callBackGoTryAgain();
-    handleCloseDialog();
-  };
-  const handleGoToResult = () => {
-    callBackContinue();
-    handleCloseDialog();
-  };
-
   return (
     <Dialog
       open={isDialogOpen}
@@ -59,8 +34,8 @@ export const DialogAtom = ({
       aria-describedby="alert-dialog-description"
       className="dialogAtom"
     >
-      <GridAtom gap={1}>
-        <DialogTitle id="alert-dialog-title">
+      <GridAtom gap={1} style={{ width: "100%" }} nameClass="dialogAtomBox">
+        <DialogTitle id="alert-dialog-title" className="dialogAtomTitle">
           <TitleAtom
             type="span"
             className={`${type && "error"}`}
@@ -69,18 +44,20 @@ export const DialogAtom = ({
             {title}
           </TitleAtom>
         </DialogTitle>
-        <GridAtom gap={5}>
-          <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              {description}
-            </DialogContentText>
-          </DialogContent>
+        <GridAtom
+          gap={5}
+          style={{ width: "100%" }}
+          nameClass="dialogAtomContent"
+        >
+          <DialogContent>{description}</DialogContent>
           {type === "error" ? (
             <DialogActions style={{ width: "100%" }}>
               <GridAtom gap={1} direction="row" justifyContent="flex-end">
                 <ButtonAtom
                   variant="outlined"
-                  onClick={handleGoTryAgain}
+                  onClick={() => {
+                    onCallBack("try_again");
+                  }}
                   className="linkStyle"
                 >
                   Tentar novamente
@@ -88,22 +65,11 @@ export const DialogAtom = ({
               </GridAtom>
             </DialogActions>
           ) : (
-            <DialogActions style={{ width: "100%" }}>
-              <GridAtom gap={1} direction="row" justifyContent="flex-end">
-                {type == "info" && ctaLabel2 && (
-                  <ButtonAtom
-                    variant="outlined"
-                    onClick={handleGoBack}
-                    className="linkStyle"
-                  >
-                    {ctaLabel2 ?? "Cancelar"}
-                  </ButtonAtom>
-                )}
-                <ButtonAtom onClick={handleGoToResult}>
-                  {ctaLabel1 ?? "Continuar"}
-                </ButtonAtom>
-              </GridAtom>
-            </DialogActions>
+            actionDialog && (
+              <DialogActions style={{ width: "100%" }}>
+                {actionDialog}
+              </DialogActions>
+            )
           )}
         </GridAtom>
       </GridAtom>

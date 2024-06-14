@@ -6,18 +6,28 @@ import { FlightInfo, HotelInfo, ServiceInfo } from "./rendering";
 import "./style.css";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { PriceInfo } from "../packagePrice";
-
+import { CircularProgress } from "@mui/material";
 
 export const MainPackageMolecule = ({
   step,
   onCallBack,
-  allServicesInclided
+  setStartListValue,
+  allServicesInclided,
 }: {
-  step: number
+  step: number;
   onCallBack: (step: number) => void;
-  allServicesInclided?: boolean
+  setStartListValue: React.Dispatch<React.SetStateAction<number>>;
+  allServicesInclided?: boolean;
 }) => {
   const [packData] = useAtom(packDataStore);
+
+  if (!packData) {
+    return (
+      <GridAtom justifyContent="center" alignItems="center">
+        <CircularProgress />
+      </GridAtom>
+    );
+  }
 
   return (
     <GridAtom gap={3} direction="row">
@@ -39,7 +49,10 @@ export const MainPackageMolecule = ({
               p_sm={3}
               p_xs={1}
             >
-              <HotelInfo hotel_stays={packData.package_hotel.hotel_stays} />
+              <HotelInfo
+                hotel_stays={packData.package_hotel.hotel_stays}
+                onCallBack={setStartListValue}
+              />
             </GridAtom>
 
             <DividingLineAtom />
@@ -50,7 +63,10 @@ export const MainPackageMolecule = ({
               p_sm={3}
               p_xs={1}
             >
-              <FlightInfo package_flight={packData.package_flight} />
+              <FlightInfo
+                package_flight={packData.package_flight}
+                onCallBack={setStartListValue}
+              />
             </GridAtom>
 
             <DividingLineAtom />
@@ -61,7 +77,11 @@ export const MainPackageMolecule = ({
               p_sm={3}
               p_xs={1}
             >
-              <ServiceInfo package_services={packData.package_services} allServicesInclided={allServicesInclided!} />
+              <ServiceInfo
+                package_services={packData.package_services}
+                allServicesInclided={allServicesInclided!}
+                onCallBack={setStartListValue}
+              />
             </GridAtom>
 
             <DividingLineAtom className="" />

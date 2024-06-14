@@ -6,7 +6,7 @@ interface SnackbarAtomProps {
   onCallBack: (event: React.SyntheticEvent | Event) => void;
   message: string;
   duration?: number;
-  severity: "error" | "info" | "success" | "warning";
+  severity?: "error" | "info" | "success" | "warning";
 }
 
 export const SnackbarAtom = ({
@@ -37,10 +37,10 @@ export const SnackbarAtom = ({
     <Snackbar
       anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       open={open}
-      autoHideDuration={duration}
+      autoHideDuration={duration ?? 7000}
       onClose={handleClose}
     >
-      <Alert severity={severity} >{message}</Alert>
+      <Alert severity={severity ?? "info"} >{message}</Alert>
     </Snackbar>
   );
 };

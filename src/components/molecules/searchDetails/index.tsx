@@ -2,7 +2,7 @@ import { convertDateFormat, handleLabelDistText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
 import { FullAvailabilityRequest } from "@/api/packages/type";
-export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest }) => {
+export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest | null }) => {
   if (!data) {
     return <>...</>;
   }

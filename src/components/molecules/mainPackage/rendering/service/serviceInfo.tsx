@@ -1,38 +1,43 @@
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import {
   ButtonAtom,
   GridAtom,
   IconTextAtom,
   TitleAtom,
 } from "../../../../atoms";
-
-
-
-export interface PackageServices {
-  id: number;
-  type: string;
-  title: string;
-  description: string;
-  image: string;
-  price: number;
-  option_type: string;
-  selection_type: string;
-}
+import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import { useEffect, useState } from "react";
+import { PackageServices } from "@/api/packages/type";
 
 interface ServiceInfoProps {
   package_services: PackageServices[];
-  allServicesInclided: boolean
+  allServicesInclided: boolean;
+  onCallBack: (n: number) => void;
 }
 
-export const ServiceInfo = ({ package_services, allServicesInclided }: ServiceInfoProps) => {
+export const ServiceInfo = ({
+  package_services,
+  allServicesInclided,
+  onCallBack,
+}: ServiceInfoProps) => {
+
   return (
     <GridAtom gap={4}>
       <TitleAtom type="h2">Serviços Incluídos</TitleAtom>
-      <GridAtom gap={2}>
+      <GridAtom
+        direction="row"
+        gap={2}
+        style={{
+          position: "relative",
+          maxHeight: 350,
+          overflow: "hidden",
+        }}
+      >
         {package_services?.map((services: PackageServices, index: number) => {
-          if(index > 4) return;
           return (
-            <div key={`${index + 1}`}>
+            <div
+              key={`${index + 1}`}
+              style={{ position: "relative", zIndex: 1 }}
+            >
               <IconTextAtom
                 icon={<CheckRoundedIcon />}
                 className="IncludedServicesIcon"
@@ -41,17 +46,43 @@ export const ServiceInfo = ({ package_services, allServicesInclided }: ServiceIn
             </div>
           );
         })}
+      </GridAtom>
+      {package_services.length > 5 && (
+        <span
+          style={{
+            background: "linear-gradient(0deg, #fff, #ffffff00 90%)",
+            width: "100%",
+            marginTop: -100,
+            height: 70,
+            transition: ".4s",
+            left: 0,
+            bottom: 0,
+            zIndex: 2,
+          }}
+        />
+      )}
+      {package_services.length > 5 && (
+        <ButtonAtom
+          style={{ padding: 0, lineHeight: 1 }}
+          className="linkStyle"
+          onClick={() => onCallBack(2)}
+          variant="outlined"
+        >
+          Ver todos
+        </ButtonAtom>
+      )}
+      {!allServicesInclided && (
         <ButtonAtom
           style={{ padding: 0, lineHeight: 1 }}
           className="linkStyle"
           onClick={() => {
-            console.log("[Adicionar/Alterar]");
+            onCallBack(2);
           }}
           variant="outlined"
         >
-          {allServicesInclided ? 'Ver todos' : 'Adicionar/Alterar'} 
+          Adicionar/Alterar
         </ButtonAtom>
-      </GridAtom>
+      )}
     </GridAtom>
   );
 };

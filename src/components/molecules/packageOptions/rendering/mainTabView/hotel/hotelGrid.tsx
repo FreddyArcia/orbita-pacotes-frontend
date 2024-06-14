@@ -25,6 +25,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
       >
         <FiltersSidebar />
       </GridAtom>
+      
       <GridAtom
         nameClass="PackageOptions_Grid HotelGrid_Card"
         direction="row"

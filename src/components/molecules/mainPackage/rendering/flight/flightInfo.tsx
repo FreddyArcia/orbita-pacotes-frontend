@@ -6,10 +6,12 @@ import { PackageFlight } from "@/api/packages/type";
 
 interface FlightInfoProps {
   package_flight: PackageFlight[]
+  onCallBack: (n: number) => void;
 }
 
 export const FlightInfo = ({
-  package_flight
+  package_flight,
+  onCallBack
 }: FlightInfoProps) => {
   return (
     <GridAtom gap={4}>
@@ -17,7 +19,7 @@ export const FlightInfo = ({
         title="Voos"
         labelBtn="Alterar"
         clickCallBack={() => {
-          console.log("[clickCallBack Alterar]");
+          onCallBack(1)
         }}
       />
       <GridAtom gap={8}>

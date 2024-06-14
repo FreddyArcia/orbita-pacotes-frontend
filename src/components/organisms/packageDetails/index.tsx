@@ -57,7 +57,11 @@ export const PackageDetailsOrganisms = () => {
         <GridAtom gap={2}>
           <MainPackageMolecule
             step={2} 
+            allServicesInclided
             onCallBack={() => console.log("[packData]", packData)}
+            setStartListValue={(n) => {
+              console.log("[packData]", n)
+            }}
           />
 
           <PackPriceDetail />

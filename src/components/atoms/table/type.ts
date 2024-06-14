@@ -21,7 +21,8 @@ export interface TableAtomProps {
   rowData: any;
   onCellClicked: (params: any) => void;
   tableStyle: TableStyle;
-  length?: number;
+  filter?: boolean;
+  length: number;
   onlyOne?: boolean;
   clearRowsSelected?: boolean;
   defaultSelectedRowId?: number;

@@ -10,9 +10,10 @@ import { HotelStays } from "@/api/packages/type";
 
 interface HotelInfoProps {
   hotel_stays: HotelStays[];
+  onCallBack: (n: number) => void;
 }
 
-export const HotelInfo = ({ hotel_stays }: HotelInfoProps) => {
+export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -25,7 +26,7 @@ export const HotelInfo = ({ hotel_stays }: HotelInfoProps) => {
         title="Hotel"
         labelBtn="Alterar"
         clickCallBack={() => {
-          console.log("[clickCallBack Alterar]");
+          onCallBack(0)
         }}
       />
       <TabViewAtom

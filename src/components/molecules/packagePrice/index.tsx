@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
 import { formatNumberWithCommas } from "@/utils";
-import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
-import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
+import { GridAtom, TitleAtom } from "@/components/atoms";
 import { handlePackFullPrice } from "@/api/utils";
+import { ActionsModule } from "./components/ActionsModule";
 
 export const PriceInfo = ({
   style,
@@ -26,8 +26,8 @@ export const PriceInfo = ({
     : 0;
 
   const price = useMemo(() => {
-    const {fullPrice} = handlePackFullPrice(packData);
-    return fullPrice 
+    const { fullPrice } = handlePackFullPrice(packData);
+    return fullPrice;
   }, [packData]);
 
   return (
@@ -36,15 +36,10 @@ export const PriceInfo = ({
         {!small && <TitleAtom type="h2">Preço</TitleAtom>}
         <GridAtom gap={2}>
           {!small && (
-            <GridAtom gap={0}>
-              <TitleAtom type="span" style={{ color: textColor }}>
-                {formatNumberWithCommas(
-                  Number((price / guestNumber).toFixed(2))
-                )}
-                € por pessoa
-              </TitleAtom>
-              <TitleAtom type="span" style={{ color: textColor, opacity: 0.5 }}>
-                Preço de base{" "}
+            <GridAtom gap={1}>
+              <TitleAtom type="span" style={{ color: textColor, fontSize: 14 }}>
+                <b>Antes</b>
+                <br />
                 {formatNumberWithCommas(
                   Number(packData.package_details.total_price.toFixed(2))
                 )}
@@ -81,37 +76,19 @@ export const PriceInfo = ({
               </TitleAtom>
             )}
           </GridAtom>
+          {!small && (
+            <GridAtom gap={1}>
+              <TitleAtom type="span" style={{ color: textColor }}>
+                {formatNumberWithCommas(
+                  Number((price / guestNumber).toFixed(2))
+                )}
+                € por pessoa
+              </TitleAtom>
+            </GridAtom>
+          )}
         </GridAtom>
       </GridAtom>
-      {!small && (
-        <GridAtom gap={1}>
-          {step === 1 && (
-            <ButtonAtom
-              style={{ width: "100%" }}
-              onClick={() => onCallBack(step)}
-            >
-              Reservar
-            </ButtonAtom>
-          )}
-          {step === 2 && (
-            <ButtonAtom
-              style={{ width: "100%" }}
-              onClick={() => onCallBack(step)}
-            >
-              Continuar Reserva
-            </ButtonAtom>
-          )}
-          <ButtonAtom
-            style={{ width: "100%" }}
-            onClick={() => console.log("[Orçamentador]")}
-            variant="outlined"
-            startIcon={<ArrowBackIosNewRoundedIcon />}
-          >
-            Orçamentador
-          </ButtonAtom>
-        </GridAtom>
-      )}
+      {!small && <ActionsModule step={step} onCallBack={onCallBack} />}
     </GridAtom>
   );
 };
-

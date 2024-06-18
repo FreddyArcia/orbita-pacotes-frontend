@@ -1,7 +1,7 @@
-import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
+import AddIcon from "@mui/icons-material/Add";
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
-import { EstimatorContent } from "./EstimatorContent";
+import { AssociateCollection } from "@/components/molecules";
 
 export const ActionsModule = ({
   step,
@@ -16,7 +16,7 @@ export const ActionsModule = ({
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <EstimatorContent />,
+      contentNode: <AssociateCollection />,
     });
   };
 
@@ -36,7 +36,7 @@ export const ActionsModule = ({
         style={{ width: "100%" }}
         onClick={handleEstimator}
         variant="outlined"
-        startIcon={<ArrowBackIosNewRoundedIcon />}
+        startIcon={<AddIcon />}
       >
         Orçamentador
       </ButtonAtom>

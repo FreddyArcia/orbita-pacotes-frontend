@@ -1,81 +1,81 @@
 .MuiButtonBase-root.generalBtn {
-    background: var(--mainBtnColor);
-    color: #ffffff;
-    border: 1px solid var(--mainBtnColor);
-    font-size: 16px;
-    border-radius: 4px;
-    padding: 4px 16px;
-    box-shadow: none;
-    text-transform: initial;
-    font-weight: 600;
+  background: var(--mainBtnColor);
+  color: #ffffff;
+  border: 1px solid var(--mainBtnColor);
+  font-size: 16px;
+  border-radius: 4px;
+  padding: 4px 16px;
+  box-shadow: none;
+  text-transform: initial;
+  font-weight: 600;
+  line-height: 1;
+  min-height: 36px;
 }
 .MuiButtonBase-root.generalBtn.outlined {
-    background: transparent;
-    color: var(--mainBtnColor);
+  background: transparent;
+  color: var(--mainBtnColor);
 }
 .MuiButtonBase-root.generalBtn.Mui-disabled {
-    border: 1px solid transparent;
+  border: 1px solid transparent;
 }
 .MuiButtonBase-root.generalBtn:hover {
-    color: #ffffff;
-    background: var(--hoverBtnColor);
-    border-color: var(--hoverBtnColor);
-    box-shadow: none;
+  color: #ffffff;
+  background: var(--hoverBtnColor);
+  border-color: var(--hoverBtnColor);
+  box-shadow: none;
 }
 
 .generalBtn .MuiButton-startIcon {
-    margin-right: 4px;
+  margin-right: 8px;
 }
 
-.generalBtn  .MuiButton-endIcon {
-    margin: 0;
-    position: absolute;
-    right: 7px;
-    color: #78858b;
+.generalBtn .MuiButton-endIcon {
+  margin: 0;
+  position: absolute;
+  right: 7px;
+  color: #78858b;
 }
 
 .generalBtn .MuiButton-endIcon svg {
-    width: 21px;
-    flex: 21px;
-    height: 100%;
+  width: 21px;
+  flex: 21px;
+  height: 100%;
 }
 .generalBtn.linkStyle,
 .generalBtn.linkStyle:hover {
-    border: 0px;
-    color: var(--hoverBtnColor);
-    text-decoration: underline;
-    background: transparent;
-    font-weight: 600;
+  border: 0px;
+  color: var(--hoverBtnColor);
+  text-decoration: underline;
+  background: transparent;
+  font-weight: 600;
 }
 .generalBtn.linkStyle svg {
-    transform: translateX(0px);
-    transition: .3s ease-in-out;
+  transform: translateX(0px);
+  transition: 0.3s ease-in-out;
 }
-
 
 .resetStyles.MuiButtonBase-root {
-    background: transparent;
-    background-color: transparent;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    width: auto;
-    min-width: initial;
-    max-width: initial;
-    height: 0;
-    min-height: initial;
-
+  background: transparent;
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  width: auto;
+  min-width: initial;
+  max-width: initial;
+  height: 0;
+  min-height: initial;
 }
 .MuiButtonBase-root.generalBtn.outlined.selectStyle {
-    background: #ffffff;
-    width: 100%;
-    height: 40px;
-    border-radius: 8px;
-    margin: 0;
-    color: #6A6C72;
-    border-color: #A3ABB0;
-    font-weight: 400;
-    padding: 4px 12px 3px;
-    justify-content: flex-start;
+  background: #ffffff;
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  margin: 0;
+  color: #6a6c72;
+  border-color: #a3abb0;
+  font-weight: 400;
+  padding: 4px 12px 3px;
+  justify-content: flex-start;
 }

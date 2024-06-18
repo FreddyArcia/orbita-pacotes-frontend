@@ -12,3 +12,10 @@ export const renderPensionType = (hotels: Hotels) => {
     }
   );
 };
+export const renderPensionTypev2 = (hotels: Hotels) => {
+  return transformDistributions(hotels.distributions, "pension_type")?.map(
+    (item: string) => {
+      return item;
+    }
+  );
+};

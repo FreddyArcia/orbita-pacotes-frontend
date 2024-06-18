@@ -26,11 +26,23 @@ export const PackFlightDetail = () => {
             style={{ flex: "initial", width: "auto" }}
             gap={2}
           >
-            <TitleAtom type="span" style={{ fontWeight: 600, width: 80 }}>
+            <TitleAtom
+              type="span"
+              style={{ fontWeight: 600, width: 90}}
+            >
               Partida
             </TitleAtom>
-            <TitleAtom type="span" style={{ fontWeight: 600, width: 80 }}>
+            <TitleAtom
+              type="span"
+              style={{ fontWeight: 600, width: 90}}
+            >
               Chegada
+            </TitleAtom>
+            <TitleAtom
+              type="span"
+              style={{ fontWeight: 600, width: 90, textAlign: "center" }}
+            >
+              Situação
             </TitleAtom>
           </GridAtom>
         </GridAtom>
@@ -78,11 +90,23 @@ export const PackFlightDetail = () => {
                   style={{ flex: "initial", width: "auto" }}
                   gap={2}
                 >
-                  <TitleAtom type="span" style={{ width: 80 }}>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90,}}
+                  >
                     {convertDateFormat(from.take_off_data.flight_date, true)}
                   </TitleAtom>
-                  <TitleAtom type="span" style={{ width: 80 }}>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90,}}
+                  >
                     {convertDateFormat(from.landing_data.flight_date, true)}
+                  </TitleAtom>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90, textAlign: "center" }}
+                  >
+                    OK
                   </TitleAtom>
                 </GridAtom>
               </GridAtom>
@@ -131,11 +155,23 @@ export const PackFlightDetail = () => {
                   style={{ flex: "initial", width: "auto" }}
                   gap={2}
                 >
-                  <TitleAtom type="span" style={{ width: 80 }}>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90,}}
+                  >
                     {convertDateFormat(to.take_off_data.flight_date, true)}
                   </TitleAtom>
-                  <TitleAtom type="span" style={{ width: 80 }}>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90,}}
+                  >
                     {convertDateFormat(to.landing_data.flight_date, true)}
+                  </TitleAtom>
+                  <TitleAtom
+                    type="span"
+                    style={{ width: 90, textAlign: "center" }}
+                  >
+                    OK
                   </TitleAtom>
                 </GridAtom>
               </GridAtom>

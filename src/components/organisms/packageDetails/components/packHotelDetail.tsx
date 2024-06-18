@@ -8,12 +8,13 @@ import {
 } from "@/components/atoms";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import coffeeIcon from "@/assets/icons/coffeeCupIcon.svg";
+import userIcon from "@/assets/icons/userIcon.svg";
 import calendarIcon from "@/assets/icons/calendarIconV2.svg";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import bedIcon from "@/assets/icons/bedIcon.svg";
 import { useAtom } from "jotai";
 import { useMemo } from "react";
-import { convertDateFormat } from "@/api/utils";
+import { convertDateFormat, handleLabelDistText } from "@/api/utils";
 import { renderDistributions } from "@/components/molecules/mainPackage/rendering/hotel/lib/renderDistributions";
 import { renderPensionType } from "@/components/molecules/mainPackage/rendering/hotel/lib/renderPensionType";
 
@@ -69,6 +70,30 @@ export const PackHotelDetail = () => {
                     </span>
                   }
                 />
+                {packData.package_search && (
+                  <IconTextAtom
+                    icon={userIcon}
+                    labelNode={
+                      <span style={{ lineHeight: 1.4 }}>
+                        {handleLabelDistText(
+                          packData.package_search.distributions,
+                          [
+                            packData.package_search.distributions.reduce(
+                              (sum, item) => sum + item.adults,
+                              0
+                            ),
+                          ],
+                          [
+                            packData.package_search.distributions.reduce(
+                              (sum, item) => sum + item.children,
+                              0
+                            ),
+                          ]
+                        )}
+                      </span>
+                    }
+                  />
+                )}
                 <IconTextAtom
                   icon={bedIcon}
                   labelNode={

@@ -1,3 +1,4 @@
+export * from './associateCollectionPackage'
 export * from './bookingDetail'
 export * from './bookingResultBottom'
 export * from './bookingResultTop'

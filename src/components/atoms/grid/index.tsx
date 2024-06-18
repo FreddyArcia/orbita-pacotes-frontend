@@ -35,13 +35,12 @@ export const GridAtom = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Aquí puedes definir una función para determinar el padding según el tamaño de la pantalla
   const determinePadding = () => {
     if (windowSize >= 1200 && p_lg) return p_lg;
     if (windowSize >= 992 && p_md) return p_md;
     if (windowSize >= 768 && p_sm) return p_sm;
     if (windowSize < 768 && p_xs) return p_xs;
-    return p; // Retornar el padding por defecto si no hay ningún valor específico
+    return p; 
   };
   return (
     <Grid

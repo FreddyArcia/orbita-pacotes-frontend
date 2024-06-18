@@ -1,42 +1,33 @@
-import {
-  GridAtom,
-  ContainerAtom,
-  TitleAtom,
-  ButtonAtom,
-} from "../../atoms";
+import { GridAtom, ContainerAtom, TitleAtom } from "../../atoms";
 import { MainPackageMolecule } from "../../molecules";
 import { CircularProgress } from "@mui/material";
 import { useAtom } from "jotai";
-import { packDataStore } from "../../../store/packages/packDataAtom";
+import { packDataStore } from "@/store/packages/packDataAtom";
 import { delay, navigateTo } from "@/utils";
-import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import { useEffect } from "react";
 import { PackPriceDetail } from "./components/packPriceDetail";
 import { PackHotelDetail } from "./components/packHotelDetail";
 import { PackFlightDetail } from "./components/packFlightDetail";
+import { PackServicesDetail } from "./components/packServicesDetail";
+import { ActionsModule } from "./components/ActionsModule";
+import { HandleGoBack } from "./components/handleGoBack";
+import './style.css'
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
 
-  const HandleGoBack = () => {
-    return (
-      <ButtonAtom
-        style={{ padding: 0, border: "none", minWidth: 0, color: "#171F23" }}
-        variant="outlined"
-        className="linkStyle"
-        onClick={() => navigateTo("/custom-package")}
-      >
-        <ArrowBackRoundedIcon />
-      </ButtonAtom>
-    );
-  };
-
-  useEffect(()=>{
-    if(!packData) {
-      delay(1000)
-      navigateTo("/custom-package")
+  useEffect(() => {
+    if (!packData) {
+      delay(1000);
+      navigateTo("/custom-package");
     }
-  },[packData])
+  }, [packData]);
+
+  const handleOnCallBack = (action: string) => {
+    if (action === "cotinue") {
+    } else if (action === "generate_pdf") {
+    }
+  };
 
   if (!packData) {
     return (
@@ -54,21 +45,22 @@ export const PackageDetailsOrganisms = () => {
             Detalhes de pacote
           </TitleAtom>
         </GridAtom>
-        <GridAtom gap={2}>
+        <GridAtom gap={6}>
           <MainPackageMolecule
-            step={2} 
+            step={2}
             allServicesInclided
             onCallBack={() => console.log("[packData]", packData)}
-            setStartListValue={(n) => {
-              console.log("[packData]", n)
+            setStartListValue={() => {
+              navigateTo("/custom-package");
             }}
           />
 
           <PackPriceDetail />
-
-          <PackHotelDetail /> 
-
-          <PackFlightDetail /> 
+          <PackHotelDetail />
+          <PackFlightDetail />
+          <PackServicesDetail />
+          
+          <ActionsModule onCallBack={handleOnCallBack} />
         </GridAtom>
       </GridAtom>
     </ContainerAtom>

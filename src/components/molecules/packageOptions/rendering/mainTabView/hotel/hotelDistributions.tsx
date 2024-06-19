@@ -93,6 +93,7 @@ export const HotelDistributions = ({
         clearRowsSelected={clearTable}
         defaultSelectedRowId={roomsStore?.id as number}
         onlyOne
+        length={5}
       />
     </GridAtom>
   );

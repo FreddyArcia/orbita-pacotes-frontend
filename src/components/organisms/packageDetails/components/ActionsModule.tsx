@@ -9,7 +9,7 @@ import PdfGenerator from "@/components/organisms/pdfGenerator";
 export const ActionsModule = ({
   onCallBack,
 }: {
-  onCallBack: (action: string) => void;
+  onCallBack: () => void;
 }) => {
   const [packData] = useAtom(packDataStore);
   const { setCourier } = useCourier();
@@ -35,7 +35,7 @@ export const ActionsModule = ({
           Orçamentador
         </ButtonAtom>
       </GridAtom>
-      <ButtonAtom style={{}} onClick={() => onCallBack("continue")}>
+      <ButtonAtom style={{}} onClick={onCallBack}>
         Continuar Reserva
       </ButtonAtom>
     </GridAtom>

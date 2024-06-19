@@ -4,14 +4,10 @@ import CheckoutOrganism, {
 
 export const CheckOutPage = ({
   setLayoutType,
-  setStepper,
-  stepper,
 }: CheckoutOrganismType) => {
   return (
     <CheckoutOrganism
       setLayoutType={setLayoutType}
-      stepper={stepper}
-      setStepper={setStepper}
     />
   );
 };

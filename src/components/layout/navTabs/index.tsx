@@ -14,7 +14,7 @@ interface TabData {
 
 interface NavBarProps {
   tabs: TabData[];
-  layoutType?: number;
+  layoutType?: 1 | 2 | 3;
   stepper?: StepperAtomType;
 }
 
@@ -28,7 +28,9 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
   };
 
   const navBarType = () => {
-    if (layoutType === 2) {
+    if (layoutType === 3) {
+      return;
+    } else if (layoutType === 2) {
       return <StepperAtom {...stepper} />;
     } else {
       return (

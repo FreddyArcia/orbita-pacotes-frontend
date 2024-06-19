@@ -26,16 +26,10 @@ export const PackFlightDetail = () => {
             style={{ flex: "initial", width: "auto" }}
             gap={2}
           >
-            <TitleAtom
-              type="span"
-              style={{ fontWeight: 600, width: 90}}
-            >
+            <TitleAtom type="span" style={{ fontWeight: 600, width: 90 }}>
               Partida
             </TitleAtom>
-            <TitleAtom
-              type="span"
-              style={{ fontWeight: 600, width: 90}}
-            >
+            <TitleAtom type="span" style={{ fontWeight: 600, width: 90 }}>
               Chegada
             </TitleAtom>
             <TitleAtom
@@ -79,9 +73,14 @@ export const PackFlightDetail = () => {
                     {from.landing_data.time.split(":")[0]}:
                     {from.landing_data.time.split(":")[1]}
                   </TitleAtom>
-                  {flight.inbound_flight.baggage_weight && (
+                  {flight.outbound_flight.flight_class && (
                     <TitleAtom type="span">
-                      Bagagem: {flight.inbound_flight.baggage_weight}
+                      Classe: {flight.outbound_flight.flight_class}
+                    </TitleAtom>
+                  )}
+                  {flight.outbound_flight.baggage_weight && (
+                    <TitleAtom type="span">
+                      Bagagem: {flight.outbound_flight.baggage_weight}
                     </TitleAtom>
                   )}
                 </GridAtom>
@@ -90,16 +89,10 @@ export const PackFlightDetail = () => {
                   style={{ flex: "initial", width: "auto" }}
                   gap={2}
                 >
-                  <TitleAtom
-                    type="span"
-                    style={{ width: 90,}}
-                  >
+                  <TitleAtom type="span" style={{ width: 90 }}>
                     {convertDateFormat(from.take_off_data.flight_date, true)}
                   </TitleAtom>
-                  <TitleAtom
-                    type="span"
-                    style={{ width: 90,}}
-                  >
+                  <TitleAtom type="span" style={{ width: 90 }}>
                     {convertDateFormat(from.landing_data.flight_date, true)}
                   </TitleAtom>
                   <TitleAtom
@@ -144,6 +137,11 @@ export const PackFlightDetail = () => {
                     {to.landing_data.time.split(":")[0]}:
                     {to.landing_data.time.split(":")[1]}
                   </TitleAtom>
+                  {flight.inbound_flight.flight_class && (
+                    <TitleAtom type="span">
+                      Classe: {flight.inbound_flight.flight_class}
+                    </TitleAtom>
+                  )}
                   {flight.inbound_flight.baggage_weight && (
                     <TitleAtom type="span">
                       Bagagem: {flight.inbound_flight.baggage_weight}
@@ -155,16 +153,10 @@ export const PackFlightDetail = () => {
                   style={{ flex: "initial", width: "auto" }}
                   gap={2}
                 >
-                  <TitleAtom
-                    type="span"
-                    style={{ width: 90,}}
-                  >
+                  <TitleAtom type="span" style={{ width: 90 }}>
                     {convertDateFormat(to.take_off_data.flight_date, true)}
                   </TitleAtom>
-                  <TitleAtom
-                    type="span"
-                    style={{ width: 90,}}
-                  >
+                  <TitleAtom type="span" style={{ width: 90 }}>
                     {convertDateFormat(to.landing_data.flight_date, true)}
                   </TitleAtom>
                   <TitleAtom

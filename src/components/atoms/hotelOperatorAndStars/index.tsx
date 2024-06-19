@@ -9,25 +9,24 @@ type HotelOperatorAndStarsAtomType = {
   starsCuantity: number;
   title?: string;
 };
-
+export function renderStars(starsCuantity: number) {
+  const stars = [];
+  for (let i = 0; i < 5; i++) {
+    stars.push(
+      <StarRoundedIcon
+        key={i}
+        style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }}
+      />
+    );
+  }
+  return stars;
+}
 export const HotelOperatorAndStarsAtom = ({
   useTag,
   tagLabel,
   starsCuantity,
   title,
 }: HotelOperatorAndStarsAtomType) => {
-  function renderStars(starsCuantity: number) {
-    const stars = [];
-    for (let i = 0; i < 5; i++) {
-      stars.push(
-        <StarRoundedIcon
-          key={i}
-          style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }}
-        />
-      );
-    }
-    return stars;
-  }
   return (
     <GridAtom gap={1}>
       {useTag && <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>}

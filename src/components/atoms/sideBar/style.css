@@ -1,12 +1,12 @@
 :root {
-    --sideBarMaxWidthSize: 490px; 
+    --sideBarMaxWidthSize: 586px; 
 }
 
 .MuiGrid-root.sideBarAtom {
     padding: 91px calc(48px * 3) 91px 48px;
     background: #ffffff;
     max-width: var(--sideBarMaxWidthSize);
-    width: 26.45vw;
+    width: 30.55vw;
     min-height: 100vh;
 }
 @media screen and (max-width: 1300px) {

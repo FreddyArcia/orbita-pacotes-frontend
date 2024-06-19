@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import {
+  CheckOutPage,
   CustomPackagePage,
   Home,
   PackageDetailsPage,
@@ -25,7 +26,7 @@ const RouteLists = () => {
     sideBar: undefined,
   });
 
-  const [stepper] = useState({
+  const [stepper, _setStepper] = useState({
     stepsLabel: [""],
   });
 
@@ -42,6 +43,10 @@ const RouteLists = () => {
         <Route path="" element={<Home />} />
         <Route path="custom-package" element={<CustomPackagePage />} />
         <Route path="package-details" element={<PackageDetailsPage />} />
+        <Route
+          path="check_out"
+          element={<CheckOutPage setLayoutType={setLayoutType} />}
+        />
         {/* <Route
           path="check_out"
           element={

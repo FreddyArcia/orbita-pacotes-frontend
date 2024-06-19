@@ -1,0 +1,70 @@
+import { GridAtom, TitleAtom } from "@/components/atoms";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
+import { useMemo } from "react";
+import { PackageServices } from "@/api/packages/type";
+import DirectionsBusIcon from "@mui/icons-material/DirectionsBus";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
+import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
+import { formatingTypeToTitle } from "../../packageOptions/utils/formatingTypeToTitle";
+
+export const ServicesInfo = () => {
+  const [packData] = useAtom(packDataStore);
+  const packServicesStays = useMemo(
+    () => packData.package_services,
+    [packData]
+  );
+
+  return (
+    <GridAtom gap={2}>
+      <TitleAtom type={"h2"}>Serviços</TitleAtom>
+      {packServicesStays.map((service: PackageServices, _index: number) => {
+        return (
+          <GridAtom key={service.id} gap={2}>
+            <GridAtom>
+              <GridAtom
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                gap={0}
+                style={{
+                  backgroundColor: "#F0FAFE",
+                  padding: "4px 16px",
+                  borderRadius: 8,
+                }}
+              >
+                <GridAtom
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  style={{ width: "initial" }}
+                >
+                  <GridAtom style={{ width: 30 }}>
+                    {service.type === "transfer" ? (
+                      <DirectionsBusIcon />
+                    ) : service.type === "insurance" ? (
+                      <VerifiedUserRoundedIcon />
+                    ) : (
+                      <VerifiedRoundedIcon />
+                    )}
+                  </GridAtom>
+                  <TitleAtom type="h3">{formatingTypeToTitle(service.type)}</TitleAtom>
+                </GridAtom>
+                {/* <TitleAtom type="h3">Quantidade: 6</TitleAtom> */}
+              </GridAtom>
+              <GridAtom
+                direction="row"
+                gap={2}
+                p={2}
+                style={{ flexFlow: "wrap" }}
+              >
+                <TitleAtom type="span">{service.title}</TitleAtom>
+                <TitleAtom type="span">{service.description}</TitleAtom>
+              </GridAtom>
+            </GridAtom>
+          </GridAtom>
+        );
+      })}
+    </GridAtom>
+  );
+};

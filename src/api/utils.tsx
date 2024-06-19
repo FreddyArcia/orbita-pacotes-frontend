@@ -151,17 +151,18 @@ export const numberOfNights = (checkinCheckout: string) => {
 export const handleLabelDistText = (
   distributions?: DistributionsToSeach[],
   adults?: number[] | null,
-  children?: number[] | null
+  children?: number[] | null,
+  small?: boolean,
 ) => {
   const nDist = distributions?.length;
   const nAdults = adults?.reduce((acc, curr) => acc + curr, 0);
   const nChildren = children?.reduce((acc, curr) => acc + curr, 0);
   const textRooms = `${nDist} quarto${nDist! > 1 ? "s" : ""}`;
   const textAdults =
-    nAdults! > 0 ? `; ${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
+    nAdults! > 0 ? `${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
   const textChildren =
-    nChildren! > 0 ? `; ${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
-  return textRooms + textAdults + textChildren;
+    nChildren! > 0 ? `${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
+  return (small ? '' : textRooms + '; ') + textAdults + '; ' + textChildren;
 };
 
 export const handlePackFullPrice = (packData: FullPackageData) => {

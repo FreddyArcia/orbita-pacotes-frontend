@@ -11,7 +11,7 @@ import { PackFlightDetail } from "./components/packFlightDetail";
 import { PackServicesDetail } from "./components/packServicesDetail";
 import { ActionsModule } from "./components/ActionsModule";
 import { HandleGoBack } from "./components/handleGoBack";
-import './style.css'
+import "./style.css";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
@@ -22,12 +22,6 @@ export const PackageDetailsOrganisms = () => {
       navigateTo("/custom-package");
     }
   }, [packData]);
-
-  const handleOnCallBack = (action: string) => {
-    if (action === "cotinue") {
-    } else if (action === "generate_pdf") {
-    }
-  };
 
   if (!packData) {
     return (
@@ -49,7 +43,7 @@ export const PackageDetailsOrganisms = () => {
           <MainPackageMolecule
             step={2}
             allServicesInclided
-            onCallBack={() => console.log("[packData]", packData)}
+            onCallBack={() => navigateTo("/check_out")}
             setStartListValue={() => {
               navigateTo("/custom-package");
             }}
@@ -59,8 +53,8 @@ export const PackageDetailsOrganisms = () => {
           <PackHotelDetail />
           <PackFlightDetail />
           <PackServicesDetail />
-          
-          <ActionsModule onCallBack={handleOnCallBack} />
+
+          <ActionsModule onCallBack={() => navigateTo("/check_out")} />
         </GridAtom>
       </GridAtom>
     </ContainerAtom>

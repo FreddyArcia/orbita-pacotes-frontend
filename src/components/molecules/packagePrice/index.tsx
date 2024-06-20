@@ -21,8 +21,8 @@ export const PriceInfo = ({
   onCallBack: (step: number) => void;
 }) => {
   const [packData] = useAtom(packDataStore);
-  const guestNumber: number = packData.package_search?.distributions
-    ? summarizeGuests(packData.package_search?.distributions, false)
+  const guestNumber: number = packData?.package_search?.distributions
+    ? summarizeGuests(packData?.package_search?.distributions, false)
     : 0;
 
   const price = useMemo(() => {
@@ -41,7 +41,7 @@ export const PriceInfo = ({
                 <b>Antes</b>
                 <br />
                 {formatNumberWithCommas(
-                  Number(packData.package_details.total_price.toFixed(2))
+                  Number(packData?.package_details.total_price.toFixed(2))
                 )}
                 €
               </TitleAtom>

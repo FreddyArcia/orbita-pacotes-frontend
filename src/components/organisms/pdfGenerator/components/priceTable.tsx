@@ -85,7 +85,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
               {formatNumberWithCommas(
                 Number(data.package_details.commition_value.toFixed(2))
               )}
-              %
+              €
             </Text>
           </View>
         </View>
@@ -100,7 +100,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
               {formatNumberWithCommas(
                 Number(data.package_details.committion_taxes.toFixed(2))
               )}
-              %
+              €
             </Text>
           </View>
         </View>
@@ -115,7 +115,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
               {formatNumberWithCommas(
                 Number(data.package_details.net_price.toFixed(2))
               )}
-              %
+              €
             </Text>
           </View>
         </View>

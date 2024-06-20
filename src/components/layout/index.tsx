@@ -39,7 +39,7 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
       <GridAtom nameClass={`${layoutType?.sideBar ? "withSideBar" : ""}`}>
         <NavBar
           stepper={stepper}
-          layoutType={layoutType?.type}
+          layoutType={layoutType?.type!}
           tabs={[
             { label: "Reservas", path: "/bookings" },
             { label: "Pesquisa", path: "/" },

@@ -14,7 +14,7 @@ interface TabData {
 
 interface NavBarProps {
   tabs: TabData[];
-  layoutType?: 1 | 2 | 3;
+  layoutType?: 1 | 2 | 3 | number;
   stepper?: StepperAtomType;
 }
 
@@ -62,7 +62,7 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
       gap={1}
       nameClass={`navBarMolecule ${
         layoutType === 2 ? "sibarActive stepperActive" : ""
-      }`}
+      } ${layoutType === 3 ? 'layoutTypeT3' : ''}`}
     >
       <button
         onClick={() => {

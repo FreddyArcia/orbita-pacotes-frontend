@@ -62,8 +62,8 @@ export const PopperAtom = ({
               <ButtonAtom
                 style={{
                   padding: 6,
-                  width: 32,
-                  height: 32,
+                  width: 36,
+                  height: 36,
                   minWidth: "initial",
                   borderRadius: 500,
                   margin: '-10px -10px -24px 0',

@@ -19,7 +19,6 @@ export const display_details = async (): Promise<BaseResponseOP> => {
       ...base_devdata,
       data: test_display_details_data as Array<Continent>,
     };
-    console.log('[display_details]', newData)
     return newData;
   }
   const response_result = await executeWorkspaceScript(

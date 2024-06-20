@@ -16,21 +16,21 @@ import { handleLabelDistText } from "@/api/utils";
 export const HotelInfo = () => {
     const [packData] = useAtom(packDataStore);
     const packHotelsStays = useMemo(
-        () => packData.package_hotel.hotel_stays,
+        () => packData?.package_hotel.hotel_stays,
         [packData]
       );
     return (
         <GridAtom gap={2}>
           <TitleAtom type={"h2"}>Informações de Alojamento</TitleAtom>
           <TagAtom>
-            {packData.package_search?.package_details.operator ?? "Operadora"}
+            {packData?.package_search?.package_details.operator ?? "Operadora"}
           </TagAtom>
-          {packHotelsStays.map((stay: HotelStays) => {
+          {packHotelsStays?.map((stay: HotelStays, i: number) => {
             return (
-              <GridAtom key={stay.id} gap={2}>
-                {stay.hotels.map((hotel) => {
+              <GridAtom key={`${stay.id}_${i + 1}`} gap={2}>
+                {stay.hotels.map((hotel, index) => {
                   return (
-                    <GridAtom key={hotel.id} gap={2}>
+                    <GridAtom key={`${stay.id}_${hotel.id}_${index + 1}`} gap={2}>
                       <GridAtom
                         direction="row"
                         gap={1}
@@ -71,7 +71,7 @@ export const HotelInfo = () => {
                         />
                         <IconTextAtom
                           icon={calendarIcon}
-                          label={`${stay.check_in} - ${stay.check_out} (${packData.package_search?.availability_request.package_details.nights} Noites)`}
+                          label={`${stay.check_in} - ${stay.check_out} (${packData?.package_search?.availability_request.package_details.nights} Noites)`}
                         />
                         <IconTextAtom
                           icon={coffeeIcon}
@@ -81,21 +81,21 @@ export const HotelInfo = () => {
                             </span>
                           }
                         />
-                        {packData.package_search && (
+                        {packData?.package_search && (
                           <IconTextAtom
                             icon={userIcon}
                             labelNode={
                               <span style={{ lineHeight: 1.4 }}>
                                 {handleLabelDistText(
-                                  packData.package_search.distributions,
+                                  packData?.package_search.distributions,
                                   [
-                                    packData.package_search.distributions.reduce(
+                                    packData?.package_search.distributions.reduce(
                                       (sum, item) => sum + item.adults,
                                       0
                                     ),
                                   ],
                                   [
-                                    packData.package_search.distributions.reduce(
+                                    packData?.package_search.distributions.reduce(
                                       (sum, item) => sum + item.children,
                                       0
                                     ),

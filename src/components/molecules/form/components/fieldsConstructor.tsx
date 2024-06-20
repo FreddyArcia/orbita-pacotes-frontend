@@ -1,0 +1,269 @@
+import {
+  DateInputsAtom,
+  GridAtom,
+  InputCheckBoxAtom,
+  InputTextAtom,
+  LabelAtom,
+  SelectAtom,
+} from "@/components/atoms";
+import { FieldsStructure, FieldsTypes } from "..";
+import InputRadioAtom from "@/components/atoms/inputRadio";
+import { parseDateToDayValue } from "@/components/atoms/inputDate/hook";
+
+const sizeWidth = (columnSize: number): string => {
+  const percentage = (columnSize / 12) * 100;
+  return `${percentage}%`;
+};
+
+const FieldConstructor = ({
+  field,
+  children,
+}: {
+  field: FieldsStructure;
+  children: React.ReactNode;
+}) => {
+  return (
+    <GridAtom
+      gap={1}
+      style={{
+        flex: `1 1 calc(${sizeWidth(field.columnSize)} - 16px)`,
+        width: `${sizeWidth(field.columnSize)}`,
+        minWidth: 160,
+        maxWidth: `calc(${sizeWidth(field.columnSize)} - 12px)`,
+      }}
+    >
+      <LabelAtom htmlFor={field.id.toString()} important={field.important}>
+        {field.label}
+      </LabelAtom>
+      {children}
+      {field.important && (
+        <LabelAtom
+          htmlFor={field.id.toString()}
+          style={{ fontSize: ".75em", color: "#D82F39" }}
+        >
+          {field.textError}
+        </LabelAtom>
+      )}
+    </GridAtom>
+  );
+};
+
+export const FieldsConstructor = ({
+  fields,
+  setPreData,
+}: {
+  fields: FieldsStructure[];
+  setPreData: React.Dispatch<any>;
+}) => {
+  
+  const handleFieldChange = (fieldName: string, value: any) => {
+    setPreData((prev: any) => ({
+      ...prev,
+      [fieldName]: value,
+    }));
+  };
+
+  return (
+    <GridAtom gap={2} direction="row" style={{ flexFlow: "wrap" }}>
+      {fields.map((field: FieldsStructure, index: number) => {
+        const type = field.type as FieldsTypes;
+        const defaultTextValue = field.default as string;
+        const defaultNumberValue = field.default as number;
+
+        switch (type) {
+          case "text":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={field.type}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "number":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={field.type}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultNumberValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "radio":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputRadioAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  disabled={false}
+                  important={field.important}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  options={field.options!}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "check":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputCheckBoxAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  disabled={false}
+                  important={field.important}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  options={field.options!}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "date":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <DateInputsAtom
+                  id={field.id.toString()}
+                  disabled={false}
+                  defaultValue={
+                    defaultTextValue.length! === 0
+                      ? null
+                      : parseDateToDayValue(defaultTextValue)
+                  }
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "select":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <SelectAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  disabled={false}
+                  important={field.important}
+                  defaultValue={field.default}
+                  erroForm={false}
+                  options={field.options!}
+                  placeholder={field.placeholder}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "textarea":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={"text"}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "email":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={field.type}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "phone":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={"tel"}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          case "password":
+            return (
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+                <InputTextAtom
+                  id={field.id.toString()}
+                  name={field.name}
+                  type={field.type}
+                  disabled={false}
+                  placeholder={field.placeholder}
+                  important={field.important}
+                  minlength={field.minlength}
+                  maxlength={field.maxlength}
+                  defaultValue={defaultTextValue}
+                  erroForm={false}
+                  onChangeCallback={(value) =>
+                    handleFieldChange(field.name, value)
+                  }
+                />
+              </FieldConstructor>
+            );
+          default:
+            return <></>;
+        }
+      })}
+    </GridAtom>
+  );
+};

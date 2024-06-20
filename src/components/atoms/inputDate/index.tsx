@@ -6,7 +6,7 @@ import { CalendarPorpType } from "./type";
 import { formatDateToUx } from "./hook/formatDateToUx";
 import { useCurrentDate } from "./hook";
 
-const DateInputsAtom = ({
+export const DateInputsAtom = ({
   defaultValue,
   cleanValue,
   onChangeCallback,
@@ -50,7 +50,7 @@ const DateInputsAtom = ({
       maximumDate={maximumDate === "today" ? toDay : maximumDate}
       disabledDays={disabledDays}
       shouldHighlightWeekends
-      customDaysClassName={customDaysClassName}
+      customDaysClassName={customDaysClassName!}
     />
   );
 };

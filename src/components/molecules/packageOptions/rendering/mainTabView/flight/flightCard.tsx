@@ -21,7 +21,7 @@ interface FildhtCardProps {
 
 export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
   const [packData, setPackData] = useAtom(packDataStore);
-  const flightId_ST: number = packData.package_flight[0].id;
+  const flightId_ST: number = packData?.package_flight[0].id;
   const packageFlight = fullData.package_flight;
 
   const onCellClicked = (flightId: number) => {

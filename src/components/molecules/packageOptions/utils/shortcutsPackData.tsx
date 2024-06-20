@@ -12,7 +12,7 @@ const shortcutsPackData = (
   staysIndex?: number,
   distIndex?: number
 ) => {
-  const packageHotel_ST: PackageHotel = packData.package_hotel;
+  const packageHotel_ST: PackageHotel = packData?.package_hotel;
   const hotelStays_ST: HotelStays = packageHotel_ST.hotel_stays[staysIndex!];
   const hotels_ST: Hotels = hotelStays_ST?.hotels[0];
   const hotelId_ST: number = hotels_ST.id as number;

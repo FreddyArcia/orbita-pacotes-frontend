@@ -7,14 +7,14 @@ import { FlightInfo } from "./flightInfo";
 
 export const FlightsInfo = () => {
   const [packData] = useAtom(packDataStore);
-  const packFlightsStays = useMemo(() => packData.package_flight, [packData]);
+  const packFlightsStays = useMemo(() => packData?.package_flight, [packData]);
 
   return (
     <GridAtom gap={2}>
       <TitleAtom type={"h2"}>Voos</TitleAtom>
-      {packFlightsStays.map((flight: PackageFlight, _index: number) => {
+      {packFlightsStays?.map((flight: PackageFlight, index: number) => {
         return (
-          <GridAtom key={flight.id} gap={2}>
+          <GridAtom key={`${flight.id}_${index + 1}`} gap={2}>
             <FlightInfo flight={flight} type="from" />
             <FlightInfo flight={flight} type="to" />
           </GridAtom>

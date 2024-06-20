@@ -29,7 +29,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
   const [packData, setPackData] = useAtom(packDataStore);
-  const defaultSelectedRowIds = packData.package_services.map(
+  const defaultSelectedRowIds = packData?.package_services.map(
     (service: PackageServices) => service.id
   );
   const [expandText, setExpandText] = useState<boolean>(false);

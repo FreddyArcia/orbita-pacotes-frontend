@@ -15,10 +15,9 @@ export const CheckOutSideBarMolecule = () => {
     const { fullPrice } = handlePackFullPrice(packData);
     return fullPrice;
   }, [packData]);
+  // const packDetails = useMemo(() => packData?.package_details, [packData]);
 
-  // const packDetails = useMemo(() => packData.package_details, [packData]);
-
-  // const packServices = useMemo(() => packData.package_services, [packData]);
+  // const packServices = useMemo(() => packData?.package_services, [packData]);
 
   return (
     <GridAtom nameClass="checkOutSideBarMolecule">

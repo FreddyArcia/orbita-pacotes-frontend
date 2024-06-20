@@ -1,7 +1,7 @@
 import { FormGroup } from "@mui/material";
 import {
   CardAtom,
-  CheckBoxAtom,
+  InputCheckBoxAtom,
   GridAtom,
   InputTextAtom,
   LabelAtom,
@@ -60,8 +60,8 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="1 Escala" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="2 Escalas" onChangeCallback={() => {}} />
+              {/* <InputCheckBoxAtom label="1 Escala" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="2 Escalas" onChangeCallback={() => {}} /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -72,8 +72,8 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="Com bagagem" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="Sem bagagem" onChangeCallback={() => {}} />
+              {/* <InputCheckBoxAtom label="Com bagagem" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="Sem bagagem" onChangeCallback={() => {}} /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -84,14 +84,14 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom
+              {/* <InputCheckBoxAtom
                 label="Tarifa flexível"
                 onChangeCallback={() => {}}
               />
-              <CheckBoxAtom
+              <InputCheckBoxAtom
                 label="Tarifa não flexível"
                 onChangeCallback={() => {}}
-              />
+              /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>

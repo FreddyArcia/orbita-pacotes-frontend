@@ -8,11 +8,14 @@ import {
 import { useEffect, useState } from "react";
 
 export type InputRadioAtomType = {
-  cleanValue?: boolean;
-  defaultValue: number;
-  options?: Array<{ option: string; value: string }>;
-  name: string;
   id?: string;
+  name: string;
+  options: Array<{ option: string; value: string }>;
+  erroForm?: boolean;
+  disabled?: boolean;
+  important?: boolean;
+  cleanValue?: boolean;
+  defaultValue?: string;
   onChangeCallback: (value: string) => void | undefined;
 };
 
@@ -20,12 +23,17 @@ const InputRadioAtom = ({
   id,
   name,
   options,
+  erroForm,
+  disabled,
+  important,
   cleanValue,
   defaultValue,
   onChangeCallback,
 }: InputRadioAtomType) => {
   const [defaultSelection, setDefaultSelection] = useState(
-    options ? options[defaultValue].value : ""
+    defaultValue
+      ? options.find((option) => option.value === defaultValue)?.value
+      : ""
   );
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -34,19 +42,27 @@ const InputRadioAtom = ({
   };
 
   useEffect(() => {
-    setDefaultSelection(options ? options[defaultValue].value : "");
+    setDefaultSelection(
+      defaultValue
+        ? options.find((option) => option.value === defaultValue)?.value
+        : ""
+    );
   }, [defaultValue]);
 
   useEffect(() => {
     if (cleanValue) {
-      setDefaultSelection(options ? options[defaultValue].value : "");
+      setDefaultSelection(
+        defaultValue
+          ? options.find((option) => option.value === defaultValue)?.value
+          : ""
+      );
     }
   }, [cleanValue]);
 
   const CustomFormControlLabel = styled(FormControlLabel)({
     margin: 0,
     "& .PrivateSwitchBase-input + span": {
-      border: "1px solid #A3ABB0",
+      border: erroForm && important ? "1px solid #ff3d3d" : "1px solid #A3ABB0",
       background: "#fff",
       justifyContent: "center",
       position: "relative",
@@ -81,9 +97,10 @@ const InputRadioAtom = ({
       id={id ?? ""}
       onChange={handleChange}
     >
-      {options?.map((item) => (
+      {options.map((item) => (
         <CustomFormControlLabel
           key={item.value}
+          disabled={disabled}
           value={item.value}
           control={<Radio />}
           label={item.option}

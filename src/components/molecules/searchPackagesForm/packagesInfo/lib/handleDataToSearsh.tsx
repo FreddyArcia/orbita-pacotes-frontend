@@ -23,7 +23,7 @@ export const handleDataToSearsh = (
         return {
           ...prev!,
           package_details: {
-            uuid_id: packData.uuid_id,
+            uuid_id: packData?.uuid_id,
           },
         };
       });

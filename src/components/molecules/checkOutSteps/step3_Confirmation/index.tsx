@@ -1,4 +1,4 @@
-import { CheckBoxAtom, GridAtom, TitleAtom } from "../../../atoms";
+import { InputCheckBoxAtom, GridAtom, TitleAtom } from "../../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
 import { useContext } from "react";
@@ -45,7 +45,7 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
         </GridAtom>
       )}
       <GridAtom gap={1}>
-        <CheckBoxAtom
+        {/* <InputCheckBoxAtom
           checked={propsContext?.formData?.save_information}
           onChangeCallback={(e) => {
             propsContext?.upDateFormData({
@@ -54,7 +54,7 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
             });
           }}
           label="Guardar informações"
-        />
+        /> */}
         <span style={{fontSize: 12}}>E-mail de confirmação de consentimento será enviada para cliente</span>
       </GridAtom>
     </GridAtom>

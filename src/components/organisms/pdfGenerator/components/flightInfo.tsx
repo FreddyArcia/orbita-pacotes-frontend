@@ -34,7 +34,7 @@ export const FlightInfo = (data: FullPackageData) => {
       </View>
 
       <View style={[styles.row]}>
-        {packFlightsStays.map((flight: PackageFlight, _index: number) => {
+        {packFlightsStays?.map((flight: PackageFlight, _index: number) => {
           const from = flight.outbound_flight.flight_dates;
           const to = flight.inbound_flight.flight_dates;
 

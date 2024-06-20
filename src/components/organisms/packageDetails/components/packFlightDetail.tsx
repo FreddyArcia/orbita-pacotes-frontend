@@ -10,7 +10,7 @@ import FlightBackIcon from "@/assets/icons/flightBackIcon.svg";
 export const PackFlightDetail = () => {
   const [packData] = useAtom(packDataStore);
 
-  const packFlightsStays = useMemo(() => packData.package_flight, [packData]);
+  const packFlightsStays = useMemo(() => packData?.package_flight, [packData]);
   return (
     <CardAtom>
       <GridAtom p={4} gap={4}>
@@ -41,7 +41,7 @@ export const PackFlightDetail = () => {
           </GridAtom>
         </GridAtom>
         <GridAtom gap={3}>
-          {packFlightsStays.map((flight: PackageFlight, index: number) => {
+          {packFlightsStays?.map((flight: PackageFlight, index: number) => {
             const from = flight.outbound_flight.flight_dates;
             return (
               <GridAtom
@@ -105,7 +105,7 @@ export const PackFlightDetail = () => {
               </GridAtom>
             );
           })}
-          {packFlightsStays.map((flight: PackageFlight, index: number) => {
+          {packFlightsStays?.map((flight: PackageFlight, index: number) => {
             const to = flight.inbound_flight.flight_dates;
             return (
               <GridAtom

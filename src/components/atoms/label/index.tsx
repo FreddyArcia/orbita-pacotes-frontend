@@ -6,7 +6,7 @@ export type LabelAtomProps = {
   children: React.ReactNode;
   htmlFor?: string;
   important?: boolean;
-  style?: any;
+  style?: React.CSSProperties;
   className?: string;
   disabled?: boolean;
 };

@@ -26,7 +26,7 @@ export const ServicesInfo = (data: FullPackageData) => {
           </View>
         </View>
       </View>
-      {packServicesStays.map((service: PackageServices, _index: number) => {
+      {packServicesStays?.map((service: PackageServices, _index: number) => {
         return (
           <View style={styles.row} key={service.id}>
             <View style={styles.columnW11}>

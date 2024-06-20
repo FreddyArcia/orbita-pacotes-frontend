@@ -50,7 +50,7 @@ export const MainPackageMolecule = ({
               p_xs={1}
             >
               <HotelInfo
-                hotel_stays={packData.package_hotel.hotel_stays}
+                hotel_stays={packData?.package_hotel.hotel_stays}
                 onCallBack={setStartListValue}
               />
             </GridAtom>
@@ -64,7 +64,7 @@ export const MainPackageMolecule = ({
               p_xs={1}
             >
               <FlightInfo
-                package_flight={packData.package_flight}
+                package_flight={packData?.package_flight}
                 onCallBack={setStartListValue}
               />
             </GridAtom>
@@ -78,7 +78,7 @@ export const MainPackageMolecule = ({
               p_xs={1}
             >
               <ServiceInfo
-                package_services={packData.package_services}
+                package_services={packData?.package_services}
                 allServicesInclided={allServicesInclided!}
                 onCallBack={setStartListValue}
               />

@@ -27,7 +27,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
       <GridAtom gap={1}>
         <HotelOperatorAndStarsAtom
           useTag={true}
-          tagLabel={packData.package_search?.availability_request.provider}
+          tagLabel={packData?.package_search?.availability_request.provider}
           starsCuantity={hotels[0].stars}
           title={hotels[0].hotel_name}
         />

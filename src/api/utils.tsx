@@ -165,10 +165,10 @@ export const handleLabelDistText = (
   return (small ? '' : textRooms + '; ') + textAdults + '; ' + textChildren;
 };
 
-export const handlePackFullPrice = (packData: FullPackageData) => {
+export const handlePackFullPrice = (packData?: FullPackageData) => {
   let priceHotel = 0;
 
-  packData.package_hotel.hotel_stays.map((stay: HotelStays) => {
+  packData?.package_hotel.hotel_stays.map((stay: HotelStays) => {
     stay.hotels.map((hotel: Hotels) => {
       hotel.distributions.map((distribution: Distributions) => {
         priceHotel += distribution.rooms[0].price;
@@ -178,17 +178,17 @@ export const handlePackFullPrice = (packData: FullPackageData) => {
 
   let priceFligth = 0;
 
-  packData.package_flight.map((flight: PackageFlight) => {
+  packData?.package_flight.map((flight: PackageFlight) => {
     priceFligth += flight.price;
   });
 
   let priceervices = 0;
-  packData.package_services.map((service: PackageServices) => {
+  packData?.package_services.map((service: PackageServices) => {
     priceervices += service.price;
   });
-  if (packData.package_details.total_price) {
+  if (packData?.package_details.total_price) {
     const fullPrice =
-      packData.package_details.total_price +
+      packData?.package_details.total_price +
       (priceHotel + priceFligth + priceervices);
     return { fullPrice, priceHotel, priceFligth, priceervices };
   }

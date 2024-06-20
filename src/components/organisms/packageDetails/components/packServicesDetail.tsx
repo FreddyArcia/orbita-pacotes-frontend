@@ -11,7 +11,7 @@ export const PackServicesDetail = () => {
   const [packData] = useAtom(packDataStore);
 
   const packServicesStays = useMemo(
-    () => packData.package_services,
+    () => packData?.package_services,
     [packData]
   );
   return (
@@ -38,7 +38,7 @@ export const PackServicesDetail = () => {
           </GridAtom>
         </GridAtom>
         <GridAtom gap={3}>
-          {packServicesStays.map((service: PackageServices, index: number) => {
+          {packServicesStays?.map((service: PackageServices, index: number) => {
             return (
               <GridAtom
                 key={index + 1}

@@ -11,16 +11,16 @@ import { formatingTypeToTitle } from "../../packageOptions/utils/formatingTypeTo
 export const ServicesInfo = () => {
   const [packData] = useAtom(packDataStore);
   const packServicesStays = useMemo(
-    () => packData.package_services,
+    () => packData?.package_services,
     [packData]
   );
 
   return (
     <GridAtom gap={2}>
       <TitleAtom type={"h2"}>Serviços</TitleAtom>
-      {packServicesStays.map((service: PackageServices, _index: number) => {
+      {packServicesStays?.map((service: PackageServices, index: number) => {
         return (
-          <GridAtom key={service.id} gap={2}>
+          <GridAtom key={`${service.id}_${index + 1}`} gap={2}>
             <GridAtom>
               <GridAtom
                 direction="row"

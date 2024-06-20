@@ -34,7 +34,7 @@ export const HotelsInfo = (data: FullPackageData) => {
         </View>
       </View>
 
-      {packHotelsStays.map((stays) => {
+      {packHotelsStays?.map((stays) => {
         const hotelDetails: Hotels[] = stays.hotels;
 
         return (

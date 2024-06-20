@@ -21,7 +21,7 @@ export type SelectAtomType = {
   disabled?: boolean;
   placeholder?: string;
   options: OptionsSelectAtomIt[];
-  onChangeCallback?: any;
+  onChangeCallback: (value: string | number) => void
   IconComponent?: any;
   defaultValue?: string | number;
   important?: boolean;
@@ -92,9 +92,9 @@ export const SelectAtom = ({
         IconComponent={KeyboardArrowDownIcon}
         placeholder={placeholder}
       >
-        <MenuItem selected={true} value="NA">
+        {placeholder && <MenuItem selected={true} value="NA" style={{opacity: .5}}>
           {placeholder}
-        </MenuItem>
+        </MenuItem>}
         {options.map((option: OptionsSelectAtomIt) => (
           <MenuItem key={option.option} value={option.value}>
             {option.option}

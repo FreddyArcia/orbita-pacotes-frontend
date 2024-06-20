@@ -8,8 +8,8 @@ import {
 import "./style.css";
 
 export type InputAtomProps = {
-  cleanValue?: boolean;
   id?: string;
+  cleanValue?: boolean;
   name?: string;
   type?: HTMLInputTypeAttribute;
   disabled?: boolean;
@@ -19,6 +19,7 @@ export type InputAtomProps = {
   erroForm?: boolean;
   defaultValue?: any;
   style?: React.CSSProperties | undefined;
+  minlength?: number;
   maxlength?: number;
 };
 export const InputTextAtom = ({
@@ -33,6 +34,7 @@ export const InputTextAtom = ({
   erroForm,
   defaultValue,
   style,
+  minlength,
   maxlength,
 }: InputAtomProps): ReactElement => {
   const [error, setError] = useState(false);
@@ -64,7 +66,7 @@ export const InputTextAtom = ({
         important && error && value == "" ? "Este campo é obrigatório." : ""
       }
       type={type ?? "text"}
-      inputProps={{ max: maxlength! }}
+      inputProps={{ max: maxlength!, min: minlength!}}
       id={id ?? ""}
       name={name ?? ""}
       onChange={(e) => {

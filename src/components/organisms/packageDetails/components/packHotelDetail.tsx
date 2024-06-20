@@ -22,7 +22,7 @@ export const PackHotelDetail = () => {
   const [packData] = useAtom(packDataStore);
 
   const packHotelsStays = useMemo(
-    () => packData.package_hotel.hotel_stays,
+    () => packData?.package_hotel.hotel_stays,
     [packData]
   );
 
@@ -38,7 +38,7 @@ export const PackHotelDetail = () => {
                 starsCuantity={hotelDetails.stars}
                 useTag={index === 0}
                 tagLabel={
-                  packData.package_search?.availability_request.provider
+                  packData?.package_search?.availability_request.provider
                 }
                 title={hotelDetails.hotel_name}
               />
@@ -70,21 +70,21 @@ export const PackHotelDetail = () => {
                     </span>
                   }
                 />
-                {packData.package_search && (
+                {packData?.package_search && (
                   <IconTextAtom
                     icon={userIcon}
                     labelNode={
                       <span style={{ lineHeight: 1.4 }}>
                         {handleLabelDistText(
-                          packData.package_search.distributions,
+                          packData?.package_search.distributions,
                           [
-                            packData.package_search.distributions.reduce(
+                            packData?.package_search.distributions.reduce(
                               (sum, item) => sum + item.adults,
                               0
                             ),
                           ],
                           [
-                            packData.package_search.distributions.reduce(
+                            packData?.package_search.distributions.reduce(
                               (sum, item) => sum + item.children,
                               0
                             ),

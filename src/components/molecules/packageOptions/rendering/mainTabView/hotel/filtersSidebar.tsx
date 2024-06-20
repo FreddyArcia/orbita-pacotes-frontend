@@ -1,7 +1,7 @@
 import { FormGroup } from "@mui/material";
 import {
   CardAtom,
-  CheckBoxAtom,
+  InputCheckBoxAtom,
   GridAtom,
   InputTextAtom,
   LabelAtom,
@@ -58,11 +58,11 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="5 estrelas" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="4 estrelas" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="3 estrelas" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="2 estrelas" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="1 estrela" onChangeCallback={() => {}} />
+              {/* <InputCheckBoxAtom label="5 estrelas" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="4 estrelas" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="3 estrelas" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="2 estrelas" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="1 estrela" onChangeCallback={() => {}} /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -73,15 +73,15 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="Tudo Incluído" onChangeCallback={() => {}} />
-              <CheckBoxAtom
+              {/* <InputCheckBoxAtom label="Tudo Incluído" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom
                 label="Pequeno-almoço"
                 onChangeCallback={() => {}}
               />
-              <CheckBoxAtom
+              <InputCheckBoxAtom
                 label="Pequeno-almoço e almoço"
                 onChangeCallback={() => {}}
-              />
+              /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -92,16 +92,16 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="Jemaa El-Fna." onChangeCallback={() => {}} />
-              <CheckBoxAtom
+              {/* <InputCheckBoxAtom label="Jemaa El-Fna." onChangeCallback={() => {}} />
+              <InputCheckBoxAtom
                 label="Northern Medina"
                 onChangeCallback={() => {}}
               />
-              <CheckBoxAtom
+              <InputCheckBoxAtom
                 label="Southern Medina"
                 onChangeCallback={() => {}}
               />
-              <CheckBoxAtom label="Gueliz" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="Gueliz" onChangeCallback={() => {}} /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -112,8 +112,8 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              <CheckBoxAtom label="OK" onChangeCallback={() => {}} />
-              <CheckBoxAtom label="RQ" onChangeCallback={() => {}} />
+              {/* <InputCheckBoxAtom label="OK" onChangeCallback={() => {}} />
+              <InputCheckBoxAtom label="RQ" onChangeCallback={() => {}} /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>

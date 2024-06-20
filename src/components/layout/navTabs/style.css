@@ -2,7 +2,9 @@
     max-width: 1516px; 
     margin: 30px auto 16px;
 }
-
+.MuiGrid-root.MuiGrid-item.navBarMolecule.layoutTypeT3 {
+    max-width: 1100px;
+}
 .MuiGrid-root.navBarMolecule.stepperActive {
     padding: 40px 91px 70px 150px;
 }

@@ -13,7 +13,7 @@ import {
   FieldsValueType,
 } from "../type";
 import InputRadioAtom from "@/components/atoms/inputRadio";
-import { parseDateToDayValue } from "@/components/atoms/inputDate/hook";
+import { parseDateToDayValue, parseDayValueToApi } from "@/components/atoms/inputDate/hook";
 
 const sizeWidth = (columnSize: number): string => {
   const percentage = (columnSize / 12) * 100;
@@ -159,7 +159,7 @@ export const FieldsConstructor = ({
                       : parseDateToDayValue(defaultTextValue)
                   }
                   onChangeCallback={(value) =>
-                    handleFieldChange(field.name, value)
+                    handleFieldChange(field.name, parseDayValueToApi(value))
                   }
                 />
               </FieldConstructor>

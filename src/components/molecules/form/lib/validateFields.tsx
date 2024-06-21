@@ -48,7 +48,10 @@ export function validateFields(
             break;
 
           case "number":
-            if (typeof value !== "number") {
+            if (
+              Number(value) < field.minlength ||
+              Number(value) > field.maxlength
+            ) {
               return {
                 groupId: group.id,
                 fieldId: field.id,

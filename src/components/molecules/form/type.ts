@@ -54,6 +54,11 @@ export type FieldsValueType =
 export type PreDataType = {
   [key: string]: FieldsValueType;
 } | null;
+
+export type GroupedDataType = {
+  [key: string]: any[];
+};
+
 export type ErrorStructure = { groupId: number; fieldId: number; errorMessage: string }
 export type ErrorFrormType = null | ErrorStructure
 
@@ -61,5 +66,7 @@ export interface FormModuleProps {
   onCallBack: (data: PreDataType) => void;
   groupsFields: GroupFields[];
   info?: React.ReactNode;
-  keysList?: string[]
+  keysList?: string[];
+  additionalFields?: React.ReactNode;
+  externalApproval?: boolean;
 }

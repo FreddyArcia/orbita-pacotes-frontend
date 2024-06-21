@@ -11,6 +11,7 @@ interface ActionsFormProps {
   onCallBack: () => void;
   formData: PreDataType;
   groupsFields: GroupFields[];
+  externalApproval: boolean;
 }
 
 export const FormActions = ({
@@ -20,12 +21,15 @@ export const FormActions = ({
   goBack,
   onCallBack,
   groupsFields,
+  externalApproval,
 }: ActionsFormProps) => {
-  const canContinue = useMemo(() => {
+
+  const cantContinue = useMemo(() => {
     const validate = validateFields(groupsFields, formData);
-    console.log("[canContinue]", validate);
-    return !!validate;
-  }, [formData, groupsFields]);
+    const onError = !externalApproval || !!validate
+    
+    return onError;
+  }, [formData, groupsFields, externalApproval]);
 
   return (
     <GridAtom>
@@ -72,7 +76,7 @@ export const FormActions = ({
         )}
         <Grid p={1}>
           <ButtonAtom
-            disabled={canContinue}
+            disabled={cantContinue}
             onClick={() => {
               onCallBack();
             }}

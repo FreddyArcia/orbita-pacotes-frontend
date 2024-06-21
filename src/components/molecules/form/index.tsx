@@ -9,10 +9,17 @@ import { validateFields } from "./lib/validateFields";
 import { navigateTo } from "@/utils";
 import { ErrorFrormType, FormModuleProps, PreDataType } from "./type";
 
-export const FormModule = ({ groupsFields, onCallBack, keysList, info }: FormModuleProps) => {
+export const FormModule = ({
+  externalApproval,
+  additionalFields,
+  groupsFields,
+  onCallBack,
+  keysList,
+  info,
+}: FormModuleProps) => {
   const [_packData] = useAtom(packDataStore);
   const [preData, setPreData] = useState<PreDataType | null>(null);
-  const [errorForm, setErrorData] = useState<ErrorFrormType>(null)
+  const [errorForm, setErrorData] = useState<ErrorFrormType>(null);
 
   const visibleGroups = useGroupVisibility({
     groupsFields,
@@ -36,25 +43,26 @@ export const FormModule = ({ groupsFields, onCallBack, keysList, info }: FormMod
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          const isFormDataValid = validateFields(visibleGroups, preData)
-          setErrorData(isFormDataValid)
-          console.log("[PREV DATA]", preData, isFormDataValid);
+          const isFormDataValid = validateFields(visibleGroups, preData);
+          setErrorData(isFormDataValid);
         }
       }}
     >
       <GridAtom gap={8}>
         <GroupConstructor
           errorForm={errorForm}
-          groupsFields={visibleGroups}
           setPreData={setPreData}
+          groupsFields={visibleGroups}
         />
         {info}
+        {additionalFields}
         <FormActions
-          onCallBack={handleFormActions}
-          goBack={()=>{navigateTo("/custom-package");}}
           error={false}
-          groupsFields={visibleGroups}
           formData={preData}
+          groupsFields={visibleGroups}
+          onCallBack={handleFormActions}
+          externalApproval={externalApproval ?? false }
+          goBack={() => navigateTo("/custom-package")}
         />
         <SpaceAtom v={75} />
       </GridAtom>

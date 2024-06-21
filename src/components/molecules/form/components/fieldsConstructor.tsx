@@ -6,7 +6,12 @@ import {
   LabelAtom,
   SelectAtom,
 } from "@/components/atoms";
-import { FieldsStructure, FieldsTypes } from "..";
+import {
+  ErrorFrormType,
+  FieldsStructure,
+  FieldsTypes,
+  FieldsValueType,
+} from "../type";
 import InputRadioAtom from "@/components/atoms/inputRadio";
 import { parseDateToDayValue } from "@/components/atoms/inputDate/hook";
 
@@ -36,26 +41,23 @@ const FieldConstructor = ({
         {field.label}
       </LabelAtom>
       {children}
-      {field.important && (
-        <LabelAtom
-          htmlFor={field.id.toString()}
-          style={{ fontSize: ".75em", color: "#D82F39" }}
-        >
-          {field.textError}
-        </LabelAtom>
-      )}
     </GridAtom>
   );
 };
 
 export const FieldsConstructor = ({
+  errorForm,
   fields,
   setPreData,
 }: {
+  errorForm: ErrorFrormType;
   fields: FieldsStructure[];
-  setPreData: React.Dispatch<any>;
+  setPreData: React.Dispatch<
+    React.SetStateAction<{
+      [key: string]: FieldsValueType;
+    } | null>
+  >;
 }) => {
-  
   const handleFieldChange = (fieldName: string, value: any) => {
     setPreData((prev: any) => ({
       ...prev,
@@ -84,7 +86,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }
@@ -104,7 +106,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultNumberValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }
@@ -120,7 +122,7 @@ export const FieldsConstructor = ({
                   disabled={false}
                   important={field.important}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   options={field.options!}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
@@ -137,7 +139,7 @@ export const FieldsConstructor = ({
                   disabled={false}
                   important={field.important}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   options={field.options!}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
@@ -171,7 +173,7 @@ export const FieldsConstructor = ({
                   disabled={false}
                   important={field.important}
                   defaultValue={field.default}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   options={field.options!}
                   placeholder={field.placeholder}
                   onChangeCallback={(value) =>
@@ -193,7 +195,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }
@@ -213,7 +215,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }
@@ -233,7 +235,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }
@@ -253,7 +255,7 @@ export const FieldsConstructor = ({
                   minlength={field.minlength}
                   maxlength={field.maxlength}
                   defaultValue={defaultTextValue}
-                  erroForm={false}
+                  erroForm={field.important && errorForm?.fieldId === field.id}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name, value)
                   }

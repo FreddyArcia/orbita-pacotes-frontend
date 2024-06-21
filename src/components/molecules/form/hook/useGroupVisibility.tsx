@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import { GroupFields } from "..";
+import { GroupFields } from "../type";
 
 interface UseGroupVisibilityProps {
   groupsFields: GroupFields[];
   keys: string[];
-  preData: { [key: string]: { [key: string]: boolean } } | null;
+  preData: any;
 }
 
 const useGroupVisibility = ({
@@ -19,7 +19,7 @@ const useGroupVisibility = ({
           if (field.name === key) {
             const defaultValue = field.default === key;
             if (!preData) {
-                acc[key] = defaultValue
+              acc[key] = defaultValue;
             } else {
               const preDataValue = preData[key]?.[key] ?? defaultValue;
               acc[key] = preDataValue;

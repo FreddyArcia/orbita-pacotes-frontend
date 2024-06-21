@@ -20,7 +20,7 @@
     "placeholder": "e.g. Sra",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 2,
@@ -34,7 +34,7 @@
     "placeholder": "e.g. João",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 3,
@@ -48,7 +48,7 @@
     "placeholder": "e.g. Santos",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 4,
@@ -71,7 +71,7 @@
     "placeholder": "e.g. Seguro Default (0.00€)",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 5,
@@ -94,7 +94,7 @@
     "placeholder": "e.g. Feminino",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 6,
@@ -353,10 +353,10 @@
       { "value": "ZW", "option": "Zimbabwe" }
     ],
     "default": "",
-    "placeholder": "e.g. Feminino",
+    "placeholder": "e.g. Portugal",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 7,
@@ -370,7 +370,7 @@
     "placeholder": "Ingrese el número de empleados",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 8,
@@ -384,7 +384,7 @@
     "placeholder": "e.g. +351 253 924 243",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 9,
@@ -398,7 +398,7 @@
     "placeholder": "e.g. orbita@orbitaviagens.com",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   },
   {
     "id": 10,
@@ -418,9 +418,9 @@
       }
     ],
     "default": "",
-    "placeholder": "e.g. Feminino",
+    "placeholder": "e.g. Cartão de identificação",
     "textError": "Este campo é obrigatório",
     "minlength": 0,
-    "maxlength": 0
+    "maxlength": 1000
   }
 ]

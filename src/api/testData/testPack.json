@@ -32,7 +32,7 @@
                 ]
               }
             ],
-            "hotel_address": "...",
+            "hotel_address": "",
             "hotel_description": ""
           }
         ],
@@ -203,6 +203,7 @@
       "description": "",
       "option_type": "included",
       "selection_type": "single",
+      "algop": [],
       "maxSelectedItems": 1,
       "minSelectedItems": 1
     },

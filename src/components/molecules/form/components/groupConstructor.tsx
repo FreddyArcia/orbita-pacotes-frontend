@@ -1,31 +1,43 @@
-import { GridAtom, TitleAtom } from "@/components/atoms";
-import { GroupFields } from "..";
+import { DividingLineAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { FieldsConstructor } from ".";
+import { ErrorFrormType, GroupFields } from "../type";
 
 export const GroupConstructor = ({
+  errorForm,
   groupsFields,
   setPreData,
 }: {
+  errorForm: ErrorFrormType;
   groupsFields: GroupFields[];
   setPreData: React.Dispatch<any>;
 }) => {
   return (
     <GridAtom gap={6}>
       {groupsFields.map((groupFields: GroupFields, index: number) => {
+        const isOwnError = errorForm?.fieldId === groupFields.id;
+
         return (
-          <GridAtom key={`${groupFields.id}_${index + 1}`} gap={2}>
-            <GridAtom xs={12}>
-              <TitleAtom type="h1">{groupFields.title}</TitleAtom>
-            </GridAtom>
-            {groupFields.subTitle && (
-              <GridAtom xs={12}>
-                <TitleAtom type="h2">{groupFields.subTitle}</TitleAtom>
-              </GridAtom>
+          <GridAtom gap={5} nameClass={groupFields.className ?? ""}>
+            {groupFields.title?.length! > 0 && index !== 0 && (
+              <DividingLineAtom orientation="h" />
             )}
-            <FieldsConstructor
-              fields={groupFields.fields}
-              setPreData={setPreData}
-            />
+            <GridAtom key={`${groupFields.id}_${index + 1}`} gap={4}>
+              {groupFields.title?.length! > 0 && (
+                <GridAtom xs={12}>
+                  <TitleAtom type="h1">{groupFields.title}</TitleAtom>
+                </GridAtom>
+              )}
+              {groupFields.subTitle?.length! > 0 && (
+                <GridAtom xs={12}>
+                  <TitleAtom type="h2">{groupFields.subTitle}</TitleAtom>
+                </GridAtom>
+              )}
+              <FieldsConstructor
+                errorForm={isOwnError ? errorForm : null}
+                fields={groupFields.fields}
+                setPreData={setPreData}
+              />
+            </GridAtom>
           </GridAtom>
         );
       })}

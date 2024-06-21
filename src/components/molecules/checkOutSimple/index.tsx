@@ -1,10 +1,23 @@
 import { GridAtom } from "@/components/atoms";
 import { FormModule } from "../form";
-import testData from "../form/data/testData.json";
+import fieldData from "./data/fieldsData.json";
+import gatewayFieldsData from "./data/gatewayFieldsData.json";
 import { useEffect, useState } from "react";
+import './style.css'
+import useAddGroupFields from "../form/hook/useAddGroupFields";
+import { PreDataType } from "../form/type";
+import { FormInfo } from "./components/formInfo";
 
 export const CheckOutSimpleMolecule = () => {
-  const [formData, setFormData] = useState<any>(null);
+  const [formData, setFormData] = useState<PreDataType>(null);
+  const quantity = 2;
+  const keys = ["entering_tax_information"];
+
+  const extendedGroupsFields = useAddGroupFields({
+    groupsFields: fieldData,
+    quantity,
+    newData: gatewayFieldsData,
+  });
 
   useEffect(() => {
     if (formData) {
@@ -12,13 +25,15 @@ export const CheckOutSimpleMolecule = () => {
     }
   }, [formData]);
 
+
   return (
     <GridAtom gap={6}>
       <FormModule
-        setFormData={setFormData}
-        groupsFields={testData}
-        onCallBack={() => {
-          console.log("[CheckOutSimpleMolecule]");
+        groupsFields={extendedGroupsFields}
+        keysList={keys}
+        info={<FormInfo />}
+        onCallBack={(data) => {
+          setFormData(data)
         }}
       />
     </GridAtom>

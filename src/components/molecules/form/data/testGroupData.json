@@ -5,6 +5,20 @@
     "groupName": "agent_info",
     "fields": [
       {
+        "id": 5464565654,
+        "label": "Hola",
+        "name": "agent_ref",
+        "type": "text",
+        "columnSize": 3,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. 123456",
+        "textError": "Este campo é obrigatório",
+        "minlength": 0,
+        "maxlength": 1000
+      },
+      {
         "id": 1,
         "label": "Referência da agência",
         "name": "agent_ref",
@@ -15,8 +29,8 @@
         "default": "",
         "placeholder": "e.g. 123456",
         "textError": "Este campo é obrigatório",
-        "minlength": 2,
-        "maxlength": 50
+        "minlength": 0,
+        "maxlength": 1000
       },
       {
         "id": 2,
@@ -29,8 +43,8 @@
         "default": "",
         "placeholder": "e.g. João",
         "textError": "Este campo é obrigatório",
-        "minlength": 2,
-        "maxlength": 50
+        "minlength": 0,
+        "maxlength": 1000
       },
       {
         "id": 3,
@@ -44,7 +58,7 @@
         "placeholder": "e.g. +351 253 924 243",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 4,
@@ -58,7 +72,7 @@
         "placeholder": "e.g. +351 253 924 243",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       }
     ]
   },
@@ -78,8 +92,8 @@
         "default": "",
         "textError": "El nombre de la empresa es obligatorio",
         "placeholder": "e.g. João",
-        "minlength": 2,
-        "maxlength": 100
+        "minlength": 0,
+        "maxlength": 1000
       },
       {
         "id": 2,
@@ -92,8 +106,8 @@
         "default": "",
         "placeholder": "e.g. Santos",
         "textError": "Este campo é obrigatório",
-        "minlength": 7,
-        "maxlength": 15
+        "minlength": 0,
+        "maxlength": 1000
       },
       {
         "id": 3,
@@ -107,7 +121,7 @@
         "placeholder": "e.g. Orbita Viagens",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 4,
@@ -121,7 +135,7 @@
         "placeholder": "",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 5,
@@ -135,12 +149,12 @@
         "placeholder": "e.g. orbita@orbitaviagens.com",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 6,
         "label": "Telefone",
-        "name": "phone_company",
+        "name": "owner_phone",
         "type": "phone",
         "columnSize": 3,
         "important": false,
@@ -149,7 +163,7 @@
         "placeholder": "e.g. +351 253 924 243",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 7,
@@ -163,7 +177,7 @@
         "placeholder": "e.g. 1600-239",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 8,
@@ -182,7 +196,7 @@
         "placeholder": "",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       }
     ]
   },
@@ -205,7 +219,7 @@
         "placeholder": "e.g. João",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 2,
@@ -219,7 +233,7 @@
         "placeholder": "e.g. Santos",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 3,
@@ -233,7 +247,7 @@
         "placeholder": "e.g. Santos",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 4,
@@ -247,7 +261,7 @@
         "placeholder": "e.g. 123456789",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 5,
@@ -505,11 +519,11 @@
           { "value": "ZM", "option": "Zambia" },
           { "value": "ZW", "option": "Zimbabwe" }
         ],
-        "default": "PT",
+        "default": "",
         "placeholder": "e.g. Portugal",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 6,
@@ -523,7 +537,7 @@
         "placeholder": "e.g. Santos",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 7,
@@ -537,7 +551,7 @@
         "placeholder": "e.g. Porto",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       },
       {
         "id": 8,
@@ -551,7 +565,7 @@
         "placeholder": "e.g. 1600-239",
         "textError": "Este campo é obrigatório",
         "minlength": 0,
-        "maxlength": 0
+        "maxlength": 1000
       }
     ]
   }

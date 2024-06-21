@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ButtonAtom, GridAtom, SelectAtom } from "../../../../../atoms";
 import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
-import { PackageServices } from "../../../../mainPackage/rendering";
+import { PackageServices } from "@/api/packages/type";
 
 interface ServiceTableProps {
   onCallBack: (id: number, isActive: boolean) => void;
@@ -33,6 +33,7 @@ export const ServiceTable = ({ onCallBack, data }: ServiceTableProps) => {
             { option: "2", value: "2" },
             { option: "3", value: "3" },
           ]}
+          onChangeCallback={()=>{}}
         ></SelectAtom>
       </GridAtom>
       <GridAtom style={{ flex: 1 }}>

@@ -12,7 +12,7 @@ import { GridAtom } from "..";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
-  type: AlertColor;
+  type: AlertColor | string;
   title: string;
   onCallBack: (instruction: string) => void;
   description: React.ReactNode;

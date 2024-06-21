@@ -5,7 +5,6 @@ import {
   TitleAtom,
 } from "../../../../atoms";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import { useEffect, useState } from "react";
 import { PackageServices } from "@/api/packages/type";
 
 interface ServiceInfoProps {

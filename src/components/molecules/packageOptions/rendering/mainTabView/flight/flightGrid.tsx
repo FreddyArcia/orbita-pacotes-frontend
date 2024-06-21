@@ -1,5 +1,5 @@
 import { FiltersSidebar } from ".";
-import { GridAtom, SelectAtom } from "../../../../../atoms";
+import { GridAtom } from "../../../../../atoms";
 import "./style.css";
 import { FlightCard } from "./flightCard";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
@@ -29,10 +29,10 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
         gap={2}
       >
         <GridAtom style={{ flex: 1, maxWidth: 300 }}>
-          <SelectAtom
+          {/* <SelectAtom
             placeholder="Preço: baixo para alto"
             options={[{ option: "Preço: baixo para alto", value: "1" }]}
-          />
+          /> */}
         </GridAtom>
 
         <GridAtom gap={4}>

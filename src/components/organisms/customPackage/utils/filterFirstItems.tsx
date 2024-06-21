@@ -1,5 +1,4 @@
-import { FullPackageData } from "@/api/packages/type";
-import { PackageServices } from "../../../molecules/mainPackage/rendering";
+import { FullPackageData, PackageServices } from "@/api/packages/type";
 
 export const filterFirstItems = (
   data: FullPackageData

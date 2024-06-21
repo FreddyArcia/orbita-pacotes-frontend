@@ -1,15 +1,11 @@
 import {
-  ButtonAtom,
   GridAtom,
   InputTextAtom,
-  PopoverFiltersGrigAtom,
   SelectCheckmarksAtom,
 } from "../..";
 
-import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { ColDefsType } from "../type";
 
@@ -22,7 +18,7 @@ export const TopActions = ({
   mainColDefs: ColDefsType[];
   setColDefs: (value: React.SetStateAction<ColDefsType[]>) => void;
 }) => {
-  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+  // OJO const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const onFilterTextBoxChanged = useCallback((e: any) => {
     if (e) {
       gridRef.current?.api.setQuickFilter(e);
@@ -34,9 +30,9 @@ export const TopActions = ({
     );
     setColDefs(newColDefs);
   };
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
+  // OJO const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  //   setAnchorEl(event.currentTarget);
+  // };
   return (
     <GridAtom direction="row" gap={2} style={{ width: "100%" }}>
       <GridAtom

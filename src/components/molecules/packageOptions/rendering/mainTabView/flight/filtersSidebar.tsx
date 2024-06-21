@@ -1,7 +1,6 @@
 import { FormGroup } from "@mui/material";
 import {
   CardAtom,
-  InputCheckBoxAtom,
   GridAtom,
   InputTextAtom,
   LabelAtom,
@@ -104,6 +103,7 @@ export const FiltersSidebar = () => {
             <SelectAtom
               options={[{ option: "a", value: "a" }]}
               placeholder="Selecionar"
+              onChangeCallback={()=>{}}
             />
           </GridAtom>
         </GridAtom>

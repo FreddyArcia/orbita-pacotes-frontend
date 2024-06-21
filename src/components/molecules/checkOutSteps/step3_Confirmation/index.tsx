@@ -1,4 +1,4 @@
-import { InputCheckBoxAtom, GridAtom, TitleAtom } from "../../../atoms";
+import { GridAtom, TitleAtom } from "../../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
 import { useContext } from "react";

@@ -45,7 +45,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
             <SelectAtom
               defaultValue="1"
               options={[{ option: "Preço: baixo para alto", value: "1" }, { option: "Preço: alto para baixo", value: "2" }]}
-              onChangeCallback={(value: string)=> {console.log(value)}}
+              onChangeCallback={(value)=> {console.log(value)}}
             />
           </GridAtom>
 

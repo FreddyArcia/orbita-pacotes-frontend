@@ -18,10 +18,13 @@ export interface OptionAuto {
 
 interface Props {
   packages: Array<Packages> | null;
-  callBack: (data:OptionAuto | null) => void;
+  callBack: (data: OptionAuto | null) => void;
 }
 
-export default function AutocompletePackages({ packages, callBack }: Readonly<Props>) {
+export default function AutocompletePackages({
+  packages,
+  callBack,
+}: Readonly<Props>) {
   const [autocompletevalue, setAutocompletevalue] = useState<any>(null);
 
   const options = useMemo(() => {
@@ -66,21 +69,26 @@ export default function AutocompletePackages({ packages, callBack }: Readonly<Pr
   const handleOnChange = (newValue: OptionAuto) => {
     if (!newValue) {
       setAutocompletevalue(null);
-      callBack(null)
+      callBack(null);
     } else {
       const newData: OptionAuto = {
         ...newValue,
         label: handleSplitText(newValue.label),
       };
       setAutocompletevalue(newData);
-      callBack(newData)
+      callBack(newData);
     }
   };
 
   if (!packages) {
     return (
       <GridAtom>
-        <SelectAtom disabled={true} placeholder="Selecionar" options={[]} />
+        <SelectAtom
+          disabled={true}
+          placeholder="Selecionar"
+          options={[]}
+          onChangeCallback={() => {}}
+        />
       </GridAtom>
     );
   }

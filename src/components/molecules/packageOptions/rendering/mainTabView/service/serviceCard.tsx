@@ -111,6 +111,7 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
 
       <GridAtom style={{ flex: 1 }}>
         <GeneralTable
+        length={5}
           mainColDefs={servicesColDefs()}
           rowData={data ?? []}
           onCellClicked={onCellClicked}

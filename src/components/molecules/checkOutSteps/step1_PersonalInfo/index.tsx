@@ -3,7 +3,6 @@ import {
   GridAtom,
   TitleAtom,
   AccordionAtom,
-  InputCheckBoxAtom,
 } from "../../../atoms";
 import {
   GuestsInfoFields,
@@ -101,7 +100,7 @@ const PersonalInfoMolecule = () => {
               upDateFormData={propsContext?.upDateFormData!}
             />
 
-            <InputCheckBoxAtom
+            {/* <InputCheckBoxAtom
               name="entering_tax_information"
               checked={propsContext?.formData?.have_tax_info}
               onChangeCallback={(e) => {
@@ -112,7 +111,7 @@ const PersonalInfoMolecule = () => {
               }}
               options={[{option: "Inserir Informações Fiscais", value: "Inserir Informações Fiscais"}]}
 
-            />
+            /> */}
 
             {propsContext?.formData?.have_tax_info && (
               <TaxInfoFields

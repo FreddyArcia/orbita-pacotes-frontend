@@ -76,8 +76,8 @@ export const ExitPointFieldMolecule = ({
         id="exit_point"
         placeholder="Selecionar"
         options={dataToExitPoint ?? []}
-        onChangeCallback={(data: string) => {
-          handleExitPoint(data, packForm!);
+        onChangeCallback={(data) => {
+          handleExitPoint(data as string, packForm!);
         }}
       />
     </GridAtom>

@@ -1,4 +1,5 @@
-import { PackageServices } from "../../mainPackage/rendering";
+import { PackageServices } from "@/api/packages/type";
+
 
 export const groupedServices = (package_services: PackageServices[]) => {
   if(!package_services){return package_services}

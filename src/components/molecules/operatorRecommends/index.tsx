@@ -21,6 +21,7 @@ export const OperatorRecommendsMolecule = () => {
             ]}
             IconComponent={ImportExportIcon}
             placeholder="Ordem"
+            onChangeCallback={()=>{}}
           />
         </GridAtom>
       </GridAtom>

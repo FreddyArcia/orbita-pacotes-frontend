@@ -44,19 +44,19 @@ export const PopoverFiltersGrigAtom = ({
                     <LabelAtom>
                         Estado
                     </LabelAtom>
-                    <SelectAtom options={[{value: 'a', option:'a'}]}></SelectAtom>
+                    <SelectAtom onChangeCallback={()=>{}} options={[{value: 'a', option:'a'}]}></SelectAtom>
                 </GridAtom>
                 <GridAtom lg={3.6}>
                     <LabelAtom>
                         Pensāo
                     </LabelAtom>
-                    <SelectAtom options={[{value: 'a', option:'a'}]}></SelectAtom>
+                    <SelectAtom onChangeCallback={()=>{}} options={[{value: 'a', option:'a'}]}></SelectAtom>
                 </GridAtom>
                 <GridAtom lg={3.6}>
                     <LabelAtom>
                         Reserva
                     </LabelAtom>
-                    <SelectAtom options={[{value: 'a', option:'a'}]}></SelectAtom>
+                    <SelectAtom onChangeCallback={()=>{}} options={[{value: 'a', option:'a'}]}></SelectAtom>
                 </GridAtom>
 
                 <GridAtom lg={12} alignItems="flex-end">

@@ -3,11 +3,18 @@ import TagAtom from "../tag";
 import TitleAtom from "../title";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 
-type HotelOperatorAndStarsAtomType = {
+export type LayoutHotelOperStars = {
+  starsInLineBreak?: boolean;
+}
+
+interface HotelOperatorAndStarsProps {
+  title?: string;
   useTag: boolean;
   tagLabel?: string;
+  nameClass?: string;
   starsCuantity: number;
-  title?: string;
+  style?: React.CSSProperties;
+  layout?: LayoutHotelOperStars;
 };
 export function renderStars(starsCuantity: number) {
   const stars = [];
@@ -22,19 +29,22 @@ export function renderStars(starsCuantity: number) {
   return stars;
 }
 export const HotelOperatorAndStarsAtom = ({
-  useTag,
-  tagLabel,
-  starsCuantity,
   title,
-}: HotelOperatorAndStarsAtomType) => {
+  style,
+  useTag,
+  layout,
+  tagLabel,
+  nameClass,
+  starsCuantity,
+}: HotelOperatorAndStarsProps) => {
   return (
-    <GridAtom gap={1}>
+    <GridAtom gap={1} nameClass={nameClass}>
       {useTag && <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>}
       <GridAtom
         direction="row"
         alignItems="center"
         gap={1}
-        style={{ flexFlow: "wrap" }}
+        style={{ ...style, flexFlow: "wrap" }}
       >
         <GridAtom
           style={{
@@ -44,26 +54,31 @@ export const HotelOperatorAndStarsAtom = ({
             minWidth: "inherit",
           }}
         >
-          <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
-        </GridAtom>
-        <GridAtom
-          style={{ flex: "none", minWidth: 130, width: "initial" }}
-          direction="row"
-          justifyContent="flex-start"
-        >
-          {renderStars(starsCuantity)}
-          {starsCuantity > 5 && (
+          <TitleAtom type="h3" style={{ lineHeight: 1.3 }}>
+            {title ?? "Nome do Hotel"}
+            {layout?.starsInLineBreak ? <br /> : " "}
             <span
               style={{
-                fontSize: "12px",
                 position: "relative",
-                top: 2,
-                left: 3,
+                display: "inline-block",
+                top: -1,
               }}
             >
-              (+{starsCuantity - 5})
+              {renderStars(starsCuantity)}
+              {starsCuantity > 5 && (
+                <span
+                  style={{
+                    fontSize: "12px",
+                    position: "relative",
+                    top: 2,
+                    left: 3,
+                  }}
+                >
+                  (+{starsCuantity - 5})
+                </span>
+              )}
             </span>
-          )}
+          </TitleAtom>
         </GridAtom>
       </GridAtom>
     </GridAtom>

@@ -6,8 +6,6 @@ import {
   TitleAtom,
   DividingLineAtom,
 } from "../../atoms";
-import pingIcon from "../../../assets/icons/pingIcon.svg";
-import calendarIconV2 from "../../../assets/icons/calendarIconV2.svg";
 import "./style.css";
 import { useAtom } from "jotai";
 import {
@@ -15,6 +13,7 @@ import {
   hotelSelectedDataAtom,
 } from "../../../store/hotelSelectedAtom";
 import { numberOfNights } from "../../../api/utils";
+import { SvgIcon } from "@/assets/icons";
 
 export const ResultBottomMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
@@ -29,7 +28,7 @@ export const ResultBottomMolecule = () => {
           title={hotelSelectedData.hotel.hotel_name}
         />
         <IconTextAtom
-          icon={pingIcon}
+          icon={SvgIcon.pingIcon}
           label={hotelSelectedData.hotel.localization}
         />
       </GridAtom>
@@ -38,7 +37,7 @@ export const ResultBottomMolecule = () => {
 
       <GridAtom nameClass="boxTwo" gap={1}>
         <IconTextAtom
-          icon={calendarIconV2}
+          icon={SvgIcon.calendarIconV2}
           label={`${hotelSelectedData.checkinCheckout} (${numberOfNights(
             hotelSelectedData.checkinCheckout
           )} Noites)`}

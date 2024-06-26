@@ -1,4 +1,4 @@
-import { convertDateFormat, handleLabelDistText } from "@/api/utils";
+import { convertDateFormat, distributionsText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
 import { FullAvailabilityRequest } from "@/api/packages/type";
@@ -61,8 +61,8 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>
           <TitleAtom type="h3">
-            {handleLabelDistText(
-              data.distributions,
+            {distributionsText(
+              data.distributions.length,
               [data.distributions.reduce((sum, item) => sum + item.adults, 0)],
               [data.distributions.reduce((sum, item) => sum + item.children, 0)]
             )}

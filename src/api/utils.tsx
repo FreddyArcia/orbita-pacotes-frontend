@@ -1,4 +1,4 @@
-import { DistributionsToSeach } from "@/components/molecules/searchPackagesForm/packagesInfo/type";
+
 import { ApiResponse, TransformedData } from "./type";
 import {
   Distributions,
@@ -148,21 +148,20 @@ export const numberOfNights = (checkinCheckout: string) => {
   return diffInMs / (1000 * 60 * 60 * 24);
 };
 
-export const handleLabelDistText = (
-  distributions?: DistributionsToSeach[],
+export const distributionsText = (
+  rooms?: number,
   adults?: number[] | null,
   children?: number[] | null,
-  small?: boolean,
+  small?: boolean
 ) => {
-  const nDist = distributions?.length;
   const nAdults = adults?.reduce((acc, curr) => acc + curr, 0);
   const nChildren = children?.reduce((acc, curr) => acc + curr, 0);
-  const textRooms = `${nDist} quarto${nDist! > 1 ? "s" : ""}`;
+  const textRooms = `${rooms} quarto${rooms! > 1 ? "s" : ""}`;
   const textAdults =
     nAdults! > 0 ? `${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
   const textChildren =
     nChildren! > 0 ? `${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
-  return (small ? '' : textRooms + '; ') + textAdults + '; ' + textChildren;
+  return (small ? "" : textRooms + "; ") + textAdults + "; " + textChildren;
 };
 
 export const handlePackFullPrice = (packData?: FullPackageData) => {

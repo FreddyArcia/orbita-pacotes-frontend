@@ -7,6 +7,10 @@ div.CardAtom {
 div.CardAtom > div.MuiCardContent-root {
   padding: 0;
 }
+div.Card_outlined {
+  background: transparent;
+  border: 1px solid #A3ABB0;
+}
 div.CardHeade {
   background: #fefefe;
 }

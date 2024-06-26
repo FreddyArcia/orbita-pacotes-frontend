@@ -1,17 +1,16 @@
 import { GridAtom, InputCheckBoxAtom } from "@/components/atoms";
-import { FormModule } from "../form";
-import fieldData from "./data/fieldsData.json";
-import gatewayFieldsData from "./data/gatewayFieldsData.json";
-// import { useEffect, useState } from "react";
-import "./style.css";
 import useAddGroupFields from "../form/hook/useAddGroupFields";
-import { PreDataType } from "../form/type";
-import { FormInfo } from "./components/formInfo";
+import gatewayFieldsData from "./data/gatewayFieldsData.json";
 import { groupingFormData } from "../form/lib/transformData";
+import { FormInfo } from "./components/formInfo";
+import fieldData from "./data/fieldsData.json";
+import { PreDataType } from "../form/type";
+import { FormModule } from "../form";
 import { useState } from "react";
+import "./style.css";
+import { navigateTo } from "@/utils";
 
 export const CheckOutSimpleMolecule = () => {
-  // const [formData, setFormData] = useState<PreDataType>(null);
   const quantity = 2;
   const keys = ["tax_information"];
 
@@ -25,11 +24,13 @@ export const CheckOutSimpleMolecule = () => {
   const handleSendData = (data: PreDataType) => {
     const groupingData = groupingFormData(data);
     console.log("[CheckOutSimpleMolecule]", groupingData);
+    navigateTo("check_out/sales_receipt")
   };
 
   return (
     <GridAtom gap={6}>
       <FormModule
+        actionBtnLabel="Finalizar Reserva"
         externalApproval={i_reed}
         additionalFields={
           <InputCheckBoxAtom

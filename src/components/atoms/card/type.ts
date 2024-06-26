@@ -14,10 +14,10 @@ interface Header {
 }
 
 interface CardAtomPropsIt {
-  type?: "card" | "box";
+  type?: "card" | "box" | "outlined";
   className?: string;
   header?: Header;
   children?: React.ReactNode;
   collapseData?: CollapseData;
-  style?: React.CSSProperties
+  style?: React.CSSProperties;
 }

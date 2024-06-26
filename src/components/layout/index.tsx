@@ -70,11 +70,7 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
           />
         )}
       </GridAtom>
-      {layoutType?.sideBar ? (
-        <SideBarAtom>{layoutType?.sideBar}</SideBarAtom>
-      ) : (
-        ""
-      )}
+      {layoutType?.sideBar && <SideBarAtom>{layoutType?.sideBar}</SideBarAtom>}
     </GridAtom>
   );
 };

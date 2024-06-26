@@ -11,7 +11,7 @@ import "./style.css";
 import { RoomsDist } from "./components/rooms";
 import { AcctionsBtn } from "./components/acctionsBnt";
 import { FormDataToSeach } from "../../type";
-import { handleLabelDistText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 
 export const DistributionFieldMolecule = ({
   formData,
@@ -76,7 +76,7 @@ export const DistributionFieldMolecule = ({
       >
         <span className="ellipsisText">
           {formData?.distributions
-            ? handleLabelDistText(formData?.distributions, adults, children)
+            ? distributionsText(formData?.distributions.length, adults, children)
             : "Selecionar"}
         </span>
       </ButtonAtom>

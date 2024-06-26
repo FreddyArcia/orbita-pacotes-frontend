@@ -68,6 +68,7 @@ export const HotelCardHeader = ({
               useTag={false}
               starsCuantity={5}
               title={hotel.hotel_name}
+              layout={{starsInLineBreak: false}}
             />
             <p style={{ fontSize: 14 }}>{hotel.hotel_address}</p>
           </GridAtom>

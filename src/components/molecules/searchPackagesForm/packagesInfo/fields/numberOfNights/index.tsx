@@ -25,7 +25,7 @@ export const NightsFieldMolecule = ({
       </LabelAtom>
       <SelectAtom
         disabled={disabled}
-        important={true}
+        important={true} 
         id="number_of_nights"
         placeholder="Selecionar"
         options={dataToNights! ?? []}

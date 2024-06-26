@@ -8,7 +8,7 @@ import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
 import { formatingTypeToTitle } from "../../packageOptions/utils/formatingTypeToTitle";
 
-export const ServicesInfo = () => {
+export const ServicesInfo = ({ row }: { row?: boolean }) => {
   const [packData] = useAtom(packDataStore);
   const packServicesStays = useMemo(
     () => packData?.package_services,
@@ -18,53 +18,64 @@ export const ServicesInfo = () => {
   return (
     <GridAtom gap={2}>
       <TitleAtom type={"h2"}>Serviços</TitleAtom>
-      {packServicesStays?.map((service: PackageServices, index: number) => {
-        return (
-          <GridAtom key={`${service.id}_${index + 1}`} gap={2}>
-            <GridAtom>
-              <GridAtom
-                direction="row"
-                alignItems="center"
-                justifyContent="space-between"
-                gap={0}
-                style={{
-                  backgroundColor: "#F0FAFE",
-                  padding: "4px 16px",
-                  borderRadius: 8,
-                }}
-              >
+      <GridAtom direction={row ? "row" : "column"} gap={2}>
+        {packServicesStays?.map((service: PackageServices, index: number) => {
+          return (
+            <GridAtom
+              key={`${service.id}_${index + 1}`}
+              gap={2}
+              style={{
+                flex: row ? '1 0 40%' : "initial",
+                minWidth: 250
+              }}
+            >
+              <GridAtom>
                 <GridAtom
                   direction="row"
                   alignItems="center"
-                  gap={2}
-                  style={{ width: "initial" }}
+                  justifyContent="space-between"
+                  gap={0}
+                  style={{
+                    backgroundColor: row ? "#fff" : "#F0FAFE",
+                    padding: "4px 16px",
+                    borderRadius: 8,
+                  }}
                 >
-                  <GridAtom style={{ width: 30 }}>
-                    {service.type === "transfer" ? (
-                      <DirectionsBusIcon />
-                    ) : service.type === "insurance" ? (
-                      <VerifiedUserRoundedIcon />
-                    ) : (
-                      <VerifiedRoundedIcon />
-                    )}
+                  <GridAtom
+                    direction="row"
+                    alignItems="center"
+                    gap={2}
+                    style={{ width: "initial" }}
+                  >
+                    <GridAtom style={{ width: 30 }}>
+                      {service.type === "transfer" ? (
+                        <DirectionsBusIcon />
+                      ) : service.type === "insurance" ? (
+                        <VerifiedUserRoundedIcon />
+                      ) : (
+                        <VerifiedRoundedIcon />
+                      )}
+                    </GridAtom>
+                    <TitleAtom type="h3">
+                      {formatingTypeToTitle(service.type)}
+                    </TitleAtom>
                   </GridAtom>
-                  <TitleAtom type="h3">{formatingTypeToTitle(service.type)}</TitleAtom>
+                  <TitleAtom type="h3">Quantidade: 6</TitleAtom>
                 </GridAtom>
-                {/* <TitleAtom type="h3">Quantidade: 6</TitleAtom> */}
-              </GridAtom>
-              <GridAtom
-                direction="row"
-                gap={2}
-                p={2}
-                style={{ flexFlow: "wrap" }}
-              >
-                <TitleAtom type="span">{service.title}</TitleAtom>
-                <TitleAtom type="span">{service.description}</TitleAtom>
+                <GridAtom
+                  direction="row"
+                  gap={2}
+                  p={2}
+                  style={{ flexFlow: "wrap" }}
+                >
+                  <TitleAtom type="span">{service.title}</TitleAtom>
+                  <TitleAtom type="span">{service.description}</TitleAtom>
+                </GridAtom>
               </GridAtom>
             </GridAtom>
-          </GridAtom>
-        );
-      })}
+          );
+        })}
+      </GridAtom>
     </GridAtom>
   );
 };

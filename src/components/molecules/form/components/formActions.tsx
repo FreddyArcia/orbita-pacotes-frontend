@@ -12,6 +12,7 @@ interface ActionsFormProps {
   formData: PreDataType;
   groupsFields: GroupFields[];
   externalApproval: boolean;
+  actionBtnLabel: string;
 }
 
 export const FormActions = ({
@@ -21,6 +22,7 @@ export const FormActions = ({
   goBack,
   onCallBack,
   groupsFields,
+  actionBtnLabel,
   externalApproval,
 }: ActionsFormProps) => {
 
@@ -81,7 +83,7 @@ export const FormActions = ({
               onCallBack();
             }}
           >
-            Persquisar
+            {actionBtnLabel}
           </ButtonAtom>
         </Grid>
       </GridAtom>

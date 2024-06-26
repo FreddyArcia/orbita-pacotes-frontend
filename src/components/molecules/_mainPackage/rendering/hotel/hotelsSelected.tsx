@@ -4,8 +4,6 @@ import {
   IconTextAtom,
 } from "../../../../atoms";
 import TestImg from "@/assets/testResources/testImg.webp";
-import coffeeIcon from "@/assets/icons/coffeeCupIcon.svg";
-import bedIcon from "@/assets/icons/bedIcon.svg";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import { HotelStays } from "@/api/packages/type";
 
@@ -13,6 +11,7 @@ import { renderDistributions } from "./lib/renderDistributions";
 import { renderPensionType } from "./lib/renderPensionType";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { SvgIcon } from "@/assets/icons";
 
 export const HotelsSelected = ({ hotels }: HotelStays) => {
   const [packData] = useAtom(packDataStore);
@@ -37,7 +36,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
       </GridAtom>
       <GridAtom gap={1}>
         <IconTextAtom
-          icon={coffeeIcon}
+          icon={SvgIcon.coffeeIcon}
           labelNode={
             <span style={{ lineHeight: 1.4 }}>
               {renderPensionType(hotels[0])}
@@ -52,7 +51,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
         )}
 
         <IconTextAtom
-          icon={bedIcon}
+          icon={SvgIcon.bedIcon}
           labelNode={
             <span style={{ lineHeight: 1.4 }}>
               {renderDistributions(hotels[0])}

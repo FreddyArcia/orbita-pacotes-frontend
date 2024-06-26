@@ -6,11 +6,7 @@ import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import PdfGenerator from "@/components/organisms/pdfGenerator";
 
-export const ActionsModule = ({
-  onCallBack,
-}: {
-  onCallBack: () => void;
-}) => {
+export const ActionsModule = ({ onCallBack }: { onCallBack: () => void }) => {
   const [packData] = useAtom(packDataStore);
   const { setCourier } = useCourier();
 

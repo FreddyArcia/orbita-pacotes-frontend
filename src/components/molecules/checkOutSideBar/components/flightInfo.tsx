@@ -1,16 +1,17 @@
 import { GridAtom, TitleAtom } from "@/components/atoms";
 import { useMemo } from "react";
 import { PackageFlight } from "@/api/packages/type";
-import FlightIcon from "@/assets/icons/flightIcon.svg";
-import FlightBackIcon from "@/assets/icons/flightBackIcon.svg";
 import { convertDateFormat } from "@/api/utils";
+import { SvgIcon } from "@/assets/icons";
 
 export const FlightInfo = ({
   flight,
   type,
+  row,
 }: {
   flight: PackageFlight;
   type: "from" | "to";
+  row?: boolean;
 }) => {
   const date = useMemo(() => {
     if (type === "from") {
@@ -19,9 +20,16 @@ export const FlightInfo = ({
     return flight.inbound_flight.flight_dates;
   }, [flight]);
 
-  const icon = type === "from" ? FlightIcon : FlightBackIcon;
+  const icon = type === "from" ? SvgIcon.FlightIcon : SvgIcon.FlightBackIcon;
   return (
-    <GridAtom key={flight.id} gap={2}>
+    <GridAtom
+      key={flight.id}
+      gap={2}
+      style={{
+        flex: row ? "1 0 40%" : "initial",
+        minWidth: 250,
+      }}
+    >
       <GridAtom>
         <GridAtom
           direction="row"
@@ -29,7 +37,7 @@ export const FlightInfo = ({
           justifyContent="space-between"
           gap={0}
           style={{
-            backgroundColor: "#F0FAFE",
+            backgroundColor: row ? "#fff" : "#F0FAFE",
             padding: "4px 16px",
             borderRadius: 8,
           }}
@@ -48,7 +56,7 @@ export const FlightInfo = ({
               {convertDateFormat(date.landing_data.flight_date, true)}
             </TitleAtom>
           </GridAtom>
-          {/* <TitleAtom type="h3">Quantidade: 6</TitleAtom> */}
+          <TitleAtom type="h3">Quantidade: 6</TitleAtom>
         </GridAtom>
         <GridAtom direction="row" gap={2} p={2} style={{ flexFlow: "wrap" }}>
           <TitleAtom type="span">{date.take_off_data.flight_number}</TitleAtom>

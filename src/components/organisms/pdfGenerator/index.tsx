@@ -1,38 +1,19 @@
 import { FullPackageData } from "@/api/packages/type";
 import { PDFDownloadLink, Font } from "@react-pdf/renderer";
-import { PackgeDetails } from "./components/packgeDetails";
+import { PackgeDetails, SalesData } from "./components/packgeDetails";
+import { registerFont } from "./lib";
 
-Font.register({
-  family: "Roboto",
-  fonts: [
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Thin.ttf`,
-      fontWeight: 100,
-    },
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Light.ttf`,
-      fontWeight: 300,
-    },
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Regular.ttf`,
-      fontWeight: 400,
-    },
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Medium.ttf`,
-      fontWeight: 500,
-    },
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Bold.ttf`,
-      fontWeight: 700,
-    },
-    {
-      src: `/src/assets/fonts/Roboto/Roboto-Black.ttf`,
-      fontWeight: 900,
-    },
-  ],
-});
+Font.register(registerFont);
 
-const PdfGenerator = ({ data }: { data: FullPackageData }) => {
+const PdfGenerator = ({
+  data,
+  btnLabel,
+  salesData,
+}: {
+  data: FullPackageData;
+  btnLabel?: string;
+  salesData?: SalesData;
+}) => {
   const dateToday = new Date();
   const day = dateToday.getDate().toString().padStart(2, "0");
   const month = (dateToday.getMonth() + 1).toString().padStart(2, "0");
@@ -48,12 +29,14 @@ const PdfGenerator = ({ data }: { data: FullPackageData }) => {
   return (
     <PDFDownloadLink
       className="PdfGeneralBtn"
-      document={<PackgeDetails data={data} />}
+      document={<PackgeDetails data={data} salesData={salesData} />}
       fileName={`${formateDate}_${cleanFileName(
         data.package_search?.package_details.product_name!
       )}.pdf`}
     >
-      {({ loading }) => (loading ? "Loading document..." : "PDF de orçamento")}
+      {({ loading }) =>
+        loading ? "Loading document..." : btnLabel ?? "PDF de orçamento"
+      }
     </PDFDownloadLink>
   );
 };

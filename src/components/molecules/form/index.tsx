@@ -12,6 +12,7 @@ import { ErrorFrormType, FormModuleProps, PreDataType } from "./type";
 export const FormModule = ({
   externalApproval,
   additionalFields,
+  actionBtnLabel,
   groupsFields,
   onCallBack,
   keysList,
@@ -61,7 +62,8 @@ export const FormModule = ({
           formData={preData}
           groupsFields={visibleGroups}
           onCallBack={handleFormActions}
-          externalApproval={externalApproval ?? false }
+          actionBtnLabel={actionBtnLabel}
+          externalApproval={externalApproval ?? false}
           goBack={() => navigateTo("/custom-package")}
         />
         <SpaceAtom v={75} />

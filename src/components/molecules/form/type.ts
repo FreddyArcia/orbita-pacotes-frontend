@@ -45,11 +45,11 @@ export interface GroupFields {
 }
 
 export type FieldsValueType =
-| string
-| number
-| boolean
-| { [key: string]: boolean }
-| DayValue;
+  | string
+  | number
+  | boolean
+  | { [key: string]: boolean }
+  | DayValue;
 
 export type PreDataType = {
   [key: string]: FieldsValueType;
@@ -59,10 +59,15 @@ export type GroupedDataType = {
   [key: string]: any[];
 };
 
-export type ErrorStructure = { groupId: number; fieldId: number; errorMessage: string }
-export type ErrorFrormType = null | ErrorStructure
+export type ErrorStructure = {
+  groupId: number;
+  fieldId: number;
+  errorMessage: string;
+};
+export type ErrorFrormType = null | ErrorStructure;
 
 export interface FormModuleProps {
+  actionBtnLabel: string;
   onCallBack: (data: PreDataType) => void;
   groupsFields: GroupFields[];
   info?: React.ReactNode;

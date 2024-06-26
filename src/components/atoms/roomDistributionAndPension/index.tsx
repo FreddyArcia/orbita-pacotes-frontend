@@ -1,9 +1,8 @@
 import {GridAtom, TitleAtom, IconTextAtom, DividingLineAtom} from "../";
-import coffeeCupIcon from "../../../assets/icons/coffeeCupIcon.svg";
-import bedIcon from "../../../assets/icons/bedIcon.svg";
 import PersonIcon from "@mui/icons-material/Person";
 import "./style.css";
 import { decoderPensionType } from "../../../api/utils";
+import { SvgIcon } from "@/assets/icons";
 
 type RoomDistribution = {
   data?: Array<any>;
@@ -25,7 +24,7 @@ const StyleOne = ({nameClass, data}:StyleType) => {
           const cleanedString = item?.rooms[0]?.room_type?.replace(substringToRemove, "");
           return (
             <GridAtom key={item.id} nameClass="columnRoomDistribution">
-              <IconTextAtom icon={bedIcon} label={cleanedString ?? ''} bold={true} />
+              <IconTextAtom icon={SvgIcon.bedIcon} label={cleanedString ?? ''} bold={true} />
               <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
                 {item.number_of_adults > 0 && <span>{item.number_of_adults} Adultos</span>}
                 {item.number_of_children > 0 && <span>{item.number_of_children} Crianças</span>}
@@ -33,7 +32,7 @@ const StyleOne = ({nameClass, data}:StyleType) => {
             </GridAtom>
           )
           }) : (<GridAtom nameClass="columnRoomDistribution">
-                  <IconTextAtom icon={bedIcon} label={'Nome do Quarto'} bold={true} />
+                  <IconTextAtom icon={SvgIcon.bedIcon} label={'Nome do Quarto'} bold={true} />
                   <GridAtom style={{ padding: "4px 0 0 26px" }} gap={0.3}>
                     <span>2 Adultos</span>
                     <span>2 Crianças</span>
@@ -98,7 +97,7 @@ export const RoomDistributionAndPensionAtom = ({
 
   return (
     <GridAtom gap={2}>
-      {styleType != 2 && <IconTextAtom icon={coffeeCupIcon} label={decoderPensionType(pensionType)} />}
+      {styleType != 2 && <IconTextAtom icon={SvgIcon.coffeeIcon} label={decoderPensionType(pensionType)} />}
       {showResume && (
         <IconTextAtom
           icon={<PersonIcon />}

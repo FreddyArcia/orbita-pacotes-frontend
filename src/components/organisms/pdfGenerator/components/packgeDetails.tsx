@@ -10,11 +10,32 @@ import { ServicesInfo } from "./servicesInfo";
 import { LegalInfo } from "./legalInfo";
 import { Pagination } from "./pagination";
 
-export const PackgeDetails = ({ data }: { data: FullPackageData }) => (
+export interface SalesData {
+  bookingCode: number;
+  refCode: number;
+}
+
+export const PackgeDetails = ({
+  data,
+  salesData,
+}: {
+  data: FullPackageData;
+  salesData?: SalesData;
+}) => (
   <Document>
     <Page size="A4" style={styles.page}>
-      <View>
+      <View
+        style={[
+          styles.row,
+          { justifyContent: "space-between", alignItems: "center" },
+        ]}
+      >
         <Image src={windmillLogo} style={styles.logo} />
+        {salesData && (
+          <Text style={[styles.sub_title_bold, { color: "#2B5769" }]}>
+            Reserva efetuada com sucesso!
+          </Text>
+        )}
       </View>
       <Text style={styles.title}>Detalhes da Pesquisa</Text>
       <SummaryMolecule {...data} />
@@ -26,7 +47,7 @@ export const PackgeDetails = ({ data }: { data: FullPackageData }) => (
     <Page size="A4" style={styles.page}>
       <FlightInfo {...data} />
       <ServicesInfo {...data} />
-      <LegalInfo {...data} />
+      <LegalInfo data={data} salesData={salesData} />
       <Pagination pageNumber={2} totalPages={2} />
     </Page>
   </Document>

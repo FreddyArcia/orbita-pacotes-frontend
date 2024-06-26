@@ -2,9 +2,7 @@ import { Text, View } from "@react-pdf/renderer";
 import { styles } from "../style";
 import { FullPackageData, Hotels } from "@/api/packages/type";
 import { useMemo } from "react";
-import { convertDateFormat, handleLabelDistText } from "@/api/utils";
-import { renderPensionTypev2 } from "@/components/molecules/mainPackage/rendering/hotel/lib/renderPensionType";
-import { transformDistributions } from "@/components/molecules/mainPackage/rendering/hotel/lib/transformDistributions";
+import { convertDateFormat, distributionsText } from "@/api/utils";
 import {
   BedIcon,
   CalendarIcon,
@@ -13,6 +11,10 @@ import {
   StarIcon,
   UserIcon,
 } from "./icons";
+import {
+  renderPensionTypev2,
+  transformDistributions,
+} from "@/components/molecules/hotelInfo/lib";
 
 export const HotelsInfo = (data: FullPackageData) => {
   const packHotelsStays = useMemo(() => data.package_hotel.hotel_stays, [data]);
@@ -54,8 +56,16 @@ export const HotelsInfo = (data: FullPackageData) => {
                     <View>
                       <Text style={styles.text_bold}>{hotel.hotel_name}</Text>
                     </View>
-                    <View style={{flexDirection: "row", alignItems: 'center', gap: 8}}>
-                      <View style={{flexDirection: "row", alignItems: 'center'}}>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 8,
+                      }}
+                    >
+                      <View
+                        style={{ flexDirection: "row", alignItems: "center" }}
+                      >
                         {renderStars(hotel.stars)}
                       </View>
                       {hotel.stars > 5 && (
@@ -114,8 +124,8 @@ export const HotelsInfo = (data: FullPackageData) => {
                       </View>
                       <View>
                         <Text style={styles.text}>
-                          {handleLabelDistText(
-                            data.package_search.distributions,
+                          {distributionsText(
+                            data.package_search.distributions.length,
                             [
                               data.package_search.distributions.reduce(
                                 (sum, item) => sum + item.adults,

@@ -1,11 +1,10 @@
 import { PackageFlight } from "@/api/packages/type";
 import { convertDateFormat } from "@/api/utils";
+import { SvgIcon } from "@/assets/icons";
 import { CardAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { useAtom } from "jotai";
 import { useMemo } from "react";
-import FlightIcon from "@/assets/icons/flightIcon.svg";
-import FlightBackIcon from "@/assets/icons/flightBackIcon.svg";
 
 export const PackFlightDetail = () => {
   const [packData] = useAtom(packDataStore);
@@ -58,7 +57,7 @@ export const PackFlightDetail = () => {
                   gap={2}
                 >
                   <GridAtom style={{ flex: 1.6, width: 30 }}>
-                    <img src={FlightIcon} alt="icon Flight" />
+                    <img src={SvgIcon.FlightIcon} alt="icon Flight" />
                   </GridAtom>
                   <TitleAtom type="span">
                     {from.take_off_data.flight_number}
@@ -122,7 +121,7 @@ export const PackFlightDetail = () => {
                   gap={2}
                 >
                   <GridAtom style={{ flex: 1.6, width: 30 }}>
-                    <img src={FlightBackIcon} alt="icon Flight" />
+                    <img src={SvgIcon.FlightBackIcon} alt="icon Flight" />
                   </GridAtom>
                   <TitleAtom type="span">
                     {to.take_off_data.flight_number}

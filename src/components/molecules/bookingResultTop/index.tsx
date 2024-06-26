@@ -1,6 +1,5 @@
 import { navigateTo } from "../../../utils";
 import { ButtonAtom, GridAtom, TitleAtom } from "../../atoms";
-import mbMultibancoBigLogo from "../../../assets/icons/mbMultibancoGigLogo.svg";
 import { useAtom } from "jotai";
 import {
   HotelSelectedType,
@@ -8,6 +7,7 @@ import {
 } from "../../../store/hotelSelectedAtom";
 import { newReserveDataCollectedAtom } from "../../../store/reserveDataCollected";
 import { DataFormType } from "../../organisms/checkOut/type";
+import { SvgIcon } from "@/assets/icons";
 
 export const ResultTopMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
@@ -45,7 +45,7 @@ export const ResultTopMolecule = () => {
           direction="row"
         >
           <GridAtom style={{ flex: "0 0 70px", width: "70px" }}>
-            <img src={mbMultibancoBigLogo} alt="MB Multibanco Big Logo" />
+            <img src={SvgIcon.mbMultibancoBigLogo} alt="MB Multibanco Big Logo" />
           </GridAtom>
           <GridAtom gap={2} style={{ flex: "0 0 190px", width: "190px" }}>
             <GridAtom direction="row" justifyContent="space-between">

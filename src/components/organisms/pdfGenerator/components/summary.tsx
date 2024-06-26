@@ -1,7 +1,7 @@
 import { Text, View } from "@react-pdf/renderer";
 import { styles } from "../style";
 import { FullPackageData } from "@/api/packages/type";
-import { convertDateFormat, handleLabelDistText } from "@/api/utils";
+import { convertDateFormat, distributionsText } from "@/api/utils";
 export const SummaryMolecule = (data: FullPackageData) => {
   return (
     <View style={styles.section}>
@@ -46,8 +46,8 @@ export const SummaryMolecule = (data: FullPackageData) => {
           <View style={styles.columnW2}>
             <Text style={styles.small_text}>Distribuição</Text>
             <Text style={styles.text_bold}>
-              {handleLabelDistText(
-                data.package_search.distributions,
+              {distributionsText(
+                data.package_search.distributions.length,
                 [
                   data.package_search.distributions.reduce(
                     (sum, item) => sum + item.adults,

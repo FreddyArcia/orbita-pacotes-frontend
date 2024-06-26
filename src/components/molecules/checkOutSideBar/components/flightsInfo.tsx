@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { PackageFlight } from "@/api/packages/type";
 import { FlightInfo } from "./flightInfo";
 
-export const FlightsInfo = () => {
+export const FlightsInfo = ({row}:{row?: boolean}) => {
   const [packData] = useAtom(packDataStore);
   const packFlightsStays = useMemo(() => packData?.package_flight, [packData]);
 
@@ -14,9 +14,9 @@ export const FlightsInfo = () => {
       <TitleAtom type={"h2"}>Voos</TitleAtom>
       {packFlightsStays?.map((flight: PackageFlight, index: number) => {
         return (
-          <GridAtom key={`${flight.id}_${index + 1}`} gap={2}>
-            <FlightInfo flight={flight} type="from" />
-            <FlightInfo flight={flight} type="to" />
+          <GridAtom direction={row ? 'row' : 'column'} key={`${flight.id}_${index + 1}`} gap={2}>
+            <FlightInfo row={row} flight={flight} type="from" />
+            <FlightInfo row={row} flight={flight} type="to" />
           </GridAtom>
         );
       })}

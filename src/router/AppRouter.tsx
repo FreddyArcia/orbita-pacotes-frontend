@@ -5,6 +5,7 @@ import {
   CustomPackagePage,
   Home,
   PackageDetailsPage,
+  PackageSalesReceiptPage,
 } from "../pages";
 import Layout from "../components/layout";
 
@@ -46,7 +47,9 @@ const RouteLists = () => {
         <Route
           path="check_out"
           element={<CheckOutPage setLayoutType={setLayoutType} />}
-        />
+        >
+        </Route>
+          <Route path="check_out/sales_receipt" element={<PackageSalesReceiptPage />} />
         {/* <Route
           path="check_out"
           element={

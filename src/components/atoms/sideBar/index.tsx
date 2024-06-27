@@ -1,18 +1,17 @@
-import React from "react"
-import GridAtom from "../grid"
-import './style.css'
+import React from "react";
+import GridAtom from "../grid";
+import "./style.css";
 
 type SideBarType = {
-    children: React.ReactNode
-}
-export const SideBarAtom = ({children}:SideBarType) => {
-    return (
-        <GridAtom nameClass="sideBarAtom" >
-            {
-                children
-            }
-        </GridAtom>
-    )
-}
+  type?: "simple" | "complex";
+  children: React.ReactNode;
+};
+export const SideBarAtom = ({ children, type }: SideBarType) => {
+  return (
+    <GridAtom nameClass={`sideBarAtom ${type ? type + "_style" : ""}`}>
+      {children}
+    </GridAtom>
+  );
+};
 
-export default SideBarAtom
+export default SideBarAtom;

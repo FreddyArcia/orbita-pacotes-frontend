@@ -2,12 +2,13 @@ import { FormGroup } from "@mui/material";
 import {
   CardAtom,
   GridAtom,
+  InputCheckBoxAtom,
   InputTextAtom,
   LabelAtom,
   SelectAtom,
   TitleAndActionBtnAtom,
-} from "../../../../../atoms";
-import { RangeScheduleAtom } from "../../../../../atoms/range/schedule";
+} from "@/components/atoms";
+import { RangeScheduleAtom } from "@/components/atoms/range/schedule";
 import { useEffect, useState } from "react";
 
 export const FiltersSidebar = () => {
@@ -59,8 +60,14 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              {/* <InputCheckBoxAtom label="1 Escala" onChangeCallback={() => {}} />
-              <InputCheckBoxAtom label="2 Escalas" onChangeCallback={() => {}} /> */}
+              <InputCheckBoxAtom
+                name="zone"
+                options={[
+                  { option: "1 Escala", value: "1" },
+                  { option: "2 Escala", value: "2" },
+                ]}
+                onChangeCallback={() => {}}
+              />
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -71,8 +78,14 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              {/* <InputCheckBoxAtom label="Com bagagem" onChangeCallback={() => {}} />
-              <InputCheckBoxAtom label="Sem bagagem" onChangeCallback={() => {}} /> */}
+              <InputCheckBoxAtom
+                name="zone"
+                options={[
+                  { option: "Com bagagem", value: "1" },
+                  { option: "Sem bagagem", value: "2" },
+                ]}
+                onChangeCallback={() => {}}
+              />
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -83,14 +96,14 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <FormGroup>
             <GridAtom gap={1}>
-              {/* <InputCheckBoxAtom
-                label="Tarifa flexível"
+              <InputCheckBoxAtom
+                name="zone"
+                options={[
+                  { option: "Tarifa flexível", value: "1" },
+                  { option: "Tarifa não flexível", value: "2" },
+                ]}
                 onChangeCallback={() => {}}
               />
-              <InputCheckBoxAtom
-                label="Tarifa não flexível"
-                onChangeCallback={() => {}}
-              /> */}
             </GridAtom>
           </FormGroup>
         </GridAtom>
@@ -103,7 +116,7 @@ export const FiltersSidebar = () => {
             <SelectAtom
               options={[{ option: "a", value: "a" }]}
               placeholder="Selecionar"
-              onChangeCallback={()=>{}}
+              onChangeCallback={() => {}}
             />
           </GridAtom>
         </GridAtom>

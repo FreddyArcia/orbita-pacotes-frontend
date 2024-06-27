@@ -1,4 +1,5 @@
 import { SortDirection } from "ag-grid-community";
+import { AgGridReact } from "ag-grid-react";
 
 export interface ColDefsType {
   field: string;
@@ -12,11 +13,13 @@ export interface ColDefsType {
   minWidth?: number;
   cellClass?: string;
   flex?: number;
+  filter?: string;
 }
 
 type TableStyle = "table" | "list";
 
 export interface TableAtomProps {
+  extraActionNode?: React.ReactNode; 
   mainColDefs: ColDefsType[];
   rowData: any;
   onCellClicked: (params: any) => void;
@@ -27,4 +30,5 @@ export interface TableAtomProps {
   clearRowsSelected?: boolean;
   defaultSelectedRowId?: number;
   defaultSelectedRowIds?: number[];
+  externalGridRef?: React.RefObject<AgGridReact<any>>
 }

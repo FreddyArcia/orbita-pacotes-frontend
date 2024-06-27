@@ -47,7 +47,6 @@ export const DestinationFieldMolecule = ({
         endIcon={<KeyboardArrowDownIcon />}
         onClick={handleDestinationClick}
         aria-describedby={"destination"}
-        variant="outlined"
       >
         <span className="ellipsisText">
           {value?.destination_name ?? "Selecionar"}

@@ -23,7 +23,7 @@ export type ButtonAtomProps = {
   ariaDescribedby?: string;
   startIcon?: any;
   endIcon?: any;
-  className?: 'linkStyle' | string;
+  className?: 'linkStyle' | 'ghostStyle' | string;
   size?: BtnSize;
   color?: BtnColor;
 };

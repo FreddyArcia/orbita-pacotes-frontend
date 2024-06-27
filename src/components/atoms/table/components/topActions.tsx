@@ -1,24 +1,23 @@
-import {
-  GridAtom,
-  InputTextAtom,
-  SelectCheckmarksAtom,
-} from "../..";
+import { GridAtom, InputTextAtom, SelectCheckmarksAtom } from "../..";
 
 import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
-import { useCallback } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { ColDefsType } from "../type";
+import { useCallback } from "react";
 
 export const TopActions = ({
+  extraNode,
   gridRef,
   mainColDefs,
   setColDefs,
 }: {
+  extraNode?: React.ReactNode;
   gridRef: React.RefObject<AgGridReact<any>>;
   mainColDefs: ColDefsType[];
   setColDefs: (value: React.SetStateAction<ColDefsType[]>) => void;
 }) => {
   // OJO const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+
   const onFilterTextBoxChanged = useCallback((e: any) => {
     if (e) {
       gridRef.current?.api.setQuickFilter(e);
@@ -30,17 +29,24 @@ export const TopActions = ({
     );
     setColDefs(newColDefs);
   };
+
   // OJO const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
   //   setAnchorEl(event.currentTarget);
   // };
   return (
-    <GridAtom direction="row" gap={2} style={{ width: "100%" }}>
+    <GridAtom
+      direction="row"
+      gap={2}
+      style={{ width: "100%" }}
+      alignItems="center"
+      justifyContent="space-between"
+    >
       <GridAtom
         direction="row"
         gap={2}
-        style={{ flex: "initial", width: "auto" }}
+        style={{ flex: 1, width: "auto" }}
       >
-        <GridAtom style={{ flex: "initial", width: "auto" }}>
+        <GridAtom style={{ flex: 10, maxWidth: !!extraNode ? 270 : 700 }}>
           <InputTextAtom
             id="filter-text-box"
             type="text"
@@ -65,15 +71,16 @@ export const TopActions = ({
             id={"simple-popover"}
           />
         </GridAtom> */}
+        <GridAtom style={{ flex: 2, minWidth: 170, maxWidth: 170 }}>
+          <SelectCheckmarksAtom
+            options={mainColDefs}
+            placeholder="Columnas"
+            IconComponent={TableChartOutlinedIcon}
+            onChangeCallback={handleChangeColumns}
+          />
+        </GridAtom>
       </GridAtom>
-      <GridAtom style={{ flex: "initial", width: "auto" }}>
-        <SelectCheckmarksAtom
-          options={mainColDefs}
-          placeholder="Columnas"
-          IconComponent={TableChartOutlinedIcon}
-          onChangeCallback={handleChangeColumns}
-        />
-      </GridAtom>
+      {extraNode}
     </GridAtom>
   );
 };

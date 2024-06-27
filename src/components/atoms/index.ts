@@ -27,6 +27,7 @@ export * from './roomDistributionAndPension';
 export * from './select';
 export * from './selectCheckmarks';
 export * from './sideBar';
+export * from './sideBarGrid';
 export * from './sortedLists';
 export * from './space';
 export * from './stepper';

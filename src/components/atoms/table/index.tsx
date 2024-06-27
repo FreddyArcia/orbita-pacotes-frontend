@@ -6,18 +6,20 @@ import { ColDefsType, TableAtomProps } from "./type";
 import { TopActions } from "./components/topActions";
 
 export const TableAtom = ({
-  mainColDefs,
-  rowData,
-  onCellClicked,
-  tableStyle,
   filter,
   length,
+  rowData,
   onlyOne,
+  tableStyle,
+  mainColDefs,
+  onCellClicked,
+  externalGridRef,
+  extraActionNode,
   clearRowsSelected,
   defaultSelectedRowId,
   defaultSelectedRowIds,
 }: TableAtomProps) => {
-  const gridRef = useRef<AgGridReact>(null);
+  const gridRef = externalGridRef ?? useRef<AgGridReact>(null);
   const [colDefs, setColDefs] = useState<ColDefsType[]>(mainColDefs);
   const [isGridReady, setIsGridReady] = useState<boolean>(false);
 
@@ -26,7 +28,7 @@ export const TableAtom = ({
   const containerStyle = useMemo(
     () => ({
       width: "100%",
-      height: tableStyle === "table" ? "410px" : 48 + 60 * length + "px",
+      height: 48 + 60 * length + "px",
     }),
     [length]
   );
@@ -53,7 +55,7 @@ export const TableAtom = ({
 
   const handlePagination = () => {
     if (tableStyle === "table") {
-      return rowData.length > 5;
+      return rowData.length > length;
     }
     return false;
   };
@@ -65,8 +67,9 @@ export const TableAtom = ({
       {filter && (
         <TopActions
           gridRef={gridRef}
-          mainColDefs={mainColDefs}
           setColDefs={setColDefs}
+          mainColDefs={mainColDefs}
+          extraNode={extraActionNode}
         />
       )}
       <AgGridReact

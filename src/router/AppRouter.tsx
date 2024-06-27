@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import {
+  BookingsPage,
   CheckOutPage,
   CustomPackagePage,
   Home,
@@ -47,9 +48,16 @@ const RouteLists = () => {
         <Route
           path="check_out"
           element={<CheckOutPage setLayoutType={setLayoutType} />}
-        >
-        </Route>
-          <Route path="check_out/sales_receipt" element={<PackageSalesReceiptPage />} />
+        ></Route>
+        <Route
+          path="check_out/sales_receipt"
+          element={<PackageSalesReceiptPage />}
+        />
+        <Route
+          path="check_out/sales_receipt"
+          element={<PackageSalesReceiptPage />}
+        />
+        <Route path="bookings" element={<BookingsPage />} />
         {/* <Route
           path="check_out"
           element={
@@ -60,7 +68,6 @@ const RouteLists = () => {
             />
           }
         />
-        <Route path="bookings" element={<BookingsPage />} />
         <Route path="booking/result" element={<BookingResultPage />} />
         <Route path="booking/detail" element={<BookingDetailPage />} /> */}
       </Routes>

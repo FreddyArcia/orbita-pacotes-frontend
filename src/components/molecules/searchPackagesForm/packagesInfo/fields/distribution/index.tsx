@@ -72,7 +72,6 @@ export const DistributionFieldMolecule = ({
         className={`selectStyle ${!dataToDistri ? "disabled" : ""}`}
         endIcon={<KeyboardArrowDownIcon />}
         onClick={handleDestinationClick}
-        variant="outlined"
       >
         <span className="ellipsisText">
           {formData?.distributions

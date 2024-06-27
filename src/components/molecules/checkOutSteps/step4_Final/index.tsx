@@ -9,14 +9,12 @@ import {
   hotelSelectedDataAtom,
 } from "@/store/hotelSelectedAtom";
 import { navigateTo } from "@/utils";
-import { newReserveDataCollectedAtom } from "@/store/reserveDataCollected";
 import { LoadingAnimation } from "./render/loagingAnimation";
 import { dialogContent } from "./hooks";
 import { AlertColor } from "@mui/material";
 import { ActionDialog } from "./components/ActionDialog";
 
 const FinalStep = () => {
-  const [, setReserveDataCollected] = useAtom(newReserveDataCollectedAtom);
 
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
   const actualPrice = hotelSelectedData.hotel.price;
@@ -32,8 +30,6 @@ const FinalStep = () => {
 
   const handleResearch = async () => {
     const newData = propsContext?.formData!;
-
-    setReserveDataCollected(newData);
     localStorage.setItem("reserveDataCollected", JSON.stringify(newData));
 
     return apiReserveCheckOut(newData);
@@ -70,7 +66,6 @@ const FinalStep = () => {
           });
       } else {
         const newData = propsContext?.formData!;
-        setReserveDataCollected(newData);
         localStorage.setItem("reserveDataCollected", JSON.stringify(newData));
 
         setTimeout(() => {

@@ -1,5 +1,6 @@
 export * from './bookings'
 export * from './customPackage'
+export * from './estimator'
 export * from './packageDetails'
 export * from './packageSalesReceipt'
 export * from './pdfGenerator'

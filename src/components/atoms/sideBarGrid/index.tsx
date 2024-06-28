@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
 import { GridAtomProps } from "../grid/type";
 import GridAtom from "../grid";
 import { responsivePadding } from "../grid/lib";
-import './style.css'
+import "./style.css";
+import useWindowSize from "@/hooks/useWindowSize";
 
 interface SideBarGridProps {
   sidebarNode?: React.ReactNode;
@@ -37,21 +37,13 @@ export const SideBarGridAtom = ({
   sidebarNode,
   justifyContent,
 }: CombinedProps) => {
-  const [windowSize, setWindowSize] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
+  const { width } = useWindowSize();
+  
   return (
     <GridAtom
       gap={gap ?? 2}
       p={Number(
-        responsivePadding(windowSize, {
+        responsivePadding(width, {
           p_lg: p_lg!,
           p_md: p_md!,
           p_sm: p_sm!,
@@ -76,7 +68,7 @@ export const SideBarGridAtom = ({
     >
       <GridAtom
         nameClass={`${sticky ? "StickyMode" : ""} SideBar`}
-        style={{ top: stickyTop ?? "initial"}}
+        style={{ top: stickyTop ?? "initial" }}
       >
         {sidebarNode}
       </GridAtom>

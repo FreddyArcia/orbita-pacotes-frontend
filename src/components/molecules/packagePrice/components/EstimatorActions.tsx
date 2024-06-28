@@ -1,6 +1,7 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
 import { TableDataProps } from "./EstimatorContent";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const EstimatorActions = ({
   itemSelected,
@@ -9,6 +10,7 @@ export const EstimatorActions = ({
   itemSelected: TableDataProps | null;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
+  const { width } = useWindowSize();
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (action: string) => {
     setTimeout(() => {
@@ -17,8 +19,11 @@ export const EstimatorActions = ({
         isOpen: true,
         duration: 3000,
         type: "snackbar",
-        severity: action === 'cancel' ? 'error' : 'success',
-        message: action === 'cancel' ? 'Dados não actualizados!' : "Os dados foram actualizados!",
+        severity: action === "cancel" ? "error" : "success",
+        message:
+          action === "cancel"
+            ? "Dados não actualizados!"
+            : "Os dados foram actualizados!",
       });
     }, 100);
     setCourier({
@@ -32,8 +37,8 @@ export const EstimatorActions = ({
       <hr
         style={{
           color: "#000",
-          width: "calc(100% + 80px)",
-          left: -40,
+          width: width >= 768 ? "calc(100% + 80px)" : "calc(100% + 48px)",
+          left: width >= 768 ? -40 : -24,
           position: "relative",
         }}
       />
@@ -55,14 +60,18 @@ export const EstimatorActions = ({
             variant="outlined"
             className="linkStyle"
             style={{ flex: "initial", minWidth: 100 }}
-            onClick={()=>{handleCloseDialog('cancel')}}
+            onClick={() => {
+              handleCloseDialog("cancel");
+            }}
           >
             Cancelar
           </ButtonAtom>
           <ButtonAtom
             disabled={!itemSelected}
             style={{ flex: "initial", minWidth: 100 }}
-            onClick={()=>{handleCloseDialog('save')}}
+            onClick={() => {
+              handleCloseDialog("save");
+            }}
           >
             Guardar
           </ButtonAtom>

@@ -1,63 +1,86 @@
-.customSelect.MuiInputBase-root {
-    border-radius: 8px;
-    width: 100%;
-    height: 40px;
-    position: relative;
-    display: flex;
-    justify-self: center;
-    align-items: center;
+.MuiGrid-container .customSelect.MuiInputBase-root:not(.linkStyle) {
+  border-radius: 8px;
+  width: 100%;
+  height: 40px;
+  position: relative;
+  display: flex;
+  justify-self: center;
+  align-items: center;
 }
-.customSelect.MuiInputBase-root::before {
-    content: '';
-    position: absolute;
-    right: 1px;
-    width: 70px;
-    height: calc(100% - 2px);
-    background: linear-gradient(-90deg, rgba(255,255,255,.95) 50%, rgba(255,255,255,0));
-    border-radius: 0 7px 7px 0;
-    pointer-events: none;
-}
-
-.customSelect.MuiInputBase-root .MuiSelect-select {
-    height: 100%;
-    background: #ffffff;
-    box-sizing: border-box;
-    font-size: 16px;
-    padding: 0 16px;
-    text-align: left;
-    display: flex;
-    justify-self: center;
-    align-items: center;
-    color: var(--fieldColorText);
-    border-radius: 8px;
-    border: 1px solid #A3ABB0;
+.MuiGrid-container .customSelect.MuiInputBase-root:not(.linkStyle)::before {
+  content: "";
+  position: absolute;
+  right: 1px;
+  width: 70px;
+  height: calc(100% - 2px);
+  background: linear-gradient(
+    -90deg,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0)
+  );
+  border-radius: 0 7px 7px 0;
+  pointer-events: none;
 }
 
-.customSelect.MuiInputBase-root.withIcon .MuiSelect-select {
-    padding: 0 16px 0 40px;
+.MuiGrid-container
+  .customSelect.MuiInputBase-root:not(.linkStyle)
+  .MuiSelect-select {
+  height: 100%;
+  background: #ffffff;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 0 16px;
+  text-align: left;
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  color: var(--fieldColorText);
+  border-radius: 8px;
+  border: 1px solid #a3abb0;
 }
-.customSelect.MuiInputBase-root .MuiSelect-select input {
-    height: 100%;
-    border: none;
-    background: transparent;
-    color: var(--fieldColorText);
-    opacity: 1;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 24px;
-    box-sizing: border-box;
-    border-radius: 8;
-    padding: 0 16px;
-    text-align: left;
+
+.MuiGrid-container
+  .customSelect.MuiInputBase-root.withIcon
+  .MuiSelect-select:not(.linkStyle) {
+  padding: 0 16px 0 40px;
 }
-.baxSelectWithIcon {
-    position: relative;
+.MuiGrid-container
+  .customSelect.MuiInputBase-root
+  .MuiSelect-select
+  input:not(.linkStyle) {
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--fieldColorText);
+  opacity: 1;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  box-sizing: border-box;
+  border-radius: 8;
+  padding: 0 16px;
+  text-align: left;
 }
-.baxSelectWithIcon > .MuiSvgIcon-root {
-    position: absolute;
-    z-index: 2;
-    left: 12px;
-    pointer-events: none;
-    color: #78858b;
+.baxSelectWithIcon:not(.linkStyle_box) {
+  position: relative;
+}
+.baxSelectWithIcon:not(.linkStyle_box) > .MuiSvgIcon-root {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  pointer-events: none;
+  color: #78858b;
+}
+.MuiGrid-container .customSelect.linkStyle {
+  font-size: 1em;
+  font-weight: unset;
+}
+.MuiGrid-container.linkStyle_box {
+    display: inline-block;
+    width: auto;
+}
+.MuiGrid-container .customSelect.linkStyle .MuiSelect-select {
+  padding: 0 32px 0 0;
+  color: #4992B1;
 }

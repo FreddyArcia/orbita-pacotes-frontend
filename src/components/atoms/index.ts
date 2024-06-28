@@ -8,6 +8,7 @@ export * from './dividingLine';
 export * from './grid';
 export * from './hotelOperatorAndStars';
 export * from './icon';
+export * from './iconGoBack';
 export * from './iconText';
 export * from './imgBox';
 export * from './inputCheckbox';

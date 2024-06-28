@@ -1,45 +1,22 @@
 import { Button } from "@mui/material";
-import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
+import { ReactElement } from "react";
 import "./style.css";
+import { ButtonAtomProps } from "./type";
 
-type BtnVariant = "text" | "contained" | "outlined";
-type BtnSize = "small" | "large" | "medium";
-type BtnColor =
-  | "inherit"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "error"
-  | "info"
-  | "warning";
-
-export type ButtonAtomProps = {
-  children?: React.ReactNode;
-  onClick: MouseEventHandler<HTMLButtonElement>;
-  type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
-  disabled?: boolean;
-  variant?: BtnVariant;
-  style?: React.CSSProperties;
-  ariaDescribedby?: string;
-  startIcon?: any;
-  endIcon?: any;
-  className?: 'linkStyle' | 'ghostStyle' | string;
-  size?: BtnSize;
-  color?: BtnColor;
-};
 export const ButtonAtom = ({
   type,
-  children,
-  style,
-  onClick,
-  disabled,
-  variant,
-  ariaDescribedby,
-  startIcon,
-  className,
-  endIcon,
   size,
   color,
+  style,
+  onClick,
+  variant,
+  endIcon,
+  disabled,
+  children,
+  adVariant,
+  className,
+  startIcon,
+  ariaDescribedby,
 }: ButtonAtomProps): ReactElement => {
   return (
     <Button
@@ -53,7 +30,9 @@ export const ButtonAtom = ({
       disabled={disabled ?? false}
       className={`
         generalBtn 
+        ${color+'_color' ?? ""} 
         ${variant ?? ""} 
+        ${adVariant ?? ""} 
         ${className ?? className}
         `}
       variant={variant ?? "contained"}

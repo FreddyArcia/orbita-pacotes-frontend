@@ -30,8 +30,19 @@ export const PackageSalesReceiptOrganism = () => {
             Reserva efetuada com sucesso!
           </TitleAtom>
           <GridAtom direction="row" gap={1} style={{ width: "initial" }}>
-            <PdfGenerator data={packData} salesData={{refCode: 123, bookingCode:456789}} btnLabel="Descarregar PDF"/>
-            <Button onClick={() => {navigateTo("/custom-package")}} variant="outlined" className="linkStyle">
+            <PdfGenerator
+              data={packData}
+              salesData={{ refCode: 123, bookingCode: 456789 }}
+              btnLabel="Descarregar PDF"
+              type="PackgeDetails"
+            />
+            <Button
+              onClick={() => {
+                navigateTo("/custom-package");
+              }}
+              variant="outlined"
+              className="linkStyle"
+            >
               Fazer nova pesquisa
             </Button>
           </GridAtom>

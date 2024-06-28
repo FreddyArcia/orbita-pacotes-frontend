@@ -1,5 +1,5 @@
 import { Text, View } from "@react-pdf/renderer";
-import { styles } from "../style";
+import { styles } from "../../style";
 import { FullPackageData } from "@/api/packages/type";
 import { convertDateFormat, distributionsText } from "@/api/utils";
 export const SummaryMolecule = (data: FullPackageData) => {

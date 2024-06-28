@@ -3,7 +3,7 @@ export const optimizerOptions = [
   { option: "OFF", value: "off" },
 ];
 export const stateOptions = [
-  { option: "Activo", value: "active" },
-  { option: "Cancelado", value: "inactive" },
+  { option: "Ativo", value: "active" },
+  { option: "Cancelado", value: "canceled" },
   { option: "Arquivado", value: "archived" },
 ];

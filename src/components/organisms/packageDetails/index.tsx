@@ -10,8 +10,8 @@ import { PackHotelDetail } from "./components/packHotelDetail";
 import { PackFlightDetail } from "./components/packFlightDetail";
 import { PackServicesDetail } from "./components/packServicesDetail";
 import { ActionsModule } from "./components/ActionsModule";
-import { HandleGoBack } from "./components/handleGoBack";
 import "./style.css";
+import { IconGoBack } from "@/components/atoms/iconGoBack";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
@@ -35,7 +35,7 @@ export const PackageDetailsOrganisms = () => {
     <ContainerAtom>
       <GridAtom gap={6} p={2} p_xs={1}>
         <GridAtom>
-          <TitleAtom startIcon={<HandleGoBack />} type="h1">
+          <TitleAtom startIcon={<IconGoBack url="/custom-package"/>} type="h1">
             Detalhes de pacote
           </TitleAtom>
         </GridAtom>

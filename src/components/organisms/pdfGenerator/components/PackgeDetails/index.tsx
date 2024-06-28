@@ -1,6 +1,6 @@
 import { FullPackageData } from "@/api/packages/type";
 import { Document, Page, Text, Image, View } from "@react-pdf/renderer";
-import { styles } from "../style";
+import { styles } from "../../style";
 import windmillLogo from "@/assets/Orbita-logo.png";
 import { SummaryMolecule } from "./summary";
 import { PriceTableMolecule } from "./priceTable";
@@ -8,7 +8,7 @@ import { HotelsInfo } from "./hoteslInfo";
 import { FlightInfo } from "./flightInfo";
 import { ServicesInfo } from "./servicesInfo";
 import { LegalInfo } from "./legalInfo";
-import { Pagination } from "./pagination";
+import { Pagination } from "../pagination";
 
 export interface SalesData {
   bookingCode: number;

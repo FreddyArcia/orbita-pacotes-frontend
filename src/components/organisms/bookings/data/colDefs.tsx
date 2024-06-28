@@ -70,7 +70,7 @@ export const colDefs = (data: DataGrid[]): ColDefsType[] => [
         return { color: "#8c3e3e" };
       } else if (params.value === "active") {
         return { color: "#4992B1" };
-      } else if (params.value === "inactive") {
+      } else if (params.value === "canceled") {
         return { color: "#414b52" };
       } else {
         return { color: "#7f93a0" };

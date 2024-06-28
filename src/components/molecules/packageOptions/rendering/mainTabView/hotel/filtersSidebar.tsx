@@ -8,20 +8,12 @@ import {
   TitleAndActionBtnAtom,
 } from "@/components/atoms";
 import { RangePriceAtom } from "@/components/atoms/range/price";
-import { useEffect, useState } from "react";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const FiltersSidebar = () => {
-  const [windowSize, setWindowSize] = useState(window.innerWidth);
+  const { width } = useWindowSize();
 
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  if (windowSize <= 768) {
+  if (width <= 768) {
     return;
   }
   return (

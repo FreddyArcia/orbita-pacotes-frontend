@@ -1,5 +1,5 @@
 import { Text, View } from "@react-pdf/renderer";
-import { styles } from "../style";
+import { styles } from "../../style";
 import { FullPackageData, Hotels } from "@/api/packages/type";
 import { useMemo } from "react";
 import { convertDateFormat, distributionsText } from "@/api/utils";
@@ -10,7 +10,7 @@ import {
   LocationIcon,
   StarIcon,
   UserIcon,
-} from "./icons";
+} from "../icons";
 import {
   renderPensionTypev2,
   transformDistributions,

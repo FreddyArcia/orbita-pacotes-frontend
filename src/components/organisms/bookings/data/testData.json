@@ -14,7 +14,7 @@
     "colectionUUID": "",
     "booking": "2024-03-01",
     "refCode": "2909925",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Ana Gomez",
     "checkin": "2024-03-01",
     "checkout": "2024-03-02"
@@ -44,7 +44,7 @@
     "colectionUUID": "",
     "booking": "2024-03-15",
     "refCode": "2909928",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Luis Martinez",
     "checkin": "2024-03-15",
     "checkout": "2024-03-16"
@@ -74,7 +74,7 @@
     "colectionUUID": "54a98sd7fa564dsf",
     "booking": "2024-03-30",
     "refCode": "2909931",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Laura Lopez",
     "checkin": "2024-03-30",
     "checkout": "2024-03-31"
@@ -104,7 +104,7 @@
     "colectionUUID": "",
     "booking": "2024-04-10",
     "refCode": "2909934",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Jose Torres",
     "checkin": "2024-04-10",
     "checkout": "2024-04-11"
@@ -134,7 +134,7 @@
     "colectionUUID": "",
     "booking": "2024-04-25",
     "refCode": "2909937",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Gloria Morales",
     "checkin": "2024-04-25",
     "checkout": "2024-04-26"
@@ -164,7 +164,7 @@
     "colectionUUID": "",
     "booking": "2024-05-05",
     "refCode": "2909940",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Javier Ruiz",
     "checkin": "2024-05-05",
     "checkout": "2024-05-06"
@@ -194,7 +194,7 @@
     "colectionUUID": "gadfva848qer",
     "booking": "2024-05-20",
     "refCode": "2909943",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Raquel Medina",
     "checkin": "2024-05-20",
     "checkout": "2024-05-21"
@@ -224,7 +224,7 @@
     "colectionUUID": "",
     "booking": "2024-06-01",
     "refCode": "2909946",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Manuel Delgado",
     "checkin": "2024-06-01",
     "checkout": "2024-06-02"
@@ -254,7 +254,7 @@
     "colectionUUID": "",
     "booking": "2024-06-15",
     "refCode": "2909949",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Natalia Rios",
     "checkin": "2024-06-15",
     "checkout": "2024-06-16"
@@ -284,7 +284,7 @@
     "colectionUUID": "sdfs185d98sd1v96s",
     "booking": "2024-06-30",
     "refCode": "2909952",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Mario Mendez",
     "checkin": "2024-06-30",
     "checkout": "2024-07-01"
@@ -314,7 +314,7 @@
     "colectionUUID": "159a5sdqeffh",
     "booking": "2024-07-10",
     "refCode": "2909955",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Claudia Vega",
     "checkin": "2024-07-10",
     "checkout": "2024-07-11"
@@ -344,7 +344,7 @@
     "colectionUUID": "",
     "booking": "2024-07-25",
     "refCode": "2909958",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Felipe Herrera",
     "checkin": "2024-07-25",
     "checkout": "2024-07-26"
@@ -374,7 +374,7 @@
     "colectionUUID": "79o8k9j89b67uj5",
     "booking": "2024-08-05",
     "refCode": "2909961",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Mariana Campos",
     "checkin": "2024-08-05",
     "checkout": "2024-08-06"
@@ -404,7 +404,7 @@
     "colectionUUID": "",
     "booking": "2024-08-20",
     "refCode": "2909964",
-    "state": "inactive",
+    "state": "canceled",
     "holder": "Jorge Gutierrez",
     "checkin": "2024-08-20",
     "checkout": "2024-08-21"

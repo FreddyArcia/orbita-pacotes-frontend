@@ -9,6 +9,7 @@ import TitleAtom from "../title";
 import ButtonAtom from "../button";
 import "./style.css";
 import { GridAtom } from "..";
+import useWindowSize from "@/hooks/useWindowSize";
 
 type DialogAtomType = {
   isDialogOpen: boolean;
@@ -27,6 +28,7 @@ export const DialogAtom = ({
   onCallBack,
   actionDialog,
 }: DialogAtomType) => {
+  const { width } = useWindowSize();
   return (
     <Dialog
       open={isDialogOpen}
@@ -34,7 +36,14 @@ export const DialogAtom = ({
       aria-describedby="alert-dialog-description"
       className="dialogAtom"
     >
-      <GridAtom gap={1} style={{ width: "100%" }} nameClass="dialogAtomBox">
+      <GridAtom
+        gap={1}
+        style={{
+          width: "100%",
+          padding: width >= 768 ? "32px 40px" : "24px 24px",
+        }}
+        nameClass="dialogAtomBox"
+      >
         <DialogTitle id="alert-dialog-title" className="dialogAtomTitle">
           <TitleAtom
             type="span"

@@ -41,6 +41,7 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
           stepper={stepper}
           layoutType={layoutType?.type!}
           tabs={[
+            { label: "Orçamentador", path: "/estimator" },
             { label: "Reservas", path: "/bookings" },
             { label: "Pesquisa", path: "/" },
           ]}

@@ -1,22 +1,15 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback } from "react";
 
 import { AgGridReact } from "ag-grid-react";
 import { DataGrid } from "@/components/organisms";
+import useWindowSize from "@/hooks/useWindowSize";
 
 const useSideFilterData = (
   setGridData: React.Dispatch<React.SetStateAction<DataGrid[]>>,
   gridRef: React.RefObject<AgGridReact<any>>,
   mainGridData: DataGrid[]
 ) => {
-  const [windowSize, setWindowSize] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const { width } = useWindowSize();
 
   const getSelectedCheckbox = (data: { [key: string]: boolean }) => {
     return Object.keys(data).filter((key) => data[key]);
@@ -56,7 +49,7 @@ const useSideFilterData = (
   };
 
   return {
-    windowSize,
+    width,
     onFilterByTextBox,
     onFilterByCheckBox,
     onFilterBySelect,

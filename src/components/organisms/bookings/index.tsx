@@ -1,20 +1,12 @@
 import { SideFilterTableMolecule } from "@/components/molecules/sideFilterTable";
-import { ButtonAtom, ContainerAtom, GridAtom, TableAtom } from "../../atoms";
-import { colDefs } from "./data/colDefs";
-import testData from "./data/testData.json";
+import { ContainerAtom, GridAtom, TableAtom, TitleAtom } from "../../atoms";
+import { ExtraActionNode } from "./components/extraTableAction";
 import { SideFilterData } from "./components/sideFilterData";
-import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import { useRef, useState } from "react";
+import testData from "./data/testData.json";
 import { AgGridReact } from "ag-grid-react";
+import { colDefs } from "./data/colDefs";
+import { useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-
-const ExtraActionNode = () => {
-  return (
-    <ButtonAtom onClick={() => {navigateTo('/')}} startIcon={<AddRoundedIcon />}>
-      Nova reserva
-    </ButtonAtom>
-  );
-};
 
 export interface DataGrid {
   id: number;
@@ -33,6 +25,9 @@ export const BookingsOrganism = () => {
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
+        <GridAtom>
+          <TitleAtom type="h1">Reservas</TitleAtom>
+        </GridAtom>
         <SideFilterTableMolecule
           sideNode={
             <SideFilterData
@@ -49,7 +44,11 @@ export const BookingsOrganism = () => {
               tableStyle="table"
               rowData={gridData}
               mainColDefs={colDefs(gridData)}
-              onCellClicked={() => {}}
+              onCellClicked={(e) => {
+                if (e.colDef.field !== "id") {
+                  navigateTo("/booking/detail");
+                }
+              }}
               externalGridRef={gridRef}
               extraActionNode={<ExtraActionNode />}
             />

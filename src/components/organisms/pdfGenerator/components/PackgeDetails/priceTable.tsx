@@ -1,5 +1,5 @@
 import { Text, View } from "@react-pdf/renderer";
-import { styles } from "../style";
+import { styles } from "../../style";
 import { FullPackageData } from "@/api/packages/type";
 import { formatNumberWithCommas } from "@/utils";
 import { useMemo } from "react";

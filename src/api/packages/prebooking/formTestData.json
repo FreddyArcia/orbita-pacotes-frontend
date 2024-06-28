@@ -1,0 +1,58 @@
+{
+    "tax_data": [
+        {
+            "information": {
+                "tax_information": true
+            },
+            "name": "123",
+            "last_name": "123",
+            "company": "123",
+            "nif": "123",
+            "country": "DZ",
+            "address": "123",
+            "city": "123",
+            "zip_code": "123"
+        }
+    ],
+    "agency_data": [
+        {
+            "ref": "123",
+            "name": "123",
+            "phone": "123",
+            "clientPhone": "123"
+        }
+    ],
+    "person_data": [
+        {
+            "name": "123",
+            "last_name": "123",
+            "company": "123",
+            "birthday": "2024-06-27",
+            "email": "123@123.123",
+            "phone": "123",
+            "zip_code": "123"
+        }
+    ],
+    "guest_data": [
+        {
+            "title": "sr",
+            "name": "123",
+            "last_name": "123",
+            "insurance": "cc",
+            "nationality": "AO",
+            "birthday": "2024-06-05",
+            "company": "123",
+            "email": "123@123.123"
+        },
+        {
+            "title": "sra",
+            "name": "123",
+            "last_name": "123",
+            "insurance": "cc",
+            "nationality": "BH",
+            "birthday": "2024-06-27",
+            "company": "123",
+            "email": "123@123.123"
+        }
+    ]
+}

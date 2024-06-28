@@ -15,31 +15,33 @@ export interface OptionsSelectAtomIt {
 }
 
 export type SelectAtomType = {
-  cleanValue?: boolean;
   id?: string;
   name?: string;
   disabled?: boolean;
-  placeholder?: string;
-  options: OptionsSelectAtomIt[];
-  onChangeCallback: (value: string | number) => void
-  IconComponent?: any;
-  defaultValue?: string | number;
-  important?: boolean;
   erroForm?: boolean;
+  IconComponent?: any;
+  important?: boolean;
+  cleanValue?: boolean;
+  placeholder?: string;
+  defaultValue?: string | number;
+  options: OptionsSelectAtomIt[];
+  variant?: 'general' | 'linkStyle'
+  onChangeCallback: (value: string | number) => void
 };
 
 export const SelectAtom = ({
-  cleanValue,
   id,
   name,
-  disabled,
-  placeholder,
+  variant,
   options,
-  onChangeCallback,
-  IconComponent,
-  defaultValue,
-  important,
   erroForm,
+  disabled,
+  important,
+  cleanValue,
+  placeholder,
+  defaultValue,
+  IconComponent,
+  onChangeCallback,
 }: SelectAtomType): ReactElement => {
   const [error, setError] = useState(false);
 
@@ -76,11 +78,11 @@ export const SelectAtom = ({
   return (
     <GridAtom
       justifyContent="center"
-      nameClass={`${IconComponent ? "baxSelectWithIcon" : ""}`}
+      nameClass={`${variant+'_box' ?? ''} ${IconComponent ? "baxSelectWithIcon" : ""}`}
     >
       {IconComponent && <IconComponent />}
       <Select
-        className={`customSelect ${IconComponent ? "withIcon" : ""} ${
+        className={`customSelect ${variant ?? ''} ${IconComponent ? "withIcon" : ""} ${
           error ? "erro" : ""
         }`}
         error={error}

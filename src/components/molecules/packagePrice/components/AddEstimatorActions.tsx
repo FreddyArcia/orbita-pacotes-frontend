@@ -1,5 +1,6 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { FormDataProps } from "./AddEstimatorForm";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const AddEstimatorActions = ({
   formData,
@@ -8,6 +9,7 @@ export const AddEstimatorActions = ({
   formData: FormDataProps | null;
   onCallBack: (data: string) => void;
 }) => {
+  const { width } = useWindowSize();
   const handleValidateFields = (formData: FormDataProps | null) => {
     if (
       !formData ||
@@ -27,8 +29,8 @@ export const AddEstimatorActions = ({
       <hr
         style={{
           color: "#000",
-          width: "calc(100% + 80px)",
-          left: -40,
+          width: width >= 768 ? "calc(100% + 80px)" : "calc(100% + 48px)",
+          left: width >= 768 ? -40 : -24,
           position: "relative",
         }}
       />

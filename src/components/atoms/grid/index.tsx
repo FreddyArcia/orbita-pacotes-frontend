@@ -1,6 +1,6 @@
 import { Grid } from "@mui/material";
-import { useEffect, useState } from "react";
 import { GridAtomProps } from "./type";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const GridAtom = ({
   children,
@@ -25,21 +25,13 @@ export const GridAtom = ({
   gap,
   nameClass,
 }: GridAtomProps) => {
-  const [windowSize, setWindowSize] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowSize(window.innerWidth);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const {width} = useWindowSize()
 
   const determinePadding = () => {
-    if (windowSize >= 1200 && p_lg) return p_lg;
-    if (windowSize >= 992 && p_md) return p_md;
-    if (windowSize >= 768 && p_sm) return p_sm;
-    if (windowSize < 768 && p_xs) return p_xs;
+    if (width >= 1200 && p_lg) return p_lg;
+    if (width >= 992 && p_md) return p_md;
+    if (width >= 768 && p_sm) return p_sm;
+    if (width < 768 && p_xs) return p_xs;
     return p; 
   };
   return (

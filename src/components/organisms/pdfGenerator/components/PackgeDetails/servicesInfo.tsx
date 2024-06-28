@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { Text, View } from "@react-pdf/renderer";
 import { FullPackageData, PackageServices } from "@/api/packages/type";
-import { styles } from "../style";
-import { BusIcon, VerifiedIcon, VerifiedUserIcon } from "./icons";
+import { styles } from "../../style";
+import { BusIcon, VerifiedIcon, VerifiedUserIcon } from "../icons";
 
 export const ServicesInfo = (data: FullPackageData) => {
   const packServicesStays = useMemo(() => data.package_services, [data]);

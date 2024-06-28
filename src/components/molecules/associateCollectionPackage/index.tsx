@@ -18,7 +18,7 @@ export const AssociateCollection = ({
   moveCollection?: boolean;
 }) => {
   const [addNewColection, setAddNewColection] = useState(false);
-  const [itemSelected, aetItemSelected] = useState<TableDataProps | null>(null);
+  const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
 
   if (addNewColection) {
     return <AddCollectionForm setAddNewColection={setAddNewColection} />;
@@ -49,7 +49,7 @@ export const AssociateCollection = ({
           filter
           onCellClicked={(e: { data: TableDataProps }) => {
             console.log("[EstimatorContent TableAtom]", e.data);
-            aetItemSelected(e.data);
+            setItemSelected(e.data);
           }}
         />
       </GridAtom>

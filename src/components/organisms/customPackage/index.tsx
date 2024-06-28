@@ -7,8 +7,8 @@ import {
 import { SearchDetailsMolecule } from "../../molecules";
 import {  useMemo, useState } from "react";
 import { FullPackageData } from "@/api/packages/type";
-import { HandleGoBack } from "./components/handleGoBack";
 import { RecommendedPackOrganism } from "./components/recommendedPack";
+import { IconGoBack } from "@/components/atoms/iconGoBack";
 
 export const CustomPackageOrganisms = () => {
   const [apiRespData, setApiRespData] = useState<FullPackageData | null>(null);
@@ -23,7 +23,7 @@ export const CustomPackageOrganisms = () => {
     <ContainerAtom>
       <GridAtom gap={6} p={2} p_xs={1}>
         <GridAtom>
-          <TitleAtom startIcon={<HandleGoBack />} type="h1">
+          <TitleAtom startIcon={<IconGoBack url="/" />} type="h1">
             Resultados de pesquisa
           </TitleAtom>
         </GridAtom>

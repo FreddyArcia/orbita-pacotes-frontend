@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import {
+  BookingDetailPage,
   BookingsPage,
   CheckOutPage,
   CustomPackagePage,
+  EstimatorPage,
   Home,
   PackageDetailsPage,
   PackageSalesReceiptPage,
@@ -58,6 +60,8 @@ const RouteLists = () => {
           element={<PackageSalesReceiptPage />}
         />
         <Route path="bookings" element={<BookingsPage />} />
+        <Route path="booking/detail" element={<BookingDetailPage />} />
+        <Route path="estimator" element={<EstimatorPage />} />
         {/* <Route
           path="check_out"
           element={
@@ -67,9 +71,8 @@ const RouteLists = () => {
               stepper={stepper}
             />
           }
-        />
-        <Route path="booking/result" element={<BookingResultPage />} />
-        <Route path="booking/detail" element={<BookingDetailPage />} /> */}
+          />
+        */}
       </Routes>
     </Layout>
   );

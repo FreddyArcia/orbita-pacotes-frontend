@@ -18,13 +18,13 @@ export const SideFilterData = ({
   gridRef: React.RefObject<AgGridReact<any>>;
   mainGridData: DataGrid[];
 }) => {
-  const { windowSize, clearFilters } = useSideFilterData(
+  const { width, clearFilters } = useSideFilterData(
     setGridData,
     gridRef,
     mainGridData
   );
 
-  if (windowSize <= 768) {
+  if (width <= 768) {
     return null;
   }
 

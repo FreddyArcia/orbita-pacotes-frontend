@@ -2,13 +2,15 @@ import { GridAtom, InputCheckBoxAtom } from "@/components/atoms";
 import useAddGroupFields from "../form/hook/useAddGroupFields";
 import gatewayFieldsData from "./data/gatewayFieldsData.json";
 import { groupingFormData } from "../form/lib/transformData";
-import { FormInfo } from "./components/formInfo";
 import fieldData from "./data/fieldsData.json";
 import { PreDataType } from "../form/type";
+import { ExtraInfo } from "../extraInfo";
+import { navigateTo } from "@/utils";
 import { FormModule } from "../form";
 import { useState } from "react";
 import "./style.css";
-import { navigateTo } from "@/utils";
+
+import testDataExtraInfo from '@/api/packages/prebooking/dataTest.json'
 
 export const CheckOutSimpleMolecule = () => {
   const quantity = 2;
@@ -50,7 +52,7 @@ export const CheckOutSimpleMolecule = () => {
         }
         groupsFields={extendedGroupsFields}
         keysList={keys}
-        info={<FormInfo />}
+        info={<ExtraInfo data={testDataExtraInfo} />}
         onCallBack={handleSendData}
       />
     </GridAtom>

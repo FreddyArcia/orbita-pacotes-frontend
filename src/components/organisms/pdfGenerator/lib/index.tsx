@@ -1,3 +1,6 @@
+import { FullPackageData } from "@/api/packages/type";
+import { Data, TypeData } from "..";
+
 export const registerFont = {
   family: "Roboto",
   fonts: [
@@ -26,4 +29,14 @@ export const registerFont = {
       fontWeight: 900,
     },
   ],
-}
+};
+
+export const generateName = (data: Data, type: TypeData) => {
+  if (type === "PackgeDetails") {
+    const newData = data as FullPackageData;
+    return newData.package_search?.package_details.product_name!;
+  } else if (type === "BookingDetail") {
+    return "BookingDetail";
+  }
+  return "PdfGenerator";
+};

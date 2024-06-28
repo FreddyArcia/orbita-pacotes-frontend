@@ -1,7 +1,7 @@
 import { Text, View } from "@react-pdf/renderer";
-import { styles } from "../style";
+import { styles } from "../../style";
 import { FullPackageData } from "@/api/packages/type";
-import { SalesData } from "./packgeDetails";
+import { SalesData } from ".";
 
 export const LegalInfo = ({
   data,

@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { Text, View } from "@react-pdf/renderer";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
-import { styles } from "../style";
+import { styles } from "../../style";
 import { convertDateFormat } from "@/api/utils";
-import { FlightBackIcon, FlightIcon } from "./icons";
+import { FlightBackIcon, FlightIcon } from "../icons";
 
 export const FlightInfo = (data: FullPackageData) => {
   const packFlightsStays = useMemo(() => data.package_flight, [data]);

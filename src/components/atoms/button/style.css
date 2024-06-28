@@ -8,12 +8,16 @@
   min-height: 36px;
   font-size: 16px;
 }
-.MuiButtonBase-root.generalBtn:not(.ghostStyle):not(.linkStyle):not(.selectStyle) {
+.MuiButtonBase-root.generalBtn {
   background: var(--mainBtnColor);
   color: #ffffff;
   border: 1px solid var(--mainBtnColor);
 }
-.MuiButtonBase-root.generalBtn.outlined:not(.ghostStyle):not(.linkStyle):not(.selectStyle) {
+.MuiButtonBase-root.generalBtn.warning_color {
+  background: #d82f39;
+  border: 1px solid #d82f39;
+}
+.MuiButtonBase-root.generalBtn.outlined {
   background: transparent;
   color: var(--mainBtnColor);
 }
@@ -25,6 +29,11 @@
   background: var(--hoverBtnColor);
   border-color: var(--hoverBtnColor);
   box-shadow: none;
+}
+
+.MuiButtonBase-root.generalBtn.warning_color:hover {
+  background: #bb2b34;
+  border-color: #bb2b34;
 }
 
 .generalBtn .MuiButton-startIcon {
@@ -51,6 +60,7 @@
   background: transparent;
   font-weight: 600;
   text-transform: initial;
+  padding: 0;
 }
 .generalBtn.linkStyle svg {
   transform: translateX(0px);
@@ -77,7 +87,7 @@
   border-radius: 8px;
   margin: 0;
   color: #6a6c72;
-  border: 1px solid #A3ABB0;
+  border: 1px solid #a3abb0;
   font-weight: 400;
   padding: 4px 12px 3px;
   justify-content: flex-start;
@@ -85,6 +95,7 @@
 .MuiButtonBase-root.generalBtn.ghostStyle {
   background: transparent;
   color: #6a6c72;
+  border: none;
   transition: 0.3s ease;
   padding: 4px 4px;
   min-width: initial;

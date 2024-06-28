@@ -64,14 +64,14 @@ export const SideBarGridAtom = ({
       justifyContent={justifyContent ?? "stretch"}
       alignItems={alignItems ?? "stretch"}
       nameClass={`${nameClass} SidebarStructureAtom`}
-      style={style}
+      style={{...style}}
     >
-      <GridAtom
+      {width >= 968 && <GridAtom
         nameClass={`${sticky ? "StickyMode" : ""} SideBar`}
-        style={{ top: stickyTop ?? "initial" }}
+        style={{ top: stickyTop ?? "initial"}}
       >
         {sidebarNode}
-      </GridAtom>
+      </GridAtom>}
       <GridAtom nameClass="SideGrid">{children}</GridAtom>
     </GridAtom>
   );

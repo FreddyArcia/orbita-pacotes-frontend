@@ -1,9 +1,11 @@
-import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
+import {
+  DistributionsPDR,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import { GridAtom } from "@/components/atoms";
 import { AdultSelect } from "./adultSelect";
 import { ChildSelect } from "./childSelect";
 import { useState } from "react";
-import { FormDataToSeach } from "../../../type";
 
 export const RoomsDist = ({
   formData,
@@ -22,22 +24,28 @@ export const RoomsDist = ({
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   children: number[] | null;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  onCallBack: (selectData: DistributionsPDR & { children_age?: Array<number> }, isChildSelect: boolean) => void;
+  onCallBack: (
+    selectData: DistributionsPDR & { children_age?: Array<number> },
+    isChildSelect: boolean
+  ) => void;
 }) => {
   const [childSelectorData, setChildSelectorData] =
     useState<Array<DistributionsPDR> | null>(null);
 
-  const handleAdultSelected = (data: Array<DistributionsPDR>, nAdults: number) => {
-    console.log('[handleAdultSelected]', data, nAdults)
+  const handleAdultSelected = (
+    data: Array<DistributionsPDR>,
+    nAdults: number
+  ) => {
+    console.log("[handleAdultSelected]", data, nAdults);
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
-        console.log('[handleAdultSelected setChildren !prev]', data)
+        console.log("[handleAdultSelected setChildren !prev]", data);
         let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = 'NA';
+        newArr[nRoom - 1] = "NA";
         return newArr;
       }
-      console.log('[handleAdultSelected setChildren prev]', data)
+      console.log("[handleAdultSelected setChildren prev]", data);
 
       const updatedChildren = prev.slice(0, nRoom - 1);
       updatedChildren.push(data[0].children as number);
@@ -56,7 +64,6 @@ export const RoomsDist = ({
   ) => {
     onCallBack(data!, true);
   };
-  
 
   return (
     <GridAtom

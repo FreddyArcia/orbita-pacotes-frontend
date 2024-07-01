@@ -5,7 +5,7 @@ import {
   LabelAtom,
   PopperAtom,
   TabViewAtom,
-} from "../../../../../atoms";
+} from "@/components/atoms";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";

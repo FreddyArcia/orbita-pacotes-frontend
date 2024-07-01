@@ -1,8 +1,8 @@
-import { CustomDayClassNameItem } from "../..";
+import { CustomDayClassNameItem as DayClass } from "@/components/molecules";
 
 export const calculateMissingDays = (
-  inputDays: CustomDayClassNameItem[],
-  setMissingDays: React.Dispatch<React.SetStateAction<CustomDayClassNameItem[]>>
+  inputDays: DayClass[],
+  setMissingDays: React.Dispatch<React.SetStateAction<DayClass[]>>
 ) => {
   if (!inputDays || inputDays.length === 0) return null;
 
@@ -22,7 +22,7 @@ export const calculateMissingDays = (
     startDate.day
   );
   const lastDate = new Date(endDate.year, endDate.month - 1, endDate.day);
-  const allDates: CustomDayClassNameItem[] = [];
+  const allDates: DayClass[] = [];
 
   while (currentDate <= lastDate) {
     allDates.push({

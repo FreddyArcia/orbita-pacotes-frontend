@@ -1,7 +1,7 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { Alert, Grid } from "@mui/material";
 import { mandatoryFields } from "../defaultData";
-import { FormDataToSeach } from "../packagesInfo/type";
+import { FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 
 interface ActionsFormProps {
   error: boolean | null;

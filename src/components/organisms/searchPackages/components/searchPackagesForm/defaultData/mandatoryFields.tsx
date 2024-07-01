@@ -1,5 +1,5 @@
+import { FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 
-import { FormDataToSeach } from "../packagesInfo/type";
 
 export const mandatoryFields = (formData: FormDataToSeach) => {
   if (

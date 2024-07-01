@@ -5,15 +5,17 @@ import {
   ResponseAvailabilityApi,
 } from "./filterAndSearch/type";
 
+type ResponsePackagesData =
+  | Array<Continent>
+  | ProductDetailsResponse
+  | FullPackageData
+  | ResponseAvailabilityApi
+  | string;
+
 export interface BaseResponsePackages {
   status: number;
   message: string;
-  data:
-    | Array<Continent>
-    | ProductDetailsResponse
-    | FullPackageData
-    | ResponseAvailabilityApi
-    | string;
+  data: ResponsePackagesData;
 }
 
 export interface FullPackageData {

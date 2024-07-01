@@ -1,8 +1,10 @@
-import { GridAtom, TitleAtom } from "../../../atoms";
-import { CustomDayClassNameItem as DayClass } from "../..";
+import { CustomDayClassNameItem as DayClass } from "@/components/molecules";
 import { CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
-import { Continent } from "@/api/packages/filterAndSearch/type";
+import {
+  Continent,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import useProcessContinents from "../hooks/useProcessContinents";
 import { calculateMissingDays } from "../lib/calculateMissingDays";
 import {
@@ -14,12 +16,9 @@ import {
   StartingDayFieldMolecule,
 } from "./fields";
 import "./style.css";
-import {
-  DataTofieldsIt,
-  StartingDayData as DayData,
-  FormDataToSeach,
-} from "./type";
+import { DataTofieldsIt, StartingDayData as DayData } from "./type";
 import { handleDataToSearsh } from "./lib/handleDataToSearsh";
+import { GridAtom, TitleAtom } from "@/components/atoms";
 
 interface PackagesInfoModuleProps {
   cleanValue?: boolean;
@@ -43,7 +42,8 @@ export const PackagesInfoModule = ({
   );
   const [exitPointData, setExitPointData] = useState<DayData | null>(null);
   useEffect(() => {
-    if (dataToFields) console.log("[dataToFields]", dataToFields, exitPointData);
+    if (dataToFields)
+      console.log("[dataToFields]", dataToFields, exitPointData);
   }, [dataToFields, exitPointData]);
 
   if (loading) {

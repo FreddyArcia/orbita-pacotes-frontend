@@ -1,7 +1,7 @@
 import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
 import { SelectAtom } from "@/components/atoms";
-import { noDistribution } from "@/components/molecules/searchPackagesForm/lib/noDistribution";
 import { useMemo } from "react";
+import { noDistribution } from "../../../../lib";
 
 export const AdultSelect = ({
   nRoom,

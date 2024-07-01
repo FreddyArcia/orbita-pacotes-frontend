@@ -1,7 +1,7 @@
+import { FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 import { OptionAuto } from "../fields/destination/components/autocomplete/AutocompleteAtom";
 import {
   DistributionsData,
-  FormDataToSeach,
   StartingDayData as DayData,
   SwitchData,
 } from "../type";

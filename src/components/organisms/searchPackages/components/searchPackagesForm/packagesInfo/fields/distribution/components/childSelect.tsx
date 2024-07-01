@@ -1,8 +1,7 @@
-import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
+import { DistributionsPDR, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import InputText from "@/components/atoms/inputText";
 import { useEffect, useMemo, useState } from "react";
-import { FormDataToSeach } from "../../../type";
 
 export const ChildSelect = ({
   formData,

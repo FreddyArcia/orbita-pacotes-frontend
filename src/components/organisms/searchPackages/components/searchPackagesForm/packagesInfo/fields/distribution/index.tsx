@@ -1,4 +1,7 @@
-import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
+import {
+  DistributionsPDR,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import {
   ButtonAtom,
   GridAtom,
@@ -10,7 +13,6 @@ import { useEffect, useState } from "react";
 import "./style.css";
 import { RoomsDist } from "./components/rooms";
 import { AcctionsBtn } from "./components/acctionsBnt";
-import { FormDataToSeach } from "../../type";
 import { distributionsText } from "@/api/utils";
 
 export const DistributionFieldMolecule = ({
@@ -62,10 +64,7 @@ export const DistributionFieldMolecule = ({
 
   return (
     <GridAtom style={{ flex: 2, minWidth: 200 }}>
-      <LabelAtom
-        important={true}
-        disabled={disabled}
-      >
+      <LabelAtom important={true} disabled={disabled}>
         Distribuição
       </LabelAtom>
       <ButtonAtom
@@ -75,7 +74,11 @@ export const DistributionFieldMolecule = ({
       >
         <span className="ellipsisText">
           {formData?.distributions
-            ? distributionsText(formData?.distributions.length, adults, children)
+            ? distributionsText(
+                formData?.distributions.length,
+                adults,
+                children
+              )
             : "Selecionar"}
         </span>
       </ButtonAtom>

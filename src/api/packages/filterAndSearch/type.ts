@@ -19,6 +19,30 @@ export interface Packages {
   product_operator: string;
 }
 
+// Data to search Pack
+
+export interface FormDataToSeach {
+  provider?: string;
+  distributions?: Array<DistributionsToSeach>;
+  check_in_dates?: {
+    date?: string;
+    uuid_id?: string;
+  };
+  package_details?: {
+    nights?: Array<number>;
+    uuid_id?: string;
+  };
+}
+
+export interface DistributionsToSeach {
+  id?: number;
+  adults?: number;
+  children?: number | string;
+  children_age?: Array<number>;
+  uuid_id?: string;
+}
+
+
 // ProductDetailsResponse
 
 export interface ProductDetailsResponse {

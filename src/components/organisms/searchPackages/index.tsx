@@ -1,5 +1,5 @@
 import { ContainerAtom, GridAtom, TitleAtom } from "../../atoms";
-import SearchPackagesFormModules from "../../molecules/searchPackagesForm";
+import { SearchPackagesFormModules } from "./components";
 
 export const SearchPackagesOrganism = () => {
   return (

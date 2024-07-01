@@ -1,16 +1,15 @@
 import { Box, CircularProgress } from "@mui/material";
-import { GridAtom, SpaceAtom } from "../../atoms";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
 import { display_details } from "@/api/packages/filterAndSearch";
-import { Continent } from "@/api/packages/filterAndSearch/type";
+import { Continent, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
 import "./style.css";
-import { FormDataToSeach } from "./packagesInfo/type";
 import { navigateTo } from "@/utils";
 import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { useAtom } from "jotai";
 import { BaseResponsePackages } from "@/api/packages/type";
+import { GridAtom, SpaceAtom } from "@/components/atoms";
 
 export const SearchPackagesFormModules = () => {
   const [, setSearchFormData] = useAtom(searchFormDataStore);
@@ -58,7 +57,7 @@ export const SearchPackagesFormModules = () => {
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          console.log('[PREV formData]',formData)
+          console.log("[PREV formData]", formData);
         }
       }}
     >
@@ -75,7 +74,7 @@ export const SearchPackagesFormModules = () => {
           refreshPage={refreshPage}
           callBack={handleSearchPackage}
         />
-        <SpaceAtom v={75}/>
+        <SpaceAtom v={75} />
       </GridAtom>
     </Box>
   );

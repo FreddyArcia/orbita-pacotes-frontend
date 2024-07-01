@@ -4,10 +4,10 @@ import test_product_details_data from "../../testData/productDetails.json";
 import { BaseResponsePackages, FullPackageData } from "../type";
 import {
   Continent,
+  FormDataToSeach,
   FullAvailabilityRequest,
   ProductDetailsResponse,
 } from "./type";
-import { FormDataToSeach } from "@/components/molecules/searchPackagesForm/packagesInfo/type";
 import localData from "../../../api/testData/testPack.json";
 
 const appfolder = "orbita_pacotes";

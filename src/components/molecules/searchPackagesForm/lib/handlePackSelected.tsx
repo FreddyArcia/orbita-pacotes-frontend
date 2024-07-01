@@ -1,11 +1,9 @@
 import { OptionAuto } from "../packagesInfo/fields/destination/components/autocomplete/AutocompleteAtom";
 import { product_details } from "@/api/packages/filterAndSearch";
-import {
-  BaseResponse,
-  ProductDetailsResponse,
-} from "@/api/packages/filterAndSearch/type";
+import { ProductDetailsResponse } from "@/api/packages/filterAndSearch/type";
 import { clearStrings } from "@/utils";
 import { DataTofieldsIt } from "../packagesInfo/type";
+import { BaseResponsePackages } from "@/api/packages/type";
 
 export const handlePackSelected = (
   data: OptionAuto | null,
@@ -20,7 +18,7 @@ export const handlePackSelected = (
   });
 
   product_details(data?.uuid_id!)
-    .then((response: BaseResponse) => {
+    .then((response: BaseResponsePackages) => {
       const newData = response.data as ProductDetailsResponse | string;
       if (typeof newData === "string") {
         setDataToFields((prev: DataTofieldsIt | null) => {

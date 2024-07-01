@@ -3,11 +3,8 @@ import {
   PackageOptionsMolecule,
 } from "@/components/molecules";
 import { availability_packages } from "@/api/packages/filterAndSearch";
-import {
-  BaseResponse,
-  ResponseAvailabilityApi,
-} from "@/api/packages/filterAndSearch/type";
-import { FullPackageData } from "@/api/packages/type";
+import { ResponseAvailabilityApi } from "@/api/packages/filterAndSearch/type";
+import { BaseResponsePackages, FullPackageData } from "@/api/packages/type";
 import { GridAtom } from "@/components/atoms";
 import { useSmoothScroll } from "@/hooks/useScrolling";
 import { useCourier } from "@/lib/CourierContext";
@@ -54,7 +51,7 @@ export const RecommendedPackOrganism = ({
 
   useEffect(() => {
     if (searchFormData) {
-      availability_packages(searchFormData).then((response: BaseResponse) => {
+      availability_packages(searchFormData).then((response: BaseResponsePackages) => {
         if (response.message === "[devmode]") {
           // setCourier({
           //   ...courier,

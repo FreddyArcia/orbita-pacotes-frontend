@@ -3,13 +3,14 @@ import { GridAtom, SpaceAtom } from "../../atoms";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
 import { display_details } from "@/api/packages/filterAndSearch";
-import { BaseResponse, Continent } from "@/api/packages/filterAndSearch/type";
+import { Continent } from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
 import "./style.css";
 import { FormDataToSeach } from "./packagesInfo/type";
 import { navigateTo } from "@/utils";
 import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { useAtom } from "jotai";
+import { BaseResponsePackages } from "@/api/packages/type";
 
 export const SearchPackagesFormModules = () => {
   const [, setSearchFormData] = useAtom(searchFormDataStore);
@@ -30,7 +31,7 @@ export const SearchPackagesFormModules = () => {
   useEffect(() => {
     if (!destinyPackData) {
       display_details()
-        .then((response: BaseResponse) => {
+        .then((response: BaseResponsePackages) => {
           setDestinyPackData(response.data as Array<Continent>);
         })
         .catch((error) => console.log("[display_details]", error));

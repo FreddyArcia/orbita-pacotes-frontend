@@ -1,4 +1,20 @@
-import { FullAvailabilityRequest } from "./filterAndSearch/type";
+import {
+  Continent,
+  FullAvailabilityRequest,
+  ProductDetailsResponse,
+  ResponseAvailabilityApi,
+} from "./filterAndSearch/type";
+
+export interface BaseResponsePackages {
+  status: number;
+  message: string;
+  data:
+    | Array<Continent>
+    | ProductDetailsResponse
+    | FullPackageData
+    | ResponseAvailabilityApi
+    | string;
+}
 
 export interface FullPackageData {
   // packData

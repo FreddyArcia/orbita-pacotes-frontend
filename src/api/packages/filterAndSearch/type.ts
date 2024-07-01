@@ -1,16 +1,5 @@
 import { FullPackageData } from "../type";
 
-export interface BaseResponse {
-  status: number;
-  message: string;
-  data:
-    | Array<Continent>
-    | ProductDetailsResponse
-    | FullPackageData
-    | ResponseAvailabilityApi
-    | string;
-}
-
 export interface Continent {
   continent: string;
   destinations: Array<Destinations>;

@@ -11,9 +11,8 @@ export const ItemList = ({
   return (
     <GridAtom p={0}>
       <ButtonAtom
-        variant="outlined"
+        adVariant="listStyle"
         style={{
-          border: 0,
           width: "100%",
           textAlign: "left",
           justifyContent: "flex-start",

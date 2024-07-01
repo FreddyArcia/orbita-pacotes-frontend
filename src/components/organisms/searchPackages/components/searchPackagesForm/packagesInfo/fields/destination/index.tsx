@@ -10,8 +10,8 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { FormHelperText } from "@mui/material";
 import { BodyList } from "./bodyList";
 import { HeaderList } from "./headerList";
-import "./style.css";
 import { Continent, Destinations } from "@/api/packages/filterAndSearch/type";
+import "./style.css";
 
 interface DestinationFieldMoleculePropIt {
   error: boolean;
@@ -43,7 +43,7 @@ export const DestinationFieldMolecule = ({
         Destino
       </LabelAtom>
       <ButtonAtom
-        className="selectStyle"
+        adVariant="selectStyle"
         endIcon={<KeyboardArrowDownIcon />}
         onClick={handleDestinationClick}
         aria-describedby={"destination"}

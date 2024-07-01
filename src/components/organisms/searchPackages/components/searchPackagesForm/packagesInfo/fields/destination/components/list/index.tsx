@@ -23,7 +23,7 @@ export const ListAtom = ({
         padding: 0,
         display: "flex",
         flexDirection: "column",
-        gap: 0.1,
+        gap: 1,
       }}
       component="nav"
       aria-labelledby="nested-list-subheader"

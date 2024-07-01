@@ -9,16 +9,12 @@
   font-size: 16px;
 }
 .MuiButtonBase-root.generalBtn {
-  background: var(--mainBtnColor);
+  background-color: var(--mainBtnColor);
   color: #ffffff;
   border: 1px solid var(--mainBtnColor);
 }
-.MuiButtonBase-root.generalBtn.warning_color {
-  background: #d82f39;
-  border: 1px solid #d82f39;
-}
 .MuiButtonBase-root.generalBtn.outlined {
-  background: transparent;
+  background-color: transparent;
   color: var(--mainBtnColor);
 }
 .MuiButtonBase-root.generalBtn.Mui-disabled {
@@ -26,13 +22,18 @@
 }
 .MuiButtonBase-root.generalBtn:hover {
   color: #ffffff;
-  background: var(--hoverBtnColor);
+  background-color: var(--hoverBtnColor);
   border-color: var(--hoverBtnColor);
   box-shadow: none;
 }
 
+/* warning_color */
+.MuiButtonBase-root.generalBtn.warning_color {
+  background-color: #d82f39;
+  border: 1px solid #d82f39;
+}
 .MuiButtonBase-root.generalBtn.warning_color:hover {
-  background: #bb2b34;
+  background-color: #bb2b34;
   border-color: #bb2b34;
 }
 
@@ -57,7 +58,7 @@
   border: 0px;
   color: var(--hoverBtnColor);
   text-decoration: underline;
-  background: transparent;
+  background-color: transparent;
   font-weight: 600;
   text-transform: initial;
   padding: 0;
@@ -68,7 +69,6 @@
 }
 
 .resetStyles.MuiButtonBase-root {
-  background: transparent;
   background-color: transparent;
   padding: 0;
   margin: 0;
@@ -80,8 +80,9 @@
   height: 0;
   min-height: initial;
 }
+/* selectStyle */
 .MuiButtonBase-root.generalBtn.selectStyle {
-  background: #ffffff;
+  background-color: #ffffff;
   width: 100%;
   height: 40px;
   border-radius: 8px;
@@ -92,8 +93,10 @@
   padding: 4px 12px 3px;
   justify-content: flex-start;
 }
+
+/* ghostStyle */
 .MuiButtonBase-root.generalBtn.ghostStyle {
-  background: transparent;
+  background-color: transparent;
   color: #6a6c72;
   border: none;
   transition: 0.3s ease;
@@ -102,5 +105,19 @@
 }
 
 .MuiButtonBase-root.generalBtn.ghostStyle:hover {
-  background: #f0fafe;
+  background-color: #f0fafe;
+}
+
+/* listStyle */
+.MuiButtonBase-root.generalBtn.listStyle {
+  background-color: transparent;
+  border-radius: 0;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: #171F23;
+  font-weight: 400;
+}
+.MuiButtonBase-root.generalBtn.listStyle:hover {
+  border-left: 3px solid #4992B1;
+  color: #4992B1;
 }

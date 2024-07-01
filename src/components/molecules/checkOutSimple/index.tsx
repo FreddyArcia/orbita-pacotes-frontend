@@ -10,7 +10,7 @@ import { FormModule } from "../form";
 import { useState } from "react";
 import "./style.css";
 
-import testDataExtraInfo from '@/api/packages/prebooking/dataTest.json'
+import preBookingTestData from '@/api/testData/preBookingTestData.json'
 
 export const CheckOutSimpleMolecule = () => {
   const quantity = 2;
@@ -52,7 +52,7 @@ export const CheckOutSimpleMolecule = () => {
         }
         groupsFields={extendedGroupsFields}
         keysList={keys}
-        info={<ExtraInfo data={testDataExtraInfo} />}
+        info={<ExtraInfo data={preBookingTestData} />}
         onCallBack={handleSendData}
       />
     </GridAtom>

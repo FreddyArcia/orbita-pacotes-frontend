@@ -1,4 +1,5 @@
-import { ExtraInfoProps } from "@/api/packages/prebooking/type";
+
+import { ExtraInfoProps } from "@/api/packages/bookings/type";
 import { DividingLineAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { PseudoTable } from "@/components/atoms/pseudoTable";
 import { formatNumberWithCommas } from "@/utils";

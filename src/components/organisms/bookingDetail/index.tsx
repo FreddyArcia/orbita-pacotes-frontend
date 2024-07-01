@@ -11,7 +11,7 @@ import {
 } from "./lib";
 import { HeaderActions } from "./components/headerActions";
 import { ExtraInfo } from "@/components/molecules/extraInfo";
-import testDataExtraInfo from '@/api/packages/prebooking/dataTest.json'
+import preBookingTestData from '@/api/testData/preBookingTestData.json'
 export interface BookingDetailData {}
 
 export const BookingDetailOrganism = () => {
@@ -44,7 +44,7 @@ export const BookingDetailOrganism = () => {
           <MultipleDataListBox data={testArrayService} subTitle="Serviço" />
         </GridAtom>
 
-        <ExtraInfo data={testDataExtraInfo} />
+        <ExtraInfo data={preBookingTestData} />
       </GridAtom>
     </ContainerAtom>
   );

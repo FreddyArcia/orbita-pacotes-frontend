@@ -1,5 +1,5 @@
 
-import { ApiResponse, TransformedData } from "./type";
+// OLD import { ApiResponse, TransformedData } from "./type";
 import {
   Distributions,
   FullPackageData,
@@ -108,31 +108,31 @@ export const decoderPaymentType = (paymentType: string) => {
   return paymentType;
 };
 
-export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
-  return apiData.map((item) => {
-    const timestamp = new Date(item.search_timestamp);
-    const formattedTime = timestamp.toISOString().substring(11, 16);
-    const { adultCount, childCount } = countAdultsAndChildren(
-      item.distribution
-    );
-    const { statusDecoded } = decoderStatus(item.status ?? "");
-    const { bookingTypeDecoded } = decoderBookingType(item.booking_type ?? "");
-    // Asegúrate de que todas las propiedades de TransformedData estén aquí
-    return {
-      action: item.id,
-      time: formattedTime,
-      estado: statusDecoded,
-      hotel: item.hotel,
-      local: `${item.region}, ${item.country}`,
-      pensao: `${decoderPensionType(item.pension_type ?? "") ?? ""}`,
-      reserva: bookingTypeDecoded,
-      checkinCheckout: `${convertDateFormat(
-        item.check_in
-      )} - ${convertDateFormat(item.check_out)}`,
-      distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
-    };
-  });
-};
+//OLD export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
+//   return apiData.map((item) => {
+//     const timestamp = new Date(item.search_timestamp);
+//     const formattedTime = timestamp.toISOString().substring(11, 16);
+//     const { adultCount, childCount } = countAdultsAndChildren(
+//       item.distribution
+//     );
+//     const { statusDecoded } = decoderStatus(item.status ?? "");
+//     const { bookingTypeDecoded } = decoderBookingType(item.booking_type ?? "");
+//     // Asegúrate de que todas las propiedades de TransformedData estén aquí
+//     return {
+//       action: item.id,
+//       time: formattedTime,
+//       estado: statusDecoded,
+//       hotel: item.hotel,
+//       local: `${item.region}, ${item.country}`,
+//       pensao: `${decoderPensionType(item.pension_type ?? "") ?? ""}`,
+//       reserva: bookingTypeDecoded,
+//       checkinCheckout: `${convertDateFormat(
+//         item.check_in
+//       )} - ${convertDateFormat(item.check_out)}`,
+//       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
+//     };
+//   });
+// };
 
 export const numberOfNights = (checkinCheckout: string) => {
   const [startDate, endDate] = checkinCheckout.split(" - ");

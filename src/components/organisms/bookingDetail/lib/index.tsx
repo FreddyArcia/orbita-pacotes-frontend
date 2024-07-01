@@ -67,7 +67,7 @@ export const testServiceInfoData = [
     option: "Descrição",
     value: "Transfer In + Out Agadir Shuttle 2 ADT APT/HTL",
   },
-  { option: "Quantidade", value: "6" },
+  { option: "Quantidade", value: "5" },
   { option: "Data", value: "17/09/24" },
   { option: "Situação", value: "OK" },
 ];

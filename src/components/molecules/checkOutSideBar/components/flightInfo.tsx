@@ -1,8 +1,10 @@
 import { GridAtom, TitleAtom } from "@/components/atoms";
 import { useMemo } from "react";
 import { PackageFlight } from "@/api/packages/type";
-import { convertDateFormat } from "@/api/utils";
+import { convertDateFormat, distributionsText } from "@/api/utils";
 import { SvgIcon } from "@/assets/icons";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
 
 export const FlightInfo = ({
   flight,
@@ -13,6 +15,20 @@ export const FlightInfo = ({
   type: "from" | "to";
   row?: boolean;
 }) => {
+  const [packData] = useAtom(packDataStore);
+  
+  const quantity = useMemo(() => {
+    const availability = packData.package_search?.availability_request;
+    if (!availability) {
+      return 0;
+    }
+    return distributionsText(
+      availability.distributions.length,
+      [availability.distributions.reduce((sum, item) => sum + item.adults, 0)],
+      [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
+    ).quantity;
+  }, [packData.package_search?.availability_request]);
+
   const date = useMemo(() => {
     if (type === "from") {
       return flight.outbound_flight.flight_dates;
@@ -56,7 +72,7 @@ export const FlightInfo = ({
               {convertDateFormat(date.landing_data.flight_date, true)}
             </TitleAtom>
           </GridAtom>
-          <TitleAtom type="h3">Quantidade: 6</TitleAtom>
+          <TitleAtom type="h3">Quantidade: {quantity}</TitleAtom>
         </GridAtom>
         <GridAtom direction="row" gap={2} p={2} style={{ flexFlow: "wrap" }}>
           <TitleAtom type="span">{date.take_off_data.flight_number}</TitleAtom>

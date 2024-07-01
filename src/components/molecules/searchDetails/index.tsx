@@ -65,7 +65,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
               data.distributions.length,
               [data.distributions.reduce((sum, item) => sum + item.adults, 0)],
               [data.distributions.reduce((sum, item) => sum + item.children, 0)]
-            )}
+            ).text}
           </TitleAtom>
         </GridAtom>
       </GridAtom>

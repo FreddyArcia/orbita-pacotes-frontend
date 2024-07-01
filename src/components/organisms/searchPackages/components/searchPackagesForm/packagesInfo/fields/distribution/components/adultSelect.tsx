@@ -73,6 +73,7 @@ export const AdultSelect = ({
 
   return (
     <SelectAtom
+      variant="listStyle"
       name="adults"
       defaultValue={!!adults ? adults![nRoom - 1]?.toString() : ""}
       options={adultList}

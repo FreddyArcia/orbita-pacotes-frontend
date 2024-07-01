@@ -8,18 +8,22 @@
   min-height: 36px;
   font-size: 16px;
 }
+
 .MuiButtonBase-root.generalBtn {
   background-color: var(--mainBtnColor);
   color: #ffffff;
   border: 1px solid var(--mainBtnColor);
 }
+
 .MuiButtonBase-root.generalBtn.outlined {
   background-color: transparent;
   color: var(--mainBtnColor);
 }
+
 .MuiButtonBase-root.generalBtn.Mui-disabled {
   border: 1px solid transparent;
 }
+
 .MuiButtonBase-root.generalBtn:hover {
   color: #ffffff;
   background-color: var(--hoverBtnColor);
@@ -32,6 +36,7 @@
   background-color: #d82f39;
   border: 1px solid #d82f39;
 }
+
 .MuiButtonBase-root.generalBtn.warning_color:hover {
   background-color: #bb2b34;
   border-color: #bb2b34;
@@ -53,6 +58,7 @@
   flex: 21px;
   height: 100%;
 }
+
 .MuiButtonBase-root.generalBtn.linkStyle,
 .MuiButtonBase-root.generalBtn.linkStyle:hover {
   border: 0px;
@@ -63,9 +69,9 @@
   text-transform: initial;
   padding: 0;
 }
+
 .generalBtn.linkStyle svg {
   transform: translateX(0px);
-  transition: 0.3s ease-in-out;
 }
 
 .resetStyles.MuiButtonBase-root {
@@ -80,6 +86,7 @@
   height: 0;
   min-height: initial;
 }
+
 /* selectStyle */
 .MuiButtonBase-root.generalBtn.selectStyle {
   background-color: #ffffff;
@@ -114,10 +121,15 @@
   border-radius: 0;
   border: 0;
   border-left: 3px solid transparent;
-  color: #171F23;
+  color: #171f23;
   font-weight: 400;
 }
+
 .MuiButtonBase-root.generalBtn.listStyle:hover {
-  border-left: 3px solid #4992B1;
-  color: #4992B1;
+  border-left: 3px solid #4992b1;
+  color: #4992b1;
+}
+
+.MuiButtonBase-root.generalBtn.selectStyle.Mui-disabled {
+  background-color: transparent;
 }

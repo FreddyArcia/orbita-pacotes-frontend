@@ -24,12 +24,15 @@ export const NightsFieldMolecule = ({
         Número de Noites
       </LabelAtom>
       <SelectAtom
+        variant="listStyle"
         disabled={disabled}
-        important={true} 
+        important={true}
         id="number_of_nights"
         placeholder="Selecionar"
         options={dataToNights! ?? []}
-        onChangeCallback={(value)=>{onCallBack(value as string)}}
+        onChangeCallback={(value) => {
+          onCallBack(value as string);
+        }}
       />
     </GridAtom>
   );

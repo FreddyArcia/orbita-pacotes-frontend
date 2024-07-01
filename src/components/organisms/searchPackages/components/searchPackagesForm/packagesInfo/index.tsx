@@ -41,6 +41,7 @@ export const PackagesInfoModule = ({
     null
   );
   const [exitPointData, setExitPointData] = useState<DayData | null>(null);
+  
   useEffect(() => {
     if (dataToFields)
       console.log("[dataToFields]", dataToFields, exitPointData);

@@ -1,4 +1,7 @@
-import { DistributionsPDR, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
+import {
+  DistributionsPDR,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import InputText from "@/components/atoms/inputText";
 import { useEffect, useMemo, useState } from "react";
@@ -17,7 +20,9 @@ export const ChildSelect = ({
   apiData: Array<DistributionsPDR>;
   children: number[] | null;
   adults: number[];
-  onCallBack: (data: DistributionsPDR & { children_age?: Array<number> }) => void;
+  onCallBack: (
+    data: DistributionsPDR & { children_age?: Array<number> }
+  ) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }) => {
   const nChildren = useMemo(() => {
@@ -117,6 +122,7 @@ export const ChildSelect = ({
   return (
     <>
       <SelectAtom
+        variant="listStyle"
         name="children"
         placeholder="Selecionar"
         defaultValue={

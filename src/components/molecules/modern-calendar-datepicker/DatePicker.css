@@ -21,7 +21,7 @@
   border-radius: 8px;
 }
 .DatePicker input.DatePicker__input:not(.windmillapp):disabled {
-  background: #ffffff !important;
+  background: transparent !important;
   color: #aaaaaa !important;
 }
 .DatePicker input.DatePicker__input:not(.windmillapp):disabled + img{
@@ -192,6 +192,7 @@
 .Calendar__monthArrowWrapper.-hidden {
   opacity: 0;
   pointer-events: none;
+  background-color: transparent;
 }
 
 .Calendar__monthArrowWrapper.-left {

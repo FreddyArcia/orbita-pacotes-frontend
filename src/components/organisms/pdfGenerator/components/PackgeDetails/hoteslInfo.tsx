@@ -138,7 +138,7 @@ export const HotelsInfo = (data: FullPackageData) => {
                                 0
                               ),
                             ]
-                          )}
+                          ).text}
                         </Text>
                       </View>
                     </View>

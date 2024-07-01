@@ -3,7 +3,7 @@ import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 import { Packages } from "@/api/packages/filterAndSearch/type";
 import "./style.css";
-import { GridAtom, SelectAtom } from "@/components/atoms";
+import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import Fuse from "fuse.js";
 import { RenderGroupAtom } from "../renderGroupAtom";
 
@@ -83,6 +83,9 @@ export default function AutocompletePackages({
   if (!packages) {
     return (
       <GridAtom>
+        <LabelAtom disabled={true} htmlFor="destination" important={true}>
+          Pacote
+        </LabelAtom>
         <SelectAtom
           disabled={true}
           placeholder="Selecionar"
@@ -94,32 +97,37 @@ export default function AutocompletePackages({
   }
 
   return (
-    <Autocomplete
-      id="grouped-packages-autocomplete"
-      className="AutocompletePackages"
-      fullWidth
-      options={options!}
-      groupBy={(option) => option.product_operator}
-      getOptionLabel={(option) => option.label}
-      isOptionEqualToValue={(option, value) => option.value === value.value}
-      renderInput={(params) => (
-        <TextField key={params.id} {...params} placeholder="Selecionar" />
-      )}
-      renderOption={(props, option) => (
-        <li {...props} key={option.key}>
-          <span>{handleSplitText(option.label)}</span>
-        </li>
-      )}
-      renderGroup={(params) => (
-        <li key={`${params.group}_${params.key}`}>
-          <RenderGroupAtom {...params} />
-        </li>
-      )}
-      value={autocompletevalue}
-      onChange={(_event: any, newValue: OptionAuto) => {
-        handleOnChange(newValue);
-      }}
-      filterOptions={filterOptions}
-    />
+    <GridAtom>
+      <LabelAtom htmlFor="destination" important={true}>
+        Pacote
+      </LabelAtom>
+      <Autocomplete
+        id="grouped-packages-autocomplete"
+        className="AutocompletePackages"
+        fullWidth
+        options={options!}
+        groupBy={(option) => option.product_operator}
+        getOptionLabel={(option) => option.label}
+        isOptionEqualToValue={(option, value) => option.value === value.value}
+        renderInput={(params) => (
+          <TextField key={params.id} {...params} placeholder="Selecionar" />
+        )}
+        renderOption={(props, option) => (
+          <li {...props} key={option.key}>
+            <span>{handleSplitText(option.label)}</span>
+          </li>
+        )}
+        renderGroup={(params) => (
+          <li key={`${params.group}_${params.key}`}>
+            <RenderGroupAtom {...params} />
+          </li>
+        )}
+        value={autocompletevalue}
+        onChange={(_event: any, newValue: OptionAuto) => {
+          handleOnChange(newValue);
+        }}
+        filterOptions={filterOptions}
+      />
+    </GridAtom>
   );
 }

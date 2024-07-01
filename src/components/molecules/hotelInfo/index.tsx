@@ -88,7 +88,7 @@ export const HotelInfoMolecule = ({
                   dist.adults,
                   dist.childrens,
                   dist.small
-                )}
+                ).text}
               </span>
             }
           />

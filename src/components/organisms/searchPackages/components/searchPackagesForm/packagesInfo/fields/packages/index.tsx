@@ -1,4 +1,4 @@
-import { GridAtom, LabelAtom } from "@/components/atoms";
+import { GridAtom } from "@/components/atoms";
 import AutocompletePackages, { OptionAuto } from "../destination/components/autocomplete/AutocompleteAtom";
 import { handlePackSelected } from "../../../lib/handlePackSelected";
 import {
@@ -19,9 +19,7 @@ export const PackagesFieldMolecule = ({
 }: PackagesFieldProps) => {
   return (
     <GridAtom style={{ flex: 1, minWidth: 200 }}>
-      <LabelAtom htmlFor="destination" important={true}>
-        Pacote
-      </LabelAtom>
+      
       <AutocompletePackages
         packages={packages}
         callBack={(data) => {

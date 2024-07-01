@@ -25,7 +25,7 @@ export type SelectAtomType = {
   placeholder?: string;
   defaultValue?: string | number;
   options: OptionsSelectAtomIt[];
-  variant?: 'general' | 'linkStyle'
+  variant?: 'general' | 'linkStyle' | 'listStyle'
   onChangeCallback: (value: string | number) => void
 };
 
@@ -84,7 +84,7 @@ export const SelectAtom = ({
       <Select
         className={`customSelect ${variant ?? ''} ${IconComponent ? "withIcon" : ""} ${
           error ? "erro" : ""
-        }`}
+        } ${variant + '_list' ?? ''}`}
         error={error}
         id={id}
         name={name ?? id}
@@ -98,7 +98,7 @@ export const SelectAtom = ({
           {placeholder}
         </MenuItem>}
         {options.map((option: OptionsSelectAtomIt) => (
-          <MenuItem key={option.option} value={option.value}>
+          <MenuItem key={option.option} value={option.value} className={`${variant + '_item' ?? ''}`}>
             {option.option}
           </MenuItem>
         ))}

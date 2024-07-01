@@ -72,6 +72,7 @@ export const ExitPointFieldMolecule = ({
         Local de Partida
       </LabelAtom>
       <SelectAtom
+        variant="listStyle"
         disabled={!dataToExitPoint}
         id="exit_point"
         placeholder="Selecionar"

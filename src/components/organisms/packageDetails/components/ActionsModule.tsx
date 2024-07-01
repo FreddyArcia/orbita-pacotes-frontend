@@ -20,8 +20,8 @@ export const ActionsModule = ({ onCallBack }: { onCallBack: () => void }) => {
 
   return (
     <GridAtom direction="row" justifyContent="space-between" gap={1}>
-      <GridAtom direction="row" gap={1} style={{ width: "initial" }}>
-        <PdfGenerator data={packData} type='PackgeDetails' />
+      <GridAtom direction="row" gap={2} style={{ width: "initial" }}>
+        <PdfGenerator data={packData} type='PackgeDetails' btnLabel="PDF de orçamento" />
         <ButtonAtom
           style={{}}
           onClick={handleEstimator}

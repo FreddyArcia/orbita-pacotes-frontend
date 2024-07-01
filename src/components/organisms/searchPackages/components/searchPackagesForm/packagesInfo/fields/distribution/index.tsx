@@ -68,6 +68,7 @@ export const DistributionFieldMolecule = ({
         Distribuição
       </LabelAtom>
       <ButtonAtom
+        disabled={disabled}
         className={`selectStyle ${!dataToDistri ? "disabled" : ""}`}
         endIcon={<KeyboardArrowDownIcon />}
         onClick={handleDestinationClick}
@@ -78,7 +79,7 @@ export const DistributionFieldMolecule = ({
                 formData?.distributions.length,
                 adults,
                 children
-              )
+              ).text
             : "Selecionar"}
         </span>
       </ButtonAtom>

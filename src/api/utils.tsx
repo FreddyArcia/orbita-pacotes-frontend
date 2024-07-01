@@ -1,4 +1,3 @@
-
 // OLD import { ApiResponse, TransformedData } from "./type";
 import {
   Distributions,
@@ -160,8 +159,11 @@ export const distributionsText = (
   const textAdults =
     nAdults! > 0 ? `${nAdults} adulto${nAdults! > 1 ? "s" : ""}` : "";
   const textChildren =
-    nChildren! > 0 ? `${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
-  return (small ? "" : textRooms + "; ") + textAdults + "; " + textChildren;
+    nChildren! > 0 ? `; ${nChildren} criança${nChildren! > 1 ? "s" : ""}` : "";
+  return {
+    text: (small ? "" : textRooms + "; ") + textAdults + textChildren,
+    quantity: Number(nAdults) + Number(nChildren),
+  };
 };
 
 export const handlePackFullPrice = (packData?: FullPackageData) => {

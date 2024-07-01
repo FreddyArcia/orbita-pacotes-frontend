@@ -60,7 +60,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
                     0
                   ),
                 ]
-              )}
+              ).text}
             </Text>
           </View>
         )}

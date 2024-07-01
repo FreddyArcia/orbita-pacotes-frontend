@@ -30,7 +30,10 @@
 input:not(.windmillapp):focus, input[type="text"]:not(.windmillapp):focus {
     box-shadow: none;
 }
-.MuiAutocomplete-option[aria-selected="true"] {
+.MuiAutocomplete-option {
+    border-left: 3px solid transparent;
+}
+.MuiAutocomplete-option[aria-selected="true"], .MuiAutocomplete-option.Mui-focused  {
     background-color: transparent !important;
 }
 
@@ -43,4 +46,10 @@ input:not(.windmillapp):focus, input[type="text"]:not(.windmillapp):focus {
 }
 .brotherElementInactive .btnIconAutocomplete {
     transform: rotate(180deg);
+}
+
+.MuiAutocomplete-option.Mui-focused {
+    background-color: transparent;
+    border-left: 3px solid #4992B1;
+    color: #4992B1;
 }

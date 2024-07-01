@@ -1,5 +1,4 @@
-import { AvailabilityDistribution } from "@/api/packages/type";
-
+import { AvailabilityDistribution } from "@/api/packages/filterAndSearch/type";
 
 export const summarizeGuests = (
   distributions: AvailabilityDistribution[],

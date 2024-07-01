@@ -1,13 +1,15 @@
 import { executeWorkspaceScript } from "@/utils";
 import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
-import { BaseResponseOP, Continent, ProductDetailsResponse } from "./type";
+import { FullPackageData } from "../type";
+import {
+  BaseResponseOP,
+  Continent,
+  FullAvailabilityRequest,
+  ProductDetailsResponse,
+} from "./type";
 import { FormDataToSeach } from "@/components/molecules/searchPackagesForm/packagesInfo/type";
 import localData from "../../../api/testData/testPack.json";
-import {
-  FullAvailabilityRequest,
-  FullPackageData,
-} from "../type";
 
 const appfolder = "orbita_pacotes";
 const devmode = import.meta.env.MODE !== "development";
@@ -30,7 +32,7 @@ export const display_details = async (): Promise<BaseResponseOP> => {
     message: "display_details",
     data: response_result,
   };
-  console.log('[display_details response]', data_result)
+  console.log("[display_details response]", data_result);
   return data_result;
 };
 
@@ -43,7 +45,7 @@ export const product_details = async (
         ...base_devdata,
         data: test_product_details_data as ProductDetailsResponse,
       };
-      console.log('[product_details]', newData)
+      console.log("[product_details]", newData);
       return newData;
     }
     const response_result = await executeWorkspaceScript(
@@ -55,7 +57,7 @@ export const product_details = async (
       message: "display_details",
       data: response_result,
     };
-    console.log('[product_details response]', data_result)
+    console.log("[product_details response]", data_result);
     return data_result;
   } catch {
     const data_result = {
@@ -100,25 +102,25 @@ export const availability_packages = async (
     const result = response_result[1] as FullPackageData; // Enviar como un solo objeto selecionado
     const originalData = response_result[2] as FullPackageData; // Enviar en nueva pesquiza
 
-    if(!originalData) {
+    if (!originalData) {
       return {
         status: 401,
         message: "originalData undefined",
         data: request.toString(),
       };
     }
-    
+
     const data_result = {
       status: 200,
       message: "availability_packages",
       // data: response_result as ResponseAvailabilityApi,
       data: {
-        result: {...result, package_search: request},
-        request: request, // Esata Data esta duplicadia dentro de result.package_search busca refactorizar esta data.
-        originalData: originalData // Esata Data se envia directo sin modificaciones
+        result: { ...result, package_search: request },
+        request: request, // Esta Data esta duplicadia dentro de result.package_search busca refactorizar esta data.
+        originalData: originalData, // Esta Data se envia directo sin modificaciones
       },
     };
-    console.log('[availability_packages response]', data_result)
+    console.log("[availability_packages response]", data_result);
     return data_result;
   } catch {
     const data_result = {

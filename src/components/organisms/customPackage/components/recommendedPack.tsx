@@ -3,8 +3,11 @@ import {
   PackageOptionsMolecule,
 } from "@/components/molecules";
 import { availability_packages } from "@/api/packages/filterAndSearch";
-import { BaseResponseOP } from "@/api/packages/filterAndSearch/type";
-import { FullPackageData, ResponseAvailabilityApi } from "@/api/packages/type";
+import {
+  BaseResponseOP,
+  ResponseAvailabilityApi,
+} from "@/api/packages/filterAndSearch/type";
+import { FullPackageData } from "@/api/packages/type";
 import { GridAtom } from "@/components/atoms";
 import { useSmoothScroll } from "@/hooks/useScrolling";
 import { useCourier } from "@/lib/CourierContext";
@@ -93,7 +96,7 @@ export const RecommendedPackOrganism = ({
           setStartListValue(n);
         }}
       />
-      <Box ref={sectionRef} style={{width: '100%'}}>
+      <Box ref={sectionRef} style={{ width: "100%" }}>
         <PackageOptionsMolecule
           packageData={apiRespData!}
           startListValue={startListValue}

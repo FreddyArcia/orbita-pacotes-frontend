@@ -1,4 +1,4 @@
-import { FullPackageData, ResponseAvailabilityApi } from "../type";
+import { FullPackageData } from "../type";
 
 export interface BaseResponseOP {
   status: number;
@@ -71,4 +71,76 @@ export interface PackageDetails {
   request_time: string;
   destination_id: string;
   destination_serial_id: number;
+}
+
+export interface ResponseAvailabilityApi {
+  result: FullPackageData;
+  request?: FullAvailabilityRequest;
+}
+
+export interface FullAvailabilityRequest {
+  distributions: Array<AvailabilityDistribution>;
+  check_in_dates: AvailabilityCheckInDates;
+  package_details: AvailabilityPackageDetails;
+  availability_request: AvailabilityRequest;
+}
+
+export interface FullAvailabilityRequest {
+  distributions: Array<AvailabilityDistribution>;
+  check_in_dates: AvailabilityCheckInDates;
+  package_details: AvailabilityPackageDetails;
+  availability_request: AvailabilityRequest;
+}
+
+export interface AvailabilityCheckInDates {
+  date: string;
+  origin: string;
+  uuid_id: string;
+  request_time: string;
+  create_timestamp: string;
+  product_serial_id: number;
+}
+
+export interface AvailabilityPackageDetails {
+  zone: string;
+  nights: Array<number>;
+  user_id: string;
+  uuid_id: string;
+  operator: string;
+  provider: string;
+  product_id: string;
+  product_name: string;
+  request_time: string;
+  destination_id: string;
+  create_timestamp: string;
+  destination_serial_id: number;
+}
+
+export interface AvailabilityRequest {
+  provider: string;
+  distributions: Array<{
+    adults: number;
+    uuid_id: string;
+    children: number;
+    children_age: Array<number>;
+  }>;
+  check_in_dates: {
+    date: string;
+    uuid_id: string;
+  };
+  package_details: {
+    nights: Array<number>;
+    uuid_id: string;
+  };
+}
+
+export interface AvailabilityDistribution {
+  adults: number;
+  uuid_id: string;
+  children: number;
+  request_time: string;
+  childrenageto: number;
+  childrenagefrom: number;
+  create_timestamp: string;
+  product_serial_id: number;
 }

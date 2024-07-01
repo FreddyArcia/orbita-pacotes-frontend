@@ -1,79 +1,11 @@
-export interface ResponseAvailabilityApi {
-  result: FullPackageData
-  request?: FullAvailabilityRequest
-}
+import { FullAvailabilityRequest } from "./filterAndSearch/type";
 
-export interface FullAvailabilityRequest {
-  distributions: AvailabilityDistribution[]
-  check_in_dates: AvailabilityCheckInDates
-  package_details: AvailabilityPackageDetails
-  availability_request: AvailabilityRequest
-}
-
-export interface AvailabilityCheckInDates {
-  date: string
-  origin: string
-  uuid_id: string
-  request_time: string
-  create_timestamp: string
-  product_serial_id: number
-}
-
-export interface AvailabilityPackageDetails {
-  zone: string
-  nights: number[]
-  user_id: string
-  uuid_id: string
-  operator: string
-  provider: string
-  product_id: string
-  product_name: string
-  request_time: string
-  destination_id: string
-  create_timestamp: string
-  destination_serial_id: number
-}
-
-export interface AvailabilityRequest {
-  provider: string
-  distributions: AvailabilityDistribution2[]
-  check_in_dates: AvailabilityCheckInDates2
-  package_details: AvailabilityPackageDetails2
-}
-
-export interface AvailabilityDistribution2 {
-  adults: number
-  uuid_id: string
-  children: number
-  children_age: number[]
-}
-
-export interface AvailabilityCheckInDates2 {
-  date: string
-  uuid_id: string
-}
-
-export interface AvailabilityPackageDetails2 {
-  nights: number[]
-  uuid_id: string
-}
-
-export interface AvailabilityDistribution {
-  adults: number
-  uuid_id: string
-  children: number
-  request_time: string
-  childrenageto: number
-  childrenagefrom: number
-  create_timestamp: string
-  product_serial_id: number
-}
-
-export interface FullPackageData { // packData
+export interface FullPackageData {
+  // packData
   package_details: PackageDetails;
   package_hotel: PackageHotel;
-  package_flight: PackageFlight[];
-  package_services: PackageServices[];
+  package_flight: Array<PackageFlight>;
+  package_services: Array<PackageServices>;
   package_search?: FullAvailabilityRequest;
 }
 
@@ -90,17 +22,9 @@ export interface PackageDetails {
   productCode: string;
 }
 
-export interface PackageSearch {
-  destination: string;
-  check_in_dates: string;
-  check_out_dates: string;
-  nights: number[];
-  distributions: DistributionForm[];
-}
-
 export interface DistributionForm {
   id: number;
-  children_age: number[];
+  children_age: Array<number>;
   adults: number;
   children: number;
 }
@@ -113,14 +37,14 @@ export interface GuestsForm {
 // [PackageHotel]
 
 export interface PackageHotel {
-  hotel_stays: HotelStays[];
+  hotel_stays: Array<HotelStays>;
 }
 
 export interface HotelStays {
   id: number;
   check_in: string;
   check_out: string;
-  hotels: Hotels[];
+  hotels: Array<Hotels>;
 }
 
 export interface Hotels {
@@ -130,7 +54,7 @@ export interface Hotels {
   hotel_state: string;
   hotel_address: string;
   hotel_description: string;
-  distributions: Distributions[];
+  distributions: Array<Distributions>;
   operator_name: string;
   pension_type: string;
   stars: number;
@@ -138,7 +62,7 @@ export interface Hotels {
 
 export interface Distributions {
   id: number;
-  rooms: Rooms[];
+  rooms: Array<Rooms>;
 }
 
 export interface Rooms {
@@ -157,7 +81,7 @@ export interface PackageFlight {
   option_type: string;
 
   outbound_flight: FlightDetails;
-  multi_flight?: FlightDetails[];
+  multi_flight?: Array<FlightDetails>;
   inbound_flight: FlightDetails;
 }
 
@@ -170,13 +94,12 @@ export interface FlightDetails {
   flight_dates: FlightDates;
   baggage_weight: string;
   kind_flight_fare: string;
-
 }
 
 export interface FlightDates {
   take_off_data: FlightInfo;
   landing_data: FlightInfo;
-  scales?: Scales[];
+  scales?: Array<Scales>;
 }
 
 export interface Scales {

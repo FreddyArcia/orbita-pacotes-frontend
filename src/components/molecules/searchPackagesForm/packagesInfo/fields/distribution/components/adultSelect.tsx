@@ -1,4 +1,4 @@
-import { Distributions } from "@/api/packages/filterAndSearch/type";
+import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
 import { SelectAtom } from "@/components/atoms";
 import { noDistribution } from "@/components/molecules/searchPackagesForm/lib/noDistribution";
 import { useMemo } from "react";
@@ -11,10 +11,10 @@ export const AdultSelect = ({
   setAdults,
 }: {
   nRoom: number;
-  apiData: Array<Distributions>;
+  apiData: Array<DistributionsPDR>;
   adults: number[] | null;
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  onCallBack: (data: Array<Distributions>, nAdults: number) => void;
+  onCallBack: (data: Array<DistributionsPDR>, nAdults: number) => void;
 }) => {
   const adultList = useMemo(() => {
     const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;

@@ -1,6 +1,6 @@
 import {
   Destinations,
-  Distributions,
+  DistributionsPDR,
   ProductDetailsResponse,
 } from "@/api/packages/filterAndSearch/type";
 import { OptionsSelectAtomIt } from "@/components/atoms";
@@ -51,7 +51,7 @@ export interface DataTofieldsIt {
 
 export type StartingDayData = CustomDayClassNameItem & { uuid: string, provider: string};
 
-export type DistributionsData = Distributions & {
+export type DistributionsData = DistributionsPDR & {
   children_age?: Array<number>;
 };
 

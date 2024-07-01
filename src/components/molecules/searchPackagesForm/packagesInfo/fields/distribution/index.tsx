@@ -1,4 +1,4 @@
-import { Distributions } from "@/api/packages/filterAndSearch/type";
+import { DistributionsPDR } from "@/api/packages/filterAndSearch/type";
 import {
   ButtonAtom,
   GridAtom,
@@ -20,10 +20,10 @@ export const DistributionFieldMolecule = ({
   disabled,
 }: {
   formData: FormDataToSeach | null;
-  dataToDistri: Array<Distributions>;
+  dataToDistri: Array<DistributionsPDR>;
   disabled: boolean;
   onCallBack: (
-    data: (Distributions & { children_age?: Array<number> }) | null,
+    data: (DistributionsPDR & { children_age?: Array<number> }) | null,
     index: number
   ) => void;
 }) => {
@@ -34,14 +34,14 @@ export const DistributionFieldMolecule = ({
 
   const [roomsExtra, setRoomsExtra] = useState<Array<{
     id: number;
-    data: Distributions[];
+    data: DistributionsPDR[];
   }> | null>(null);
 
   const handleDestinationClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
-  const handleExtraRoom = (selectData: Distributions, id: number) => {
+  const handleExtraRoom = (selectData: DistributionsPDR, id: number) => {
     setNRooms(id);
     onCallBack(selectData, id);
   };

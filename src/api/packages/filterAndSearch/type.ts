@@ -34,7 +34,7 @@ export interface Packages {
 
 export interface ProductDetailsResponse {
   check_in_dates: Array<CheckInDates>;
-  distributions: Array<Distributions>;
+  distributions: Array<DistributionsPDR>;
   package_details: PackageDetails;
 }
 
@@ -47,7 +47,7 @@ export interface CheckInDates {
   product_serial_id: number;
 }
 
-export interface Distributions {
+export interface DistributionsPDR {
   adults: number;
   uuid_id: string;
   children: number | string;

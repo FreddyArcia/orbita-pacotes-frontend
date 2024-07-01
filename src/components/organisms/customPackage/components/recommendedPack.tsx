@@ -4,7 +4,7 @@ import {
 } from "@/components/molecules";
 import { availability_packages } from "@/api/packages/filterAndSearch";
 import {
-  BaseResponseOP,
+  BaseResponse,
   ResponseAvailabilityApi,
 } from "@/api/packages/filterAndSearch/type";
 import { FullPackageData } from "@/api/packages/type";
@@ -54,7 +54,7 @@ export const RecommendedPackOrganism = ({
 
   useEffect(() => {
     if (searchFormData) {
-      availability_packages(searchFormData).then((response: BaseResponseOP) => {
+      availability_packages(searchFormData).then((response: BaseResponse) => {
         if (response.message === "[devmode]") {
           // setCourier({
           //   ...courier,

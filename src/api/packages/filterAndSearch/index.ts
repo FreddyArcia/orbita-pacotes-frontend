@@ -3,7 +3,7 @@ import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
 import { FullPackageData } from "../type";
 import {
-  BaseResponseOP,
+  BaseResponse,
   Continent,
   FullAvailabilityRequest,
   ProductDetailsResponse,
@@ -15,7 +15,7 @@ const appfolder = "orbita_pacotes";
 const devmode = import.meta.env.MODE !== "development";
 const base_devdata = { status: 422, message: "[devmode]" };
 
-export const display_details = async (): Promise<BaseResponseOP> => {
+export const display_details = async (): Promise<BaseResponse> => {
   if (!devmode) {
     const newData = {
       ...base_devdata,
@@ -38,7 +38,7 @@ export const display_details = async (): Promise<BaseResponseOP> => {
 
 export const product_details = async (
   uuid_id: string
-): Promise<BaseResponseOP> => {
+): Promise<BaseResponse> => {
   try {
     if (!devmode) {
       const newData = {
@@ -71,7 +71,7 @@ export const product_details = async (
 
 export const availability_packages = async (
   data: FormDataToSeach
-): Promise<BaseResponseOP> => {
+): Promise<BaseResponse> => {
   try {
     if (!devmode) {
       const newData = {

@@ -1,6 +1,6 @@
 import { FullPackageData } from "../type";
 
-export interface BaseResponseOP {
+export interface BaseResponse {
   status: number;
   message: string;
   data:

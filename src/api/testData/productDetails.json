@@ -7,8 +7,7 @@
             "serial_id": 3189,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 2,
@@ -17,8 +16,7 @@
             "serial_id": 3190,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 2,
@@ -27,8 +25,7 @@
             "serial_id": 3191,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 3,
@@ -37,8 +34,7 @@
             "serial_id": 3192,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 3,
@@ -47,8 +43,7 @@
             "serial_id": 3193,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 3,
@@ -57,8 +52,7 @@
             "serial_id": 3194,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 4,
@@ -67,8 +61,7 @@
             "serial_id": 3195,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 4,
@@ -77,8 +70,7 @@
             "serial_id": 3196,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         },
         {
             "adults": 5,
@@ -87,8 +79,7 @@
             "serial_id": 3197,
             "request_time": "2024-04-26 17:12:45.570290+00:00",
             "children_max_age": 11,
-            "children_min_age": 0,
-            "product_serial_id": 470
+            "children_min_age": 0
         }
     ],
     "check_in_dates": [
@@ -97,920 +88,805 @@
             "origin": "Madrid",
             "uuid_id": "b2a9985f-8b23-4bc0-8abd-bf6a68fd7b60",
             "serial_id": 27155,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-04-29",
             "origin": "Madrid",
             "uuid_id": "689b5f6f-6f7b-4852-8749-152948eeb8ab",
             "serial_id": 27156,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-03",
             "origin": "Madrid",
             "uuid_id": "de3679bc-fb0f-49df-a224-6af2ea77bb39",
             "serial_id": 27157,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "",
             "origin": "Madrid2",
             "uuid_id": "de6d606a-088c-49cf-b935-31d5568a7961",
             "serial_id": 27158,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-06",
             "origin": "Madrid",
             "uuid_id": "525f0fcf-0f2d-4de8-a193-1131bf177385",
             "serial_id": 27159,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-10",
             "origin": "Madrid",
             "uuid_id": "2995bb0a-b3ea-48fa-b563-1fd35774b6d2",
             "serial_id": 27160,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-11",
             "origin": "Madrid",
             "uuid_id": "a0121f68-8f47-4dba-893a-86f27e702cf0",
             "serial_id": 27161,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-13",
             "origin": "Madrid",
             "uuid_id": "54a5152a-f3af-48fa-939b-c69afe4dbf24",
             "serial_id": 27162,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-17",
             "origin": "Madrid",
             "uuid_id": "b4a75885-0ddb-41c9-963e-e2e971d5f1b0",
             "serial_id": 27163,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-18",
             "origin": "Madrid",
             "uuid_id": "47c7f7a9-e89d-439e-99b7-829e614c0f42",
             "serial_id": 27164,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-20",
             "origin": "Madrid",
             "uuid_id": "863c8fb6-290c-4c0d-9ff0-e9dca36b068a",
             "serial_id": 27165,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-24",
             "origin": "Madrid",
             "uuid_id": "36fb181f-bff7-4582-8a3e-d8456fcceffd",
             "serial_id": 27166,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-25",
             "origin": "Madrid",
             "uuid_id": "9337c2f7-6e47-4820-91c4-1cfdfb571e96",
             "serial_id": 27167,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-27",
             "origin": "Madrid",
             "uuid_id": "cd108fb8-aa16-4b59-9568-6ec9a68415bf",
             "serial_id": 27168,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-05-31",
             "origin": "Madrid",
             "uuid_id": "87100d9f-54af-4e19-9694-7a817b65a548",
             "serial_id": 27169,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-01",
             "origin": "Madrid",
             "uuid_id": "28db5857-00b0-4cdc-9905-1f226a006694",
             "serial_id": 27170,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-03",
             "origin": "Madrid",
             "uuid_id": "864ed587-de37-42b4-85dd-b15612a771d4",
             "serial_id": 27171,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-07",
             "origin": "Madrid",
             "uuid_id": "9ffdd194-ebf9-48e0-97aa-6f9c9314cc7c",
             "serial_id": 27172,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-08",
             "origin": "Madrid",
             "uuid_id": "e19c187d-eb2a-4b5f-9ae6-8c4c0ac5e526",
             "serial_id": 27173,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-10",
             "origin": "Madrid",
             "uuid_id": "8df921dd-7c94-41c8-ac8a-6b14fde630fd",
             "serial_id": 27174,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-14",
             "origin": "Madrid",
             "uuid_id": "e071345b-c0b8-4602-a903-fbc2881bb33d",
             "serial_id": 27175,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-15",
             "origin": "Madrid",
             "uuid_id": "555a3036-4ade-49f3-9732-1ba6976314de",
             "serial_id": 27176,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-17",
             "origin": "Madrid",
             "uuid_id": "4f51570f-6081-4c05-8a56-11f445697f09",
             "serial_id": 27177,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-18",
             "origin": "Madrid",
             "uuid_id": "d79c215a-bbeb-4c71-b3cc-79690044fad4",
             "serial_id": 27178,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-21",
             "origin": "Madrid",
             "uuid_id": "70a352f8-83f6-47a6-9df0-63456151b440",
             "serial_id": 27179,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-22",
             "origin": "Madrid",
             "uuid_id": "31b786c0-66fd-4900-8ace-92337abc78e4",
             "serial_id": 27180,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-24",
             "origin": "Madrid",
             "uuid_id": "0f259897-8861-42ac-a3f2-f611dce7643f",
             "serial_id": 27181,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-25",
             "origin": "Madrid",
             "uuid_id": "371f524b-c22c-4af7-b127-7468802986c7",
             "serial_id": 27182,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-27",
             "origin": "Madrid",
             "uuid_id": "e7aa1cee-2371-449d-8074-91f4ba1b613a",
             "serial_id": 27183,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-28",
             "origin": "Madrid",
             "uuid_id": "b09b23a7-b980-4bf9-b13c-53209b1725e7",
             "serial_id": 27184,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-06-29",
             "origin": "Madrid",
             "uuid_id": "d4dcd305-7003-422c-b689-0c0f6af7b29c",
             "serial_id": 27185,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-01",
             "origin": "Madrid",
             "uuid_id": "87ed5b68-f406-4e63-b51a-7977c3494ccb",
             "serial_id": 27186,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-02",
             "origin": "Madrid",
             "uuid_id": "2d494892-de8e-487e-919b-9005ce392b0f",
             "serial_id": 27187,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-03",
             "origin": "Madrid",
             "uuid_id": "0f2fa5fb-f370-4b56-b1e7-7676bc5dbb9e",
             "serial_id": 27188,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-04",
             "origin": "Madrid",
             "uuid_id": "4ca99b3c-1b17-486b-be87-f0c3ef29870e",
             "serial_id": 27189,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-05",
             "origin": "Madrid",
             "uuid_id": "01cecbea-ce43-49ba-aff9-27b606b63de8",
             "serial_id": 27190,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-06",
             "origin": "Madrid",
             "uuid_id": "e2a69f8c-6662-4c3f-a60c-c629cbd0d825",
             "serial_id": 27191,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-08",
             "origin": "Madrid",
             "uuid_id": "385a699f-d45d-4298-8a42-e2ddbea48eae",
             "serial_id": 27192,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-09",
             "origin": "Madrid",
             "uuid_id": "fca67163-caf3-47df-8e4f-e36a05517731",
             "serial_id": 27193,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-10",
             "origin": "Madrid",
             "uuid_id": "ed0e88e8-a9cf-4f56-a7ee-15a4c02a2922",
             "serial_id": 27194,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-11",
             "origin": "Madrid",
             "uuid_id": "b8fbf13b-76f5-4967-bdbc-16b6db2afc69",
             "serial_id": 27195,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-12",
             "origin": "Madrid",
             "uuid_id": "bcc752cb-6143-424b-bb3a-818cf5f2d30c",
             "serial_id": 27196,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-13",
             "origin": "Madrid",
             "uuid_id": "2a4b134e-7da5-4fa3-a150-87a21e25a02a",
             "serial_id": 27197,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-15",
             "origin": "Madrid",
             "uuid_id": "b052cb8e-ad20-45cc-b496-e8c0e3191b51",
             "serial_id": 27198,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-16",
             "origin": "Madrid",
             "uuid_id": "e36ef150-ab61-460e-a5c0-bb6238d5d0bc",
             "serial_id": 27199,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-17",
             "origin": "Madrid",
             "uuid_id": "6e5f12f2-1022-4490-b486-17ec88adb605",
             "serial_id": 27200,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-18",
             "origin": "Madrid",
             "uuid_id": "be23b902-04e6-469d-a9ce-76c42d320489",
             "serial_id": 27201,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-19",
             "origin": "Madrid",
             "uuid_id": "27290b82-c02c-40a4-9dcc-e7d49627fb76",
             "serial_id": 27202,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-20",
             "origin": "Madrid",
             "uuid_id": "0e2f9e09-ed04-493a-9950-434ea6277b09",
             "serial_id": 27203,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-22",
             "origin": "Madrid",
             "uuid_id": "5ef01b71-875e-4c67-812e-846c097c50c2",
             "serial_id": 27204,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-23",
             "origin": "Madrid",
             "uuid_id": "ee05ae2f-5db8-4282-852b-b1de80266fd8",
             "serial_id": 27205,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-24",
             "origin": "Madrid",
             "uuid_id": "213947c8-df86-4a88-90cc-e31171a1b050",
             "serial_id": 27206,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-25",
             "origin": "Madrid",
             "uuid_id": "33c3eed2-d846-4e5b-8aee-d3ac717dfc38",
             "serial_id": 27207,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-26",
             "origin": "Madrid",
             "uuid_id": "74cf6a00-4e33-4b28-9538-5ba598afbac7",
             "serial_id": 27208,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-27",
             "origin": "Madrid",
             "uuid_id": "7758dc32-aa1f-4d63-a825-5dfa281fe307",
             "serial_id": 27209,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-29",
             "origin": "Madrid",
             "uuid_id": "36be10f7-0b40-4c17-a46b-c6ffe80f7018",
             "serial_id": 27210,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-30",
             "origin": "Madrid",
             "uuid_id": "caf72d9b-bae1-4960-9c2f-31d455f6a3f4",
             "serial_id": 27211,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-07-31",
             "origin": "Madrid",
             "uuid_id": "009ea019-d10d-4f61-83ac-ab9abc15bc43",
             "serial_id": 27212,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-01",
             "origin": "Madrid",
             "uuid_id": "91e97b2d-5a12-4db6-afb8-33f6cc5e64a9",
             "serial_id": 27213,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-02",
             "origin": "Madrid",
             "uuid_id": "a6d45c28-e7e8-4012-813f-7e3e0e529383",
             "serial_id": 27214,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-03",
             "origin": "Madrid",
             "uuid_id": "448272f6-11af-4463-9a11-87c1fcf04cba",
             "serial_id": 27215,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-05",
             "origin": "Madrid",
             "uuid_id": "e82588b8-e3ce-4db1-b2f5-b10f73bf8e87",
             "serial_id": 27216,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-06",
             "origin": "Madrid",
             "uuid_id": "7cf55618-71f1-4b5a-864d-721f1d496ead",
             "serial_id": 27217,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-07",
             "origin": "Madrid",
             "uuid_id": "646d9873-2615-414c-8ea7-874d02652cbd",
             "serial_id": 27218,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-08",
             "origin": "Madrid",
             "uuid_id": "3fa756b7-01a2-46dd-8b1e-2ef427c13e5e",
             "serial_id": 27219,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-09",
             "origin": "Madrid",
             "uuid_id": "43468ef5-977f-4fb4-bcd0-dd74889d982e",
             "serial_id": 27220,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-10",
             "origin": "Madrid",
             "uuid_id": "12d117dd-a749-4a1d-ade6-5e11748742c7",
             "serial_id": 27221,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-12",
             "origin": "Madrid",
             "uuid_id": "d0312ff6-cd97-4279-8fac-5f4659cfcdab",
             "serial_id": 27222,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-13",
             "origin": "Madrid",
             "uuid_id": "7f23382d-b088-4903-96da-b8a40267ca8f",
             "serial_id": 27223,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-14",
             "origin": "Madrid",
             "uuid_id": "64aa5f8f-aa9e-45da-853b-09e00d87fa7c",
             "serial_id": 27224,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-15",
             "origin": "Madrid",
             "uuid_id": "aa14e402-eead-45ca-ac6f-efc3fd040fcc",
             "serial_id": 27225,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-16",
             "origin": "Madrid",
             "uuid_id": "4f72792a-b987-4ff1-a4a4-d1708beb3618",
             "serial_id": 27226,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-17",
             "origin": "Madrid",
             "uuid_id": "8cad8f92-2d5d-40cf-b704-9fca4807ad76",
             "serial_id": 27227,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-19",
             "origin": "Madrid",
             "uuid_id": "38f76563-2349-44df-b46a-519513bfa912",
             "serial_id": 27228,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-20",
             "origin": "Madrid",
             "uuid_id": "d5d3c4f5-392a-4674-9d2b-c508eb695e6d",
             "serial_id": 27229,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-21",
             "origin": "Madrid",
             "uuid_id": "9e117342-d544-4b45-911d-1ea5d498b5f6",
             "serial_id": 27230,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-22",
             "origin": "Madrid",
             "uuid_id": "7bb48b41-e01f-4e31-9802-0acccac8fc3e",
             "serial_id": 27231,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-23",
             "origin": "Madrid",
             "uuid_id": "b64a0ca3-6008-49f1-8d79-242a45da9753",
             "serial_id": 27232,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-24",
             "origin": "Madrid",
             "uuid_id": "fc104e21-2aa2-4cd8-8bf4-4f0f2ec30242",
             "serial_id": 27233,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-26",
             "origin": "Madrid",
             "uuid_id": "7011e773-25c7-4f48-9d9f-9db07a2c1aa5",
             "serial_id": 27234,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-27",
             "origin": "Madrid",
             "uuid_id": "cb51c443-77e4-4c2f-9432-061b2a905103",
             "serial_id": 27235,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-28",
             "origin": "Madrid",
             "uuid_id": "f272ce32-358e-4546-b913-5bb6c500d309",
             "serial_id": 27236,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-29",
             "origin": "Madrid",
             "uuid_id": "7b5db645-6f87-4907-8d88-18cfbe8d8c1e",
             "serial_id": 27237,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-30",
             "origin": "Madrid",
             "uuid_id": "c215dd2f-badf-425a-b68c-39d86aebc5ac",
             "serial_id": 27238,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-08-31",
             "origin": "Madrid",
             "uuid_id": "04012c9c-2c0a-47a5-8db9-87546f3a452c",
             "serial_id": 27239,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-02",
             "origin": "Madrid",
             "uuid_id": "33055902-2180-4b2c-af78-08b5c1734c35",
             "serial_id": 27240,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-03",
             "origin": "Madrid",
             "uuid_id": "8b913034-fabe-4d13-9b1d-51db3945f6b0",
             "serial_id": 27241,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-05",
             "origin": "Madrid",
             "uuid_id": "9003f4ee-af5d-4058-bffa-97643b51e12a",
             "serial_id": 27242,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-06",
             "origin": "Madrid",
             "uuid_id": "4f2e6998-d545-4386-b1a4-cf8a9ed6a6ec",
             "serial_id": 27243,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-07",
             "origin": "Madrid",
             "uuid_id": "c2947d16-8db3-4e1c-8e92-0018800ecfff",
             "serial_id": 27244,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-09",
             "origin": "Madrid",
             "uuid_id": "8f8e8bde-5b35-45f2-a1bd-cbc6230d9aa6",
             "serial_id": 27245,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-10",
             "origin": "Madrid",
             "uuid_id": "7474847a-43a0-42b6-b2c6-f397b0bb5826",
             "serial_id": 27246,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-12",
             "origin": "Madrid",
             "uuid_id": "3e281a93-a375-4a8c-a770-5f9633aedcc8",
             "serial_id": 27247,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-13",
             "origin": "Madrid",
             "uuid_id": "8844c1d1-7cd4-42a6-80f8-1eaf2e537856",
             "serial_id": 27248,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-14",
             "origin": "Madrid",
             "uuid_id": "cc40869d-e3d1-47b0-9561-262f7c2b5885",
             "serial_id": 27249,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-16",
             "origin": "Madrid",
             "uuid_id": "dd435b90-c6ec-4d2f-8ea2-a5ef0ce5794e",
             "serial_id": 27250,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-17",
             "origin": "Madrid",
             "uuid_id": "36c19865-29ee-4c0f-9b26-b32d2b268daa",
             "serial_id": 27251,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-20",
             "origin": "Madrid",
             "uuid_id": "34f97aeb-14f0-4881-8e41-3938aab5ebdd",
             "serial_id": 27252,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-21",
             "origin": "Madrid",
             "uuid_id": "8dbb618f-99eb-4fac-9347-f85105aae0fd",
             "serial_id": 27253,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-23",
             "origin": "Madrid",
             "uuid_id": "60747f51-9eb5-41a4-8e45-6a308444fc72",
             "serial_id": 27254,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-27",
             "origin": "Madrid",
             "uuid_id": "6e5fd86d-30e7-424b-b8f6-e7b18c082409",
             "serial_id": 27255,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-28",
             "origin": "Madrid",
             "uuid_id": "e5b3c8de-78fb-4932-8c70-43bdf1de360f",
             "serial_id": 27256,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-09-30",
             "origin": "Madrid",
             "uuid_id": "d142491f-ba9d-412e-bd62-06ce03060501",
             "serial_id": 27257,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-04",
             "origin": "Madrid",
             "uuid_id": "a71122cb-c4d0-45a7-b19a-3f04f94bf078",
             "serial_id": 27258,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-05",
             "origin": "Madrid",
             "uuid_id": "44f52558-def4-435e-a289-e640a0d27ef4",
             "serial_id": 27259,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-07",
             "origin": "Madrid",
             "uuid_id": "a051b780-4d59-405f-9a32-90f0c1f28ca7",
             "serial_id": 27260,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-11",
             "origin": "Madrid",
             "uuid_id": "884a4f61-7425-4853-b7ec-92469e42b688",
             "serial_id": 27261,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-12",
             "origin": "Madrid",
             "uuid_id": "7c0f0b28-0335-4e2d-8f0c-12a315c079b8",
             "serial_id": 27262,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-14",
             "origin": "Madrid",
             "uuid_id": "b58c0abf-d843-4065-a914-1b3e02d51dc7",
             "serial_id": 27263,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-18",
             "origin": "Madrid",
             "uuid_id": "3c8cfa49-797c-4134-87c1-49f1271a2d0c",
             "serial_id": 27264,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-19",
             "origin": "Madrid",
             "uuid_id": "747bdbe7-62e6-45dc-9416-cce52fa958ae",
             "serial_id": 27265,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-21",
             "origin": "Madrid",
             "uuid_id": "693e7bb6-a3b7-4b51-a813-3f13ed06d50f",
             "serial_id": 27266,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-25",
             "origin": "Madrid",
             "uuid_id": "f74eb22e-eb5f-4fae-b266-eb64b6c917ff",
             "serial_id": 27267,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-26",
             "origin": "Madrid",
             "uuid_id": "18a531d3-6b5e-41f8-90bc-7cc65ceb469c",
             "serial_id": 27268,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         },
         {
             "date": "2024-10-28",
             "origin": "Madrid",
             "uuid_id": "12740a31-ccb6-4a30-b944-36960d8a94df",
             "serial_id": 27269,
-            "request_time": "2024-04-26 17:12:45.813048+00:00",
-            "product_serial_id": 470
+            "request_time": "2024-04-26 17:12:45.813048+00:00"
         }
     ],
     "package_details": {

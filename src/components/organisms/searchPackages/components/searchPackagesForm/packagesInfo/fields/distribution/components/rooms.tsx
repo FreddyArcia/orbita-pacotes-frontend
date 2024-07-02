@@ -1,5 +1,6 @@
 import {
   DistributionsPDR,
+  DistributionsToSeach,
   FormDataToSeach,
 } from "@/api/packages/filterAndSearch/type";
 import { GridAtom } from "@/components/atoms";
@@ -25,18 +26,18 @@ export const RoomsDist = ({
   children: number[] | null;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   onCallBack: (
-    selectData: DistributionsPDR & { children_age?: Array<number> },
+    selectData: DistributionsToSeach & { children_ages?: Array<number> },
     isChildSelect: boolean
   ) => void;
 }) => {
   const [childSelectorData, setChildSelectorData] =
-    useState<Array<DistributionsPDR> | null>(null);
+    useState<Array<DistributionsToSeach> | null>(null);
 
   const handleAdultSelected = (
-    data: Array<DistributionsPDR>,
-    nAdults: number
+    data: Array<DistributionsToSeach>,
+    _nAdults: number
   ) => {
-    console.log("[handleAdultSelected]", data, nAdults);
+    // console.log("[handleAdultSelected]", data, nAdults);
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
@@ -45,7 +46,7 @@ export const RoomsDist = ({
         newArr[nRoom - 1] = "NA";
         return newArr;
       }
-      console.log("[handleAdultSelected setChildren prev]", data);
+      // console.log("[handleAdultSelected setChildren prev]", data);
 
       const updatedChildren = prev.slice(0, nRoom - 1);
       updatedChildren.push(data[0].children as number);
@@ -60,7 +61,7 @@ export const RoomsDist = ({
   };
 
   const handleChildSelected = (
-    data: DistributionsPDR & { children_age?: Array<number> }
+    data: DistributionsToSeach & { children_ages?: Array<number> }
   ) => {
     onCallBack(data!, true);
   };

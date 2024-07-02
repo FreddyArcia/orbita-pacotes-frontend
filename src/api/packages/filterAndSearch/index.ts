@@ -12,7 +12,7 @@ import localData from "../../../api/testData/testPack.json";
 
 const appfolder = "orbita_pacotes";
 const devmode = import.meta.env.MODE !== "development";
-const base_devdata = { status: 422, message: "[devmode]" };
+const base_devdata = { status: 700, message: "[devmode]" };
 
 export const display_details = async (): Promise<BaseResponsePackages> => {
   if (!devmode) {
@@ -22,14 +22,14 @@ export const display_details = async (): Promise<BaseResponsePackages> => {
     };
     return newData;
   }
-  const response_result = await executeWorkspaceScript(
+  const response_result: Array<Continent> = await executeWorkspaceScript(
     `f/${appfolder}/display_details_script`,
     {}
   );
   const data_result = {
     status: 200,
     message: "display_details",
-    data: response_result,
+    data: response_result.filter((item) => item.destinations.length > 0),
   };
   console.log("[display_details response]", data_result);
   return data_result;

@@ -287,8 +287,7 @@
         "request_time": "2024-05-13T10:21:04.703567Z",
         "childrenageto": 11,
         "childrenagefrom": 0,
-        "create_timestamp": "2024-05-13T10:21:04.703567Z",
-        "product_serial_id": 487
+        "create_timestamp": "2024-05-13T10:21:04.703567Z"
       }
     ],
     "check_in_dates": {
@@ -296,8 +295,7 @@
       "origin": "MAD",
       "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
       "request_time": "2024-05-13T10:21:04.982097Z",
-      "create_timestamp": "2024-05-13T10:21:04.982097Z",
-      "product_serial_id": 487
+      "create_timestamp": "2024-05-13T10:21:04.982097Z"
     },
     "package_details": {
       "zone": "Playa Mujeres y Costa Mujeres",
@@ -320,7 +318,7 @@
           "adults": 2,
           "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
           "children": 1,
-          "children_age": null
+          "children_ages": null
         }
       ],
       "check_in_dates": {

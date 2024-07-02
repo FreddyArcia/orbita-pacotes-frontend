@@ -1,7 +1,6 @@
-import { FormDataToSeach } from "@/api/packages/filterAndSearch/type";
+import { DistributionsToSeach, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 import { OptionAuto } from "../fields/destination/components/autocomplete/AutocompleteAtom";
 import {
-  DistributionsData,
   StartingDayData as DayData,
   SwitchData,
 } from "../type";
@@ -22,8 +21,12 @@ export const handleDataToSearsh = (
       onCallBack((prev: FormDataToSeach | null) => {
         return {
           ...prev!,
+          check_in_dates: undefined,
+          distributions: undefined,
+          provider: undefined,
           package_details: {
             uuid_id: packData?.uuid_id,
+            nights: undefined
           },
         };
       });
@@ -50,7 +53,7 @@ export const handleDataToSearsh = (
       const stdaData = data as DayData;
       if (stdaData) {
         onCallBack((prev: FormDataToSeach | null) => {
-          console.log('[case "STDA": stdaData]', stdaData);
+          // console.log('[case "STDA": stdaData]', stdaData);
           return {
             ...prev!,
             check_in_dates: {
@@ -76,7 +79,7 @@ export const handleDataToSearsh = (
       });
       break;
     case "DIST":
-      const distData = data as DistributionsData | null;
+      const distData = data as DistributionsToSeach | null;
       onCallBack((prev: FormDataToSeach | null) => {
         if (!prev || !prev.distributions) {
           return { ...prev, distributions: [{ id: index!, ...distData }] };

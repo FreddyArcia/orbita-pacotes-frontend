@@ -52,14 +52,7 @@ export const RecommendedPackOrganism = ({
   useEffect(() => {
     if (searchFormData) {
       availability_packages(searchFormData).then((response: BaseResponsePackages) => {
-        if (response.message === "[devmode]") {
-          // setCourier({
-          //   ...courier,
-          //   duration: 7000,
-          //   isOpen: true,
-          //   message: `${response.message}`,
-          // });
-        } else if (response.status === 401 || response.status === 422) {
+        if (response.status === 401 || response.status === 422) {
           setCourier({
             ...courier,
             duration: 9000,
@@ -67,6 +60,7 @@ export const RecommendedPackOrganism = ({
             isOpen: true,
             message: `Não foram encontrados resultados! message: ${response.message}`,
           });
+          console.info('[availability_packages response]', response)
           navigateTo("/");
         }
         const result = response.data as ResponseAvailabilityApi;
@@ -82,6 +76,7 @@ export const RecommendedPackOrganism = ({
       </GridAtom>
     );
   }
+  
   return (
     <GridAtom gap={2}>
       <MainPackageMolecule

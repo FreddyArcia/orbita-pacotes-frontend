@@ -38,7 +38,7 @@ export interface DistributionsToSeach {
   id?: number;
   adults?: number;
   children?: number | string;
-  children_age?: Array<number>;
+  children_ages?: Array<number>;
   uuid_id?: string;
 }
 
@@ -56,19 +56,15 @@ export interface CheckInDates {
   origin: string;
   uuid_id: string;
   serial_id: number;
-  request_time: string;
-  product_serial_id: number;
 }
 
 export interface DistributionsPDR {
   adults: number;
   uuid_id: string;
   children: number | string;
-  serial_id: number;
-  request_time: string;
-  children_max_age: number;
-  children_min_age: number;
-  product_serial_id: number;
+  serial_id?: number;
+  children_max_age?: number;
+  children_min_age?: number;
 }
 
 export interface PackageDetails {
@@ -81,7 +77,6 @@ export interface PackageDetails {
   serial_id: number;
   product_id: string;
   product_name: string;
-  request_time: string;
   destination_id: string;
   destination_serial_id: number;
 }
@@ -111,7 +106,6 @@ export interface AvailabilityCheckInDates {
   uuid_id: string;
   request_time: string;
   create_timestamp: string;
-  product_serial_id: number;
 }
 
 export interface AvailabilityPackageDetails {
@@ -135,7 +129,7 @@ export interface AvailabilityRequest {
     adults: number;
     uuid_id: string;
     children: number;
-    children_age: Array<number>;
+    children_ages: Array<number>;
   }>;
   check_in_dates: {
     date: string;
@@ -155,5 +149,6 @@ export interface AvailabilityDistribution {
   childrenageto: number;
   childrenagefrom: number;
   create_timestamp: string;
-  product_serial_id: number;
 }
+
+

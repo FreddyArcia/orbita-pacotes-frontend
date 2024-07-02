@@ -42,7 +42,7 @@ export interface PackageDetails {
 
 export interface DistributionForm {
   id: number;
-  children_age: Array<number>;
+  children_ages: Array<number>;
   adults: number;
   children: number;
 }
@@ -97,7 +97,6 @@ export interface PackageFlight {
   price: number;
   currency: string;
   option_type: string;
-
   outbound_flight: FlightDetails;
   multi_flight?: Array<FlightDetails>;
   inbound_flight: FlightDetails;

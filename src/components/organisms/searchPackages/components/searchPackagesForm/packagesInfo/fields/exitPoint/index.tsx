@@ -11,8 +11,10 @@ import {
 import { CustomDayClassNameItem } from "@/components/molecules";
 import { clearStrings } from "@/utils";
 import { StartingDayData } from "../../type";
+import { useMemo } from "react";
 
 interface ExitPointFieldProps {
+  cleanValue: boolean;
   dataToExitPoint: OptionsSelectAtomIt[] | null;
   packForm: ProductDetailsResponse | null;
   onCallBack: (data: StartingDayData | null) => void;
@@ -29,6 +31,7 @@ interface ExitPointFieldProps {
 }
 
 export const ExitPointFieldMolecule = ({
+  cleanValue,
   dataToExitPoint,
   packForm,
   onCallBack,
@@ -36,6 +39,9 @@ export const ExitPointFieldMolecule = ({
   calculateMissingDays,
   setMissingDays,
 }: ExitPointFieldProps) => {
+
+  const needCleanValue = useMemo<boolean>(()=>cleanValue, [cleanValue])
+
   const handleExitPoint = (data: string, packForm: ProductDetailsResponse) => {
     if (!data || data.length === 0) {
       onCallBack(null);
@@ -72,6 +78,7 @@ export const ExitPointFieldMolecule = ({
         Local de Partida
       </LabelAtom>
       <SelectAtom
+        cleanValue={needCleanValue}
         variant="listStyle"
         disabled={!dataToExitPoint}
         id="exit_point"

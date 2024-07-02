@@ -1,5 +1,5 @@
 import {
-  DistributionsPDR,
+  DistributionsToSeach,
   FormDataToSeach,
 } from "@/api/packages/filterAndSearch/type";
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
@@ -17,11 +17,11 @@ export const ChildSelect = ({
 }: {
   formData: FormDataToSeach | null;
   nRoom: number;
-  apiData: Array<DistributionsPDR>;
+  apiData: Array<DistributionsToSeach>;
   children: number[] | null;
   adults: number[];
   onCallBack: (
-    data: DistributionsPDR & { children_age?: Array<number> }
+    data: DistributionsToSeach & { children_ages?: Array<number> }
   ) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }) => {
@@ -55,7 +55,7 @@ export const ChildSelect = ({
       ...filteredData!,
       adults: !adults ? 0 : adults[nRoom - 1],
       children: nSelected,
-      children_age: arrayChildAges,
+      children_ages: arrayChildAges,
     });
   };
 
@@ -100,8 +100,8 @@ export const ChildSelect = ({
         const findValue = distData.find((dist) => {
           if (dist.id === nRoom) return dist;
         });
-        if (!findValue?.children_age) return "NA";
-        return findValue?.children_age![nField - 1] ?? "NA";
+        if (!findValue?.children_ages) return "NA";
+        return findValue?.children_ages![nField - 1] ?? "NA";
       }
     }
   };

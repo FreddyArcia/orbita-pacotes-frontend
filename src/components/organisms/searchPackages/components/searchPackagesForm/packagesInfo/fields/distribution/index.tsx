@@ -1,5 +1,6 @@
 import {
   DistributionsPDR,
+  DistributionsToSeach,
   FormDataToSeach,
 } from "@/api/packages/filterAndSearch/type";
 import {
@@ -25,7 +26,7 @@ export const DistributionFieldMolecule = ({
   dataToDistri: Array<DistributionsPDR>;
   disabled: boolean;
   onCallBack: (
-    data: (DistributionsPDR & { children_age?: Array<number> }) | null,
+    data: (DistributionsToSeach & { children_ages?: Array<number> }) | null,
     index: number
   ) => void;
 }) => {
@@ -43,9 +44,15 @@ export const DistributionFieldMolecule = ({
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
-  const handleExtraRoom = (selectData: DistributionsPDR, id: number) => {
+  const handleExtraRoom = (selectData: DistributionsToSeach, id: number) => {
+    const cliendData = {
+      adults: selectData.adults,
+      children: selectData.children,
+      children_ages: selectData.children_ages,
+      uuid_id: selectData.uuid_id,
+    };
     setNRooms(id);
-    onCallBack(selectData, id);
+    onCallBack(cliendData, id);
   };
 
   const handleRemoveRoom = (id: number) => {
@@ -61,6 +68,18 @@ export const DistributionFieldMolecule = ({
       ]);
     }
   }, [dataToDistri]);
+
+  useEffect(() => {
+    if (!formData?.distributions) {
+      setAdults(null);
+      setChildren(null);
+      setRoomsExtra([
+        { id: 1, data: dataToDistri },
+        { id: 2, data: dataToDistri },
+        { id: 3, data: dataToDistri },
+      ]);
+    }
+  }, [formData?.distributions]);
 
   return (
     <GridAtom style={{ flex: 2, minWidth: 200 }}>

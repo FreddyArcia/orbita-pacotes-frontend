@@ -4,7 +4,7 @@
       "id": 0,
       "adults": 1,
       "children": 2,
-      "children_age": [1, 4],
+      "children_ages": [1, 4],
       "uuid_id": "66908f25-0327-4e77-88c5-7475ef9cbec2"
     }
   ],

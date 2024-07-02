@@ -40,12 +40,13 @@ export const PackagesInfoModule = ({
   const [dataToStartingDay, setDataToStartingDay] = useState<DayData[] | null>(
     null
   );
-  const [exitPointData, setExitPointData] = useState<DayData | null>(null);
-  
+  const [needCleanValue, setNeedCleanValue] = useState<boolean>(false)
+
   useEffect(() => {
-    if (dataToFields)
-      console.log("[dataToFields]", dataToFields, exitPointData);
-  }, [dataToFields, exitPointData]);
+    if (dataToFields) {
+      console.log("[dataToFields]", dataToFields);
+    }
+  }, [dataToFields]);
 
   if (loading) {
     return <CircularProgress />;
@@ -65,44 +66,53 @@ export const PackagesInfoModule = ({
           value={dataToFields?.dataDestiny!}
           fullValue={mergedData}
         />
+
         <PackagesFieldMolecule
           packages={dataToFields?.dataDestiny?.packages!}
           setDataToFields={setDataToFields}
-          onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "PACK")}
+          onCallBack={(data) => {
+            setNeedCleanValue(true)
+            handleDataToSearsh(setFieldsData, data, "PACK");
+          }}
         />
+
         <ExitPointFieldMolecule
+          cleanValue={needCleanValue}
           dataToExitPoint={dataToFields?.dataToExitPoint!}
           packForm={dataToFields?.dataPack!}
           setDataStartingDay={setDataToStartingDay}
           calculateMissingDays={calculateMissingDays}
           setMissingDays={setDataMissingDays}
           onCallBack={(data) => {
-            if (!data) {
-              setExitPointData(null);
-            } else {
-              setExitPointData(data);
-              handleDataToSearsh(setFieldsData, data, "EXPO");
-            }
+            setNeedCleanValue(false)
+            console.log("[PREV EXPO]", data);
+            handleDataToSearsh(setFieldsData, data, "EXPO");
           }}
         />
+
         <StartingDayFieldMolecule
-          disabled={!exitPointData}
+          disabled={!formData?.check_in_dates?.uuid_id}
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
-          onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "STDA")}
+          onCallBack={(data) => {
+            console.log("[PREV STDA]", data);
+            handleDataToSearsh(setFieldsData, data, "STDA");
+          }}
         />
         <NightsFieldMolecule
-          disabled={!exitPointData}
+          cleanValue={needCleanValue}
+          disabled={!formData?.check_in_dates?.date}
           dataToNights={dataToFields?.dataToNights!}
           onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "NIGH")}
         />
         <DistributionFieldMolecule
-          disabled={!exitPointData}
+          disabled={!formData?.package_details?.nights}
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
-          onCallBack={(data, index) =>
-            handleDataToSearsh(setFieldsData, data, "DIST", index)
-          }
+          onCallBack={(data, index) => {
+            console.log("[PREV DIST]", data);
+            handleDataToSearsh(setFieldsData, data, "DIST", index);
+          }}
         />
       </GridAtom>
     </GridAtom>

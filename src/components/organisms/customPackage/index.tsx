@@ -5,7 +5,7 @@ import {
   TitleAtom,
 } from "../../atoms";
 import { SearchDetailsMolecule } from "../../molecules";
-import {  useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { FullPackageData } from "@/api/packages/type";
 import { RecommendedPackOrganism } from "./components/recommendedPack";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
@@ -28,8 +28,10 @@ export const CustomPackageOrganisms = () => {
           </TitleAtom>
         </GridAtom>
 
-        <SearchDetailsMolecule data={fullDataForJotai?.package_search!} />
-        <DividingLineAtom orientation="h" />
+        {fullDataForJotai && (
+          <SearchDetailsMolecule data={fullDataForJotai.package_search!} />
+        )}
+        {fullDataForJotai && <DividingLineAtom orientation="h" />}
         <RecommendedPackOrganism
           fullDataForJotai={fullDataForJotai}
           setApiRespData={setApiRespData}

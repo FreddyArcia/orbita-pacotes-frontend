@@ -213,8 +213,10 @@ const DaysList = ({
         {...(!isStandard || !isOnActiveSlide || isQuickSelectorOpen ? { 'aria-hidden': true } : {})}
         role="gridcell"
         data-is-default-selectable={shouldEnableKeyboardNavigation}
+        style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}
       >
-        {!isStandard ? '' : getLanguageDigits(day)}
+        <span style={{fontSize: '1em'}}>{!isStandard ? '' : getLanguageDigits(day)}   </span>
+        {/* <span style={{fontSize: '.8em'}}>€ 200</span> */}
       </div>
     );
   };

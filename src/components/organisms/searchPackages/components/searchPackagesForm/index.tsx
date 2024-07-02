@@ -21,6 +21,8 @@ export const SearchPackagesFormModules = () => {
   const refreshPage = () => window.location.reload();
 
   const handleSearchPackage = () => {
+    console.log("[PREV formData]", formData);
+    
     setSearchFormData(formData);
     localStorage.setItem("searchFormData", JSON.stringify(formData!));
 

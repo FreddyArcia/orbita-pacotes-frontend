@@ -36,7 +36,7 @@ export const StartingDayFieldMolecule = ({
             return item;
           }
         });
-    console.log("handleStartingDay newData", newData);
+    // console.log("handleStartingDay newData", newData);
 
     onCallBack(newData!);
   };

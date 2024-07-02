@@ -1,9 +1,10 @@
 import React, { ReactElement, useEffect, useState } from "react";
 import NavBar from "./navTabs";
-import { DialogAtom, GridAtom, SideBarAtom, StepperAtomType } from "../atoms";
+import { GridAtom, SideBarAtom, StepperAtomType } from "@/components/atoms";
 import { useCourier, CourierProvider, Courier } from "@/lib/CourierContext";
+import { LoadingModal, DialogModal, SnackBarModal } from "./components";
+
 import "./style.css";
-import { SnackbarAtom } from "../atoms/snackbar";
 
 export type LayoutType = {
   children: React.ReactNode;
@@ -19,18 +20,25 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
 
   const [snackbarData, setSnackbarData] = useState<Courier | null>(null);
   const [dialogData, setDialogData] = useState<Courier | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
     if (courier.type === "snackbar") {
+      console.log("[Layout [courier [snackbar]]]", courier);
       setSnackbarData(courier);
       if (courier.isOpen && courier.duration) {
         setTimeout(() => {
-          setCourier({ ...courier, isOpen: false });
+          setCourier({ type: "snackbar", isOpen: false });
         }, courier.duration);
       }
     }
     if (courier.type === "dialog") {
+      console.log("[Layout [courier [dialog]]]", courier);
       setDialogData(courier);
+    }
+    if (courier.type === "loading") {
+      console.log("[Layout [courier [loading]]]", courier);
+      setLoading(courier.isOpen);
     }
   }, [courier, setCourier]);
 
@@ -47,29 +55,9 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
           ]}
         />
         {children}
-        {snackbarData && (
-          <SnackbarAtom
-            severity={snackbarData.severity!}
-            isOpen={snackbarData.isOpen}
-            message={snackbarData.message!}
-            onCallBack={(e) => {
-              console.log("[SnackbarAtom onCallBack]", e);
-            }}
-            duration={snackbarData.duration}
-          />
-        )}
-        {dialogData && (
-          <DialogAtom
-            isDialogOpen={dialogData.isOpen}
-            title={dialogData.title!}
-            type={dialogData.severity!}
-            description={dialogData.contentNode ?? <>{dialogData.message}</>}
-            actionDialog={dialogData.actionDialog}
-            onCallBack={(e) => {
-              console.log("[DialogAtom callBackGoBack]", e);
-            }}
-          />
-        )}
+        {snackbarData && <SnackBarModal {...snackbarData} />}
+        {dialogData && <DialogModal {...dialogData} />}
+        {loading && <LoadingModal />}
       </GridAtom>
       {layoutType?.sideBar && <SideBarAtom>{layoutType?.sideBar}</SideBarAtom>}
     </GridAtom>

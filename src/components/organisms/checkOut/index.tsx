@@ -7,6 +7,7 @@ import { CheckOutSimpleMolecule } from "@/components/molecules";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { navigateTo } from "@/utils";
+import { CircularProgress } from "@mui/material";
 
 export const CheckoutMainContext = createContext<FormContextType | undefined>(
   undefined
@@ -18,8 +19,16 @@ export type CheckoutOrganismType = {
 
 export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
   const [packData] = useAtom(packDataStore);
+
+  useEffect(() => {
+    if (!packData) {
+      navigateTo("/custom-package");
+    }
+  }, [packData]);
+
   const [formData, setFormData] = useState<DataFormType>(defaultDataForm);
   const layoutType = 3;
+
   const upDateFormData = (newFormData: DataFormType) => {
     setFormData(newFormData);
   };
@@ -37,14 +46,12 @@ export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
     setLayoutTypeFunc();
   }, [1]);
 
-  useEffect(() => {
-    if (!packData) {
-      navigateTo("/custom-package");
-    }
-  }, [packData]);
-
   if (!packData) {
-    return;
+    return (
+      <GridAtom justifyContent="center" alignItems="center">
+        <CircularProgress />
+      </GridAtom>
+    );
   }
 
   return (

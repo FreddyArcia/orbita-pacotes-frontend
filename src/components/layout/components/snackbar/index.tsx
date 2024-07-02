@@ -1,0 +1,16 @@
+import { SnackbarAtom } from "@/components/atoms/snackbar";
+import { Courier } from "@/lib/CourierContext";
+
+export const SnackBarModal = (snackbarData: Courier) => {
+  return (
+    <SnackbarAtom
+      severity={snackbarData.severity!}
+      isOpen={snackbarData.isOpen}
+      message={snackbarData.message!}
+      onCallBack={(e) => {
+        console.log("[SnackbarAtom onCallBack]", e);
+      }}
+      duration={snackbarData.duration}
+    />
+  );
+};

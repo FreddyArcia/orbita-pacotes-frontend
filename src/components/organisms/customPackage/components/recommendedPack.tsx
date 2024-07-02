@@ -10,7 +10,7 @@ import { useSmoothScroll } from "@/hooks/useScrolling";
 import { useCourier } from "@/lib/CourierContext";
 import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { navigateTo } from "@/utils";
-import { Box, CircularProgress } from "@mui/material";
+import { Box } from "@mui/material";
 import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 import useHandleAllServicesIncluded from "../hook/useHandleAllServicesIncluded";
@@ -28,11 +28,10 @@ export const RecommendedPackOrganism = ({
   fullDataForJotai,
 }: RecommendedPackOrganismProps) => {
   const [startListValue, setStartListValue] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [packData, setPackData] = useAtom(packDataStore);
   const [searchFormData] = useAtom(searchFormDataStore);
   const [sectionRef, scrollToSection] = useSmoothScroll<HTMLDivElement>();
-  const { courier, setCourier } = useCourier();
+  const { setCourier } = useCourier();
   const [, setAllServicesIncluded] = useState(false);
 
   const newPackageServices = useMemo(() => {
@@ -50,33 +49,42 @@ export const RecommendedPackOrganism = ({
   }, [fullDataForJotai]);
 
   useEffect(() => {
+    setCourier({
+      type: "loading",
+      isOpen: true,
+    });
     if (searchFormData) {
-      availability_packages(searchFormData).then((response: BaseResponsePackages) => {
-        if (response.status === 401 || response.status === 422) {
-          setCourier({
-            ...courier,
-            duration: 9000,
-            severity: "warning",
-            isOpen: true,
-            message: `Não foram encontrados resultados! message: ${response.message}`,
-          });
-          console.info('[availability_packages response]', response)
-          navigateTo("/");
-        }
-        const result = response.data as ResponseAvailabilityApi;
-        setApiRespData(result.result as FullPackageData);
-        setLoading(false);
-      });
+      availability_packages(searchFormData)
+        .then((response: BaseResponsePackages) => {
+          if (response.status === 401 || response.status === 422) {
+            setCourier({
+              type: "snackbar",
+              duration: 7000,
+              severity: "warning",
+              isOpen: true,
+              message: `Não foram encontrados resultados! message: ${response.message}`,
+            });
+            console.info("[availability_packages response]", response);
+            navigateTo("/");
+          }
+          const result = response.data as ResponseAvailabilityApi;
+          setApiRespData(result.result as FullPackageData);
+        })
+        .finally(() => {
+          setTimeout(() => {
+            setCourier({
+              type: "loading",
+              isOpen: false,
+            });
+          }, 100);
+        });
     }
   }, [searchFormData]);
-  if (loading || !packData) {
-    return (
-      <GridAtom justifyContent="center" alignItems="center">
-        <CircularProgress />
-      </GridAtom>
-    );
+
+  if (!packData) {
+    return;
   }
-  
+
   return (
     <GridAtom gap={2}>
       <MainPackageMolecule

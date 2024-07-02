@@ -1,5 +1,5 @@
+import { LoadingAnimation } from "@/lib/loagingAnimation";
 import { GridAtom, TitleAtom } from "../../../atoms";
-import { LoadingAnimation } from "./render/loagingAnimation";
 import "./style.css";
 // OLD import { AlertColor } from "@mui/material";
 // import { apiReserveCheckOut } from "@/api/apiQuery";

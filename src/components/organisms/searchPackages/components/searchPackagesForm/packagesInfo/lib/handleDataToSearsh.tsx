@@ -1,9 +1,9 @@
-import { DistributionsToSeach, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
-import { OptionAuto } from "../fields/destination/components/autocomplete/AutocompleteAtom";
 import {
-  StartingDayData as DayData,
-  SwitchData,
-} from "../type";
+  DistributionsToSeach,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
+import { OptionAuto } from "../fields/destination/components/autocomplete/AutocompleteAtom";
+import { StartingDayData as DayData, SwitchData } from "../type";
 
 const padWithZero = (date: number) => {
   return date.toString().padStart(2, "0");
@@ -26,7 +26,7 @@ export const handleDataToSearsh = (
           provider: undefined,
           package_details: {
             uuid_id: packData?.uuid_id,
-            nights: undefined
+            nights: undefined,
           },
         };
       });
@@ -61,6 +61,7 @@ export const handleDataToSearsh = (
               date: `${stdaData.year}-${padWithZero(
                 stdaData.month
               )}-${padWithZero(stdaData.day)}`,
+              uuid_id: stdaData?.uuid,
             },
           };
         });

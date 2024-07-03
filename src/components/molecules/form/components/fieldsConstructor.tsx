@@ -13,7 +13,11 @@ import {
   FieldsValueType,
 } from "../type";
 import InputRadioAtom from "@/components/atoms/inputRadio";
-import { parseDateToDayValue, parseDayValueToApi } from "@/components/atoms/inputDate/hook";
+import {
+  parseDateToDayValue,
+  parseDayValueToApi,
+} from "@/components/atoms/inputDate/hook";
+import useWindowSize from "@/hooks/useWindowSize";
 
 const sizeWidth = (columnSize: number): string => {
   const percentage = (columnSize / 12) * 100;
@@ -27,14 +31,24 @@ const FieldConstructor = ({
   field: FieldsStructure;
   children: React.ReactNode;
 }) => {
+  const { width } = useWindowSize();
   return (
     <GridAtom
       gap={1}
       style={{
-        flex: `1 1 calc(${sizeWidth(field.columnSize)} - 16px)`,
-        width: `${sizeWidth(field.columnSize)}`,
-        minWidth: 160,
-        maxWidth: `calc(${sizeWidth(field.columnSize)} - 12px)`,
+        flex: `${field.columnSize} 0 calc(${sizeWidth(
+          field.columnSize
+        )} - 16px)`,
+        width: `auto`,
+        minWidth: 220,
+        maxWidth:
+          width > 1023
+            ? `calc(${sizeWidth(field.columnSize)} - 12px)`
+            : width > 790
+            ? `calc(${sizeWidth(field.columnSize + 1)} - 12px)`
+            : width > 490
+            ? `calc(${sizeWidth(field.columnSize + 3)} - 12px)`
+            : `100%`,
       }}
     >
       <LabelAtom htmlFor={field.id.toString()} important={field.important}>

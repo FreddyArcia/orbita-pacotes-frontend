@@ -4,7 +4,7 @@
     "label": "Título",
     "name": "guest_title",
     "type": "select",
-    "columnSize": 1,
+    "columnSize": 3,
     "important": false,
     "options": [
       {
@@ -101,7 +101,7 @@
     "label": "Nacionalidade",
     "name": "guest_nationality",
     "type": "select",
-    "columnSize": 2,
+    "columnSize": 3,
     "important": false,
     "options": [
       { "value": "AF", "option": "Afghanistan" },

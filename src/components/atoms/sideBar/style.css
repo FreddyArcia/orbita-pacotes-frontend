@@ -9,7 +9,7 @@
     width: 30.55vw;
     min-height: 100vh;
 }
-@media screen and (max-width: 1300px) {
+@media screen and (max-width: 1368px) {
     .MuiGrid-root.sideBarAtom:not(.simple_style) {
         padding: 91px 32px;
     }

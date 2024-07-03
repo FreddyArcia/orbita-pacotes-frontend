@@ -24,7 +24,6 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
 
   useEffect(() => {
     if (courier.type === "snackbar") {
-      console.log("[Layout [courier [snackbar]]]", courier);
       setSnackbarData(courier);
       if (courier.isOpen && courier.duration) {
         setTimeout(() => {
@@ -33,11 +32,9 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
       }
     }
     if (courier.type === "dialog") {
-      console.log("[Layout [courier [dialog]]]", courier);
       setDialogData(courier);
     }
     if (courier.type === "loading") {
-      console.log("[Layout [courier [loading]]]", courier);
       setLoading(courier.isOpen);
     }
   }, [courier, setCourier]);

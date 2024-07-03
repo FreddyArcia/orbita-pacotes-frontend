@@ -22,7 +22,7 @@ export const RenderGroupAtom = (params: AutocompleteRenderGroupParams) => {
               variant="outlined"
               style={{ border: 0, minWidth: 20, width: 20 }}
               onClick={() => {
-                console.log(clearStrings(params.group));
+                // console.log("[RenderGroupAtom]", clearStrings(params.group));
                 document
                   .querySelector(`.${clearStrings(params.group)}`)
                   ?.classList.toggle("brotherElementInactive");

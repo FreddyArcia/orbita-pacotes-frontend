@@ -59,6 +59,7 @@ export const ExitPointFieldMolecule = ({
             className: "PossibleDay",
             uuid: item.uuid_id,
             provider: packForm.package_details.provider,
+            origin: item.origin,
           };
         });
       setDataStartingDay(newData[0].day ? newData : null);

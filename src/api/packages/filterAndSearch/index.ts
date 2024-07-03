@@ -1,4 +1,8 @@
-import { executeWorkspaceScript } from "@/utils";
+import {
+  executeWorkspaceFlow,
+  executeWorkspaceScript,
+  username,
+} from "@/utils";
 import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
 import { BaseResponsePackages, FullPackageData } from "../type";
@@ -31,7 +35,7 @@ export const display_details = async (): Promise<BaseResponsePackages> => {
     message: "display_details",
     data: response_result.filter((item) => item.destinations.length > 0),
   };
-  console.log("[display_details response]", data_result);
+  console.log("\n[display_details] [response]", data_result);
   return data_result;
 };
 
@@ -44,7 +48,6 @@ export const product_details = async (
         ...base_devdata,
         data: test_product_details_data as ProductDetailsResponse,
       };
-      console.log("[product_details]", newData);
       return newData;
     }
     const response_result = await executeWorkspaceScript(
@@ -56,7 +59,7 @@ export const product_details = async (
       message: "display_details",
       data: response_result,
     };
-    console.log("[product_details response]", data_result);
+    console.log("\n[product_details] [response]", data_result);
     return data_result;
   } catch {
     const data_result = {
@@ -68,7 +71,7 @@ export const product_details = async (
   }
 };
 
-export const availability_packages = async (
+export const get_availability_flow = async (
   data: FormDataToSeach
 ): Promise<BaseResponsePackages> => {
   try {
@@ -77,21 +80,20 @@ export const availability_packages = async (
         ...base_devdata,
         data: { result: localData as any },
       };
-      console.log("[availability_packages]", newData);
       return newData;
     }
 
-    console.log("[PREV availability_packages]", data);
+    console.log("[PREV] [get_availability_flow]", data);
 
-    const response_result = await executeWorkspaceScript(
-      `f/${appfolder}/availability_packages`,
-      { arg: data }
+    const response_result = await executeWorkspaceFlow(
+      `f/${appfolder}/get_availability_flow`,
+      { formatted_form_data: data, user: username }
     );
 
     if (response_result.error) {
       const data_result = {
         status: 422,
-        message: "availability_packages",
+        message: "get_availability_flow",
         data: response_result,
       };
       return data_result;
@@ -99,32 +101,33 @@ export const availability_packages = async (
 
     const request = response_result[0] as FullAvailabilityRequest; // Enviar en nueva pesquiza
     const result = response_result[1] as FullPackageData; // Enviar como un solo objeto selecionado
-    const originalData = response_result[2] as FullPackageData; // Enviar en nueva pesquiza
+    const uuid = response_result[2] as string // uuid
 
-    if (!originalData) {
+    if (!uuid) {
       return {
         status: 401,
-        message: "originalData undefined",
+        message: "uuid undefined",
         data: request.toString(),
       };
     }
 
     const data_result = {
       status: 200,
-      message: "availability_packages",
+      message: "get_availability_flow",
       // data: response_result as ResponseAvailabilityApi,
       data: {
         result: { ...result, package_search: request },
         request: request, // Esta Data esta duplicadia dentro de result.package_search busca refactorizar esta data.
-        originalData: originalData, // Esta Data se envia directo sin modificaciones
+        uuid: uuid, // Esta Data se envia directo sin modificaciones
       },
     };
-    console.log("[availability_packages response]", data_result);
+
+    console.info("\n[get_availability_flow] [response_result]", response_result);
     return data_result;
   } catch {
     const data_result = {
       status: 401,
-      message: "availability_packages",
+      message: "get_availability_flow",
       data: "Error al intentar consumir product_details",
     };
     return data_result;

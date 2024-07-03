@@ -12,24 +12,29 @@ export interface FormDataProps {
   last_name?: string;
   email?: string;
   phone?: string;
-  code?: string
+  code?: string;
 }
-export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>}) => {
-  const [formData, setFormData] = useState<FormDataProps | null>({code: '2d332wrt4p354y'});
-  const [error, setError] = useState(false)
+export const AddCollectionForm = ({
+  setAddNewColection,
+}: {
+  setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
+  const [formData, setFormData] = useState<FormDataProps | null>({
+    code: "2d332wrt4p354y",
+  });
+  const [error, setError] = useState(false);
   const handleOnCallBack = (data: string) => {
-    if(data === 'error') {
-      setError(true)
+    if (data === "error") {
+      setError(true);
     }
-    if(data === 'continue') {
-      console.log(formData)
-      setAddNewColection(false)
+    if (data === "continue") {
+      console.log("[AddCollectionForm]", formData);
+      setAddNewColection(false);
     }
-    if(data === 'cancel') {
-      setAddNewColection(false)
+    if (data === "cancel") {
+      setAddNewColection(false);
     }
-    
-  }
+  };
   return (
     <GridAtom gap={3} style={{ width: "100%" }}>
       <GridAtom gap={3}>
@@ -38,7 +43,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
       </GridAtom>
       <GridAtom gap={3}>
         <GridAtom direction="row" gap={3}>
-          <GridAtom style={{flex: 1}}>
+          <GridAtom style={{ flex: 1 }}>
             <LabelAtom htmlFor="name" children={"Nome do cliente"} important />
             <InputTextAtom
               id="name"
@@ -51,7 +56,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
               }
             />
           </GridAtom>
-          <GridAtom style={{flex: 1}}>
+          <GridAtom style={{ flex: 1 }}>
             <LabelAtom
               htmlFor="last_name"
               children={"Apelido do cliente"}
@@ -70,7 +75,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
           </GridAtom>
         </GridAtom>
         <GridAtom direction="row" gap={3}>
-          <GridAtom style={{flex: 1}}>
+          <GridAtom style={{ flex: 1 }}>
             <LabelAtom
               htmlFor="email"
               children={"Email do cliente"}
@@ -87,7 +92,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
               }
             />
           </GridAtom>
-          <GridAtom style={{flex: 1}}>
+          <GridAtom style={{ flex: 1 }}>
             <LabelAtom
               htmlFor="phone"
               children={"Número de telemóvel do cliente"}
@@ -95,7 +100,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
             />
             <InputTextAtom
               id="phone"
-              type='tel'
+              type="tel"
               name="phone"
               erroForm={error && !formData?.phone}
               placeholder="e.g. +351 253 924 243"
@@ -106,7 +111,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
           </GridAtom>
         </GridAtom>
         <GridAtom direction="row" gap={3}>
-          <GridAtom style={{flex: 1}}>
+          <GridAtom style={{ flex: 1 }}>
             <LabelAtom
               htmlFor="code"
               children={"Código de referência"}
@@ -126,7 +131,7 @@ export const AddCollectionForm = ({setAddNewColection}:{setAddNewColection: Reac
         </GridAtom>
       </GridAtom>
       {error && <>Texto de error</>}
-      <AddCollectionActions formData={formData} onCallBack={handleOnCallBack}/>
+      <AddCollectionActions formData={formData} onCallBack={handleOnCallBack} />
     </GridAtom>
   );
 };

@@ -85,7 +85,7 @@ export const PackagesInfoModule = ({
           setMissingDays={setDataMissingDays}
           onCallBack={(data) => {
             setNeedCleanValue(false)
-            console.log("[PREV EXPO]", data);
+            // console.log("[PREV] [EXPO]", data);
             handleDataToSearsh(setFieldsData, data, "EXPO");
           }}
         />
@@ -95,7 +95,7 @@ export const PackagesInfoModule = ({
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
           onCallBack={(data) => {
-            console.log("[PREV STDA]", data);
+            // console.log("[PREV] [STDA]", data);
             handleDataToSearsh(setFieldsData, data, "STDA");
           }}
         />
@@ -110,7 +110,7 @@ export const PackagesInfoModule = ({
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
           onCallBack={(data, index) => {
-            console.log("[PREV DIST]", data);
+            // console.log("[PREV] [DIST]", data);
             handleDataToSearsh(setFieldsData, data, "DIST", index);
           }}
         />

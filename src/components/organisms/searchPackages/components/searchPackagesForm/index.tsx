@@ -21,7 +21,7 @@ export const SearchPackagesFormModules = () => {
   const refreshPage = () => window.location.reload();
 
   const handleSearchPackage = () => {
-    console.log("[PREV formData]", formData);
+    //console.log("[PREV] [formData]", formData);
     
     setSearchFormData(formData);
     localStorage.setItem("searchFormData", JSON.stringify(formData!));
@@ -59,7 +59,7 @@ export const SearchPackagesFormModules = () => {
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          console.log("[PREV formData]", formData);
+          console.log("[PREV] [formData]", formData);
         }
       }}
     >

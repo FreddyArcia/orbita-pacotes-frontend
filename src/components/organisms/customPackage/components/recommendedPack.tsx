@@ -2,7 +2,7 @@ import {
   MainPackageMolecule,
   PackageOptionsMolecule,
 } from "@/components/molecules";
-import { availability_packages } from "@/api/packages/filterAndSearch";
+import { get_availability_flow } from "@/api/packages/filterAndSearch";
 import { ResponseAvailabilityApi } from "@/api/packages/filterAndSearch/type";
 import { BaseResponsePackages, FullPackageData } from "@/api/packages/type";
 import { GridAtom } from "@/components/atoms";
@@ -54,7 +54,7 @@ export const RecommendedPackOrganism = ({
       isOpen: true,
     });
     if (searchFormData) {
-      availability_packages(searchFormData)
+      get_availability_flow(searchFormData)
         .then((response: BaseResponsePackages) => {
           if (response.status === 401 || response.status === 422) {
             setCourier({
@@ -64,7 +64,7 @@ export const RecommendedPackOrganism = ({
               isOpen: true,
               message: `Não foram encontrados resultados! message: ${response.message}`,
             });
-            console.info("[availability_packages response]", response);
+            
             navigateTo("/");
           }
           const result = response.data as ResponseAvailabilityApi;

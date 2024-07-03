@@ -22,7 +22,7 @@ export const AddEstimatorForm = ({setAddNewColection}:{setAddNewColection: React
       setError(true)
     }
     if(data === 'continue') {
-      console.log(formData)
+      console.log('[AddEstimatorForm]', formData)
       setAddNewColection(false)
     }
     if(data === 'cancel') {

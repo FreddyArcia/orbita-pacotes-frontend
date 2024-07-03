@@ -10,7 +10,7 @@ import { FormModule } from "../form";
 import { useState } from "react";
 import "./style.css";
 
-import preBookingTestData from '@/api/testData/preBookingTestData.json'
+import preBookingTestData from "@/api/testData/preBookingTestData.json";
 
 export const CheckOutSimpleMolecule = () => {
   const quantity = 2;
@@ -26,7 +26,7 @@ export const CheckOutSimpleMolecule = () => {
   const handleSendData = (data: PreDataType) => {
     const groupingData = groupingFormData(data);
     console.log("[CheckOutSimpleMolecule]", groupingData);
-    navigateTo("check_out/sales_receipt")
+    navigateTo("check_out/sales_receipt");
   };
 
   return (
@@ -45,7 +45,7 @@ export const CheckOutSimpleMolecule = () => {
               },
             ]}
             onChangeCallback={(value) => {
-              console.log(value.i_reed);
+              console.log("[CheckOutSimpleMolecule] [value]", value.i_reed);
               setI_reed(Boolean(value.i_reed));
             }}
           />

@@ -36,7 +36,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
               {
                 data.package_search.availability_request.package_details
                   .nights[0]
-              }{" "}
+              } 
               noites
             </Text>
           </View>
@@ -60,7 +60,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
                     0
                   ),
                 ]
-              ).text}
+              ).text ?? '...'}
             </Text>
           </View>
         )}

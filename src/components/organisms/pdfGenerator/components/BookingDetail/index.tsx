@@ -27,9 +27,9 @@ export const BookingDetail = ({}: {
           Detalhes de Reserva!
         </Text>
       </View>
-      <Text style={styles.title}>Sin datos...</Text>
+      <Text style={styles.text}>Sin datos...</Text>
 
-      <Pagination pageNumber={1} totalPages={2} />
+      <Pagination pageNumber={1} totalPages={1} />
     </Page>
   </Document>
 );

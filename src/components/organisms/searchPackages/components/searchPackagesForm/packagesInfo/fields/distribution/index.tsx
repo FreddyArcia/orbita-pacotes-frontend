@@ -73,11 +73,7 @@ export const DistributionFieldMolecule = ({
     if (!formData?.distributions) {
       setAdults(null);
       setChildren(null);
-      setRoomsExtra([
-        { id: 1, data: dataToDistri },
-        { id: 2, data: dataToDistri },
-        { id: 3, data: dataToDistri },
-      ]);
+      
     }
   }, [formData?.distributions]);
 

@@ -17,7 +17,11 @@ export const GroupConstructor = ({
         const isOwnError = errorForm?.fieldId === groupFields.id;
 
         return (
-          <GridAtom gap={5} nameClass={groupFields.className ?? ""}>
+          <GridAtom
+            key={index + 1}
+            gap={5}
+            nameClass={groupFields.className ?? ""}
+          >
             {groupFields.title?.length! > 0 && index !== 0 && (
               <DividingLineAtom orientation="h" />
             )}

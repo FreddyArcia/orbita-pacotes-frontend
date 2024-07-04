@@ -15,7 +15,7 @@ export const BodyTabView = ({
 }: BodyTabViewProps) => {
   return (
     <GridAtom nameClass="BodyList">
-      {hotelStays.map((hotelStay: HotelStays, index: number) => {
+      {hotelStays?.map((hotelStay: HotelStays, index: number) => {
         return (
           <CustomTabPanel
             key={hotelStay.id}

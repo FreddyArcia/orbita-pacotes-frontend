@@ -53,7 +53,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
         <TabViewAtom
           header={
             <HeaderTabView
-              hotelStays={hotelsData.package_hotel.hotel_stays}
+              hotelStays={hotelsData?.package_hotel.hotel_stays}
               tabValue={listValue}
               handleListChange={handleListChange}
             />
@@ -61,7 +61,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
           body={
             <BodyTabView
               tabValue={listValue}
-              hotelStays={hotelsData.package_hotel.hotel_stays}
+              hotelStays={hotelsData?.package_hotel.hotel_stays}
             />
           }
         />

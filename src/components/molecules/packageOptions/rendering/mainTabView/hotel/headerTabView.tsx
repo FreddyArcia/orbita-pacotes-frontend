@@ -22,7 +22,7 @@ export const HeaderTabView = ({
   }
   return (
     <Tabs value={tabValue} onChange={handleListChange} aria-label="basic tabs example">
-      {hotelStays.map((hotel_stay: HotelStays, index: number) => {
+      {hotelStays?.map((hotel_stay: HotelStays, index: number) => {
         return <Tab key={hotel_stay.id} label={`Estadia ${index + 1}`} {...a11yProps(index)} />
       })}
     </Tabs>

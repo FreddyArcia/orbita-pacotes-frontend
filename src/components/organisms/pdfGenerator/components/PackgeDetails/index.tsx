@@ -42,7 +42,7 @@ export const PackgeDetails = ({
       <Text style={styles.title}>Detalhes de pacote</Text>
       <PriceTableMolecule {...data} />
       <HotelsInfo {...data} />
-      <Pagination pageNumber={1} totalPages={2} />
+      <Pagination pageNumber={1} totalPages={2} /> 
     </Page>
     <Page size="A4" style={styles.page}>
       <FlightInfo {...data} />

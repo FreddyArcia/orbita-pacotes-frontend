@@ -16,7 +16,7 @@ export const newRoomSelected = (
 ): FullPackageData => {
   const updatedPackageData = { ...prev };
   const hotelStays_ST: HotelStays[] = [
-    ...updatedPackageData.package_hotel.hotel_stays,
+    ...updatedPackageData?.package_hotel.hotel_stays,
   ];
   const hotel_ST: Hotels = hotelStays_ST[staysIndex].hotels[0];
 

@@ -49,13 +49,14 @@ export const ChildSelect = ({
 
   const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
     const filteredData = apiData?.find(
-      (distribution) => distribution?.children! === nSelected || apiData
+      (distribution) => distribution.children === nSelected
     );
+    console.log(filteredData, apiData)
     onCallBack({
-      ...filteredData!,
       adults: !adults ? 0 : adults[nRoom - 1],
       children: nSelected,
       children_ages: arrayChildAges,
+      uuid_id: filteredData?.uuid_id ?? '',
     });
   };
 

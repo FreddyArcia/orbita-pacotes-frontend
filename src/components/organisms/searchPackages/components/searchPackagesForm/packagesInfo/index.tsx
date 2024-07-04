@@ -91,7 +91,7 @@ export const PackagesInfoModule = ({
         />
 
         <StartingDayFieldMolecule
-          disabled={!formData?.check_in_dates?.uuid_id}
+          disabled={!formData?.check_in_dates}
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
           onCallBack={(data) => {
@@ -110,7 +110,7 @@ export const PackagesInfoModule = ({
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
           onCallBack={(data, index) => {
-            // console.log("[PREV] [DIST]", data);
+            console.log("[PREV] [DIST]", data);
             handleDataToSearsh(setFieldsData, data, "DIST", index);
           }}
         />

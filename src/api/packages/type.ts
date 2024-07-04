@@ -20,6 +20,7 @@ export interface BaseResponsePackages {
 
 export interface FullPackageData {
   // packData
+  uuid_id: string;
   package_details: PackageDetails;
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;

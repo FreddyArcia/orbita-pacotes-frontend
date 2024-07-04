@@ -17,11 +17,13 @@ import useHandleAllServicesIncluded from "../hook/useHandleAllServicesIncluded";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { groupedServices } from "@/components/molecules/packageOptions/utils/groupedServices";
 import { filterFirstItems } from "../utils/filterFirstItems";
+
 interface RecommendedPackOrganismProps {
   setApiRespData: React.Dispatch<React.SetStateAction<FullPackageData | null>>;
   apiRespData: FullPackageData | null;
   fullDataForJotai: any;
 }
+
 export const RecommendedPackOrganism = ({
   apiRespData,
   setApiRespData,
@@ -53,6 +55,7 @@ export const RecommendedPackOrganism = ({
       type: "loading",
       isOpen: true,
     });
+
     if (searchFormData) {
       get_availability_flow(searchFormData)
         .then((response: BaseResponsePackages) => {
@@ -64,11 +67,22 @@ export const RecommendedPackOrganism = ({
               isOpen: true,
               message: `Não foram encontrados resultados! message: ${response.message}`,
             });
-            
+
             navigateTo("/");
           }
           const result = response.data as ResponseAvailabilityApi;
           setApiRespData(result.result as FullPackageData);
+        })
+        .catch((error) => {
+          setCourier({
+            type: "snackbar",
+            duration: 7000,
+            severity: "warning",
+            isOpen: true,
+            message: `Não foram encontrados resultados! message: ${error}`,
+          });
+
+          navigateTo("/");
         })
         .finally(() => {
           setTimeout(() => {
@@ -81,7 +95,7 @@ export const RecommendedPackOrganism = ({
     }
   }, [searchFormData]);
 
-  if (!packData) {
+  if (!packData?.package_hotel) {
     return;
   }
 

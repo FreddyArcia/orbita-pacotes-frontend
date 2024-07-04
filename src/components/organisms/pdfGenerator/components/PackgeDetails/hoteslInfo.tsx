@@ -17,7 +17,7 @@ import {
 } from "@/components/molecules/hotelInfo/lib";
 
 export const HotelsInfo = (data: FullPackageData) => {
-  const packHotelsStays = useMemo(() => data.package_hotel.hotel_stays, [data]);
+  const packHotelsStays = useMemo(() => data?.package_hotel.hotel_stays, [data]);
 
   function renderStars(starsCuantity: number) {
     const stars = [];
@@ -83,7 +83,7 @@ export const HotelsInfo = (data: FullPackageData) => {
                     </View>
                   </View>
 
-                  {hotel.hotel_address && (
+                  {hotel.hotel_address.length > 0 && (
                     <View style={[styles.row, { marginBottom: 8 }]}>
                       <View>
                         <LocationIcon />
@@ -100,8 +100,7 @@ export const HotelsInfo = (data: FullPackageData) => {
                     </View>
                     <View>
                       <Text style={styles.text}>
-                        {convertDateFormat(stays.check_in)} -{" "}
-                        {convertDateFormat(stays.check_out)}
+                        {convertDateFormat(stays.check_in)} - {convertDateFormat(stays.check_out)}
                       </Text>
                     </View>
                   </View>

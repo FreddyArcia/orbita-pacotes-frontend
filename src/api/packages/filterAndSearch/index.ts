@@ -100,14 +100,18 @@ export const get_availability_flow = async (
     }
 
     const request = response_result[0] as FullAvailabilityRequest; // Enviar en nueva pesquiza
-    const result = response_result[1] as FullPackageData; // Enviar como un solo objeto selecionado
-    const uuid = response_result[2] as string // uuid
+    const uuid_id = response_result[2] as string; // uuid_id
+    const result = {
+      ...response_result[1],
+      package_search: request,
+      uuid_id: uuid_id,
+    } as FullPackageData; // Enviar como un solo objeto selecionado
 
-    if (!uuid) {
+    if (!uuid_id) {
       return {
         status: 401,
-        message: "uuid undefined",
-        data: request.toString(),
+        message: "uuid_id undefined",
+        data: response_result.toString(),
       };
     }
 
@@ -116,13 +120,14 @@ export const get_availability_flow = async (
       message: "get_availability_flow",
       // data: response_result as ResponseAvailabilityApi,
       data: {
-        result: { ...result, package_search: request },
-        request: request, // Esta Data esta duplicadia dentro de result.package_search busca refactorizar esta data.
-        uuid: uuid, // Esta Data se envia directo sin modificaciones
+        result: result,
       },
     };
 
-    console.info("\n[get_availability_flow] [response_result]", response_result);
+    console.info(
+      "\n[get_availability_flow] [data_result]",
+      data_result
+    );
     return data_result;
   } catch {
     const data_result = {

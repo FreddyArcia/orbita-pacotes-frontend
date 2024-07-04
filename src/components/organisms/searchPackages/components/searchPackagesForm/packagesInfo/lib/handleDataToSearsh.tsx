@@ -61,7 +61,7 @@ export const handleDataToSearsh = (
               date: `${stdaData.year}-${padWithZero(
                 stdaData.month
               )}-${padWithZero(stdaData.day)}`,
-              uuid_id: stdaData?.uuid,
+              uuid_id: stdaData?.uuid ?? '',
             },
           };
         });

@@ -64,7 +64,7 @@ export const FormModule = ({
           onCallBack={handleFormActions}
           actionBtnLabel={actionBtnLabel}
           externalApproval={externalApproval ?? false}
-          goBack={() => navigateTo("/custom-package")}
+          goBack={() => navigateTo("/package-details")}
         />
         <SpaceAtom v={75} />
       </GridAtom>

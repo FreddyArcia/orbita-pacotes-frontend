@@ -5,6 +5,7 @@ import { PseudoTable } from "@/components/atoms/pseudoTable";
 import { formatNumberWithCommas } from "@/utils";
 
 export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
+
   const emissionConditions = data.emissionConditions.map((item) => {
     return [
       item.description,
@@ -12,6 +13,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
       formatNumberWithCommas(item.value).toString() + " €",
     ];
   });
+
   const cancellationConditions = data.cancellationConditions.map((item) => {
     return [
       item.description,
@@ -36,8 +38,8 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
           <DividingLineAtom orientation="h" />
           <TitleAtom type="h1">Observações</TitleAtom>
           <GridAtom gap={2} style={{ wordWrap: "break-word" }}>
-            {data.observations.map((item) => (
-              <p style={{ width: "100%" }}>{item.text}</p>
+            {data.observations.map((item, index) => (
+              <p key={index + 1} style={{ width: "100%" }}>{item.text}</p>
             ))}
           </GridAtom>
         </GridAtom>

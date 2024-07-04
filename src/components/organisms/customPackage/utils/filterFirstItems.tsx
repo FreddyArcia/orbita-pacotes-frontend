@@ -2,13 +2,13 @@ import { FullPackageData, PackageServices } from "@/api/packages/type";
 
 export const filterFirstItems = (
   data: FullPackageData
-): FullPackageData | null => {
-  if (!data) return null;
+): FullPackageData => {
+  if (!data) return data;
 
     const firstItems = (obj: FullPackageData | null): FullPackageData | null => {
       if (!obj) return null;
     
-      const filteredHotelStays = obj.package_hotel?.hotel_stays?.map(stay => {
+      const filteredHotelStays = obj?.package_hotel?.hotel_stays?.map(stay => {
         const firstHotel = stay.hotels?.[0];
         if (!firstHotel) return stay;
     

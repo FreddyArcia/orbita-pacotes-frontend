@@ -1,0 +1,106 @@
+{
+  "booking": {
+      "user_id": "automacao",
+      "provider": "newblue",
+      "serial_id": 10,
+      "created_at": "2024-07-08 15:50:49.195355",
+      "updated_at": "2024-07-08 15:50:49.195355",
+      "is_external": false,
+      "booking_uuid": "bb76fada-6458-4ea3-89de-1f3f11f1d8ce",
+      "provider_data": "[newblue] exampledata",
+      "booking_status": "active",
+      "provider_token": "booking_token_example:1c4af7fb-5982-4281-af5c-5a5bf97b560b"
+  },
+  "tax_data": [
+      {
+          "nif": "",
+          "city": "",
+          "name": "",
+          "address": "",
+          "company": "",
+          "country": "  ",
+          "zip_code": "",
+          "last_name": "",
+          "booking_id": 10,
+          "tax_data_id": 9,
+          "tax_information": false
+      }
+  ],
+  "guest_data": [
+      {
+          "name": "123",
+          "email": "123@123.123",
+          "title": "",
+          "company": "",
+          "birthday": "2024-07-18",
+          "insurance": "",
+          "last_name": "123",
+          "booking_id": 10,
+          "nationality": "  ",
+          "guest_data_id": 13
+      },
+      {
+          "name": "123",
+          "email": "123@123.123",
+          "title": "",
+          "company": "",
+          "birthday": "2024-07-03",
+          "insurance": "",
+          "last_name": "123",
+          "booking_id": 10,
+          "nationality": "  ",
+          "guest_data_id": 14
+      },
+      {
+          "name": "123",
+          "email": "123@123.123",
+          "title": "",
+          "company": "",
+          "birthday": "2024-07-03",
+          "insurance": "",
+          "last_name": "123",
+          "booking_id": 10,
+          "nationality": "  ",
+          "guest_data_id": 15
+      },
+      {
+          "name": "123",
+          "email": "123@123.123",
+          "title": "",
+          "company": "",
+          "birthday": "2024-07-03",
+          "insurance": "",
+          "last_name": "123",
+          "booking_id": 10,
+          "nationality": "  ",
+          "guest_data_id": 16
+      }
+  ],
+  "agency_data": [
+      {
+          "ref": "123",
+          "name": "123",
+          "phone": "123",
+          "booking_id": 10,
+          "client_phone": "123",
+          "agency_data_id": 8
+      }
+  ],
+  "person_data": [
+      {
+          "name": "123",
+          "email": "123@123.123",
+          "phone": "",
+          "company": "Raceland",
+          "birthday": "2024-07-01",
+          "zip_code": "4445-242",
+          "last_name": "123",
+          "booking_id": 10,
+          "person_data_id": 6
+      }
+  ],
+  "observations": [],
+  "payment_dates": [],
+  "emission_conditions": [],
+  "cancellation_conditions": []
+}

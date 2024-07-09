@@ -6,7 +6,7 @@ import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
 import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-import { get_booking_details, get_bookings } from "@/api/packages/bookings";
+import { get_bookings } from "@/api/packages/bookings";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 import { useCourier } from "@/lib/CourierContext";
 
@@ -27,14 +27,7 @@ export const BookingsOrganism = () => {
   const gridRef = useRef<AgGridReact>(null);
 
   const handleOnCellClicked = (booking_uuid: string) => {
-    get_booking_details({ booking_uuid: booking_uuid })
-      .then((response) => {
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-    navigateTo("/booking/detail");
+    navigateTo("/booking/detail/"+booking_uuid);
   };
 
   useEffect(() => {

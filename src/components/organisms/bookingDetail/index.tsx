@@ -11,10 +11,26 @@ import {
 } from "./lib";
 import { HeaderActions } from "./components/headerActions";
 import { ExtraInfo } from "@/components/molecules/extraInfo";
-import preBookingTestData from '@/api/testData/preBookingTestData.json'
+import preBookingTestData from "@/api/testData/preBookingTestData.json";
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { get_booking_details } from "@/api/packages/bookings";
+import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 export interface BookingDetailData {}
 
 export const BookingDetailOrganism = () => {
+  const { booking_uuid } = useParams();
+  const [_bookingData, setBookingData] =
+    useState<GetBookingDetailsResponse | null>(null);
+
+  useEffect(() => {
+    if (booking_uuid) {
+      get_booking_details({ booking_uuid }).then((response) => {
+        console.log("[response] [get_booking_details]", response);
+        setBookingData(response.data as GetBookingDetailsResponse);
+      });
+    }
+  }, [booking_uuid]);
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>

@@ -66,7 +66,7 @@ export const HotelCardHeader = ({
           <GridAtom gap={1}>
             <HotelOperatorAndStarsAtom
               useTag={false}
-              starsCuantity={5}
+              starsCuantity={hotel.stars}
               title={hotel.hotel_name}
               layout={{starsInLineBreak: false}}
             />

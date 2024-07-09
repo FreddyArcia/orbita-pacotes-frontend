@@ -1,4 +1,9 @@
-import { BookingResponse, GetBookingsResponse, PreBookingResponse } from "./bookings/type";
+import {
+  BookingResponse,
+  GetBookingDetailsResponse,
+  GetBookingsResponse,
+  PreBookingResponse,
+} from "./bookings/type";
 import {
   Continent,
   FullAvailabilityRequest,
@@ -10,12 +15,13 @@ export type ResponsePackagesData =
   | Array<Continent>
   | ProductDetailsResponse
   | FullPackageData
+  | getAvailabilityFlowResponse
+  | string
+  | Array<any>
   | PreBookingResponse
   | BookingResponse
   | GetBookingsResponse
-  | getAvailabilityFlowResponse
-  | string
-  | Array<any>;
+  | GetBookingDetailsResponse;
 
 export interface ApiResponsePackages {
   status_code: number;

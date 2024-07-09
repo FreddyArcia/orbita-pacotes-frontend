@@ -5,6 +5,7 @@ import {
 } from "@/utils";
 import preBookingTestData from "../../testData/preBookingTestData.json";
 import getBookingData from "../../testData/getBooking.json";
+import getBookingDetailsData from "../../testData/getBookingDetails.json";
 import { BookingRequirements, PreBookingRequirements } from "./type";
 import { ApiResponsePackages } from "../type";
 import {
@@ -141,7 +142,7 @@ export const get_booking_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getBookingData as any,
+        data: getBookingDetailsData as any,
       };
       return newData;
     }

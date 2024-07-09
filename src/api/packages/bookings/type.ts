@@ -11,9 +11,9 @@ export interface PreBookingRequirements {
 }
 
 export interface PreBookingResponse {
-  prebooking_data: PreBookingInfo
-  prebooking_request_uuid: string
-  selected_data_uuid: string
+  prebooking_data: PreBookingInfo;
+  prebooking_request_uuid: string;
+  selected_data_uuid: string;
 }
 
 export interface PreBookingInfo {
@@ -44,17 +44,17 @@ export interface BookingRequirements {
   data: {
     provider: string;
     prebooking_request_uuid: string;
-    form_data: any
+    form_data: any;
   };
 }
 
 export interface BookingResponse {
-  datasync_token: string
-  provider_token: string
+  datasync_token: string;
+  provider_token: string;
 }
 
 export interface GetBookingsResponse {
-  data: Array<GetBookingsData>
+  data: Array<GetBookingsData>;
 }
 export interface GetBookingsData {
   id: number;
@@ -66,4 +66,16 @@ export interface GetBookingsData {
   holder: string;
   checkin: string;
   checkout: string;
+}
+
+export interface GetBookingDetailsResponse {
+  booking: any;
+  tax_data: any;
+  guest_data: any;
+  agency_data: any;
+  person_data: any;
+  observations: any;
+  payment_dates: any;
+  emission_conditions: any;
+  cancellation_conditions: any;
 }

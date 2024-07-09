@@ -110,7 +110,7 @@ export const PackagesInfoModule = ({
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
           onCallBack={(data, index) => {
-            console.log("[PREV] [DIST]", data);
+            // console.log("[PREV] [DIST]", data);
             handleDataToSearsh(setFieldsData, data, "DIST", index);
           }}
         />

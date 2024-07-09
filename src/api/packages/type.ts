@@ -1,34 +1,40 @@
+import { BookingResponse, GetBookingsResponse, PreBookingResponse } from "./bookings/type";
 import {
   Continent,
   FullAvailabilityRequest,
   ProductDetailsResponse,
-  ResponseAvailabilityApi,
+  getAvailabilityFlowResponse,
 } from "./filterAndSearch/type";
 
-type ResponsePackagesData =
+export type ResponsePackagesData =
   | Array<Continent>
   | ProductDetailsResponse
   | FullPackageData
-  | ResponseAvailabilityApi
-  | string;
+  | PreBookingResponse
+  | BookingResponse
+  | GetBookingsResponse
+  | getAvailabilityFlowResponse
+  | string
+  | Array<any>;
 
-export interface BaseResponsePackages {
-  status: number;
-  message: string;
-  data: ResponsePackagesData;
+export interface ApiResponsePackages {
+  status_code: number;
+  detail: string;
+  data?: ResponsePackagesData;
+  errorData?: any;
 }
 
 export interface FullPackageData {
   // packData
   uuid_id: string;
-  package_details: PackageDetails;
+  package_details: FullPackageDetails;
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;
   package_services: Array<PackageServices>;
   package_search?: FullAvailabilityRequest;
 }
 
-export interface PackageDetails {
+export interface FullPackageDetails {
   price_pvp: number;
   commissionable_price: number;
   noncommissionable_price: number;

@@ -13,9 +13,13 @@ import { ActionsModule } from "./components/ActionsModule";
 import "./style.css";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
 import { useCourier } from "@/lib/CourierContext";
+import { preBooking_flow } from "@/api/packages/bookings";
+import { preBookingDataStore } from "@/store/packages/preBooking";
+import { PreBookingResponse } from "@/api/packages/bookings/type";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
+  const [, setPreBookingData] = useAtom(preBookingDataStore);
   const { setCourier } = useCourier();
 
   useEffect(() => {
@@ -30,14 +34,68 @@ export const PackageDetailsOrganisms = () => {
       type: "loading",
       isOpen: true,
     });
+
     const preData = {
-      uuid_id: packData.uuid_id,
-      package_hotel: packData.package_hotel,
-      package_flight: packData.package_flight,
-      package_services: packData.package_services,
-    }
-    console.log("[PREV] [PreBooking]", preData);
-    //navigateTo("/check_out")
+      data: {
+        provider: packData.package_search?.package_details.provider!,
+        request_uuid: packData.uuid_id,
+        package_hotel: packData.package_hotel,
+        package_flight: packData.package_flight,
+        package_services: packData.package_services,
+      },
+    };
+
+    console.log("[PREV] [preBooking_flow]", preData.data);
+
+    preBooking_flow({ ...preData })
+      .then((response) => {
+        if (response.status_code === 422) {
+          console.error("[error] [preBooking_flow]", response);
+          setCourier({
+            severity: "error",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            title: "Nenhum dado",
+            message:
+              "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
+          });
+        } else if (response.errorData) {
+          setCourier({
+            severity: "error",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            title: response.errorData.name,
+            message: response.errorData.body,
+          });
+          console.error("[error] [preBooking_flow]", response);
+        } else {
+          console.log("[response] [preBooking_flow]", response);
+          setPreBookingData(response.data as PreBookingResponse);
+          setCourier({
+            severity: "success",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            message: "A pré-reserva foi efectuada com sucesso!",
+          });
+          setTimeout(() => {
+            navigateTo("/check_out");
+          }, 400);
+        }
+      })
+      .catch((error) => {
+        console.error("[error] [preBookings]", error);
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setCourier({
+            type: "loading",
+            isOpen: false,
+          });
+        }, 100);
+      });
   };
 
   if (!packData) {

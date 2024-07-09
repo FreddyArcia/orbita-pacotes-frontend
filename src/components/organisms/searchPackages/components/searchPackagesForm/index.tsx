@@ -1,17 +1,22 @@
 import { Box, CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
-import { display_details } from "@/api/packages/filterAndSearch";
-import { Continent, FormDataToSeach } from "@/api/packages/filterAndSearch/type";
+import { get_destinations } from "@/api/packages/filterAndSearch";
+import {
+  Continent,
+  FormDataToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
 import "./style.css";
 import { navigateTo } from "@/utils";
 import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { useAtom } from "jotai";
-import { BaseResponsePackages } from "@/api/packages/type";
-import { GridAtom, SpaceAtom } from "@/components/atoms";
+import { ApiResponsePackages } from "@/api/packages/type";
+import { GridAtom, SpaceAtom, TitleAtom } from "@/components/atoms";
+import { useCourier } from "@/lib/CourierContext";
 
 export const SearchPackagesFormModules = () => {
+  const { setCourier } = useCourier();
   const [, setSearchFormData] = useAtom(searchFormDataStore);
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [destinyPackData, setDestinyPackData] =
@@ -21,8 +26,6 @@ export const SearchPackagesFormModules = () => {
   const refreshPage = () => window.location.reload();
 
   const handleSearchPackage = () => {
-    //console.log("[PREV] [formData]", formData);
-    
     setSearchFormData(formData);
     localStorage.setItem("searchFormData", JSON.stringify(formData!));
 
@@ -31,11 +34,33 @@ export const SearchPackagesFormModules = () => {
 
   useEffect(() => {
     if (!destinyPackData) {
-      display_details()
-        .then((response: BaseResponsePackages) => {
-          setDestinyPackData(response.data as Array<Continent>);
+      console.log('[PREV] [get_destinations]')
+      get_destinations()
+        .then((response: ApiResponsePackages) => {
+          const newData = response.data as Array<Continent>;
+          if (
+            !newData ??
+            newData?.length === 0 ??
+            response.status_code === 422 ??
+            response.status_code === 400
+          ) {
+            setCourier({
+              severity: "error",
+              type: "snackbar",
+              isOpen: true,
+              duration: 9000,
+              title: "Nenhum dado",
+              message:
+                "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
+            });
+            console.log("\n[error] [get_destinations]", response);
+            setDestinyPackData([]);
+          } else {
+            console.log("\n[response] [get_destinations]", newData);
+            setDestinyPackData(newData);
+          }
         })
-        .catch((error) => console.log("[display_details]", error));
+        .catch((error) => console.log("[get_destinations]", error));
     }
   }, []);
 
@@ -63,21 +88,28 @@ export const SearchPackagesFormModules = () => {
         }
       }}
     >
-      <GridAtom gap={8}>
-        <PackagesInfoModule
-          formData={formData}
-          error={errorField!}
-          setFieldsData={setFormData}
-          destinyPackData={destinyPackData}
-        />
-        <FormActions
-          formData={formData}
-          error={errorField}
-          refreshPage={refreshPage}
-          callBack={handleSearchPackage}
-        />
-        <SpaceAtom v={75} />
-      </GridAtom>
+      {destinyPackData.length === 0 ? (
+        <GridAtom gap={8}>
+          <TitleAtom type="h2">Sem dados!</TitleAtom>
+          Por favor, tente novamente reiniciando a página.
+        </GridAtom>
+      ) : (
+        <GridAtom gap={8}>
+          <PackagesInfoModule
+            formData={formData}
+            error={errorField!}
+            setFieldsData={setFormData}
+            destinyPackData={destinyPackData}
+          />
+          <FormActions
+            formData={formData}
+            error={errorField}
+            refreshPage={refreshPage}
+            callBack={handleSearchPackage}
+          />
+          <SpaceAtom v={75} />
+        </GridAtom>
+      )}
     </Box>
   );
 };

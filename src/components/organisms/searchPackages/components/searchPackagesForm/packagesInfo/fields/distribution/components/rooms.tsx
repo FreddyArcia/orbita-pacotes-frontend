@@ -41,7 +41,6 @@ export const RoomsDist = ({
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
-        console.log("[handleAdultSelected setChildren !prev]", data);
         let newArr = new Array(nRoom).fill(0);
         newArr[nRoom - 1] = "NA";
         return newArr;

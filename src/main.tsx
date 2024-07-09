@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 
 import "./index.css";
+import { signatureRL, signatureRLdev } from "./lib/signatureConsole.ts";
 
 declare global {
   function render(): void;
@@ -17,6 +18,8 @@ globalThis.render = () => {
 }
 if (import.meta.env.MODE === "development") {
   console.log("Running in development mode");
-  console.log("Start Render App");
+  console.log(signatureRLdev, 'color: #fdcb6e;');
   globalThis.render()
+} else {
+  console.log(signatureRL, 'color: #6f98a8;');
 }

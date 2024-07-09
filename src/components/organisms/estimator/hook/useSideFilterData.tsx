@@ -1,13 +1,13 @@
 import { useCallback } from "react";
 
 import { AgGridReact } from "ag-grid-react";
-import { DataGrid } from "@/components/organisms";
 import useWindowSize from "@/hooks/useWindowSize";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 const useSideFilterData = (
-  setGridData: React.Dispatch<React.SetStateAction<DataGrid[]>>,
+  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>,
   gridRef: React.RefObject<AgGridReact<any>>,
-  mainGridData: DataGrid[]
+  mainGridData: GetBookingsData[]
 ) => {
   const { width } = useWindowSize();
 

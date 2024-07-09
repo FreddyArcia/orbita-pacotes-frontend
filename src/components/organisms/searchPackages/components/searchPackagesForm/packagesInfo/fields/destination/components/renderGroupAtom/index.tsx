@@ -12,15 +12,17 @@ export const RenderGroupAtom = (params: AutocompleteRenderGroupParams) => {
       >
         <GridAtom
           p={1}
+          pl={2}
           direction="row"
           justifyContent="space-between"
+          alignItems="center"
           style={{ width: "100%" }}
         >
           <GridAtom style={{ flex: 10 }}>{params.group}</GridAtom>
           <GridAtom style={{ flex: 1, width: 20 }}>
             <ButtonAtom
-              variant="outlined"
-              style={{ border: 0, minWidth: 20, width: 20 }}
+              adVariant="ghostStyle"
+              style={{ border: 0, minWidth: 30, width: 30 }}
               onClick={() => {
                 // console.log("[RenderGroupAtom]", clearStrings(params.group));
                 document

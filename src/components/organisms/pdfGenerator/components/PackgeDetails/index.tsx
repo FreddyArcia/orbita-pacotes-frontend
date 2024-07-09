@@ -11,8 +11,8 @@ import { LegalInfo } from "./legalInfo";
 import { Pagination } from "../pagination";
 
 export interface SalesData {
-  bookingCode: number;
-  refCode: number;
+  bookingCode: string;
+  refCode: string;
 }
 
 export const PackgeDetails = ({

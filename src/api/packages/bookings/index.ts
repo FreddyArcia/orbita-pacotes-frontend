@@ -1,89 +1,176 @@
-import { executeWorkspaceScript } from "@/utils";
-import test_display_details_data from "../../testData/displayDetails.json";
-import { PreBookingRequirements } from "./type";
+import {
+  executeWorkspaceFlow,
+  executeWorkspaceScript,
+  username,
+} from "@/utils";
+import preBookingTestData from "../../testData/preBookingTestData.json";
+import getBookingData from "../../testData/getBooking.json";
+import { BookingRequirements, PreBookingRequirements } from "./type";
+import { ApiResponsePackages } from "../type";
+import {
+  appfolder_op,
+  base_devdata,
+  devmode,
+  handleAppError,
+  handleAppResponse,
+} from "@/api/lib";
+import { AppResponse } from "@/api/type";
 
-const appfolder = "orbita_pacotes";
-const devmode = import.meta.env.MODE !== "development";
-const base_devdata = { status: 422, message: "[devmode]" };
-
-export const preBookings = async ({
-  options_object,
-  original_object,
-}: PreBookingRequirements) => {
+export const preBooking_flow = async ({
+  data,
+}: PreBookingRequirements): Promise<ApiResponsePackages> => {
   try {
-    if (!devmode) {
+    if (devmode) {
       const newData = {
         ...base_devdata,
-        data: test_display_details_data as Array<any>,
+        data: preBookingTestData as any,
       };
       return newData;
     }
-    const response_result = await executeWorkspaceScript(
-      `f/${appfolder}/prebooking`,
-      {
-        options_object: options_object,
-        original_object: original_object,
-      }
+
+    const prev_data = { selected_data: data, user: username };
+    const response: AppResponse = await executeWorkspaceFlow(
+      `f/${appfolder_op}/prebooking_flow`,
+      prev_data
     );
-    const data_result = {
-      status: 200,
-      message: "display_details",
-      data: response_result,
-    };
-    return data_result;
-  } catch (error) {
-    return error;
+
+    if (response.error) {
+      handleAppError(response, response.error.message);
+    }
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = response.data;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[preBooking_flow]");
   }
 };
 
-export const getBookings = async () => {
+export const booking_flow = async ({
+  data,
+}: BookingRequirements): Promise<ApiResponsePackages> => {
   try {
-    // if (!devmode) {
-    const newData = {
-      ...base_devdata,
-      data: test_display_details_data as Array<any>,
-    };
-    return newData;
-    // }
-    // const response_result = await executeWorkspaceScript(
-    //   `f/${appfolder}/get_reservation_details`,
-    //   {
-    //     reserve_id: reserve_id,
-    //   }
-    // );
-    // const data_result = {
-    //   status: 200,
-    //   message: "display_details",
-    //   data: response_result,
-    // };
-    // return data_result;
-  } catch (error) {
-    return error;
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: "ok" as any,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data, user: username };
+
+    console.log("[INITIAL] [PREV] [booking_flow]", prev_data);
+
+    const response: AppResponse = await executeWorkspaceFlow(
+      `f/${appfolder_op}/booking_flow`,
+      prev_data
+    );
+
+    if (response.error) {
+      handleAppError(response, response.error.message);
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = response.data;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[booking_flow]");
   }
 };
 
-export const bookingDetails = async (id: number) => {
+export const get_bookings = async (): Promise<ApiResponsePackages> => {
   try {
-    // if (!devmode) {
-    const newData = {
-      ...base_devdata,
-      data: { ...test_display_details_data, id: id } as Array<any>,
-    };
-    return newData;
-    // }
-    // const response_result = await executeWorkspaceScript(
-    //   `f/${appfolder}/get_reservation_details`,
-    //   {
-    //     d: id,
-    //   }
-    // );
-    // const data_result = {
-    //   status: 200,
-    //   message: "display_details",
-    //   data: response_result,
-    // };
-    // return data_result;
-  } catch (error) {
-    return error;
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: getBookingData as any,
+      };
+      return newData;
+    }
+
+    const prev_data = { user: username };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/get_bookings`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [get_bookings]", response);
+
+    if (response.error) {
+      handleAppError(response, response.error.message);
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = response.data;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_bookings]");
+  }
+};
+
+export const get_booking_details = async ({
+  booking_uuid,
+}: {
+  booking_uuid: string;
+}): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: getBookingData as any,
+      };
+      return newData;
+    }
+
+    const prev_data = { user: username, booking_uuid: booking_uuid };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/get_booking_details`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [get_booking_details]", response);
+
+    if (response.error) {
+      handleAppError(response, response.error.message);
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = response.data;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_booking_details]");
   }
 };

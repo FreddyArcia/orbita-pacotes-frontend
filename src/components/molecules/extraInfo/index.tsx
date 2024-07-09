@@ -1,12 +1,12 @@
 
-import { ExtraInfoProps } from "@/api/packages/bookings/type";
+import { PreBookingInfo } from "@/api/packages/bookings/type";
 import { DividingLineAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { PseudoTable } from "@/components/atoms/pseudoTable";
 import { formatNumberWithCommas } from "@/utils";
 
-export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
+export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
 
-  const emissionConditions = data.emissionConditions.map((item) => {
+  const emissionConditions = data?.emissionConditions?.map((item) => {
     return [
       item.description,
       item.dateLimit,
@@ -14,7 +14,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
     ];
   });
 
-  const cancellationConditions = data.cancellationConditions.map((item) => {
+  const cancellationConditions = data?.cancellationConditions?.map((item) => {
     return [
       item.description,
       item.from,
@@ -23,7 +23,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
       formatNumberWithCommas(item.amount).toString() + " €",
     ];
   });
-  const paymentDates = data.paymentDates.map((item) => {
+  const paymentDates = data?.paymentDates?.map((item) => {
     return [
       item.description,
       item.date,
@@ -33,7 +33,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
 
   return (
     <GridAtom gap={5}>
-      {data.observations.length > 0 && (
+      {data?.observations?.length > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <TitleAtom type="h1">Observações</TitleAtom>
@@ -45,7 +45,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
         </GridAtom>
       )}
 
-      {emissionConditions.length > 0 && (
+      {emissionConditions?.length > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <TitleAtom type="h1">Condições de Emissão</TitleAtom>
@@ -58,7 +58,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
         </GridAtom>
       )}
 
-      {cancellationConditions.length > 0 && (
+      {cancellationConditions?.length > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <TitleAtom type="h1">Condições de Cancelamento</TitleAtom>
@@ -77,7 +77,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
         </GridAtom>
       )}
 
-      {paymentDates.length > 0 && (
+      {paymentDates?.length > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <TitleAtom type="h1">Datas de Pagamento</TitleAtom>
@@ -89,7 +89,7 @@ export const ExtraInfo = ({ data }: { data: ExtraInfoProps }) => {
           </GridAtom>
         </GridAtom>
       )}
-      {data.total && (
+      {data?.total && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <GridAtom direction="row" justifyContent="space-between" gap={2}>

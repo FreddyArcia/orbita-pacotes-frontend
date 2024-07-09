@@ -7,16 +7,16 @@ import {
   FilterByReference,
   FilterByState,
 } from "./filters";
-import { DataGrid } from "../..";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
 }: {
-  setGridData: React.Dispatch<React.SetStateAction<DataGrid[]>>;
+  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: DataGrid[];
+  mainGridData: GetBookingsData[];
 }) => {
   const { width, clearFilters } = useSideFilterData(
     setGridData,

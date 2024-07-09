@@ -7,16 +7,33 @@ import { PreDataType } from "../form/type";
 import { ExtraInfo } from "../extraInfo";
 //import { navigateTo } from "@/utils";
 import { FormModule } from "../form";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./style.css";
 
-import preBookingTestData from "@/api/testData/preBookingTestData.json";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { distributionsText } from "@/api/utils";
+import { preBookingDataStore } from "@/store/packages/preBooking";
+import { booking_flow } from "@/api/packages/bookings";
+import {
+  BookingRequirements,
+  BookingResponse,
+} from "@/api/packages/bookings/type";
+import { useCourier } from "@/lib/CourierContext";
+import { navigateTo } from "@/utils";
+import { bookingDataStore } from "@/store/packages/booking";
 
 export const CheckOutSimpleMolecule = () => {
+  const { setCourier } = useCourier();
+  const [, setBookingData] = useAtom(bookingDataStore);
   const [packData] = useAtom(packDataStore);
+  const [preBookingData] = useAtom(preBookingDataStore);
+
+  useEffect(() => {
+    if (!packData ?? !preBookingData) {
+      navigateTo("/custom-package");
+    }
+  }, [packData, preBookingData]);
 
   const quantity = useMemo(() => {
     const availability = packData.package_search?.availability_request;
@@ -29,7 +46,7 @@ export const CheckOutSimpleMolecule = () => {
       [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
     ).quantity;
   }, [packData.package_search?.availability_request]);
-  
+
   const keys = ["tax_information"];
 
   const [i_reed, setI_reed] = useState<boolean>(false);
@@ -40,9 +57,69 @@ export const CheckOutSimpleMolecule = () => {
     newData: gatewayFieldsData,
   });
   const handleSendData = (data: PreDataType) => {
+    setCourier({
+      type: "loading",
+      isOpen: true,
+    });
     const groupingData = groupingFormData(data);
-    console.log("[CheckOutSimpleMolecule]", groupingData, packData);
-    //navigateTo("check_out/sales_receipt");
+
+    const prevData: BookingRequirements = {
+      data: {
+        provider: packData.package_search?.package_details.provider!,
+        form_data: groupingData,
+        prebooking_request_uuid: preBookingData.prebooking_request_uuid,
+      },
+    };
+    console.log("[PREV] [booking_flow]", prevData.data);
+    booking_flow(prevData)
+      .then((response) => {
+        if (response.status_code === 422) {
+          console.error("[error] [Booking_flow]", response);
+          setCourier({
+            severity: "error",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            title: "Nenhum dado",
+            message:
+              "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
+          });
+        } else if (response.errorData) {
+          console.error("[error] [Booking_flow]", response);
+          setCourier({
+            severity: "error",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            title: response.errorData.name,
+            message: response.errorData.body,
+          });
+        } else {
+          console.log("[response] [booking_flow]", response);
+          setCourier({
+            severity: "success",
+            type: "snackbar",
+            isOpen: true,
+            duration: 9000,
+            message: "A Reserva foi efectuada com sucesso!",
+          });
+          setBookingData(response.data as BookingResponse);
+          setTimeout(() => {
+            navigateTo("check_out/sales_receipt");
+          }, 400);
+        }
+      })
+      .catch((error) => {
+        console.error("[error] [booking_flow]", error);
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setCourier({
+            type: "loading",
+            isOpen: false,
+          });
+        }, 100);
+      });
   };
 
   return (
@@ -68,7 +145,7 @@ export const CheckOutSimpleMolecule = () => {
         }
         groupsFields={extendedGroupsFields}
         keysList={keys}
-        info={<ExtraInfo data={preBookingTestData} />}
+        info={<ExtraInfo data={preBookingData.prebooking_data} />}
         onCallBack={handleSendData}
       />
     </GridAtom>

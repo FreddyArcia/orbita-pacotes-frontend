@@ -1,6 +1,6 @@
-export interface BaseResponseUtils {
-  status: number;
-  message: string;
+export interface ApiResponseUtils {
+  status_code: number;
+  detail: string;
   data: AirportDataResponse | CountryDataResponse[];
 }
 

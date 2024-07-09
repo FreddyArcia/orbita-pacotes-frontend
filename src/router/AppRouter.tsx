@@ -60,7 +60,7 @@ const RouteLists = () => {
           element={<PackageSalesReceiptPage />}
         />
         <Route path="bookings" element={<BookingsPage />} />
-        <Route path="booking/detail" element={<BookingDetailPage />} />
+        <Route path="booking/detail/:booking_uuid" element={<BookingDetailPage />} />
         <Route path="estimator" element={<EstimatorPage />} />
         {/* <Route
           path="check_out"

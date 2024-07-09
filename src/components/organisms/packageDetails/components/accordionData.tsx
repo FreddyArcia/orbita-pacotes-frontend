@@ -14,7 +14,7 @@ import {
   NonCommitionable,
   PVP,
 } from "./itemsList";
-import { PackageDetails } from "@/api/packages/type";
+import { FullPackageDetails } from "@/api/packages/type";
 import { useMemo } from "react";
 import { handlePackFullPrice } from "@/api/utils";
 import { useAtom } from "jotai";
@@ -54,7 +54,7 @@ const Header = () => {
     </GridAtom>
   );
 };
-export const priceData = (data: PackageDetails) => ({
+export const priceData = (data: FullPackageDetails) => ({
   id: "Informações de Hóspedes",
   header: <Header />,
   content: (

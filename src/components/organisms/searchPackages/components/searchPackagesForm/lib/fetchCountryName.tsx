@@ -1,7 +1,7 @@
 // Suponiendo que la función 'countries_data' retorna una promesa y está definida en otro lugar
 
 import { countries_data } from "@/api/tools";
-import { BaseResponseUtils, CountryDataResponse } from "@/api/tools/type";
+import { ApiResponseUtils, CountryDataResponse } from "@/api/tools/type";
 
 function fetchCountryName(destinationName: string): Promise<string> {
   return new Promise(async (resolve, reject) => {
@@ -19,9 +19,9 @@ function fetchCountryName(destinationName: string): Promise<string> {
         resolve("Otro");
         return;
       }
-      const response: BaseResponseUtils = await countries_data(newData);
-      if (response.status !== 200) {
-        reject(new Error(`${response.message}`));
+      const response: ApiResponseUtils = await countries_data(newData);
+      if (response.status_code !== 200) {
+        reject(new Error(`${response.detail}`));
         return;
       }
 

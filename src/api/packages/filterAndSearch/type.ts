@@ -1,4 +1,9 @@
-import { FullPackageData } from "../type";
+import {
+  FullPackageDetails,
+  PackageFlight,
+  PackageHotel,
+  PackageServices,
+} from "../type";
 
 export interface Continent {
   continent: string;
@@ -42,13 +47,26 @@ export interface DistributionsToSeach {
   uuid_id?: string;
 }
 
-
 // ProductDetailsResponse
 
 export interface ProductDetailsResponse {
   check_in_dates: Array<CheckInDates>;
   distributions: Array<DistributionsPDR>;
-  package_details: PackageDetails;
+  package_details: Details;
+}
+
+interface Details {
+  zone: string;
+  nights: Array<number>;
+  user_id: string;
+  uuid_id: string;
+  operator: string;
+  provider: string;
+  serial_id: number;
+  product_id: string;
+  product_name: string;
+  destination_id: string;
+  destination_serial_id: number;
 }
 
 export interface CheckInDates {
@@ -67,30 +85,17 @@ export interface DistributionsPDR {
   children_min_age?: number;
 }
 
-export interface PackageDetails {
-  zone: string;
-  nights: Array<number>;
-  user_id: string;
-  uuid_id: string;
-  operator: string;
-  provider: string;
-  serial_id: number;
-  product_id: string;
-  product_name: string;
-  destination_id: string;
-  destination_serial_id: number;
-}
 
-export interface ResponseAvailabilityApi {
-  result: FullPackageData;
-  request?: FullAvailabilityRequest;
-}
-
-export interface FullAvailabilityRequest {
-  distributions: Array<AvailabilityDistribution>;
-  check_in_dates: AvailabilityCheckInDates;
-  package_details: AvailabilityPackageDetails;
-  availability_request: AvailabilityRequest;
+// getAvailabilityFlowResponse
+export interface getAvailabilityFlowResponse {
+  request_data?: FullAvailabilityRequest;
+  avail_request_uuid?: string;
+  availability_standard_data: {
+    package_details: FullPackageDetails;
+    package_hotel: PackageHotel;
+    package_flight: Array<PackageFlight>;
+    package_services: Array<PackageServices>;
+  };
 }
 
 export interface FullAvailabilityRequest {
@@ -150,5 +155,3 @@ export interface AvailabilityDistribution {
   childrenagefrom: number;
   create_timestamp: string;
 }
-
-

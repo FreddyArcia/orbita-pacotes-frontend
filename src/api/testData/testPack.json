@@ -21,7 +21,8 @@
                     "price": -1,
                     "currency": "EUR",
                     "room_type": "FS Family Suite Junior Suite Beachside",
-                    "pension_type": "AI"
+                    "pension_type": "AI",
+                    "token": "JP02906V"
                   },
                   {
                     "id": 2,

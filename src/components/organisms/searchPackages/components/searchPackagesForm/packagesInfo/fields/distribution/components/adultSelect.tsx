@@ -44,7 +44,7 @@ export const AdultSelect = ({
       onCallBack(newData, value);
     } else {
       const filteredData = apiData.filter(
-        (distribution) => distribution?.adults! >= value
+        (distribution) => distribution?.adults! === value
       );
       onCallBack(filteredData, value);
     }

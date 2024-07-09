@@ -38,23 +38,25 @@ export const LegalInfo = ({
               serviço sem aviso prévio.
             </Text>
             <View style={{ justifyContent: "flex-end" }}>
-              <Text style={[styles.small_text]}>Código do pacote:</Text>
-              <Text style={{ fontWeight: 500 }}>
-                {data.package_search?.package_details.uuid_id}
+              <Text style={[styles.small_text]}>
+                Código do pacote:{" "}
+                <Text style={{ fontWeight: 500 }}>
+                  {data.package_search?.package_details.uuid_id}
+                </Text>
               </Text>
               {salesData && (
                 <View style={{ justifyContent: "flex-end" }}>
                   <Text style={[styles.small_text, { fontWeight: 700 }]}>
-                    Código de Referência DataSync:
-                  </Text>
-                  <Text style={{ color: "#4992B1", fontWeight: 500 }}>
-                    {salesData.refCode}
+                    Código de Referência DataSync:{" "}
+                    <Text style={{ color: "#4992B1", fontWeight: 500 }}>
+                      {salesData.refCode}
+                    </Text>
                   </Text>
                   <Text style={[styles.small_text, { fontWeight: 700 }]}>
-                    Código de Reserva:
-                  </Text>
-                  <Text style={{ color: "#4992B1", fontWeight: 500 }}>
-                    {salesData.bookingCode}
+                    Código de Reserva:{" "}
+                    <Text style={{ color: "#4992B1", fontWeight: 500 }}>
+                      {salesData.bookingCode}
+                    </Text>
                   </Text>
                 </View>
               )}

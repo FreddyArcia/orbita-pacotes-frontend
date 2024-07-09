@@ -3,8 +3,7 @@ import {
   PackageOptionsMolecule,
 } from "@/components/molecules";
 import { get_availability_flow } from "@/api/packages/filterAndSearch";
-import { ResponseAvailabilityApi } from "@/api/packages/filterAndSearch/type";
-import { BaseResponsePackages, FullPackageData } from "@/api/packages/type";
+import { ApiResponsePackages, FullPackageData } from "@/api/packages/type";
 import { GridAtom } from "@/components/atoms";
 import { useSmoothScroll } from "@/hooks/useScrolling";
 import { useCourier } from "@/lib/CourierContext";
@@ -57,21 +56,27 @@ export const RecommendedPackOrganism = ({
     });
 
     if (searchFormData) {
+      console.log("[PREV] [get_availability_flow]", searchFormData);
       get_availability_flow(searchFormData)
-        .then((response: BaseResponsePackages) => {
-          if (response.status === 401 || response.status === 422) {
+        .then((response: ApiResponsePackages) => {
+          console.info("\n[response] [get_availability_flow]", response);
+          if (
+            response.status_code === 400 ||
+            response.status_code === 401 ||
+            response.status_code === 422
+          ) {
             setCourier({
               type: "snackbar",
               duration: 7000,
               severity: "warning",
               isOpen: true,
-              message: `Não foram encontrados resultados! message: ${response.message}`,
+              message: `Não foram encontrados resultados! message: ${response.detail}`,
             });
 
             navigateTo("/");
           }
-          const result = response.data as ResponseAvailabilityApi;
-          setApiRespData(result.result as FullPackageData);
+          const result = response.data;
+          setApiRespData(result as FullPackageData);
         })
         .catch((error) => {
           setCourier({

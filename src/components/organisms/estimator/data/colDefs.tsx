@@ -1,6 +1,6 @@
 import { ColDefsType } from "@/components/atoms/table/type";
 import { ActionMenuTable } from "../components/actionMenuTable";
-import { DataGrid } from "../..";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 // import { ButtonAtom } from "../../../atoms";
 // import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
@@ -28,11 +28,11 @@ import { DataGrid } from "../..";
 //   );
 // };
 
-const handleActionMenu = (e: any, data: DataGrid[]) => {
+const handleActionMenu = (e: any, data: GetBookingsData[]) => {
   return <ActionMenuTable id={e.value} data={data} />;
 };
 
-export const colDefs = (data: DataGrid[]): ColDefsType[] => [
+export const colDefs = (data: GetBookingsData[]): ColDefsType[] => [
   {
     field: "id",
     sortable: false,

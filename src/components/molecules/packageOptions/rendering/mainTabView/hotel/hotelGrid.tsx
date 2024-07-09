@@ -37,7 +37,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
             <InputTextAtom
               id="filter-text-box"
               type="text"
-              onChangeCallback={(e: any)=> {console.log(e)}}
+              onChangeCallback={(e: any)=> {console.log("filter-text-box", e)}}
               placeholder="Pesquisar nos resultados"
             />
           </GridAtom>

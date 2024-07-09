@@ -1,22 +1,22 @@
 import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
 import { AgGridReact } from "ag-grid-react";
 import useSideFilterData from "../hook/useSideFilterData";
-import { DataGrid } from "..";
 import {
   FilterByCheckInCheckOut,
   FilterByDate,
   FilterByReference,
   FilterByState,
 } from "./filters";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
 }: {
-  setGridData: React.Dispatch<React.SetStateAction<DataGrid[]>>;
+  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: DataGrid[];
+  mainGridData: GetBookingsData[];
 }) => {
   const { width, clearFilters } = useSideFilterData(
     setGridData,

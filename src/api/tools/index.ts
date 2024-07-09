@@ -3,19 +3,14 @@ import test_airports_data from "../testData/airports.json";
 import test_countries_data from "../testData/countries.json";
 import {
   AirportDataResponse,
-  BaseResponseUtils,
+  ApiResponseUtils,
   CountryDataResponse,
 } from "./type";
-
-const appfolder = "utils";
-const devmode = import.meta.env.MODE !== "development";
-const base_devdata = { status: 422, message: "[devmode]" };
-
+import { appfolder_utils, base_devdata, devmode } from "../lib";
 
 export const countries_data = async (data: {
   country_code: string;
-}): Promise<BaseResponseUtils> => {
-
+}): Promise<ApiResponseUtils> => {
   if (!devmode) {
     const newData = {
       ...base_devdata,
@@ -24,15 +19,14 @@ export const countries_data = async (data: {
     return newData;
   }
   const response_result = await executeWorkspaceScript(
-    `f/${appfolder}/countries_external_list_script`,
+    `f/${appfolder_utils}/countries_external_list_script`,
     { ...data }
   );
-  
 
   const data_result = {
-    status: 200,
-    message: "countries_data",
-    data: response_result  as CountryDataResponse[],
+    status_code: 200,
+    detail: "countries_data",
+    data: response_result as CountryDataResponse[],
   };
 
   return data_result;
@@ -40,25 +34,24 @@ export const countries_data = async (data: {
 
 export const airport_data = async (data: {
   iata_code: string;
-}): Promise<BaseResponseUtils> => {
-
+}): Promise<ApiResponseUtils> => {
   if (!devmode) {
     const newData = {
       ...base_devdata,
       data: test_airports_data as AirportDataResponse,
     };
 
-    console.log('[data.iata_code]', data.iata_code, '\n[newData]', newData)
+    console.log("[data.iata_code]", data.iata_code, "\n[newData]", newData);
     return newData;
   }
   const response_result = await executeWorkspaceScript(
-    `f/${appfolder}/airports_external_list_script`,
+    `f/${appfolder_utils}/airports_external_list_script`,
     { ...data }
   );
 
   const data_result = {
-    status: 200,
-    message: "airport_data",
+    status_code: 200,
+    detail: "airport_data",
     data: response_result as AirportDataResponse,
   };
 

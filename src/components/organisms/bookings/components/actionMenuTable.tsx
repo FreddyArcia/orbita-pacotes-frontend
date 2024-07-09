@@ -4,14 +4,14 @@ import { useCourier } from "@/lib/CourierContext";
 import { useMemo, useState } from "react";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import { Menu, MenuItem } from "@mui/material";
-import { DataGrid } from "..";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 export const ActionMenuTable = ({
   data,
   id,
 }: {
   id?: number;
-  data?: DataGrid[];
+  data?: GetBookingsData[];
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -37,7 +37,7 @@ export const ActionMenuTable = ({
   };
 
   const haveColectionUUID = useMemo(() => {
-    return data?.find((item: DataGrid) => item.id === id);
+    return data?.find((item: GetBookingsData) => item.id === id);
   }, [data, id]);
 
   return (

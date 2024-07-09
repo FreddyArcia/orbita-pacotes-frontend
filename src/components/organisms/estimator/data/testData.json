@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "booking_uuid": "",
     "colectionUUID": "asd8fa1df9a8ds4f",
     "booking": "2024-02-18",
     "refCode": "2909924",
@@ -11,6 +12,7 @@
   },
   {
     "id": 2,
+    "booking_uuid": "",
     "colectionUUID": "",
     "booking": "2024-03-01",
     "refCode": "2909925",
@@ -21,6 +23,7 @@
   },
   {
     "id": 3,
+    "booking_uuid": "",
     "colectionUUID": "",
     "booking": "2024-03-05",
     "refCode": "2909926",
@@ -31,6 +34,7 @@
   },
   {
     "id": 4,
+    "booking_uuid": "",
     "colectionUUID": "",
     "booking": "2024-03-10",
     "refCode": "2909927",
@@ -41,6 +45,7 @@
   },
   {
     "id": 5,
+    "booking_uuid": "",
     "colectionUUID": "",
     "booking": "2024-03-15",
     "refCode": "2909928",
@@ -51,6 +56,7 @@
   },
   {
     "id": 6,
+    "booking_uuid": "",
     "colectionUUID": "",
     "booking": "2024-03-20",
     "refCode": "2909929",
@@ -61,6 +67,7 @@
   },
   {
     "id": 7,
+    "booking_uuid": "",
     "colectionUUID": "asdf19",
     "booking": "2024-03-25",
     "refCode": "2909930",
@@ -71,6 +78,7 @@
   },
   {
     "id": 8,
+    "booking_uuid": "",
     "colectionUUID": "54a98sd7fa564dsf",
     "booking": "2024-03-30",
     "refCode": "2909931",
@@ -81,6 +89,7 @@
   },
   {
     "id": 9,
+    "booking_uuid": "",
     "colectionUUID": "dfyt9j",
     "booking": "2024-04-01",
     "refCode": "2909932",
@@ -91,6 +100,7 @@
   },
   {
     "id": 10,
+    "booking_uuid": "",
     "colectionUUID": "q51we9q4w1q",
     "booking": "2024-04-05",
     "refCode": "2909933",
@@ -98,325 +108,5 @@
     "holder": "Isabel Ramirez",
     "checkin": "2024-04-05",
     "checkout": "2024-04-06"
-  },
-  {
-    "id": 11,
-    "colectionUUID": "",
-    "booking": "2024-04-10",
-    "refCode": "2909934",
-    "state": "canceled",
-    "holder": "Jose Torres",
-    "checkin": "2024-04-10",
-    "checkout": "2024-04-11"
-  },
-  {
-    "id": 12,
-    "colectionUUID": "",
-    "booking": "2024-04-15",
-    "refCode": "2909935",
-    "state": "archived",
-    "holder": "Marta Cruz",
-    "checkin": "2024-04-15",
-    "checkout": "2024-04-16"
-  },
-  {
-    "id": 13,
-    "colectionUUID": "",
-    "booking": "2024-04-20",
-    "refCode": "2909936",
-    "state": "active",
-    "holder": "Antonio Ortiz",
-    "checkin": "2024-04-20",
-    "checkout": "2024-04-21"
-  },
-  {
-    "id": 14,
-    "colectionUUID": "",
-    "booking": "2024-04-25",
-    "refCode": "2909937",
-    "state": "canceled",
-    "holder": "Gloria Morales",
-    "checkin": "2024-04-25",
-    "checkout": "2024-04-26"
-  },
-  {
-    "id": 15,
-    "colectionUUID": "",
-    "booking": "2024-04-30",
-    "refCode": "2909938",
-    "state": "archived",
-    "holder": "Pablo Castillo",
-    "checkin": "2024-04-30",
-    "checkout": "2024-05-01"
-  },
-  {
-    "id": 16,
-    "colectionUUID": "",
-    "booking": "2024-05-01",
-    "refCode": "2909939",
-    "state": "active",
-    "holder": "Cristina Jimenez",
-    "checkin": "2024-05-01",
-    "checkout": "2024-05-02"
-  },
-  {
-    "id": 17,
-    "colectionUUID": "",
-    "booking": "2024-05-05",
-    "refCode": "2909940",
-    "state": "canceled",
-    "holder": "Javier Ruiz",
-    "checkin": "2024-05-05",
-    "checkout": "2024-05-06"
-  },
-  {
-    "id": 18,
-    "colectionUUID": "15984rertsaretefgh",
-    "booking": "2024-05-10",
-    "refCode": "2909941",
-    "state": "archived",
-    "holder": "Ana Vargas",
-    "checkin": "2024-05-10",
-    "checkout": "2024-05-11"
-  },
-  {
-    "id": 19,
-    "colectionUUID": "19sr8t1h6s8t4hs",
-    "booking": "2024-05-15",
-    "refCode": "2909942",
-    "state": "active",
-    "holder": "Diego Molina",
-    "checkin": "2024-05-15",
-    "checkout": "2024-05-16"
-  },
-  {
-    "id": 20,
-    "colectionUUID": "gadfva848qer",
-    "booking": "2024-05-20",
-    "refCode": "2909943",
-    "state": "canceled",
-    "holder": "Raquel Medina",
-    "checkin": "2024-05-20",
-    "checkout": "2024-05-21"
-  },
-  {
-    "id": 21,
-    "colectionUUID": "12345aerafvaergafb56",
-    "booking": "2024-05-25",
-    "refCode": "2909944",
-    "state": "archived",
-    "holder": "Sergio Guerrero",
-    "checkin": "2024-05-25",
-    "checkout": "2024-05-26"
-  },
-  {
-    "id": 22,
-    "colectionUUID": "",
-    "booking": "2024-05-30",
-    "refCode": "2909945",
-    "state": "active",
-    "holder": "Lucia Navarro",
-    "checkin": "2024-05-30",
-    "checkout": "2024-05-31"
-  },
-  {
-    "id": 23,
-    "colectionUUID": "",
-    "booking": "2024-06-01",
-    "refCode": "2909946",
-    "state": "canceled",
-    "holder": "Manuel Delgado",
-    "checkin": "2024-06-01",
-    "checkout": "2024-06-02"
-  },
-  {
-    "id": 24,
-    "colectionUUID": "",
-    "booking": "2024-06-05",
-    "refCode": "2909947",
-    "state": "archived",
-    "holder": "Patricia Reyes",
-    "checkin": "2024-06-05",
-    "checkout": "2024-06-06"
-  },
-  {
-    "id": 25,
-    "colectionUUID": "",
-    "booking": "2024-06-10",
-    "refCode": "2909948",
-    "state": "active",
-    "holder": "Alberto Fuentes",
-    "checkin": "2024-06-10",
-    "checkout": "2024-06-11"
-  },
-  {
-    "id": 26,
-    "colectionUUID": "",
-    "booking": "2024-06-15",
-    "refCode": "2909949",
-    "state": "canceled",
-    "holder": "Natalia Rios",
-    "checkin": "2024-06-15",
-    "checkout": "2024-06-16"
-  },
-  {
-    "id": 27,
-    "colectionUUID": "",
-    "booking": "2024-06-20",
-    "refCode": "2909950",
-    "state": "archived",
-    "holder": "David Suarez",
-    "checkin": "2024-06-20",
-    "checkout": "2024-06-21"
-  },
-  {
-    "id": 28,
-    "colectionUUID": "",
-    "booking": "2024-06-25",
-    "refCode": "2909951",
-    "state": "active",
-    "holder": "Sandra Herrera",
-    "checkin": "2024-06-25",
-    "checkout": "2024-06-26"
-  },
-  {
-    "id": 29,
-    "colectionUUID": "sdfs185d98sd1v96s",
-    "booking": "2024-06-30",
-    "refCode": "2909952",
-    "state": "canceled",
-    "holder": "Mario Mendez",
-    "checkin": "2024-06-30",
-    "checkout": "2024-07-01"
-  },
-  {
-    "id": 30,
-    "colectionUUID": "",
-    "booking": "2024-07-01",
-    "refCode": "2909953",
-    "state": "archived",
-    "holder": "Sara Munoz",
-    "checkin": "2024-07-01",
-    "checkout": "2024-07-02"
-  },
-  {
-    "id": 31,
-    "colectionUUID": "895asdf69a65sd",
-    "booking": "2024-07-05",
-    "refCode": "2909954",
-    "state": "active",
-    "holder": "Victor Paredes",
-    "checkin": "2024-07-05",
-    "checkout": "2024-07-06"
-  },
-  {
-    "id": 32,
-    "colectionUUID": "159a5sdqeffh",
-    "booking": "2024-07-10",
-    "refCode": "2909955",
-    "state": "canceled",
-    "holder": "Claudia Vega",
-    "checkin": "2024-07-10",
-    "checkout": "2024-07-11"
-  },
-  {
-    "id": 33,
-    "colectionUUID": "4916fe4r8y12d",
-    "booking": "2024-07-15",
-    "refCode": "2909956",
-    "state": "archived",
-    "holder": "Oscar Pina",
-    "checkin": "2024-07-15",
-    "checkout": "2024-07-16"
-  },
-  {
-    "id": 34,
-    "colectionUUID": "",
-    "booking": "2024-07-20",
-    "refCode": "2909957",
-    "state": "active",
-    "holder": "Raquel Pena",
-    "checkin": "2024-07-20",
-    "checkout": "2024-07-21"
-  },
-  {
-    "id": 35,
-    "colectionUUID": "",
-    "booking": "2024-07-25",
-    "refCode": "2909958",
-    "state": "canceled",
-    "holder": "Felipe Herrera",
-    "checkin": "2024-07-25",
-    "checkout": "2024-07-26"
-  },
-  {
-    "id": 36,
-    "colectionUUID": "9w8e7r6tasdf",
-    "booking": "2024-07-30",
-    "refCode": "2909959",
-    "state": "archived",
-    "holder": "Alicia Vargas",
-    "checkin": "2024-07-30",
-    "checkout": "2024-07-31"
-  },
-  {
-    "id": 37,
-    "colectionUUID": "qw3423ge65e6h56",
-    "booking": "2024-08-01",
-    "refCode": "2909960",
-    "state": "active",
-    "holder": "Nicolas Santana",
-    "checkin": "2024-08-01",
-    "checkout": "2024-08-02"
-  },
-  {
-    "id": 38,
-    "colectionUUID": "79o8k9j89b67uj5",
-    "booking": "2024-08-05",
-    "refCode": "2909961",
-    "state": "canceled",
-    "holder": "Mariana Campos",
-    "checkin": "2024-08-05",
-    "checkout": "2024-08-06"
-  },
-  {
-    "id": 39,
-    "colectionUUID": "",
-    "booking": "2024-08-10",
-    "refCode": "2909962",
-    "state": "archived",
-    "holder": "Eduardo Romero",
-    "checkin": "2024-08-10",
-    "checkout": "2024-08-11"
-  },
-  {
-    "id": 40,
-    "colectionUUID": "",
-    "booking": "2024-08-15",
-    "refCode": "2909963",
-    "state": "active",
-    "holder": "Carla Soto",
-    "checkin": "2024-08-15",
-    "checkout": "2024-08-16"
-  },
-  {
-    "id": 41,
-    "colectionUUID": "",
-    "booking": "2024-08-20",
-    "refCode": "2909964",
-    "state": "canceled",
-    "holder": "Jorge Gutierrez",
-    "checkin": "2024-08-20",
-    "checkout": "2024-08-21"
-  },
-  {
-    "id": 42,
-    "colectionUUID": "",
-    "booking": "2024-08-25",
-    "refCode": "2909965",
-    "state": "archived",
-    "holder": "Angela Flores",
-    "checkin": "2024-08-25",
-    "checkout": "2024-08-26"
   }
 ]

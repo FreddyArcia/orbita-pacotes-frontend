@@ -31,16 +31,17 @@ export const ChildSelect = ({
   const [childAges, setChildAges] = useState<Array<number>>([]);
 
   const childList = useMemo(() => {
+    console.log("[handleAdultSelected setChildren]", apiData);
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
 
     const maxFromData = apiData?.reduce((max, item) => {
       if (item && (item.children as number) > max) {
         return item.children as number;
       }
-      return max;
+      return max + 1;
     }, 0);
 
-    const maxChild = maxFromData > 0 ? maxFromData : 4;
+    const maxChild = maxFromData ?? 4;
     return Array.from({ length: maxChild }, (_, i) => ({
       value: i,
       option: formatOption(i),
@@ -51,12 +52,12 @@ export const ChildSelect = ({
     const filteredData = apiData?.find(
       (distribution) => distribution.children === nSelected
     );
-    console.log(filteredData, apiData)
+    // console.log(filteredData, apiData)
     onCallBack({
       adults: !adults ? 0 : adults[nRoom - 1],
       children: nSelected,
       children_ages: arrayChildAges,
-      uuid_id: filteredData?.uuid_id ?? '',
+      uuid_id: filteredData?.uuid_id ?? "",
     });
   };
 

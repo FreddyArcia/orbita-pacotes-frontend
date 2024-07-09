@@ -16,9 +16,12 @@ import PdfGenerator from "../pdfGenerator";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { navigateTo } from "@/utils";
+import { bookingDataStore } from "@/store/packages/booking";
 
 export const PackageSalesReceiptOrganism = () => {
   const [packData] = useAtom(packDataStore);
+  const [bookingData] = useAtom(bookingDataStore);
+
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8} alignItems="center">
@@ -30,12 +33,17 @@ export const PackageSalesReceiptOrganism = () => {
             Reserva efetuada com sucesso!
           </TitleAtom>
           <GridAtom direction="row" gap={3} style={{ width: "initial" }}>
-            <PdfGenerator
-              data={packData}
-              salesData={{ refCode: 123, bookingCode: 456789 }}
-              btnLabel="Descarregar PDF"
-              type="PackgeDetails"
-            />
+            {bookingData && (
+              <PdfGenerator
+                data={packData}
+                salesData={{
+                  refCode: bookingData.provider_token,
+                  bookingCode: bookingData.datasync_token,
+                }}
+                btnLabel="Descarregar PDF"
+                type="PackgeDetails"
+              />
+            )}
             <Button
               onClick={() => {
                 navigateTo("/");
@@ -51,14 +59,18 @@ export const PackageSalesReceiptOrganism = () => {
           <GridAtom p={3} p_md={6} p_sm={4} gap={2}>
             <PriceInfo />
 
-            <GridAtom gap={2}>
-              <TitleAtom type="span">
-                <strong>Código de Reserva:</strong> 986234613
-              </TitleAtom>
-              <TitleAtom type="span">
-                <strong>Código de Referência DataSync:</strong> 2909924
-              </TitleAtom>
-            </GridAtom>
+            {bookingData && (
+              <GridAtom gap={2}>
+                <TitleAtom type="span">
+                  <strong>Código de Reserva:</strong>{" "}
+                  {bookingData.provider_token}
+                </TitleAtom>
+                <TitleAtom type="span">
+                  <strong>Código de Referência DataSync:</strong>{" "}
+                  {bookingData.datasync_token}
+                </TitleAtom>
+              </GridAtom>
+            )}
 
             <DividingLineAtom orientation="h" />
             <HotelInfo hotelTitleStyle="transparent" />

@@ -5,136 +5,117 @@ import {
 } from "@/utils";
 import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
-import { BaseResponsePackages, FullPackageData } from "../type";
+import { ApiResponsePackages, FullPackageData } from "../type";
 import {
   Continent,
   FormDataToSeach,
   FullAvailabilityRequest,
   ProductDetailsResponse,
+  getAvailabilityFlowResponse,
 } from "./type";
 import localData from "../../../api/testData/testPack.json";
+import {
+  appfolder_op,
+  base_devdata,
+  devmode,
+  handleAppError,
+  handleAppResponse,
+} from "@/api/lib";
+import { AppResponse } from "@/api/type";
 
-const appfolder = "orbita_pacotes";
-const devmode = import.meta.env.MODE !== "development";
-const base_devdata = { status: 700, message: "[devmode]" };
+export const get_destinations = async (): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: test_display_details_data as Array<Continent>,
+      };
+      return newData;
+    }
 
-export const display_details = async (): Promise<BaseResponsePackages> => {
-  if (!devmode) {
-    const newData = {
-      ...base_devdata,
-      data: test_display_details_data as Array<Continent>,
-    };
-    return newData;
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/get_destinations`,
+      {}
+    );
+    const prev_result = response.data as Array<Continent>;
+
+    if (!prev_result) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = prev_result.filter((item) => item.destinations.length > 0);
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_destinations]");
   }
-  const response_result: Array<Continent> = await executeWorkspaceScript(
-    `f/${appfolder}/display_details_script`,
-    {}
-  );
-  const data_result = {
-    status: 200,
-    message: "display_details",
-    data: response_result.filter((item) => item.destinations.length > 0),
-  };
-  console.log("\n[display_details] [response]", data_result);
-  return data_result;
 };
 
-export const product_details = async (
+export const get_package_details = async (
   uuid_id: string
-): Promise<BaseResponsePackages> => {
+): Promise<ApiResponsePackages> => {
   try {
-    if (!devmode) {
+    if (devmode) {
       const newData = {
         ...base_devdata,
         data: test_product_details_data as ProductDetailsResponse,
       };
       return newData;
     }
-    const response_result = await executeWorkspaceScript(
-      `f/${appfolder}/product_details`,
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/get_package_details`,
       { uuid_id: uuid_id }
     );
-    const data_result = {
-      status: 200,
-      message: "display_details",
-      data: response_result,
-    };
-    console.log("\n[product_details] [response]", data_result);
-    return data_result;
-  } catch {
-    const data_result = {
-      status: 422,
-      message: "display_details",
-      data: "Error al intentar consumir product_details",
-    };
-    return data_result;
+
+    const new_data = response.data as ProductDetailsResponse;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_package_details]");
   }
 };
 
 export const get_availability_flow = async (
   data: FormDataToSeach
-): Promise<BaseResponsePackages> => {
+): Promise<ApiResponsePackages> => {
   try {
-    if (!devmode) {
+    if (devmode) {
       const newData = {
         ...base_devdata,
-        data: { result: localData as any },
+        data: localData as any,
       };
       return newData;
     }
 
-    console.log("[PREV] [get_availability_flow]", data);
-
-    const response_result = await executeWorkspaceFlow(
-      `f/${appfolder}/get_availability_flow`,
+    const response: AppResponse = await executeWorkspaceFlow(
+      `f/${appfolder_op}/get_availability_flow`,
       { formatted_form_data: data, user: username }
     );
+    console.log("[INITIAL] [response] [get_availability_flow]", response);
 
-    if (response_result.error) {
-      const data_result = {
-        status: 422,
-        message: "get_availability_flow",
-        data: response_result,
-      };
-      return data_result;
+    if (response.error) {
+      handleAppError(response, response.error.message);
     }
 
-    const request = response_result[0] as FullAvailabilityRequest; // Enviar en nueva pesquiza
-    const uuid_id = response_result[2] as string; // uuid_id
-    const result = {
-      ...response_result[1],
-      package_search: request,
-      uuid_id: uuid_id,
-    } as FullPackageData; // Enviar como un solo objeto selecionado
-
-    if (!uuid_id) {
-      return {
-        status: 401,
-        message: "uuid_id undefined",
-        data: response_result.toString(),
-      };
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
     }
 
-    const data_result = {
-      status: 200,
-      message: "get_availability_flow",
-      // data: response_result as ResponseAvailabilityApi,
-      data: {
-        result: result,
-      },
+    const prev_data = response.data as getAvailabilityFlowResponse;
+
+    if (!prev_data.avail_request_uuid) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data: FullPackageData = {
+      ...prev_data.availability_standard_data,
+      package_search: prev_data.request_data as FullAvailabilityRequest,
+      uuid_id: prev_data.avail_request_uuid as string,
     };
 
-    console.info(
-      "\n[get_availability_flow] [data_result]",
-      data_result
-    );
-    return data_result;
-  } catch {
-    const data_result = {
-      status: 401,
-      message: "get_availability_flow",
-      data: "Error al intentar consumir product_details",
-    };
-    return data_result;
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_availability_flow]");
   }
 };

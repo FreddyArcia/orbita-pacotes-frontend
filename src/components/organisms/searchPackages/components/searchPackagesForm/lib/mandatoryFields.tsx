@@ -3,7 +3,7 @@ import { FormDataToSeach } from "@/api/packages/filterAndSearch/type";
 
 export const mandatoryFields = (formData: FormDataToSeach) => {
   if (
-    formData?.check_in_dates?.uuid_id &&
+    formData?.check_in_dates?.date &&
     formData?.package_details?.uuid_id &&
     formData?.package_details.nights &&
     formData?.distributions?.length! > 0

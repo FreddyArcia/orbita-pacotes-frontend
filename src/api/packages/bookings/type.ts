@@ -1,11 +1,22 @@
-import { FullPackageData } from "../type";
+import { PackageFlight, PackageHotel, PackageServices } from "../type";
 
 export interface PreBookingRequirements {
-  options_object: FullPackageData;
-  original_object: FullPackageData;
+  data: {
+    provider: string;
+    request_uuid: string;
+    package_hotel: PackageHotel;
+    package_flight: PackageFlight[];
+    package_services: PackageServices[];
+  };
 }
 
-export interface ExtraInfoProps {
+export interface PreBookingResponse {
+  prebooking_data: PreBookingInfo
+  prebooking_request_uuid: string
+  selected_data_uuid: string
+}
+
+export interface PreBookingInfo {
   observations: Array<{
     text: string;
   }>;
@@ -27,4 +38,32 @@ export interface ExtraInfoProps {
     amount: number;
   }>;
   total: number;
+}
+
+export interface BookingRequirements {
+  data: {
+    provider: string;
+    prebooking_request_uuid: string;
+    form_data: any
+  };
+}
+
+export interface BookingResponse {
+  datasync_token: string
+  provider_token: string
+}
+
+export interface GetBookingsResponse {
+  data: Array<GetBookingsData>
+}
+export interface GetBookingsData {
+  id: number;
+  booking_uuid: string;
+  colectionUUID: string;
+  booking: string;
+  refCode: string;
+  state: string;
+  holder: string;
+  checkin: string;
+  checkout: string;
 }

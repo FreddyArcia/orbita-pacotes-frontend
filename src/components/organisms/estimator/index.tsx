@@ -7,9 +7,10 @@ import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
 import { useRef, useState } from "react";
 import { navigateTo } from "@/utils";
+import { GetBookingsData } from "@/api/packages/bookings/type";
 
 export const EstimatorOrganism = () => {
-  const [gridData, setGridData] = useState<any[]>(testData);
+  const [gridData, setGridData] = useState<GetBookingsData[]>(testData);
   const gridRef = useRef<AgGridReact>(null);
   return (
     <ContainerAtom>
@@ -17,7 +18,7 @@ export const EstimatorOrganism = () => {
         <GridAtom>
           <TitleAtom type="h1">Orçamentador (Em construção)</TitleAtom>
         </GridAtom>
-        <GridAtom style={{pointerEvents: 'none', opacity: .2}}>
+        <GridAtom style={{ pointerEvents: "none", opacity: 0.2 }}>
           <SideFilterTableMolecule
             sideNode={
               <SideFilterData

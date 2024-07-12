@@ -56,10 +56,9 @@ export const RecommendedPackOrganism = ({
     });
 
     if (searchFormData) {
-      console.log("[PREV] [get_availability_flow]", searchFormData);
       get_availability_flow(searchFormData)
         .then((response: ApiResponsePackages) => {
-          console.info("\n[response] [get_availability_flow]", response);
+          console.log('get_availability_flow response: ', response)
           if (
             response.status_code === 400 ||
             response.status_code === 401 ||
@@ -67,10 +66,10 @@ export const RecommendedPackOrganism = ({
           ) {
             setCourier({
               type: "snackbar",
-              duration: 7000,
+              duration: 20000,
               severity: "warning",
               isOpen: true,
-              message: `Não foram encontrados resultados! message: ${response.detail}`,
+              message: `${response.detail}`,
             });
 
             navigateTo("/");
@@ -81,10 +80,10 @@ export const RecommendedPackOrganism = ({
         .catch((error) => {
           setCourier({
             type: "snackbar",
-            duration: 7000,
+            duration: 20000,
             severity: "warning",
             isOpen: true,
-            message: `Não foram encontrados resultados! message: ${error}`,
+            message: `${error}`,
           });
 
           navigateTo("/");

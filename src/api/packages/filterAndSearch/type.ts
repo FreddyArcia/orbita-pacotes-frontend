@@ -89,8 +89,8 @@ export interface DistributionsPDR {
 // getAvailabilityFlowResponse
 export interface getAvailabilityFlowResponse {
   request_data?: FullAvailabilityRequest;
-  avail_request_uuid?: string;
-  availability_standard_data: {
+  request_uuid?: string;
+  standard_availability_data: {
     package_details: FullPackageDetails;
     package_hotel: PackageHotel;
     package_flight: Array<PackageFlight>;

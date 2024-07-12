@@ -1,8 +1,10 @@
-import { GridAtom, InputCheckBoxAtom } from "@/components/atoms";
+import { ButtonAtom, GridAtom, InputCheckBoxAtom } from "@/components/atoms";
 import useAddGroupFields from "../form/hook/useAddGroupFields";
 import gatewayFieldsData from "./data/gatewayFieldsData.json";
-import { groupingFormData } from "../form/lib/transformData";
+import gatewayFieldsDataDEV from "./data/gatewayFieldsDataDEV.json";
 import fieldData from "./data/fieldsData.json";
+import fieldDataDEV from "./data/fieldsDataDEV.json";
+import { groupingFormData } from "../form/lib/transformData";
 import { PreDataType } from "../form/type";
 import { ExtraInfo } from "../extraInfo";
 //import { navigateTo } from "@/utils";
@@ -28,6 +30,7 @@ export const CheckOutSimpleMolecule = () => {
   const [, setBookingData] = useAtom(bookingDataStore);
   const [packData] = useAtom(packDataStore);
   const [preBookingData] = useAtom(preBookingDataStore);
+  const [testFormMode, setTestFormMode] = useState(false);
 
   useEffect(() => {
     if (!packData ?? !preBookingData) {
@@ -52,9 +55,9 @@ export const CheckOutSimpleMolecule = () => {
   const [i_reed, setI_reed] = useState<boolean>(false);
 
   const extendedGroupsFields = useAddGroupFields({
-    groupsFields: fieldData,
+    groupsFields: testFormMode ? fieldDataDEV : fieldData,
     quantity,
-    newData: gatewayFieldsData,
+    newData: testFormMode ? gatewayFieldsDataDEV : gatewayFieldsData,
   });
   const handleSendData = (data: PreDataType) => {
     setCourier({
@@ -67,7 +70,7 @@ export const CheckOutSimpleMolecule = () => {
       data: {
         provider: packData.package_search?.package_details.provider!,
         form_data: groupingData,
-        prebooking_request_uuid: preBookingData.prebooking_request_uuid,
+        request_uuid: preBookingData.request_uuid,
       },
     };
     console.log("[PREV] [booking_flow]", prevData.data);
@@ -124,6 +127,9 @@ export const CheckOutSimpleMolecule = () => {
 
   return (
     <GridAtom gap={6}>
+      <ButtonAtom onClick={() => setTestFormMode(!testFormMode)} variant={testFormMode ? 'contained' : 'outlined'}>
+        {testFormMode ? "Delete" : "Add"} Test Data
+      </ButtonAtom>
       <FormModule
         actionBtnLabel="Finalizar Reserva"
         externalApproval={i_reed}
@@ -145,7 +151,7 @@ export const CheckOutSimpleMolecule = () => {
         }
         groupsFields={extendedGroupsFields}
         keysList={keys}
-        info={<ExtraInfo data={preBookingData.prebooking_data} />}
+        info={<ExtraInfo data={preBookingData.prebooking_standard_data} />}
         onCallBack={handleSendData}
       />
     </GridAtom>

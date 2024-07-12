@@ -19,7 +19,7 @@ export function handleAppError(
 ): ApiResponsePackages {
   const error_result = {
     status_code: error.status_code ?? 400,
-    detail: `[error] ${message}`,
+    detail: message,
     errorData: error,
   };
   return error_result;

@@ -1,9 +1,9 @@
 import { PackageFlight, PackageHotel, PackageServices } from "../type";
 
 export interface PreBookingRequirements {
+  provider: string;
+  request_uuid: string;
   data: {
-    provider: string;
-    request_uuid: string;
     package_hotel: PackageHotel;
     package_flight: PackageFlight[];
     package_services: PackageServices[];
@@ -11,9 +11,8 @@ export interface PreBookingRequirements {
 }
 
 export interface PreBookingResponse {
-  prebooking_data: PreBookingInfo;
-  prebooking_request_uuid: string;
-  selected_data_uuid: string;
+  prebooking_standard_data: PreBookingInfo;
+  request_uuid: string;
 }
 
 export interface PreBookingInfo {
@@ -43,12 +42,13 @@ export interface PreBookingInfo {
 export interface BookingRequirements {
   data: {
     provider: string;
-    prebooking_request_uuid: string;
+    request_uuid: string;
     form_data: any;
   };
 }
 
 export interface BookingResponse {
+  request_uuid: string;
   datasync_token: string;
   provider_token: string;
 }

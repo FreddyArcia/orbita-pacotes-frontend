@@ -230,7 +230,7 @@
         "important": false,
         "options": null,
         "default": "",
-        "placeholder": "e.g. Santos",
+        "placeholder": "e.g. Orbita",
         "textError": "",
         "minlength": 0,
         "maxlength": 1000
@@ -505,9 +505,9 @@
           { "value": "ZM", "option": "Zambia" },
           { "value": "ZW", "option": "Zimbabwe" }
         ],
-        "default": "",
+        "default": "PT",
         "placeholder": "e.g. Portugal",
-        "textError": "",
+        "textError": "PT",
         "minlength": 0,
         "maxlength": 1000
       },
@@ -520,7 +520,7 @@
         "important": true,
         "options": null,
         "default": "",
-        "placeholder": "e.g. Santos",
+        "placeholder": "e.g. Rua. Dr. ...",
         "textError": "",
         "minlength": 0,
         "maxlength": 1000

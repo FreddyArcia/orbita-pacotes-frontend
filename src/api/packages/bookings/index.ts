@@ -18,6 +18,8 @@ import {
 import { AppResponse } from "@/api/type";
 
 export const preBooking_flow = async ({
+  request_uuid,
+  provider,
   data,
 }: PreBookingRequirements): Promise<ApiResponsePackages> => {
   try {
@@ -29,14 +31,24 @@ export const preBooking_flow = async ({
       return newData;
     }
 
-    const prev_data = { selected_data: data, user: username };
+    const prev_data = {
+      selected_data: data,
+      user: username,
+      provider: provider,
+      request_uuid: request_uuid,
+    };
+
+    console.log("[INIT] [PREV] [preBooking_flow]", prev_data);
+
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/prebooking_flow`,
       prev_data
     );
 
+    console.log("[INIT] [response] [preBooking_flow]", prev_data);
+
     if (response.error) {
-      handleAppError(response, response.error.message);
+      handleAppError(response, String(response.error.message));
     }
     if (response.status_code === 400) {
       return handleAppError(response, response.detail);
@@ -67,15 +79,17 @@ export const booking_flow = async ({
 
     const prev_data = { ...data, user: username };
 
-    console.log("[INITIAL] [PREV] [booking_flow]", prev_data);
+    console.log("[INIT] [PREV] [booking_flow]", prev_data);
 
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/booking_flow`,
       prev_data
     );
 
+    console.log("[INIT] [response] [booking_flow]", response);
+
     if (response.error) {
-      handleAppError(response, response.error.message);
+      handleAppError(response, String(response.error.message));
     }
 
     if (response.status_code === 400) {
@@ -114,7 +128,7 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
     console.log("[INITIAL] [response] [get_bookings]", response);
 
     if (response.error) {
-      handleAppError(response, response.error.message);
+      handleAppError(response, String(response.error.message));
     }
 
     if (response.status_code === 400) {
@@ -157,7 +171,7 @@ export const get_booking_details = async ({
     console.log("[INITIAL] [response] [get_booking_details]", response);
 
     if (response.error) {
-      handleAppError(response, response.error.message);
+      handleAppError(response, String(response.error.message));
     }
 
     if (response.status_code === 400) {

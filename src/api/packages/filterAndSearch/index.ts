@@ -88,34 +88,52 @@ export const get_availability_flow = async (
       return newData;
     }
 
+    const newData = {
+      formatted_form_data: data,
+      user: username,
+      provider: data.provider,
+    };
+
+    console.log("[INIT] [PREV] [get_availability_flow]", newData);
+
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/get_availability_flow`,
-      { formatted_form_data: data, user: username }
+      newData
     );
-    console.log("[INITIAL] [response] [get_availability_flow]", response);
 
-    if (response.error) {
-      handleAppError(response, response.error.message);
-    }
+    console.log("[INIT] [response] [get_availability_flow]", response);
 
-    if (response.status_code === 400) {
-      return handleAppError(response, response.detail);
+    if (!!response.error) {
+      try {
+        let fixedMessage = response.error.message
+          .replace(/'/g, '"')
+          .replace(/(\w+):/g, '"$1":')
+          .replace(/: ([^",]+)([,}])/g, ': "$1"$2');
+
+        console.info(
+          "[response.error.message] [get_availability_flow]",
+          fixedMessage.split(", ")[4]
+        );
+        return handleAppError(response.error, fixedMessage.split(", ")[4]);
+      } catch (parseError) {
+        console.error("Error parsing JSON: ", parseError);
+        return handleAppError(response.error, "Error parsing error message.");
+      }
     }
 
     const prev_data = response.data as getAvailabilityFlowResponse;
 
-    if (!prev_data.avail_request_uuid) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
-    }
+    console.info("prev_data [get_availability_flow]", prev_data);
 
     const new_data: FullPackageData = {
-      ...prev_data.availability_standard_data,
+      ...prev_data.standard_availability_data,
       package_search: prev_data.request_data as FullAvailabilityRequest,
-      uuid_id: prev_data.avail_request_uuid as string,
+      uuid_id: prev_data.request_uuid as string,
     };
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
+    console.error("[INIT] [error] [get_availability_flow] =>", error);
     return handleAppError(error, "[get_availability_flow]");
   }
 };

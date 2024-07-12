@@ -36,16 +36,16 @@ export const PackageDetailsOrganisms = () => {
     });
 
     const preData = {
+      provider: packData.package_search?.package_details.provider!,
+      request_uuid: packData.uuid_id,
       data: {
-        provider: packData.package_search?.package_details.provider!,
-        request_uuid: packData.uuid_id,
         package_hotel: packData.package_hotel,
         package_flight: packData.package_flight,
         package_services: packData.package_services,
       },
     };
 
-    console.log("[PREV] [preBooking_flow]", preData.data);
+    // console.log("[PREV] [preBooking_flow]", preData.data);
 
     preBooking_flow({ ...preData })
       .then((response) => {
@@ -71,7 +71,7 @@ export const PackageDetailsOrganisms = () => {
           });
           console.error("[error] [preBooking_flow]", response);
         } else {
-          console.log("[response] [preBooking_flow]", response);
+          // console.log("[response] [preBooking_flow]", response);
           setPreBookingData(response.data as PreBookingResponse);
           setCourier({
             severity: "success",

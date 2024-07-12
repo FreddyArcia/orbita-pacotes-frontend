@@ -67,7 +67,7 @@
         "value": "st"
       }
     ],
-    "default": "",
+    "default": "sd",
     "placeholder": "e.g. Seguro Default (0.00€)",
     "textError": "",
     "minlength": 0,
@@ -352,7 +352,7 @@
       { "value": "ZM", "option": "Zambia" },
       { "value": "ZW", "option": "Zimbabwe" }
     ],
-    "default": "",
+    "default": "PT",
     "placeholder": "e.g. Portugal",
     "textError": "",
     "minlength": 0,
@@ -396,29 +396,6 @@
     "options": null,
     "default": "",
     "placeholder": "e.g. orbita@orbitaviagens.com",
-    "textError": "",
-    "minlength": 0,
-    "maxlength": 1000
-  },
-  {
-    "id": 10,
-    "label": "Tipo de Documento",
-    "name": "guest_insurance",
-    "type": "select",
-    "columnSize": 3,
-    "important": false,
-    "options": [
-      {
-        "option": "Cartão de identificação",
-        "value": "cc"
-      },
-      {
-        "option": "Passaporte",
-        "value": "passport"
-      }
-    ],
-    "default": "",
-    "placeholder": "e.g. Cartão de identificação",
     "textError": "",
     "minlength": 0,
     "maxlength": 1000

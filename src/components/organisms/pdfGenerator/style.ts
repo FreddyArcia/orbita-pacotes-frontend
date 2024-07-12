@@ -104,14 +104,14 @@ export const styles = StyleSheet.create({
     fontWeight: 400,
   },
   text: {
-    fontSize: 12,
+    fontSize: 11,
     fontFamily: fontFamily,
     lineHeight: 1.2,
     color: "#31424C",
     fontWeight: 400,
   },
   text_bold: {
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: 1.2,
     fontFamily: fontFamily,
     color: "#31424C",

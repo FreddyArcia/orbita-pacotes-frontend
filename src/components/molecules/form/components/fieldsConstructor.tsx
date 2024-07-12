@@ -18,6 +18,7 @@ import {
   parseDayValueToApi,
 } from "@/components/atoms/inputDate/hook";
 import useWindowSize from "@/hooks/useWindowSize";
+import { useEffect } from "react";
 
 const sizeWidth = (columnSize: number): string => {
   const percentage = (columnSize / 12) * 100;
@@ -78,6 +79,13 @@ export const FieldsConstructor = ({
       [fieldName]: value,
     }));
   };
+  useEffect(() => {
+    fields.forEach(field => {
+      if (field.default !== undefined) {
+        handleFieldChange(field.name, field.default)
+      }
+    });
+  }, [fields, setPreData]);
 
   return (
     <GridAtom gap={2} direction="row" style={{ flexFlow: "wrap" }}>
@@ -87,7 +95,7 @@ export const FieldsConstructor = ({
         const defaultNumberValue = field.default as number;
 
         switch (type) {
-          case "text":
+          case "text":  
             return (
               <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
                 <InputTextAtom

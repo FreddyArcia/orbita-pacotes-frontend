@@ -34,7 +34,7 @@ export const SearchPackagesFormModules = () => {
 
   useEffect(() => {
     if (!destinyPackData) {
-      console.log('[PREV] [get_destinations]')
+      // console.log('[PREV] [get_destinations]')
       get_destinations()
         .then((response: ApiResponsePackages) => {
           const newData = response.data as Array<Continent>;

@@ -48,7 +48,7 @@ export const DistributionFieldMolecule = ({
     const cliendData = {
       adults: selectData.adults,
       children: selectData.children,
-      children_ages: selectData.children_ages,
+      children_ages: selectData.children_ages ?? [],
       uuid_id: selectData.uuid_id,
     };
     setNRooms(id);

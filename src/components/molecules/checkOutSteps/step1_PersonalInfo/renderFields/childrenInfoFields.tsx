@@ -56,7 +56,7 @@ export const ChildrenInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom nameClass="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
+        <GridAtom className="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
           <LabelAtom htmlFor={`ihc_birthdate_${room_id}_${guestIndex}`}>Data de Nascimento</LabelAtom>
           <DatePicker
             value={handleDateFormat(guestDataField?.birthdate!)}

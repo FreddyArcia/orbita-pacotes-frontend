@@ -3,6 +3,8 @@ import { ReactElement } from "react";
 import "./style.css";
 import { ButtonAtomProps } from "./type";
 
+// https://storage.googleapis.com/evolui-446c3/Image/Escadas_38a2175e89/Escadas_38a2175e89.png
+
 export const ButtonAtom = ({
   type,
   size,
@@ -33,6 +35,7 @@ export const ButtonAtom = ({
         ${color+'_color' ?? ""} 
         ${variant ?? ""} 
         ${adVariant ?? ""} 
+        ${size ? "btn_" + size : ""}
         ${className ?? className}
         `}
       variant={variant ?? "contained"}

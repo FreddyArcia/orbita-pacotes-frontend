@@ -12,9 +12,9 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
   const packageFlight = data.package_flight;
 
   return (
-    <GridAtom nameClass="FlightGrid" direction="row" gap={3}>
+    <GridAtom className="FlightGrid" direction="row" gap={3}>
       <GridAtom
-        nameClass="PackageOptions_Sidebar"
+        className="PackageOptions_Sidebar"
         direction="row"
         style={{ flex: 1.5, minWidth: 260 }}
         alignItems="stretch"
@@ -23,7 +23,7 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
       </GridAtom>
 
       <GridAtom
-        nameClass="PackageOptions_Grid"
+        className="PackageOptions_Grid"
         direction="row"
         style={{ flex: 5, minWidth: 300 }}
         gap={2}

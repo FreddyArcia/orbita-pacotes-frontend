@@ -60,7 +60,7 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
       p={5}
       p_xs={3}
       gap={1}
-      nameClass={`navBarMolecule ${
+      className={`navBarMolecule ${
         layoutType === 2 ? "sibarActive stepperActive" : ""
       } ${layoutType === 3 ? 'layoutTypeT3' : ''}`}
     >

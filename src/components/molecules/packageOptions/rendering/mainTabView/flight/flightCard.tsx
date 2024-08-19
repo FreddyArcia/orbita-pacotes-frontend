@@ -36,7 +36,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
   return (
     <CardAtom>
       <GridAtom
-        nameClass="FlightGrid_Card"
+        className="FlightGrid_Card"
         direction="row"
         alignItems="stretch"
       >

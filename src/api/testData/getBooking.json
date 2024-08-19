@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "booking_uuid": "qwdiqhbwefawef-awefawefa-wefawefa-we1234",
+    "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
     "colectionUUID": "asd8fa1df9a8ds4f",
     "booking": "2024-02-18",
     "refCode": "2909924",
@@ -12,7 +12,7 @@
   },
   {
     "id": 2,
-    "booking_uuid": "qwdiqhbwefawef-awefawefa-wefawefa-we456",
+    "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
     "colectionUUID": "aretasery45",
     "booking": "2024-03-01",
     "refCode": "2909925",
@@ -23,7 +23,7 @@
   },
   {
     "id": 3,
-    "booking_uuid": "qwdiqhbwefawef-awefawefa-wefawefa-we789",
+    "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
     "colectionUUID": "hjlhiopy89p",
     "booking": "2024-03-05",
     "refCode": "2909926",
@@ -34,7 +34,7 @@
   },
   {
     "id": 4,
-    "booking_uuid": "qwdiqhbwefawef-awefawefa-wefawefa-wevbn",
+    "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
     "colectionUUID": "rtj1ryjety",
     "booking": "2024-03-10",
     "refCode": "2909927",
@@ -45,7 +45,7 @@
   },
   {
     "id": 5,
-    "booking_uuid": "qwdiqhbwefawef-awefawefa-wefawefa-wesdf",
+    "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
     "colectionUUID": "2319849serty34",
     "booking": "2024-03-15",
     "refCode": "2909928",

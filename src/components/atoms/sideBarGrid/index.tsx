@@ -32,7 +32,7 @@ export const SideBarGridAtom = ({
   children,
   stickyTop,
   direction,
-  nameClass,
+  className,
   alignItems,
   sidebarNode,
   justifyContent,
@@ -63,16 +63,16 @@ export const SideBarGridAtom = ({
       direction={direction ?? "row"}
       justifyContent={justifyContent ?? "stretch"}
       alignItems={alignItems ?? "stretch"}
-      nameClass={`${nameClass} SidebarStructureAtom`}
+      className={`${className} SidebarStructureAtom`}
       style={{...style}}
     >
       {width >= 968 && <GridAtom
-        nameClass={`${sticky ? "StickyMode" : ""} SideBar`}
+        className={`${sticky ? "StickyMode" : ""} SideBar`}
         style={{ top: stickyTop ?? "initial"}}
       >
         {sidebarNode}
       </GridAtom>}
-      <GridAtom nameClass="SideGrid">{children}</GridAtom>
+      <GridAtom className="SideGrid">{children}</GridAtom>
     </GridAtom>
   );
 };

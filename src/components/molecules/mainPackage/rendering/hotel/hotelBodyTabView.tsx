@@ -13,7 +13,7 @@ export const HotelBodyTabView = ({
   tabValue,
 }: HotelBodyTabViewProps) => {
   return (
-    <GridAtom nameClass="BodyList">
+    <GridAtom className="BodyList">
       {hotel_stays.map((hotel_stay: HotelStays, index: number) => {
         return (
           <CustomTabPanel

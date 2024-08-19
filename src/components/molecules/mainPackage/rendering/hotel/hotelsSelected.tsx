@@ -16,8 +16,8 @@ import { SvgIcon } from "@/assets/icons";
 export const HotelsSelected = ({ hotels }: HotelStays) => {
   const [packData] = useAtom(packDataStore);
   return (
-    <GridAtom gap={2} nameClass="HotelStay">
-      <GridAtom nameClass="ImgContent" style={{ marginTop: 16 }}>
+    <GridAtom gap={2} className="HotelStay">
+      <GridAtom className="ImgContent" style={{ marginTop: 16 }}>
         <img
           src={hotels[0].image.length > 0 ? hotels[0].image : TestImg}
           alt="IMG Operator Detail"

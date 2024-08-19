@@ -9,7 +9,7 @@ interface SliderInputAtomProps {
     activeThumb: number
   ) => void;
   max: number;
-  nameClass: string;
+  className: string;
 }
 
 export const SliderInputAtom = ({
@@ -17,10 +17,10 @@ export const SliderInputAtom = ({
   value,
   onChange,
   max,
-  nameClass,
+  className,
 }: SliderInputAtomProps) => {
   return (
-    <GridAtom nameClass={nameClass}>
+    <GridAtom className={className}>
       <Slider
         getAriaLabel={getAriaLabel}
         value={value}

@@ -10,12 +10,12 @@
       "text": "Cash from US USD cannot be used in Cuba. Who comes to Cuba, whether they are clients or not, should not bring USD in cash because they cannot exchange it, nor deposit it anywhere, they must exchange the USD abroad before traveling and come with another foreign currency to Cuba:"
     }
   ],
-  "emissionConditions": [{
+  "emission_conditions": [{
     "description": "Apenas garantimos o preço da tarifa aérea mediante pagamento para emissão no dia da realização da reserva. Caso a tarifa não seja emitida no momento da reserva poderão existir alterações ao PVP. Junto com a confirmação iremos enviar Referência Multibanco para pagamento.",
     "dateLimit": "15/05/24",
     "value": 7139.61
   }],
-  "cancellationConditions": [
+  "cancellation_conditions": [
     {
       "description": "Aviação - Após emissão o cancelamento é conforme as regras da tarifa.",
       "from": "15/05/24",
@@ -31,7 +31,7 @@
       "amount": 3569.80
     }
   ],
-  "paymentDates": [
+  "payment_dates": [
     {
       "description": "Aviação - Após emissão o cancelamento é conforme as regras da tarifa.",
       "date": "15/05/24",

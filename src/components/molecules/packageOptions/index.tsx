@@ -25,7 +25,7 @@ export const PackageOptionsMolecule = ({
   }, [startListValue]);
 
   return (
-    <GridAtom nameClass="PackageOptions_Molecule" direction="row">
+    <GridAtom className="PackageOptions_Molecule" direction="row">
       <TabViewAtom
         header={
           <HeaderTabView

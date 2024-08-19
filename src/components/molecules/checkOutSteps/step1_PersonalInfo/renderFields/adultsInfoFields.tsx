@@ -72,7 +72,7 @@ export const AdultsInfoFields = ({
         </GridAtom>
 
         <GridAtom
-          nameClass="contentDatePicker"
+          className="contentDatePicker"
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
           <LabelAtom htmlFor={`iha_birthdate_${room_id}_${guestIndex}`}>

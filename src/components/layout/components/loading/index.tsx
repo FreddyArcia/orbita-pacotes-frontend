@@ -4,7 +4,7 @@ import './style.css'
 
 export const LoadingModal = () => {
   return (
-    <GridAtom nameClass="GlobalLoading" gap={12}>
+    <GridAtom className="GlobalLoading" gap={12}>
       <LoadingAnimation />
       <TitleAtom type="h1" style={{ color: "#5EBBE3" }}>
         Planeando a próxima aventura...

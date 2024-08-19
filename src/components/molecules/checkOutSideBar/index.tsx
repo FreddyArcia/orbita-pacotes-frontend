@@ -12,7 +12,7 @@ export const CheckOutSideBarMolecule = () => {
   }
 
   return (
-    <GridAtom nameClass="checkOutSideBarMolecule">
+    <GridAtom className="checkOutSideBarMolecule">
       <GridAtom gap={4}>
         <PriceInfo />
         <DividingLineAtom orientation="h" />

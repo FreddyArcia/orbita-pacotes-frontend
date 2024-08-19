@@ -34,7 +34,7 @@ export const ListItemDropdownAtom = ({
   };
 
   return (
-    <GridAtom nameClass={`ListItemDropdownAtom ${open ? "active" : ""}`}>
+    <GridAtom className={`ListItemDropdownAtom ${open ? "active" : ""}`}>
       <ListItemButton onClick={handleClick} className="top">
         <ListItemText primary={actionLabel} />
         {open ? <ExpandLess /> : <ExpandMore />}

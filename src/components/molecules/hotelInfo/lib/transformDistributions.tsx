@@ -23,7 +23,7 @@ export const transformDistributions = (
   if (type === "pension_type") {
     const counts = distributions.reduce(
       (acc: any, { rooms }: Distributions) => {
-        acc[rooms[0].pension_type] = (acc[rooms[0].pension_type] || 0) + 1;
+        acc[rooms[0].pension_type!] = (acc[rooms[0].pension_type!] || 0) + 1;
         return acc;
       },
       {}

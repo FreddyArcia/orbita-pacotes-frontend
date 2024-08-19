@@ -12,3 +12,12 @@ export const renderDistributions = (hotels: Hotels) => {
     }
   );
 };
+
+export const renderDistributionsToString = (hotels: Hotels) => {
+  const data = transformDistributions(hotels.distributions, "room_type")?.map(
+    (item: string) => {
+      return item
+    }
+  ).toString();
+  return data ?? ''
+};

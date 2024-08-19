@@ -37,7 +37,7 @@ export const RangePriceAtom = () => {
   };
   return (
     <GridAtom
-      nameClass="RangePriceAtom"
+      className="RangePriceAtom"
       style={{ width: "100%" }}
       direction="row"
       alignItems="center"
@@ -96,7 +96,7 @@ export const RangePriceAtom = () => {
         </GridAtom>
       </GridAtom>
       <SliderInputAtom
-        nameClass="Slider"
+        className="Slider"
         getAriaLabel={() => "Minimum distance shift"}
         value={price}
         onChange={handleChangeRange}

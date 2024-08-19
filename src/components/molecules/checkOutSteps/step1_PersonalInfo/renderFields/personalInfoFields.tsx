@@ -64,7 +64,7 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom nameClass="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
+      <GridAtom className="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_birthdate" important={true}>
           Data de Nascimento
         </LabelAtom>

@@ -41,7 +41,7 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
 
   return (
     <GridAtom direction="row" alignItems="stretch">
-      <GridAtom nameClass={`${layoutType?.sideBar ? "withSideBar" : ""}`}>
+      <GridAtom className={`${layoutType?.sideBar ? "withSideBar" : ""}`}>
         <NavBar
           stepper={stepper}
           layoutType={layoutType?.type!}

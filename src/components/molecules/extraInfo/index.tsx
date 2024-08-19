@@ -6,24 +6,24 @@ import { formatNumberWithCommas } from "@/utils";
 
 export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
 
-  const emissionConditions = data?.emissionConditions?.map((item) => {
+  const emissionConditions = data?.emission_conditions?.map((item) => {
     return [
       item.description,
-      item.dateLimit,
+      item.date_limit,
       formatNumberWithCommas(item.value).toString() + " €",
     ];
   });
 
-  const cancellationConditions = data?.cancellationConditions?.map((item) => {
+  const cancellationConditions = data?.cancellation_conditions?.map((item) => {
     return [
       item.description,
-      item.from,
-      item.to,
+      item.date_from,
+      item.date_to,
       item.penalty,
       formatNumberWithCommas(item.amount).toString() + " €",
     ];
   });
-  const paymentDates = data?.paymentDates?.map((item) => {
+  const paymentDates = data?.payment_dates?.map((item) => {
     return [
       item.description,
       item.date,
@@ -89,7 +89,7 @@ export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
           </GridAtom>
         </GridAtom>
       )}
-      {data?.total && (
+      {data?.payment_dates.length > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <GridAtom direction="row" justifyContent="space-between" gap={2}>
@@ -98,7 +98,7 @@ export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
             </GridAtom>
             <GridAtom style={{ width: "initial", flex: 1 }}>
               <TitleAtom type="span">
-                {formatNumberWithCommas(data.total)} €
+                {formatNumberWithCommas(data.payment_dates[0].amount)} €
               </TitleAtom>
             </GridAtom>
           </GridAtom>

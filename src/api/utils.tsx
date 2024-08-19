@@ -69,7 +69,8 @@ export const convertDateFormat = (
   resume?: boolean
 ): string => {
   //dateStr YYYY-MM-DD
-  const dateParts = dateStr?.split("-");
+  const date = dateStr?.split(" ")[0];
+  const dateParts = date?.split("-");
   if (!dateParts) {
     return dateStr;
   }
@@ -78,6 +79,10 @@ export const convertDateFormat = (
   }
   return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
 };
+
+export const summarizeTime = (time: string): string => {
+  return time.split(':').slice(0, 2).join(':');
+}
 
 export const decoderPensionType = (pensionType: string) => {
   let pensionTypeDecoded = "";
@@ -106,32 +111,6 @@ export const decoderPaymentType = (paymentType: string) => {
   }
   return paymentType;
 };
-
-//OLD export const TransformData = (apiData: ApiResponse[]): TransformedData[] => {
-//   return apiData.map((item) => {
-//     const timestamp = new Date(item.search_timestamp);
-//     const formattedTime = timestamp.toISOString().substring(11, 16);
-//     const { adultCount, childCount } = countAdultsAndChildren(
-//       item.distribution
-//     );
-//     const { statusDecoded } = decoderStatus(item.status ?? "");
-//     const { bookingTypeDecoded } = decoderBookingType(item.booking_type ?? "");
-//     // Asegúrate de que todas las propiedades de TransformedData estén aquí
-//     return {
-//       action: item.id,
-//       time: formattedTime,
-//       estado: statusDecoded,
-//       hotel: item.hotel,
-//       local: `${item.region}, ${item.country}`,
-//       pensao: `${decoderPensionType(item.pension_type ?? "") ?? ""}`,
-//       reserva: bookingTypeDecoded,
-//       checkinCheckout: `${convertDateFormat(
-//         item.check_in
-//       )} - ${convertDateFormat(item.check_out)}`,
-//       distribuicao: `${item.distribution.length} Quartos; ${adultCount} Adultos; ${childCount} Criança`,
-//     };
-//   });
-// };
 
 export const numberOfNights = (checkinCheckout: string) => {
   const [startDate, endDate] = checkinCheckout.split(" - ");

@@ -1,4 +1,10 @@
-import { PackageFlight, PackageHotel, PackageServices } from "../type";
+
+import {
+  FullPackageDetails,
+  PackageFlight,
+  PackageHotel,
+  PackageServices,
+} from "../type";
 
 export interface PreBookingRequirements {
   provider: string;
@@ -19,24 +25,24 @@ export interface PreBookingInfo {
   observations: Array<{
     text: string;
   }>;
-  emissionConditions: Array<{
+  emission_conditions: Array<{
     description: string;
-    dateLimit: string;
+    date_limit: string;
     value: number;
   }>;
-  cancellationConditions: Array<{
+  cancellation_conditions: Array<{
     description: string;
-    from: string;
-    to: string;
+    date_from: string;
+    date_to: string;
     penalty: string;
     amount: number;
   }>;
-  paymentDates: Array<{
+  payment_dates: Array<{
     description: string;
     date: string;
     amount: number;
   }>;
-  total: number;
+  total?: number;
 }
 
 export interface BookingRequirements {
@@ -68,14 +74,89 @@ export interface GetBookingsData {
   checkout: string;
 }
 
-export interface GetBookingDetailsResponse {
-  booking: any;
-  tax_data: any;
-  guest_data: any;
-  agency_data: any;
-  person_data: any;
-  observations: any;
-  payment_dates: any;
-  emission_conditions: any;
-  cancellation_conditions: any;
+export type GetBookingDetailsResponse = {
+  booking: BookingData;
+  tax_data: Array<TaxData>;
+  guest_data: Array<GuestData>;
+  agency_data: Array<AgencyData>;
+  person_data: Array<PersonData>;
+  selected_data: {
+    package_hotel: PackageHotel;
+    package_flight: PackageFlight[];
+    package_services: PackageServices[];
+    package_details: FullPackageDetails;
+  };
+} & PreBookingInfo
+
+export interface BookingData {
+  provider: string;
+  created_at: string;
+  updated_at: string;
+  is_external: false;
+  booking_uuid: string;
+  provider_data: {
+    token: string;
+    booking_data: {
+      alerts: any[];
+      status: string;
+      bookingReference: string;
+    };
+  };
+  booking_status: string;
+  provider_token: string;
+}
+
+export interface TaxData {
+  nif: string;
+  city: string;
+  name: string;
+  address: string;
+  company: string;
+  country: string;
+  zip_code: string;
+  last_name: string;
+  tax_information: boolean;
+}
+
+export interface GuestData {
+  title: string;
+  name: string;
+  last_name: string;
+  insurance: string;
+  nationality: string;
+  birthday: string;
+  email: string;
+  company: string;
+}
+
+export interface AgencyData {
+  ref: string;
+  name: string;
+  phone: string;
+  client_phone: string;
+}
+
+export interface PersonData {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  birthday: string;
+  zip_code: string;
+  last_name: string;
+}
+
+export interface ObservationsData {
+  text: string;
+}
+
+export type PaymentDate = any;
+export type EmissionConditions = any;
+
+export interface CancellationConditionsData {
+  amount: string;
+  date_to: string;
+  penalty: string;
+  date_from: string;
+  description: string;
 }

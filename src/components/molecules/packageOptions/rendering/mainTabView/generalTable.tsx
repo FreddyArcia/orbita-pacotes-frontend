@@ -36,7 +36,7 @@ export const GeneralTable = ({
   }, [defaultSelectedRowIds]);
 
   return (
-    <GridAtom nameClass="GeneralTableContainer">
+    <GridAtom className="GeneralTableContainer">
       <TableAtom
         mainColDefs={mainColDefs}
         rowData={rowData ?? []}

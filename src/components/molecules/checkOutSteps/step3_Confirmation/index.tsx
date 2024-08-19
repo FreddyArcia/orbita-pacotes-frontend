@@ -13,7 +13,7 @@ interface ConfirmationType {
 const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
   const propsContext = useContext(CheckoutMainContext);
   return (
-    <GridAtom gap={4} nameClass="confirmationModule">
+    <GridAtom gap={4} className="confirmationModule">
       <GridAtom>
         <TitleAtom type="h1">Confirmação de Reserva</TitleAtom>
       </GridAtom>

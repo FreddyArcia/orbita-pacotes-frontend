@@ -4,7 +4,7 @@ import "./style.css";
 
 export const LoadingAnimation = () => {
   return (
-    <GridAtom nameClass="animatedIconContainer">
+    <GridAtom className="animatedIconContainer">
       <span className="airPlaneIconAnimation">
         <img
           src={SvgIcon.AirPlaneIconAnimation}

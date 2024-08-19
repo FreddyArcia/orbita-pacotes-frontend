@@ -9,11 +9,16 @@ import PdfGenerator from "../../pdfGenerator";
 import { stateOptions } from "../../bookings/lib";
 import { useCourier } from "@/lib/CourierContext";
 import { DialogCancelBooking } from "./dialogCancelBooking";
-import { FilesList } from "./filesList";
+// import { FilesList } from "./filesList";
 import { useMemo, useState } from "react";
 import { CancelDetail } from "./cancelDetail";
+import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 
-export const HeaderActions = () => {
+export const HeaderActions = ({
+  bookingData,
+}: {
+  bookingData?: GetBookingDetailsResponse;
+}) => {
   const { setCourier } = useCourier();
   const [loading, setLoading] = useState(false);
   const [actualState, setActualState] = useState("active");
@@ -52,21 +57,30 @@ export const HeaderActions = () => {
         <GridAtom gap={3}>
           <GridAtom direction="row" gap={2}>
             <PdfGenerator
-              data={{}}
+              data={bookingData!}
               type="BookingDetail"
               btnLabel="Download de Detalhes de Reserva"
             />
             <ButtonAtom
+              disabled
               onClick={handleCancelBooking}
               adVariant="linkStyle"
-              style={{ color: "#D82F39" }}
+              style={{ color: "#D82F39", opacity: 0.3 }}
             >
               Cancelar Reserva
             </ButtonAtom>
           </GridAtom>
         </GridAtom>
 
-        <GridAtom direction="row" gap={2}>
+        <GridAtom
+          direction="row"
+          gap={2}
+          style={{
+            pointerEvents: "none",
+            opacity: 0.3,
+            filter: "grayscale(1)",
+          }}
+        >
           <TitleAtom type="h2">
             Estado:{" "}
             {loading ? (
@@ -87,7 +101,7 @@ export const HeaderActions = () => {
         </GridAtom>
       </GridAtom>
 
-      <FilesList />
+      {/* <FilesList /> */}
 
       {defautValueState === "canceled" && <CancelDetail />}
     </GridAtom>

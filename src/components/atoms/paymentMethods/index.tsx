@@ -20,12 +20,12 @@ export const PaymentMethodsTagsAtom = ({
   };
   return (
     <GridAtom
-      nameClass="paymentMethodsTagsAtom"
+      className="paymentMethodsTagsAtom"
       direction="row"
       justifyContent="flex-end"
       gap={4}
     >
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -42,7 +42,7 @@ export const PaymentMethodsTagsAtom = ({
           <span>Cartão</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -58,7 +58,7 @@ export const PaymentMethodsTagsAtom = ({
           <img src={SvgIcon.mbMultibancoLogo} alt="MB Multibanco Logo" />
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -75,7 +75,7 @@ export const PaymentMethodsTagsAtom = ({
           <span>Transferência Bancária</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -91,7 +91,7 @@ export const PaymentMethodsTagsAtom = ({
           <img src={SvgIcon.mcWayLogo} alt="MB Multibanco Logo" />
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto" }}>
         <input
           className="inputRadio"
           onChange={(e) => {

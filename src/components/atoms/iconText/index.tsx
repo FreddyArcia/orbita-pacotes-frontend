@@ -29,13 +29,13 @@ export const IconTextAtom = ({
       direction="row"
       alignItems={alignItems ?? "flex-start"}
       justifyContent="flex-start"
-      nameClass={"iconTextAtom " + (className ?? "") + (big ? "Big_item" : "")}
+      className={"iconTextAtom " + (className ?? "") + (big ? "Big_item" : "")}
       style={{ ...style }}
     >
-      <GridAtom alignItems="center" justifyContent="center" nameClass="icon">
+      <GridAtom alignItems="center" justifyContent="center" className="icon">
         {isIconByUrl ? <img src={icon} alt={label} /> : icon}
       </GridAtom>
-      <GridAtom nameClass={`text ${bold ? "bold" : ""}`}>
+      <GridAtom className={`text ${bold ? "bold" : ""}`}>
         <p style={{ lineHeight: "1.2em", marginTop: 1 }}>{labelNode ?? label}</p>
       </GridAtom>
     </GridAtom>

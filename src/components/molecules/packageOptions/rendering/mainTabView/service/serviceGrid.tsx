@@ -17,9 +17,9 @@ export const ServiceGrid = ({ data }: ServiceGridProps) => {
   );
 
   return (
-    <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
+    <GridAtom className="TabViewItem" direction="row" gap={3}>
       <GridAtom
-        nameClass={`PackageOptions_Grid ${isOnlyList ? 'isOnlyList' : ''}`}
+        className={`PackageOptions_Grid ${isOnlyList ? 'isOnlyList' : ''}`}
         direction="row"
         style={{ flex: 5 }}
         gap={2}

@@ -49,8 +49,10 @@ export interface FullPackageDetails {
   committion_taxes: number;
   net_price: number;
   total_price: number;
+  product_code?: string;
   currency: string;
-  productCode: string;
+
+  //productCode: string;
 }
 
 export interface DistributionForm {
@@ -86,8 +88,8 @@ export interface Hotels {
   hotel_address: string;
   hotel_description: string;
   distributions: Array<Distributions>;
-  operator_name: string;
-  pension_type: string;
+  operator_name: string | null;
+  pension_type: string | null;
   stars: number;
 }
 
@@ -99,7 +101,7 @@ export interface Distributions {
 export interface Rooms {
   id: number | string;
   room_type: string;
-  pension_type: string;
+  pension_type: string | null;
   price: number;
 }
 
@@ -111,7 +113,7 @@ export interface PackageFlight {
   currency: string;
   option_type: string;
   outbound_flight: FlightDetails;
-  multi_flight?: Array<FlightDetails>;
+  multi_flight?: Array<FlightDetails> | null;
   inbound_flight: FlightDetails;
 }
 
@@ -161,5 +163,8 @@ export interface PackageServices {
   image: string;
   price: number;
   option_type: string;
-  selection_type: string;
+  selection_type: string | null;
+  date?: string;
+  quantity?: string;
+  status?: string;
 }

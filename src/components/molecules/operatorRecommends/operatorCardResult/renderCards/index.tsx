@@ -61,8 +61,8 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
   };
 
   return (
-    <GridAtom direction="row" nameClass="opetarorCardResultMolecule">
-      <GridAtom lg={2.8} md={2.7} sm={12} nameClass="referenceImage">
+    <GridAtom direction="row" className="opetarorCardResultMolecule">
+      <GridAtom lg={2.8} md={2.7} sm={12} className="referenceImage">
         <img
             src={
               dataToRender.hotel.image.length > 0
@@ -72,7 +72,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
             alt="IMG operator result"
           />
       </GridAtom>
-      <GridAtom lg={6} md={5} sm={7} nameClass="dataContainer">
+      <GridAtom lg={6} md={5} sm={7} className="dataContainer">
         <HotelOperatorAndStarsAtom
           useTag={true}
           tagLabel={dataToRender?.operator ?? "Operadora"}
@@ -86,7 +86,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
         md={3.7}
         sm={4}
         xs={12}
-        nameClass="priceAndActionContainer"
+        className="priceAndActionContainer"
       >
         <GridAtom direction="column" alignItems="flex-end" gap={1}>
           <GridAtom alignItems="flex-end" gap={0.4}>
@@ -103,7 +103,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
               : "Não reembolsável"}
           </TitleAtom>
         </GridAtom>
-        <GridAtom direction="column" nameClass="customContaiderCTA">
+        <GridAtom direction="column" className="customContaiderCTA">
           <ButtonAtom
             style={{
               padding: "4px 32px 4px 16px",

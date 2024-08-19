@@ -72,7 +72,7 @@ export const RoomsDist = ({
       p={2}
     >
       Quarto {nRoom}
-      <GridAtom direction="row" gap={1} nameClass="CustomSelectBox">
+      <GridAtom direction="row" gap={1} className="CustomSelectBox">
         <AdultSelect
           apiData={apiData}
           nRoom={nRoom}

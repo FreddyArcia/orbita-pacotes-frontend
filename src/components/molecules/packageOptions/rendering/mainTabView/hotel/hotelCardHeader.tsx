@@ -42,7 +42,7 @@ export const HotelCardHeader = ({
 
   return (
     <GridAtom
-      nameClass="HotelGrid_HeaderCard"
+      className="HotelGrid_HeaderCard"
       direction="row"
       alignItems="stretch"
       style={{ flexFlow: "wrap" }}

@@ -1,106 +1,374 @@
 {
-  "booking": {
-      "user_id": "automacao",
+  "data": {
+    "booking": {
       "provider": "newblue",
-      "serial_id": 10,
-      "created_at": "2024-07-08 15:50:49.195355",
-      "updated_at": "2024-07-08 15:50:49.195355",
+      "created_at": "2024-07-26 12:01:52.128558",
+      "updated_at": "2024-07-26 12:01:52.128558",
       "is_external": false,
-      "booking_uuid": "bb76fada-6458-4ea3-89de-1f3f11f1d8ce",
-      "provider_data": "[newblue] exampledata",
+      "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
+      "provider_data": {
+        "token": "6000080",
+        "booking_data": {
+          "alerts": [],
+          "status": "OK",
+          "bookingReference": "6000080"
+        }
+      },
       "booking_status": "active",
-      "provider_token": "booking_token_example:1c4af7fb-5982-4281-af5c-5a5bf97b560b"
+      "provider_token": "6000080"
+    },
+    "tax_data": [
+      {
+        "nif": "",
+        "city": "",
+        "name": "",
+        "address": "",
+        "company": "",
+        "country": "  ",
+        "zip_code": "",
+        "last_name": "",
+        "tax_information": false
+      }
+    ],
+    "guest_data": [
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      },
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      }
+    ],
+    "agency_data": [
+      {
+        "ref": "Ref123456",
+        "name": "João",
+        "phone": "+351 253 924 243",
+        "client_phone": "+351 253 924 243"
+      }
+    ],
+    "person_data": [
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "phone": "+351 253 924 243",
+        "company": "Orbita Viagens",
+        "birthday": "1990-10-02",
+        "zip_code": "1600-239",
+        "last_name": "Santos"
+      }
+    ],
+    "observations": [
+      {
+        "text": "A la llegada al país deben presentarse los formulario de migración, aduana y el de salud pública-COVID19. Se tramitan de forma online en: inm.gob.mx/fmme/publico/solicitud.html y www.vuelaseguro.com"
+      },
+      {
+        "text": "Derecho de Aprovechamiento de Bienes de Dominio Público: El estado de Quintana Roo aplica una nueva tasa obligatoria de 244 pesos (aprox. 11,77 Usd) a los visitantes extranjeros mayores de 15 años. Esta tasa deberá abonarse a la salida del país. Se aconseja tramitar el pago online en: www.visitax.gob.mx antes de la llegada o durante su estancia.   "
+      },
+      {
+        "text": "\t\r\nLa tasa de salida del país está incluida en el precio del viaje"
+      }
+    ],
+    "payment_dates": [],
+    "selected_data": {
+      "package_hotel": {
+        "hotel_stays": [
+          {
+            "id": 6,
+            "hotels": [
+              {
+                "id": 6,
+                "image": "https://cdn-newblue.optigest.net/w2m_esp/202010/HTL_261.jpg",
+                "stars": 4,
+                "token": null,
+                "hotel_name": "IBEROSTAR Origin Bella Costa",
+                "hotel_state": "OK",
+                "pension_type": null,
+                "distributions": [
+                  {
+                    "id": 6,
+                    "rooms": [
+                      {
+                        "id": 6,
+                        "price": 0,
+                        "token": null,
+                        "currency": "Euro",
+                        "room_type": "Doble sin Balcon",
+                        "pension_type": "AI"
+                      }
+                    ]
+                  }
+                ],
+                "hotel_address": "Las Américas km 3 Varadero",
+                "operator_name": null,
+                "hotel_description": "Estancia en Varadero"
+              }
+            ],
+            "check_in": "2024-11-12",
+            "check_out": "2024-11-19"
+          }
+        ]
+      },
+      "package_flight": [
+        {
+          "id": 2,
+          "price": 6,
+          "currency": "Euro",
+          "option_type": "Euro",
+          "multi_flight": null,
+          "inbound_flight": {
+            "id": 3,
+            "price": 0,
+            "status": "OK",
+            "token": null,
+            "currency": "Euro",
+            "flight_time": "Euro",
+            "flight_class": "14:30:00",
+            "flight_dates": {
+              "landing_data": {
+                "day": "WED",
+                "time": "11:30:00",
+                "location": "Madrid",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-11-20",
+                "airport_code": "MAD",
+                "flight_number": 1506
+              },
+              "take_off_data": {
+                "day": "TUE",
+                "time": "21:00:00",
+                "location": "Havana",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-11-19",
+                "airport_code": "HAV",
+                "flight_number": 1506
+              }
+            },
+            "baggage_weight": "R",
+            "kind_flight_fare": ""
+          },
+          "outbound_flight": {
+            "id": 4,
+            "price": 0,
+            "status": "OK",
+            "token": null,
+            "currency": "Euro",
+            "flight_time": "Euro",
+            "flight_class": "4:10:00",
+            "flight_dates": {
+              "landing_data": {
+                "day": "TUE",
+                "time": "18:40:00",
+                "location": "Havana",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-11-12",
+                "airport_code": "HAV",
+                "flight_number": 1505
+              },
+              "take_off_data": {
+                "day": "TUE",
+                "time": "14:30:00",
+                "location": "Madrid",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-11-12",
+                "airport_code": "MAD",
+                "flight_number": 1505
+              }
+            },
+            "baggage_weight": "R",
+            "kind_flight_fare": ""
+          }
+        }
+      ],
+      "package_details": {
+        "currency": "Euro",
+        "net_price": 0,
+        "price_pvp": 0,
+        "total_price": 0,
+        "product_code": "",
+        "commition_value": 0,
+        "committion_taxes": 0,
+        "commissionable_price": 0,
+        "commition_percentage": 0,
+        "noncommissionable_price": 0
+      },
+      "package_services": [
+        {
+          "id": 6,
+          "type": "transfer",
+          "image": "",
+          "price": 0,
+          "title": "Traslado Privado Aeropuerto Habana - Hotel en Varadero (Aeropuerto /  IBEROSTAR Origin Bella Costa)",
+          "currency": "Euro",
+          "description": "Transfer service from the airport to the lodging",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 7,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Asistencia en destino Cuba (Aeropuerto /  Aeropuerto)",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 8,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Asignación de Asientos",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 9,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Facturación en mostrador y embarque preferente",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 10,
+          "type": "origin service",
+          "image": "",
+          "price": 0,
+          "title": "Sala VIP en Aeropuerto Madrid",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 11,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Fast Track en aeropuerto de Madrid",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 12,
+          "type": "origin service",
+          "image": "",
+          "price": 0,
+          "title": "Menu Gourmet Pasta",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 13,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Set Comfort W2Fly a bordo",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 14,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Servicio bebidas en el vuelo - ABSOLUT",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 15,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Pulsera Absolut",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 16,
+          "type": "visa",
+          "image": "",
+          "price": 0,
+          "title": "Visado Cuba",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 17,
+          "type": "insurance",
+          "image": "",
+          "price": 0,
+          "title": "Seguro Inclusión PLUS",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "single",
+          "selection_type": null
+        },
+        {
+          "id": 18,
+          "type": "transfer",
+          "image": "",
+          "price": 0,
+          "title": "Traslado Privado Hotel en Varadero - Aeropuerto Habana\t (Iberostar Origin Bella Costa /  Aeropuerto)",
+          "currency": "Euro",
+          "description": "Transfer service from the lodging to the airport",
+          "option_type": "single",
+          "selection_type": null
+        }
+      ]
+    },
+    "emission_conditions": [],
+    "cancellation_conditions": [
+      {
+        "amount": 2394.00,
+        "date_to": "2021-06-21",
+        "penalty": "100.0%",
+        "date_from": "2021-06-14",
+        "description": "Gastos de penalización 7 días antes la salida"
+      },
+      {
+        "amount": 2394.00,
+        "date_to": "2021-06-21",
+        "penalty": "100.0%",
+        "date_from": "2021-04-08",
+        "description": "Sin gastos de gestión"
+      }
+    ]
   },
-  "tax_data": [
-      {
-          "nif": "",
-          "city": "",
-          "name": "",
-          "address": "",
-          "company": "",
-          "country": "  ",
-          "zip_code": "",
-          "last_name": "",
-          "booking_id": 10,
-          "tax_data_id": 9,
-          "tax_information": false
-      }
-  ],
-  "guest_data": [
-      {
-          "name": "123",
-          "email": "123@123.123",
-          "title": "",
-          "company": "",
-          "birthday": "2024-07-18",
-          "insurance": "",
-          "last_name": "123",
-          "booking_id": 10,
-          "nationality": "  ",
-          "guest_data_id": 13
-      },
-      {
-          "name": "123",
-          "email": "123@123.123",
-          "title": "",
-          "company": "",
-          "birthday": "2024-07-03",
-          "insurance": "",
-          "last_name": "123",
-          "booking_id": 10,
-          "nationality": "  ",
-          "guest_data_id": 14
-      },
-      {
-          "name": "123",
-          "email": "123@123.123",
-          "title": "",
-          "company": "",
-          "birthday": "2024-07-03",
-          "insurance": "",
-          "last_name": "123",
-          "booking_id": 10,
-          "nationality": "  ",
-          "guest_data_id": 15
-      },
-      {
-          "name": "123",
-          "email": "123@123.123",
-          "title": "",
-          "company": "",
-          "birthday": "2024-07-03",
-          "insurance": "",
-          "last_name": "123",
-          "booking_id": 10,
-          "nationality": "  ",
-          "guest_data_id": 16
-      }
-  ],
-  "agency_data": [
-      {
-          "ref": "123",
-          "name": "123",
-          "phone": "123",
-          "booking_id": 10,
-          "client_phone": "123",
-          "agency_data_id": 8
-      }
-  ],
-  "person_data": [
-      {
-          "name": "123",
-          "email": "123@123.123",
-          "phone": "",
-          "company": "Raceland",
-          "birthday": "2024-07-01",
-          "zip_code": "4445-242",
-          "last_name": "123",
-          "booking_id": 10,
-          "person_data_id": 6
-      }
-  ],
-  "observations": [],
-  "payment_dates": [],
-  "emission_conditions": [],
-  "cancellation_conditions": []
+  "details": "Success Get Booking details for b06db534-04d8-4245-bedb-90a1aab1bb3c",
+  "status_code": "200"
 }

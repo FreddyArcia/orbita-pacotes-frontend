@@ -8,7 +8,7 @@ type SideBarType = {
 };
 export const SideBarAtom = ({ children, type }: SideBarType) => {
   return (
-    <GridAtom nameClass={`sideBarAtom ${type ? type + "_style" : ""}`}>
+    <GridAtom className={`sideBarAtom ${type ? type + "_style" : ""}`}>
       {children}
     </GridAtom>
   );

@@ -23,7 +23,7 @@ export const GridAtom = ({
   p_sm,
   p_xs,
   gap,
-  nameClass,
+  className,
 }: GridAtomProps) => {
   const {width} = useWindowSize()
 
@@ -52,7 +52,7 @@ export const GridAtom = ({
       direction={direction ?? "column"}
       justifyContent={justifyContent ?? "flex-start"}
       alignItems={alignItems ?? "flex-start"}
-      className={nameClass}
+      className={className}
       style={style}
     >
       {children}

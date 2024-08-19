@@ -78,7 +78,7 @@ export const SelectAtom = ({
   return (
     <GridAtom
       justifyContent="center"
-      nameClass={`${variant+'_box' ?? ''} ${IconComponent ? "baxSelectWithIcon" : ""}`}
+      className={`${variant+'_box' ?? ''} ${IconComponent ? "baxSelectWithIcon" : ""}`}
     >
       {IconComponent && <IconComponent />}
       <Select

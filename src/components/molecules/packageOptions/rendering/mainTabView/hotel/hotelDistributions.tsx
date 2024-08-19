@@ -72,7 +72,7 @@ export const HotelDistributions = ({
   }, [room_ST]);
 
   return (
-    <GridAtom nameClass="HotelGrid_BodyCard_Room">
+    <GridAtom className="HotelGrid_BodyCard_Room">
       <GridAtom p={3} gap={1}>
         <IconTextAtom
           icon={<IconAtom color="#2B5769" icon={"bed"} />}

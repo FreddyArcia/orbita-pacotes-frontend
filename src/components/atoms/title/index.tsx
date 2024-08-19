@@ -1,15 +1,24 @@
-import { GridAtom } from "..";
+"use client";
+
+import ColumnAtom from "../column";
+import RowAtom from "../row";
 import { TypeTitle } from "./lib/typesTitle";
 import "./style.css";
 
-export type TitleAtomProps = {
+export type TitleType = "h1" | "h2" | "h3" | "h4" | "h6" | "h5" | "span";
+export type TitleVariant = "body" | "big" | "small";
+export type TitleWeight = "bold" | "regular" | "ligth";
+
+export interface TitleAtomProps {
   children: React.ReactNode;
-  type: string;
+  type?: TitleType;
+  variant?: TitleVariant;
   style?: React.CSSProperties;
   className?: string;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
-};
+  weight?: TitleWeight;
+}
 
 export const TitleAtom = ({
   children,
@@ -17,31 +26,39 @@ export const TitleAtom = ({
   style,
   className,
   startIcon,
+  variant,
+  weight,
   endIcon,
 }: TitleAtomProps) => {
   if (startIcon || endIcon) {
     return (
-      <GridAtom direction="row" gap={1} alignItems="center">
+      <RowAtom gap={1} alignItems='center'>
         {startIcon && (
-          <GridAtom style={{ flex: "initial", width: "auto" }}>
-            {startIcon}
-          </GridAtom>
+          <ColumnAtom style={{ flex: 'none', width: 'auto' }} className="TitleIcon">{startIcon}</ColumnAtom>
         )}
-        <GridAtom style={{ flex: 1 }}>
-          <TypeTitle className={className} type={type} style={style}>
+        <ColumnAtom style={{ flex: 'none', width: 'auto' }}>
+          <TypeTitle
+            className={`${className ?? ""} text-gray-100`}
+            type={type ?? "h1"}
+            style={style}
+            variant={variant}
+            weight={weight}
+          >
             {children}
           </TypeTitle>
-        </GridAtom>
-        {endIcon && (
-          <GridAtom style={{ flex: "initial", width: "auto" }}>
-            {endIcon}
-          </GridAtom>
-        )}
-      </GridAtom>
+        </ColumnAtom>
+        {endIcon && <ColumnAtom style={{ flex: 'none', width: 'auto' }} className="TitleIcon">{endIcon}</ColumnAtom>}
+      </RowAtom>
     );
   }
   return (
-    <TypeTitle className={className} type={type} style={style}>
+    <TypeTitle
+      className={className ?? ""}
+      type={type ?? "h1"}
+      style={style}
+      variant={variant}
+      weight={weight}
+    >
       {children}
     </TypeTitle>
   );

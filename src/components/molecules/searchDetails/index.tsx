@@ -10,9 +10,9 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
   return (
     <GridAtom gap={3}>
       <TitleAtom type="h2">Detalhes da Pesquisa</TitleAtom>
-      <GridAtom direction="row" nameClass="searchRecapMolecule">
+      <GridAtom direction="row" className="searchRecapMolecule">
         <GridAtom
-          nameClass="SRM_item"
+          className="SRM_item"
           gap={0.5}
           style={{ maxWidth: 140, flex: 1, minWidth: 100 }}
           direction="column"
@@ -22,7 +22,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
-          nameClass="SRM_item"
+          className="SRM_item"
           gap={0.5}
           style={{flex: 2, minWidth: 120 }}
           direction="column"
@@ -32,7 +32,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
-          nameClass="SRM_item"
+          className="SRM_item"
           gap={0.5}
           style={{ maxWidth: 150, flex: 1, minWidth: 90 }}
           direction="column"
@@ -44,7 +44,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         </GridAtom>
         <DividingLineAtom />
         <GridAtom
-          nameClass="SRM_item"
+          className="SRM_item"
           gap={0.5}
           style={{ maxWidth: 100, flex: 1, minWidth: 90 }}
           direction="column"
@@ -54,7 +54,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         </GridAtom>
         <DividingLineAtom className="noMd noSm" />
         <GridAtom
-          nameClass="SRM_item"
+          className="SRM_item"
           gap={0.5}
           style={{ flex: 2 }}
           direction="column"

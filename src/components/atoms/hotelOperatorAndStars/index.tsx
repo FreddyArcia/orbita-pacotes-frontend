@@ -11,7 +11,7 @@ interface HotelOperatorAndStarsProps {
   title?: string;
   useTag: boolean;
   tagLabel?: string;
-  nameClass?: string;
+  className?: string;
   starsCuantity: number;
   style?: React.CSSProperties;
   layout?: LayoutHotelOperStars;
@@ -34,11 +34,11 @@ export const HotelOperatorAndStarsAtom = ({
   useTag,
   layout,
   tagLabel,
-  nameClass,
+  className,
   starsCuantity,
 }: HotelOperatorAndStarsProps) => {
   return (
-    <GridAtom gap={1} nameClass={nameClass}>
+    <GridAtom gap={1} className={className}>
       {useTag && <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>}
       <GridAtom
         direction="row"

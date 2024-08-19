@@ -6,7 +6,11 @@ import {
 import preBookingTestData from "../../testData/preBookingTestData.json";
 import getBookingData from "../../testData/getBooking.json";
 import getBookingDetailsData from "../../testData/getBookingDetails.json";
-import { BookingRequirements, PreBookingRequirements } from "./type";
+import {
+  BookingRequirements,
+  GetBookingDetailsResponse,
+  PreBookingRequirements,
+} from "./type";
 import { ApiResponsePackages } from "../type";
 import {
   appfolder_op,
@@ -156,7 +160,7 @@ export const get_booking_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getBookingDetailsData as any,
+        data: getBookingDetailsData.data as GetBookingDetailsResponse,
       };
       return newData;
     }

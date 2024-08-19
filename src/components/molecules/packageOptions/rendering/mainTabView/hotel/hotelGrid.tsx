@@ -16,9 +16,9 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
   };
 
   return (
-    <GridAtom nameClass="TabViewItem" direction="row" gap={3}>
+    <GridAtom className="TabViewItem" direction="row" gap={3}>
       <GridAtom
-        nameClass="PackageOptions_Sidebar"
+        className="PackageOptions_Sidebar"
         direction="row"
         style={{ flex: 1.5, minWidth: 260  }}
         alignItems="stretch"
@@ -27,7 +27,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
       </GridAtom>
       
       <GridAtom
-        nameClass="PackageOptions_Grid HotelGrid_Card"
+        className="PackageOptions_Grid HotelGrid_Card"
         direction="row"
         style={{ flex: 5, minWidth: 300  }}
         gap={2}

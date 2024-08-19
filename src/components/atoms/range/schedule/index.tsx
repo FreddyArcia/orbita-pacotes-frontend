@@ -34,7 +34,7 @@ export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
   };
 
   return (
-    <GridAtom nameClass="RangeScheduleAtom" style={{ width: "100%" }}>
+    <GridAtom className="RangeScheduleAtom" style={{ width: "100%" }}>
       <GridAtom direction="row" justifyContent="center">
         <GridAtom style={{ flex: 3 }}>
           <span className="TitleLabel">{label}</span>
@@ -65,7 +65,7 @@ export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
         </GridAtom>
       </GridAtom>
       <SliderInputAtom
-        nameClass="Slider"
+        className="Slider"
         getAriaLabel={() => "Minimum distance shift"}
         value={price}
         onChange={handleChangeRange}

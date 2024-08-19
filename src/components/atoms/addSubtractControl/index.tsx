@@ -95,7 +95,7 @@ export const AddSubtractControlAtom = ({
       p={0}
       alignItems="center"
       justifyContent="center"
-      nameClass={`addSubtractControlAtom ${disabled ? 'disabled': ''}`}
+      className={`addSubtractControlAtom ${disabled ? 'disabled': ''}`}
     >
       <LabelAtom className="mainLabel">{label}</LabelAtom>
       <ButtonAtom

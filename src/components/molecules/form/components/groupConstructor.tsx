@@ -20,7 +20,7 @@ export const GroupConstructor = ({
           <GridAtom
             key={index + 1}
             gap={5}
-            nameClass={groupFields.className ?? ""}
+            className={groupFields.className ?? ""}
           >
             {groupFields.title?.length! > 0 && index !== 0 && (
               <DividingLineAtom orientation="h" />

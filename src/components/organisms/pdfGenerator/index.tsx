@@ -4,9 +4,10 @@ import { PackgeDetails, SalesData } from "./components/PackgeDetails";
 import { cleanFileName, generateName, registerFont } from "./lib";
 import { BookingDetailData } from "../bookingDetail";
 import { BookingDetail } from "./components/BookingDetail";
+import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 
 Font.register(registerFont);
-export type Data = FullPackageData | BookingDetailData;
+export type Data = FullPackageData | BookingDetailData | GetBookingDetailsResponse;
 export type TypeData = "PackgeDetails" | "BookingDetail";
 
 const PdfGenerator = ({

@@ -36,5 +36,5 @@ export interface GridAtomProps {
   p_sm?: number;
   p_xs?: number;
   gap?: number;
-  nameClass?: string;
+  className?: string;
 };

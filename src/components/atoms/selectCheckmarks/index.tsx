@@ -61,7 +61,7 @@ export const SelectCheckmarksAtom = ({
   return (
     <GridAtom
       justifyContent="center"
-      nameClass={`${IconComponent ? "baxSelectWithIcon" : ""}`}
+      className={`${IconComponent ? "baxSelectWithIcon" : ""}`}
     >
       {IconComponent && <IconComponent />}
       <Select

@@ -63,7 +63,7 @@ export const TableAtom = ({
   const onGridReady = () => setTimeout(() => setIsGridReady(true), 500);
 
   return (
-    <GridAtom gap={3} nameClass="TableAtom">
+    <GridAtom gap={3} className="TableAtom">
       {filter && (
         <TopActions
           gridRef={gridRef}

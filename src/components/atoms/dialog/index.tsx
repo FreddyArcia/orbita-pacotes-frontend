@@ -42,7 +42,7 @@ export const DialogAtom = ({
           width: "100%",
           padding: width >= 768 ? "32px 40px" : "24px 24px",
         }}
-        nameClass="dialogAtomBox"
+        className="dialogAtomBox"
       >
         <DialogTitle id="alert-dialog-title" className="dialogAtomTitle">
           <TitleAtom
@@ -56,7 +56,7 @@ export const DialogAtom = ({
         <GridAtom
           gap={5}
           style={{ width: "100%" }}
-          nameClass="dialogAtomContent"
+          className="dialogAtomContent"
         >
           <DialogContent>{description}</DialogContent>
           {type === "error" ? (

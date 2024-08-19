@@ -7,7 +7,7 @@ interface ImgAtomProps {
   style?: any;
   width: number;
   height: number;
-  nameClass?: string;
+  className?: string;
 }
 
 export const ImgAtom = ({
@@ -16,10 +16,10 @@ export const ImgAtom = ({
   style,
   width,
   height,
-  nameClass,
+  className,
 }: ImgAtomProps) => {
   return (
-    <GridAtom nameClass={`ImgAtom ${nameClass}`} style={{ ...style }}>
+    <GridAtom className={`ImgAtom ${className}`} style={{ ...style }}>
       <img src={url} alt={alt} width={width} height={height} />
     </GridAtom>
   );

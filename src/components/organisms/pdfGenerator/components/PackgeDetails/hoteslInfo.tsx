@@ -16,8 +16,11 @@ import {
   transformDistributions,
 } from "@/components/molecules/hotelInfo/lib";
 
-export const HotelsInfo = (data: FullPackageData) => {
-  const packHotelsStays = useMemo(() => data?.package_hotel.hotel_stays, [data]);
+export const HotelsInfo = (data?: FullPackageData) => {
+  const packHotelsStays = useMemo(
+    () => data?.package_hotel?.hotel_stays!,
+    [data]
+  );
 
   function renderStars(starsCuantity: number) {
     const stars = [];
@@ -44,13 +47,15 @@ export const HotelsInfo = (data: FullPackageData) => {
             {hotelDetails.map((hotel) => {
               return (
                 <View key={hotel.id} style={{ gap: 8 }}>
-                  <View style={styles.row}>
-                    <View>
-                      <Text style={styles.tag}>
-                        {data.package_search?.availability_request.provider}
-                      </Text>
+                  {data?.package_search?.availability_request.provider && (
+                    <View style={styles.row}>
+                      <View>
+                        <Text style={styles.tag}>
+                          {data?.package_search?.availability_request.provider}
+                        </Text>
+                      </View>
                     </View>
-                  </View>
+                  )}
 
                   <View style={styles.row}>
                     <View>
@@ -100,7 +105,8 @@ export const HotelsInfo = (data: FullPackageData) => {
                     </View>
                     <View>
                       <Text style={styles.text}>
-                        {convertDateFormat(stays.check_in)} - {convertDateFormat(stays.check_out)}
+                        {convertDateFormat(stays.check_in)} -{" "}
+                        {convertDateFormat(stays.check_out)}
                       </Text>
                     </View>
                   </View>
@@ -116,28 +122,30 @@ export const HotelsInfo = (data: FullPackageData) => {
                     </View>
                   </View>
 
-                  {data.package_search && (
+                  {data?.package_search && (
                     <View style={[styles.row, { marginBottom: 8 }]}>
                       <View>
                         <UserIcon />
                       </View>
                       <View>
                         <Text style={styles.text}>
-                          {distributionsText(
-                            data.package_search.distributions.length,
-                            [
-                              data.package_search.distributions.reduce(
-                                (sum, item) => sum + item.adults,
-                                0
-                              ),
-                            ],
-                            [
-                              data.package_search.distributions.reduce(
-                                (sum, item) => sum + item.children,
-                                0
-                              ),
-                            ]
-                          ).text}
+                          {
+                            distributionsText(
+                              data.package_search.distributions.length,
+                              [
+                                data.package_search.distributions.reduce(
+                                  (sum, item) => sum + item.adults,
+                                  0
+                                ),
+                              ],
+                              [
+                                data.package_search.distributions.reduce(
+                                  (sum, item) => sum + item.children,
+                                  0
+                                ),
+                              ]
+                            ).text
+                          }
                         </Text>
                       </View>
                     </View>

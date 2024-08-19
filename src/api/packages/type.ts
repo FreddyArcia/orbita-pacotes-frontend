@@ -51,8 +51,6 @@ export interface FullPackageDetails {
   total_price: number;
   product_code?: string;
   currency: string;
-
-  //productCode: string;
 }
 
 export interface DistributionForm {

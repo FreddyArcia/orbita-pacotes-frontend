@@ -84,6 +84,7 @@
     ],
     "payment_dates": [],
     "selected_data": {
+      "uuid_id": "",
       "package_hotel": {
         "hotel_stays": [
           {

@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { handlePackFullPrice } from "@/api/utils";
 
 export const PriceTableMolecule = (data: FullPackageData) => {
+
   const price = useMemo(() => {
     const { fullPrice } = handlePackFullPrice(data);
     return fullPrice;
@@ -27,7 +28,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
         </View>
       </View>
       <View style={{borderTop: '1px solid #A3ABB0', opacity: .4}} />
-      {data.package_details.commissionable_price && (
+      {data.package_details?.commissionable_price! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Commissary</Text>
@@ -43,7 +44,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
         </View>
       )}
 
-      {data.package_details.noncommissionable_price && (
+      {data.package_details?.noncommissionable_price! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Não comissionável</Text>
@@ -59,7 +60,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
         </View>
       )}
 
-      {data.package_details.commition_percentage && (
+      {data.package_details?.commition_percentage! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Comissão (%)</Text>
@@ -75,7 +76,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
         </View>
       )}
 
-      {data.package_details.commition_value && (
+      {data.package_details?.commition_value! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Comissão (€)</Text>
@@ -83,14 +84,14 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.commition_value.toFixed(2))
+                Number(data.package_details?.commition_value!.toFixed(2))
               )}
               €
             </Text>
           </View>
         </View>
       )}
-      {data.package_details.committion_taxes && (
+      {data.package_details?.committion_taxes! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Imposto de comissão</Text>
@@ -98,14 +99,14 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.committion_taxes.toFixed(2))
+                Number(data.package_details?.committion_taxes!.toFixed(2))
               )}
               €
             </Text>
           </View>
         </View>
       )}
-      {data.package_details.net_price && (
+      {data.package_details?.net_price! && (
         <View style={[styles.row, {marginTop: 8}]}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Preço líquido</Text>
@@ -113,7 +114,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.net_price.toFixed(2))
+                Number(data.package_details?.net_price!.toFixed(2))
               )}
               €
             </Text>

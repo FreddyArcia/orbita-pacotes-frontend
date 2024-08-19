@@ -81,8 +81,8 @@ export const convertDateFormat = (
 };
 
 export const summarizeTime = (time: string): string => {
-  return time.split(':').slice(0, 2).join(':');
-}
+  return time.split(":").slice(0, 2).join(":");
+};
 
 export const decoderPensionType = (pensionType: string) => {
   let pensionTypeDecoded = "";
@@ -147,8 +147,13 @@ export const distributionsText = (
 
 export const handlePackFullPrice = (packData?: FullPackageData) => {
   let priceHotel = 0;
+  let priceFligth = 0;
+  let priceervices = 0;
 
-  packData?.package_hotel.hotel_stays.map((stay: HotelStays) => {
+  if (!packData?.package_hotel?.hotel_stays)
+    return { fullPrice: 0, priceHotel, priceFligth, priceervices };
+
+  packData?.package_hotel?.hotel_stays!.map((stay: HotelStays) => {
     stay.hotels.map((hotel: Hotels) => {
       hotel.distributions.map((distribution: Distributions) => {
         priceHotel += distribution.rooms[0].price;
@@ -156,13 +161,10 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
     });
   });
 
-  let priceFligth = 0;
-
   packData?.package_flight.map((flight: PackageFlight) => {
     priceFligth += flight.price;
   });
 
-  let priceervices = 0;
   packData?.package_services.map((service: PackageServices) => {
     priceervices += service.price;
   });

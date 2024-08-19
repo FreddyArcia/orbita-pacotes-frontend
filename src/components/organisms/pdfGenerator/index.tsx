@@ -5,10 +5,14 @@ import { cleanFileName, generateName, registerFont } from "./lib";
 import { BookingDetailData } from "../bookingDetail";
 import { BookingDetail } from "./components/BookingDetail";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
+import { BookingDetailView } from "./components/BookingDetailView";
 
 Font.register(registerFont);
-export type Data = FullPackageData | BookingDetailData | GetBookingDetailsResponse;
-export type TypeData = "PackgeDetails" | "BookingDetail";
+export type Data =
+  | FullPackageData
+  | BookingDetailData
+  | GetBookingDetailsResponse;
+export type TypeData = "PackgeDetails" | "BookingDetail" | "BookingDetailView";
 
 const PdfGenerator = ({
   data,
@@ -28,14 +32,21 @@ const PdfGenerator = ({
   const formateDate = `${year}_${month}_${day}`;
 
   const renderBuildDocument = (data: Data, type: TypeData) => {
-    if (type === "PackgeDetails") {
-      return (
-        <PackgeDetails data={data as FullPackageData} salesData={salesData} />
-      );
-    } else if (type === "BookingDetail") {
-      return <BookingDetail data={data as BookingDetailData} />;
+    switch (type) {
+      case "PackgeDetails": {
+        return (
+          <PackgeDetails data={data as FullPackageData} salesData={salesData} />
+        );
+      }
+      case "BookingDetail": {
+        return <BookingDetail data={data as BookingDetailData} />;
+      }
+      case "BookingDetailView": {
+        return <BookingDetailView data={data as GetBookingDetailsResponse} />;
+      }
+      default:
+        return <></>;
     }
-    return <></>;
   };
 
   return (

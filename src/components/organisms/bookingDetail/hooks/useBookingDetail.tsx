@@ -19,7 +19,7 @@ export const useBookingDetail = (
     if (!bookingData) return undefined;
     const { package_services } = bookingData.selected_data;
     const presetData = package_services.map((ser: PackageServices) => [
-      { value: ser.title },
+      { option: "Título",value: ser.title },
       { option: "Descrição", value: ser.description },
       { option: "Quantidade", value: ser.quantity ?? "" },
       { option: "Data", value: ser.date ?? "" },

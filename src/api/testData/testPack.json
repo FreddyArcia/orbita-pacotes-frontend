@@ -116,7 +116,7 @@
   "package_details": {
     "currency": "Euro",
     "net_price": 675,
-    "productCode": "W2COSKID",
+    "product_code": "W2COSKID",
     "total_price": 5753,
     "commition_value": 5078,
     "commissionable_price": 5078,

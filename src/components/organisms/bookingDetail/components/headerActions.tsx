@@ -58,29 +58,20 @@ export const HeaderActions = ({
           <GridAtom direction="row" gap={2}>
             <PdfGenerator
               data={bookingData!}
-              type="BookingDetail"
+              type="BookingDetailView"
               btnLabel="Download de Detalhes de Reserva"
             />
-            <ButtonAtom
-              disabled
+            {/* <ButtonAtom
               onClick={handleCancelBooking}
               adVariant="linkStyle"
-              style={{ color: "#D82F39", opacity: 0.3 }}
+              style={{ color: "#D82F39"}}
             >
               Cancelar Reserva
-            </ButtonAtom>
+            </ButtonAtom> */}
           </GridAtom>
         </GridAtom>
 
-        <GridAtom
-          direction="row"
-          gap={2}
-          style={{
-            pointerEvents: "none",
-            opacity: 0.3,
-            filter: "grayscale(1)",
-          }}
-        >
+        {/* <GridAtom direction="row" gap={2}>
           <TitleAtom type="h2">
             Estado:{" "}
             {loading ? (
@@ -98,7 +89,7 @@ export const HeaderActions = ({
               </strong>
             )}
           </TitleAtom>
-        </GridAtom>
+        </GridAtom> */}
       </GridAtom>
 
       {/* <FilesList /> */}

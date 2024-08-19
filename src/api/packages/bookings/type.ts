@@ -1,6 +1,5 @@
-
 import {
-  FullPackageDetails,
+  FullPackageData,
   PackageFlight,
   PackageHotel,
   PackageServices,
@@ -80,13 +79,8 @@ export type GetBookingDetailsResponse = {
   guest_data: Array<GuestData>;
   agency_data: Array<AgencyData>;
   person_data: Array<PersonData>;
-  selected_data: {
-    package_hotel: PackageHotel;
-    package_flight: PackageFlight[];
-    package_services: PackageServices[];
-    package_details: FullPackageDetails;
-  };
-} & PreBookingInfo
+  selected_data: FullPackageData;
+} & PreBookingInfo;
 
 export interface BookingData {
   provider: string;

@@ -1,5 +1,3 @@
-import { GridDirection } from "@mui/material";
-
 type FlexAlignType =
   | "flex-start"
   | "flex-end"

@@ -10,10 +10,10 @@ interface PropsType {
 const Item = ({ text, value, simbol }: PropsType) => {
   return (
     <GridAtom direction="row" justifyContent="space-between">
-      <TitleAtom style={{ flex: "initial", width: "auto" }} type="sapn">
+      <TitleAtom style={{ flex: "initial", width: "auto" }} type="span">
         {text}
       </TitleAtom>
-      <TitleAtom style={{ flex: "initial", width: "auto" }} type="sapn">
+      <TitleAtom style={{ flex: "initial", width: "auto" }} type="span">
         {formatNumberWithCommas(Number(value.toFixed(2)))}
         {simbol}
       </TitleAtom>

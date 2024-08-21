@@ -19,12 +19,18 @@
   background-color: transparent;
   color: var(--mainBtnColor);
 }
+.MuiButtonBase-root.generalBtn.outlined.focus {
+  background-color: #F0FAFE;
+  color: var(--mainBtnColor);
+}
 
 .MuiButtonBase-root.generalBtn.Mui-disabled {
   border: 1px solid transparent;
 }
 
-.MuiButtonBase-root.generalBtn:hover {
+.MuiButtonBase-root.generalBtn:hover,
+.MuiButtonBase-root.generalBtn.focus:hover,
+.MuiButtonBase-root.generalBtn.focus {
   color: #ffffff;
   background-color: var(--hoverBtnColor);
   border-color: var(--hoverBtnColor);
@@ -65,7 +71,7 @@
   color: var(--hoverBtnColor);
   text-decoration: underline;
   background-color: transparent;
-  font-weight: 600;
+  font-weight: 400;
   text-transform: initial;
   padding: 0;
 }

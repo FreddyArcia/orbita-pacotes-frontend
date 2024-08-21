@@ -148,10 +148,10 @@ export const distributionsText = (
 export const handlePackFullPrice = (packData?: FullPackageData) => {
   let priceHotel = 0;
   let priceFligth = 0;
-  let priceervices = 0;
+  let priceServices = 0;
 
   if (!packData?.package_hotel?.hotel_stays)
-    return { fullPrice: 0, priceHotel, priceFligth, priceervices };
+    return { fullPrice: 0, priceHotel, priceFligth, priceServices };
 
   packData?.package_hotel?.hotel_stays!.map((stay: HotelStays) => {
     stay.hotels.map((hotel: Hotels) => {
@@ -166,14 +166,13 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
   });
 
   packData?.package_services.map((service: PackageServices) => {
-    priceervices += service.price;
+    priceServices += service.price;
   });
   if (packData?.package_details.total_price) {
-    const fullPrice =
-      packData?.package_details.total_price +
-      (priceHotel + priceFligth + priceervices);
-    return { fullPrice, priceHotel, priceFligth, priceervices };
+    const TotalPrice = Number(packData?.package_details.total_price);
+    const fullPrice = TotalPrice + (priceHotel + priceFligth + priceServices);
+    return { fullPrice, priceHotel, priceFligth, priceServices };
   }
-  const fullPrice = priceHotel + priceFligth + priceervices;
-  return { fullPrice, priceHotel, priceFligth, priceervices };
+  const fullPrice = priceHotel + priceFligth + priceServices;
+  return { fullPrice, priceHotel, priceFligth, priceServices };
 };

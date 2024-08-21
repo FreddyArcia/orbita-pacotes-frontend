@@ -9,6 +9,7 @@ export const ButtonAtom = ({
   type,
   size,
   color,
+  focus,
   style,
   onClick,
   variant,
@@ -37,6 +38,7 @@ export const ButtonAtom = ({
         ${adVariant ?? ""} 
         ${size ? "btn_" + size : ""}
         ${className ?? ""}
+        ${focus ? "focus" : ''}
         `}
       variant={variant ?? "contained"}
       style={{ ...style }}

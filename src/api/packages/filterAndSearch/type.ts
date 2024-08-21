@@ -114,9 +114,9 @@ export interface AvailabilityCheckInDates {
 }
 
 export interface AvailabilityPackageDetails {
-  zone: string;
-  nights: Array<number>;
   user_id: string;
+  nights: Array<number>;
+  zone: string;
   uuid_id: string;
   operator: string;
   provider: string;
@@ -134,7 +134,7 @@ export interface AvailabilityRequest {
     adults: number;
     uuid_id: string;
     children: number;
-    children_ages: Array<number>;
+    children_ages: Array<number> | null;
   }>;
   check_in_dates: {
     date: string;

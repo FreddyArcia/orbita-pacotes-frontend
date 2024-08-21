@@ -2,10 +2,10 @@ import { CardAtom, DividingLineAtom, GridAtom } from "../../atoms";
 
 import { FlightInfo, HotelInfo, ServiceInfo } from "./rendering";
 
-import "./style.css";
 import { PriceInfo } from "../packagePrice";
 import { CircularProgress } from "@mui/material";
-import { PackageDataIt } from "@/api/packages/type";
+import { SummaryPackageProps } from "./type";
+import "./style.css";
 
 export const SummaryPackage = ({
   data,
@@ -13,15 +13,9 @@ export const SummaryPackage = ({
   onCallBack,
   setStartListValue,
   allServicesInclided,
-  sectionPriceNode
-}: {
-  data: PackageDataIt;
-  step: number;
-  onCallBack: (step: number) => void;
-  setStartListValue?: React.Dispatch<React.SetStateAction<number>>;
-  allServicesInclided?: boolean;
-  sectionPriceNode?: React.ReactNode
-}) => {
+  sectionPriceNode,
+  isSelected,
+}: SummaryPackageProps) => {
   if (!data) {
     return (
       <GridAtom justifyContent="center" alignItems="center">
@@ -32,7 +26,7 @@ export const SummaryPackage = ({
 
   return (
     <GridAtom direction="row" gap={2}>
-      <CardAtom>
+      <CardAtom className={isSelected ? "CardIsSelected" : ""}>
         <GridAtom
           direction="row"
           justifyContent="flex-start"
@@ -86,7 +80,9 @@ export const SummaryPackage = ({
             p_sm={3}
             p_xs={1}
           >
-            {sectionPriceNode ?? <PriceInfo step={step} onCallBack={onCallBack} />}
+            {sectionPriceNode ?? (
+              <PriceInfo step={step} onCallBack={onCallBack} />
+            )}
           </GridAtom>
         </GridAtom>
       </CardAtom>

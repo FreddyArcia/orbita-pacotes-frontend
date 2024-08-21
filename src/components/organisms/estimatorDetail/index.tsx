@@ -1,5 +1,5 @@
 import { ContainerAtom, GridAtom, TitleAtom } from "../../atoms";
-import { HeaderActions } from "./components/headerActions";
+import { Header } from "./components/header";
 import { useParams } from "react-router-dom";
 import { useEffect, useMemo } from "react";
 import RowAtom from "@/components/atoms/row";
@@ -7,14 +7,14 @@ import ColumnAtom from "@/components/atoms/column";
 import TextAtom from "@/components/atoms/text";
 import { CollectionList } from "./components/collectionList";
 import testColectionPacks from "@/api/testData/testColectionPacks.json"
-import { PackageDataIt } from "@/api/packages/type";
+import { FullPackageData } from "@/api/packages/type";
 
 export interface BookingDetailData {}
 
 export const EstimatorDetailOrganism = () => {
   const { uuid } = useParams();
 
-  const CollectionData: PackageDataIt[] = useMemo(()=>(testColectionPacks),[testColectionPacks])
+  const CollectionData: FullPackageData[] = useMemo(()=>(testColectionPacks),[testColectionPacks])
 
   useEffect(() => {
     if (uuid) {
@@ -25,7 +25,7 @@ export const EstimatorDetailOrganism = () => {
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
-        <HeaderActions />
+        <Header />
         <RowAtom justifyContent="space-between" gap={4}>
           <ColumnAtom gap={1}>
             <TitleAtom type="h2">Nome do Cliente - 23324354</TitleAtom>

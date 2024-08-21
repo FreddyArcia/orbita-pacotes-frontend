@@ -13,6 +13,7 @@ type BtnColor =
   | "warning";
 
 export type ButtonAtomProps = {
+  focus?: boolean;
   endIcon?: any;
   size?: BtnSize;
   startIcon?: any;

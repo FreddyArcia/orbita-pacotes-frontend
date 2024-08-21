@@ -78,6 +78,7 @@
   font-size: 1em;
   font-weight: unset;
   background: transparent;
+  color: var(--hoverBtnColor);
 }
 
 .MuiGrid-container.linkStyle_box {
@@ -89,10 +90,10 @@
   background: transparent;
   border: 0;
   padding: 0 32px 0 0;
-  color: #4992b1;
+  color: var(--hoverBtnColor);
 }
 .MuiGrid-container .customSelect.linkStyle svg {
-  color: #4992b1;
+  color: var(--hoverBtnColor);
 }
 /* listStyle */
 .MuiButtonBase-root.listStyle_item {

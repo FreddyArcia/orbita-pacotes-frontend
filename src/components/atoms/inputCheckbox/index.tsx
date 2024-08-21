@@ -1,20 +1,7 @@
 import { Checkbox, FormControlLabel, FormGroup } from "@mui/material";
-import { CSSProperties, useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import "./style.css";
-
-type CheckBoxAtomType = {
-  id?: string;
-  name: string;
-  disabled?: boolean;
-  important?: boolean;
-  erroForm?: boolean;
-  defaultValue?: string;
-  checked?: boolean;
-  className?: any;
-  options: Array<{ option: string; value: string }>;
-  style?: CSSProperties;
-  onChangeCallback: (value: { [key: string]: boolean }) => void | undefined;
-};
+import { CheckBoxAtomType } from "./type";
 
 export const InputCheckBoxAtom = ({
   id,
@@ -26,18 +13,28 @@ export const InputCheckBoxAtom = ({
   options,
   onChangeCallback,
 }: CheckBoxAtomType) => {
-  const initialCheckedState = options.reduce((acc, item) => {
-    acc[item.value] = defaultValue === item.value;
-    return acc;
-  }, {} as { [key: string]: boolean });
+  const initialCheckedState = useMemo(() => {
+    return options.reduce((acc, item) => {
+      acc[item.value] = defaultValue === item.value;
+      return acc;
+    }, {} as { [key: string]: boolean });
+  }, [defaultValue]);
 
   const [checkedState, setCheckedState] = useState(initialCheckedState);
 
   useEffect(() => {
-    onChangeCallback(checkedState);
-  }, [checkedState]);
+    setCheckedState(initialCheckedState);
+  }, [defaultValue]);
+
+  // useEffect(() => {
+  //   onChangeCallback(checkedState);
+  // }, [checkedState]);
 
   const handleChange = (value: string) => {
+    onChangeCallback({
+      ...checkedState,
+      [value]: !checkedState[value],
+    });
     setCheckedState((prevState) => ({
       ...prevState,
       [value]: !prevState[value],

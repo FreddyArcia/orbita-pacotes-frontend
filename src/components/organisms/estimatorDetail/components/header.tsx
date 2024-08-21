@@ -11,14 +11,14 @@ import InsertDriveFileRoundedIcon from "@mui/icons-material/InsertDriveFileRound
 import { stateOptions } from "../lib";
 import { useState } from "react";
 import TextAtom from "@/components/atoms/text";
-import { DeleteAction } from "./deleteAction";
-import { DuplicateAction } from "./duplicateAction";
-import { EditAction } from "./editAction";
-import { DeactivateAction } from "./deactivateAction";
+import { DeleteAction } from "./actions/deleteAction";
+import { DuplicateAction } from "./actions/duplicateAction";
+import { EditAction } from "./actions/editAction";
+import { DeactivateAction } from "./actions/deactivateAction";
 
 type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
 
-export const HeaderActions = ({}: {}) => {
+export const Header = ({}: {}) => {
   const [actualState, setActualState] = useState<BudgetStatus>("in-progress");
 
   const handleStateSelect = (value: BudgetStatus) => {
@@ -38,7 +38,7 @@ export const HeaderActions = ({}: {}) => {
             <ColumnAtom style={{ flex: "none", width: "auto" }}>
               <RowAtom alignItems="center" gap={1}>
                 <ColumnAtom style={{ flex: "none", width: "auto" }}>
-                  <TextAtom style={{ color: "var(--mainBtnColor)" }}>
+                  <TextAtom style={{ color: "var(--hoverBtnColor)" }}>
                     Estado:
                   </TextAtom>
                 </ColumnAtom>

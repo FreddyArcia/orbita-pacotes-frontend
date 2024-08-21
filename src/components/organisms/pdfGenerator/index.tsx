@@ -6,7 +6,9 @@ import { BookingDetailData } from "../bookingDetail";
 import { BookingDetail } from "./components/BookingDetail";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { BookingDetailView } from "./components/BookingDetailView";
-
+import SaveAltRoundedIcon from "@mui/icons-material/SaveAltRounded";
+import RowAtom from "@/components/atoms/row";
+import TextAtom from "@/components/atoms/text";
 Font.register(registerFont);
 export type Data =
   | FullPackageData
@@ -19,11 +21,13 @@ const PdfGenerator = ({
   btnLabel,
   salesData,
   type,
+  variant,
 }: {
   data: Data;
   btnLabel?: string;
   salesData?: SalesData;
   type: TypeData;
+  variant?: "link-style" | "outlined-icon";
 }) => {
   const dateToday = new Date();
   const day = dateToday.getDate().toString().padStart(2, "0");
@@ -51,13 +55,30 @@ const PdfGenerator = ({
 
   return (
     <PDFDownloadLink
-      className="PdfGeneralBtn"
+      className={`PdfGeneralBtn ${variant ?? ''}`}
       style={{ padding: 0 }}
       document={renderBuildDocument(data, type)}
       fileName={`${formateDate}_${cleanFileName(generateName(data, type))}.pdf`}
     >
       {({ loading }) =>
-        loading ? "Loading document..." : btnLabel ?? "PDF de orçamento"
+        loading ? (
+          "Loading document..."
+        ) : (
+          <RowAtom gap={1}>
+            <TextAtom>
+              {variant === "outlined-icon" && (
+                <SaveAltRoundedIcon
+                  style={{
+                    verticalAlign: "middle",
+                    fontSize: 20,
+                    marginRight: 8,
+                  }}
+                />
+              )}
+              {btnLabel ?? "PDF de orçamento"}
+            </TextAtom>
+          </RowAtom>
+        )
       }
     </PDFDownloadLink>
   );

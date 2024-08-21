@@ -1,4 +1,5 @@
 import { GridAtom, TitleAtom } from "@/components/atoms";
+import TextAtom from "@/components/atoms/text";
 
 export type BoxListData = {
   option?: string;
@@ -34,12 +35,19 @@ export const DataListBox = ({ title, subTitle, data }: BoxListProps) => {
             if (!item.value) return;
             return (
               <GridAtom key={index + 1}>
-                <p style={{ lineHeight: 1.5 }}>
+                <TextAtom
+                  style={{
+                    lineHeight: 1.5,
+                    // display: "flex",
+                    gap: 5,
+                    width: '100%'
+                  }}
+                >
                   {item.option && (
                     <strong style={{ fontWeight: 500 }}>{item.option}:</strong>
                   )}{" "}
                   {item.value}
-                </p>
+                </TextAtom>
               </GridAtom>
             );
           })}

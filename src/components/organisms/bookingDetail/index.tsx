@@ -1,4 +1,8 @@
-import { ContainerAtom, GridAtom, TitleAtom } from "../../atoms";
+import {
+  ContainerAtom,
+  GridAtom,
+  TitleAtom,
+} from "../../atoms";
 import { DataListBox } from "./components/dataListBox";
 import { MultipleDataListBox } from "./components/multipleDataListBox";
 import { HeaderActions } from "./components/headerActions";
@@ -30,13 +34,14 @@ export const BookingDetailOrganism = () => {
     flightData,
     paymentInfo,
     agentInfoData,
+    taxInfoData,
     generalInfoData,
   } = useBookingDetail(bookingData);
 
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
-        <HeaderActions bookingData={bookingData!}/>
+        <HeaderActions bookingData={bookingData!} />
 
         {generalInfoData && (
           <DataListBox title="Informações gerais" data={generalInfoData} />
@@ -46,7 +51,11 @@ export const BookingDetailOrganism = () => {
           <DataListBox title="Dados da agência" data={agentInfoData} />
         )}
 
-        {paymentInfo && bookingData?.payment_dates.length! > 0 && (
+        {taxInfoData && (
+          <DataListBox title="Informações de tax" data={taxInfoData} />
+        )}
+
+        {paymentInfo && (
           <DataListBox title="Informações de pagamento" data={paymentInfo} />
         )}
 
@@ -78,7 +87,11 @@ export const BookingDetailOrganism = () => {
           </GridAtom>
         )}
 
-        {bookingData && <ExtraInfo data={bookingData} />}
+        {bookingData && (
+          <ExtraInfo
+            data={bookingData}
+          />
+        )}
       </GridAtom>
     </ContainerAtom>
   );

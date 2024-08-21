@@ -91,7 +91,9 @@
   padding: 0 32px 0 0;
   color: #4992b1;
 }
-
+.MuiGrid-container .customSelect.linkStyle svg {
+  color: #4992b1;
+}
 /* listStyle */
 .MuiButtonBase-root.listStyle_item {
   border: 0;

@@ -1,8 +1,14 @@
 .dialogAtom .MuiDialog-paper {
     border-radius: 12px;
-    max-width: 900px;
     width: 100%;
     gap: 32px;
+}
+.dialogAtom.regular .MuiDialog-paper {
+    max-width: 900px;
+}
+.dialogAtom.small .MuiDialog-paper {
+    max-width: initial;
+    width: auto;
 }
 .dialogAtom .MuiDialog-paper h1 {
     margin-bottom: 16px;

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { AssociateCollectionActions } from "./components/associateCollectionActions";
 import { AddCollectionForm } from "./components/AddCollectionForm";
 import { ItemColectionDetail } from "./components/itemColectionDetail";
+import { useCourier } from "@/lib/CourierContext";
+
 export interface TableDataProps {
   id?: number;
   name?: string;
@@ -12,16 +14,58 @@ export interface TableDataProps {
   date_created?: string;
   stage?: string;
 }
+
+export type CloseDialogType = "cancel" | "error" | "success" | "save";
+export type CollectionActionType =
+  | "associate"
+  | "create"
+  | "edit"
+  | "move"
+  | "duplicate";
+
 export const AssociateCollection = ({
   moveCollection,
+  onlyAdd,
+  action,
 }: {
   moveCollection?: boolean;
+  onlyAdd?: boolean;
+  action?: CollectionActionType;
 }) => {
-  const [addNewColection, setAddNewColection] = useState(false);
+  const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
   const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
 
-  if (addNewColection) {
-    return <AddCollectionForm setAddNewColection={setAddNewColection} />;
+  const { courier, setCourier } = useCourier();
+
+  const handleCloseDialog = (action: CloseDialogType) => {
+    if (action === "success") {
+      setTimeout(() => {
+        setCourier({
+          ...courier,
+          isOpen: true,
+          duration: 3000,
+          type: "snackbar",
+          severity: "success",
+          message: "Coleção criada com sucesso.",
+        });
+      }, 100);
+    }
+    setCourier({
+      ...courier,
+      isOpen: false,
+      type: "dialog",
+    });
+  };
+
+  if (addNewColection || onlyAdd) {
+    return (
+      <AddCollectionForm
+        action={action ?? "create"}
+        onlyAdd={onlyAdd}
+        setAddNewColection={setAddNewColection}
+        handleCloseDialog={handleCloseDialog}
+      />
+    );
   }
 
   return (
@@ -56,6 +100,7 @@ export const AssociateCollection = ({
       <AssociateCollectionActions
         itemSelected={itemSelected}
         setAddNewColection={setAddNewColection}
+        handleCloseDialog={handleCloseDialog}
       />
     </GridAtom>
   );

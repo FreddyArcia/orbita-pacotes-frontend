@@ -7,16 +7,16 @@ import {
   FilterByReference,
   FilterByState,
 } from "./filters";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { GetEstimatorData } from "@/api/packages/bookings/type";
 
 export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
 }: {
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
+  setGridData: React.Dispatch<React.SetStateAction<GetEstimatorData[]>>;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetBookingsData[];
+  mainGridData: GetEstimatorData[];
 }) => {
   const { width, clearFilters } = useSideFilterData(
     setGridData,
@@ -51,20 +51,17 @@ export const SideFilterData = ({
           gridRef={gridRef}
         />
 
-        <GridAtom gap={1}>
-          <FilterByDate
-            setGridData={setGridData}
-            mainGridData={mainGridData}
-            gridRef={gridRef}
-          />
-
           <FilterByCheckInCheckOut
             setGridData={setGridData}
             mainGridData={mainGridData}
             gridRef={gridRef}
           />
+          <FilterByDate
+            setGridData={setGridData}
+            mainGridData={mainGridData}
+            gridRef={gridRef}
+          />
         </GridAtom>
-      </GridAtom>
     </CardAtom>
   );
 };

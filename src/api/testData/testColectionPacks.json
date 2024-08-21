@@ -1,0 +1,2354 @@
+[
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg2",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg3",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg4",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg5",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg6",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  },
+  {
+    "uuid_id": "q34t-5e6uy-j678j-34t-strhs4-tryg7",
+    "package_hotel": {
+      "hotel_stays": [
+        {
+          "id": 1,
+          "hotels": [
+            {
+              "id": 1,
+              "code": "JP02906V",
+              "image": "",
+              "stars": 2,
+              "hotel_name": "Family Selection at Grand Palladium Costa Mujeres Resort & Spa",
+              "hotel_state": "OK",
+              "distributions": [
+                {
+                  "id": 1,
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "price": -1,
+                      "currency": "EUR",
+                      "room_type": "FS Family Suite Junior Suite Beachside",
+                      "pension_type": "AI",
+                      "token": "JP02906V"
+                    },
+                    {
+                      "id": 2,
+                      "price": 416,
+                      "currency": "EUR",
+                      "room_type": "CMU FS Junior Suite PA BS",
+                      "pension_type": "AI"
+                    }
+                  ]
+                }
+              ],
+              "hotel_address": "",
+              "hotel_description": ""
+            }
+          ],
+          "check_in": "2024-05-31",
+          "check_out": "2024-06-10"
+        }
+      ]
+    },
+    "package_flight": [
+      {
+        "id": 1,
+        "price": 0,
+        "currency": "EUR",
+        "option_type": "included",
+        "inbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "16:30:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "TUE",
+              "time": "12:10:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-11",
+              "airport_code": "MAD",
+              "flight_number": "2502"
+            },
+            "take_off_data": {
+              "day": "MON",
+              "time": "19:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-06-10",
+              "airport_code": "CUN",
+              "flight_number": "2502"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        },
+        "outbound_flight": {
+          "id": 1,
+          "price": 0,
+          "currency": "EUR",
+          "flight_time": "3:10:00",
+          "option_type": "INCLUDED",
+          "flight_class": "U",
+          "flight_dates": {
+            "scales": [],
+            "landing_data": {
+              "day": "FRI",
+              "time": "17:40:00",
+              "location": "Cancún",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "CUN",
+              "flight_number": "2501"
+            },
+            "take_off_data": {
+              "day": "FRI",
+              "time": "14:30:00",
+              "location": "Madrid",
+              "airlineName": "World2Fly",
+              "flight_date": "2024-05-31",
+              "airport_code": "MAD",
+              "flight_number": "2501"
+            }
+          },
+          "baggage_weight": "",
+          "kind_flight_fare": ""
+        }
+      }
+    ],
+    "package_details": {
+      "currency": "Euro",
+      "net_price": "675",
+      "product_code": "W2COSKID",
+      "total_price": "5753",
+      "commition_value": "5078",
+      "commissionable_price": "5078",
+      "commition_percentage": "11.73300886494003",
+      "noncommissionable_price": "675"
+    },
+    "package_services": [
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Aeropuerto - Hotel Costa Mujeres o Playa Mujeres (Aeropuerto / )",
+        "currency": "EUR",
+        "service_id": "Jl6iZcGyCus0iq-fKaAj7zSYBqHfnNyKehGuLpvyRf4=",
+        "description": "Transfer service from the airport to the lodging",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asistencia en destino Mexico W2F\t (Aeroporto /  Aeroporto)",
+        "currency": "EUR",
+        "service_id": "iVwvlA_c6RLkb9bEKot-zijpiOa3l38nBc8QA8p9Xbo=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Asignación de Asientos",
+        "currency": "EUR",
+        "service_id": "SsWJ9ehvN8ZzsR1gZgUXTOSJFlnOnEQPbMeXwxIyinI=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Facturación en mostrador y embarque preferente",
+        "currency": "EUR",
+        "service_id": "5IgPxpKdvoaHMJrcmNeeUBiBy7qJjblA4UQSNwm7jRw=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Set Comfort W2Fly a bordo",
+        "currency": "EUR",
+        "service_id": "Vrg-0-F2OQglY0ins2I-_lPe-TXqba-F2Ev_hRySQtM=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Servicio de bebidas en el vuelo - QUALITY",
+        "currency": "EUR",
+        "service_id": "v4eLBFTOaAT_tx-vHNSWI6rXMP13r4yAczXgLACp8FA=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "algop": [],
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Fiesta Pure Maya exclusiva Newblue con bebidas incluidas",
+        "currency": "EUR",
+        "service_id": "gnJZKmEgXPIuOqAczjp4Xs7IlXOALsaSGX66zVRDgFY=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Carrito Bebe en destino",
+        "currency": "EUR",
+        "service_id": "Dek0DG-cU5rPzBa33dsp123HmIZ--EAGTqGhtMDP6Bc=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "service",
+        "image": "",
+        "price": 0,
+        "title": "Regalo bienvenida para los niños",
+        "currency": "EUR",
+        "service_id": "OtJ5cac8n61sQQ-jKqpnwX9Z7YkOK2um0poWkpVFeR8=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "insurance",
+        "image": "",
+        "price": 0,
+        "title": "Seguro Inclusión PLUS",
+        "currency": "EUR",
+        "service_id": "Gi9ed3sp52DlEOHwqYo1s1x488sJPvzj0TwIRzGGZ2M=",
+        "description": "",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      },
+      {
+        "id": 1,
+        "type": "transfer",
+        "image": "",
+        "price": 0,
+        "title": "Traslado Directo Hotel Costa Mujeres o Playa Mujeres - Aeropuerto(Family Selection at Grand Palladium Costa Mujeres Resort & Spa / Aeropuerto)",
+        "currency": "EUR",
+        "service_id": "Nq9ZBR2Spc2XVakt6JRD784KkeeCTv1bywBXBtYV_aI=",
+        "description": "Transfer service from the lodging to the airport",
+        "option_type": "included",
+        "selection_type": "single",
+        "maxSelectedItems": 1,
+        "minSelectedItems": 1
+      }
+    ],
+    "package_search": {
+      "distributions": [
+        {
+          "adults": 2,
+          "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+          "children": 1,
+          "request_time": "2024-05-13T10:21:04.703567Z",
+          "childrenageto": 11,
+          "childrenagefrom": 0,
+          "create_timestamp": "2024-05-13T10:21:04.703567Z"
+        }
+      ],
+      "check_in_dates": {
+        "date": "2024-05-31",
+        "origin": "MAD",
+        "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
+        "request_time": "2024-05-13T10:21:04.982097Z",
+        "create_timestamp": "2024-05-13T10:21:04.982097Z"
+      },
+      "package_details": {
+        "zone": "Playa Mujeres y Costa Mujeres",
+        "nights": [7, 10, 11, 14, 17, 21, 28],
+        "user_id": "default",
+        "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "product_id": "93",
+        "product_name": "Kids Friendly - Playa Mujeres y Costa Mujeres",
+        "request_time": "2024-05-13T10:21:04.514120Z",
+        "destination_id": "WLCZ470",
+        "create_timestamp": "2024-04-26T17:05:28.046016Z",
+        "destination_serial_id": 93
+      },
+      "availability_request": {
+        "provider": "newblue",
+        "distributions": [
+          {
+            "adults": 2,
+            "uuid_id": "84f07213-ea87-4ecb-9e91-b9822822a261",
+            "children": 1,
+            "children_ages": null
+          }
+        ],
+        "check_in_dates": {
+          "date": "2024-05-31",
+          "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
+        },
+        "package_details": {
+          "nights": [10],
+          "uuid_id": "e779c19e-55cd-4209-973c-40d6dd61f833"
+        }
+      }
+    }
+  }
+]

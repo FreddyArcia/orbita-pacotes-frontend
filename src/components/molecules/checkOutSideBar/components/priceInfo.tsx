@@ -31,7 +31,7 @@ export const PriceInfo = () => {
           </TitleAtom>
         </TitleAtom>
         <TitleAtom type="h1" style={{ color: "#4992B1" }}>
-          {formatNumberWithCommas(Number(price.toFixed(2)))}€
+          {formatNumberWithCommas(Number(price))}€
         </TitleAtom>
       </GridAtom>
     </GridAtom>

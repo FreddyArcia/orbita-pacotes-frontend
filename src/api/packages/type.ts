@@ -29,28 +29,30 @@ export interface ApiResponsePackages {
   data?: ResponsePackagesData;
   errorData?: any;
 }
-
-export interface FullPackageData {
+export interface PackageDataIt {
   // packData
-  uuid_id: string;
-  package_details: FullPackageDetails;
+  uuid_id?: string;
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;
   package_services: Array<PackageServices>;
-  package_search?: FullAvailabilityRequest;
+  package_details: FullPackageDetails;
 }
 
+export type FullPackageData = {
+  package_search?: FullAvailabilityRequest;
+} & PackageDataIt
+
 export interface FullPackageDetails {
-  price_pvp: number;
-  commissionable_price: number;
-  noncommissionable_price: number;
-  commition_percentage: number;
-  commition_value: number;
-  committion_taxes: number;
-  net_price: number;
-  total_price: number;
+  price_pvp?: string;
+  commissionable_price?: string;
+  noncommissionable_price?: string;
+  commition_percentage?: string;
+  commition_value?: string;
+  committion_taxes?: string;
+  net_price: string;
+  total_price: string;
   product_code?: string;
-  currency: string;
+  currency?: string;
 }
 
 export interface DistributionForm {
@@ -86,8 +88,6 @@ export interface Hotels {
   hotel_address: string;
   hotel_description: string;
   distributions: Array<Distributions>;
-  operator_name: string | null;
-  pension_type: string | null;
   stars: number;
 }
 
@@ -148,7 +148,7 @@ export interface FlightInfo {
   flight_date: string;
   location: string;
   airport_code: string;
-  flight_number?: number;
+  flight_number?: string;
 }
 
 // [PackageServices]

@@ -37,11 +37,12 @@ export const PackageDetailsOrganisms = () => {
 
     const preData = {
       provider: packData.package_search?.package_details.provider!,
-      request_uuid: packData.uuid_id,
+      request_uuid: packData.uuid_id!,
       data: {
         package_hotel: packData.package_hotel,
         package_flight: packData.package_flight,
         package_services: packData.package_services,
+        package_details: packData.package_details
       },
     };
 

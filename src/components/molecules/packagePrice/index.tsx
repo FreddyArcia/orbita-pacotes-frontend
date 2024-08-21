@@ -27,7 +27,7 @@ export const PriceInfo = ({
 
   const price = useMemo(() => {
     const { fullPrice } = handlePackFullPrice(packData);
-    return fullPrice;
+    return Number(fullPrice);
   }, [packData]);
 
   return (
@@ -41,7 +41,7 @@ export const PriceInfo = ({
                 <b>Antes</b>
                 <br />
                 {formatNumberWithCommas(
-                  Number(packData?.package_details.total_price.toFixed(2))
+                  Number(packData?.package_details.total_price)
                 )}
                 €
               </TitleAtom>

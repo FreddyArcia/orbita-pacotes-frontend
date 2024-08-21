@@ -2,12 +2,12 @@ import { useCallback } from "react";
 
 import { AgGridReact } from "ag-grid-react";
 import useWindowSize from "@/hooks/useWindowSize";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { GetEstimatorData } from "@/api/packages/bookings/type";
 
 const useSideFilterData = (
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>,
+  setGridData: React.Dispatch<React.SetStateAction<GetEstimatorData[]>>,
   gridRef: React.RefObject<AgGridReact<any>>,
-  mainGridData: GetBookingsData[]
+  mainGridData: GetEstimatorData[]
 ) => {
   const { width } = useWindowSize();
 

@@ -42,11 +42,11 @@
   border-color: #bb2b34;
 }
 
-.generalBtn .MuiButton-startIcon {
+.generalBtn:not(.linkStyle) .MuiButton-startIcon {
   margin-right: 8px;
 }
 
-.generalBtn .MuiButton-endIcon {
+.generalBtn:not(.linkStyle) .MuiButton-endIcon {
   margin: 0;
   position: absolute;
   right: 7px;

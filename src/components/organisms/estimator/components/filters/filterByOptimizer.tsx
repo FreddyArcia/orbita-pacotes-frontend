@@ -1,18 +1,13 @@
 import { GridAtom, InputCheckBoxAtom, LabelAtom } from "@/components/atoms";
 import useSideFilterData from "../../hook/useSideFilterData";
-import { AgGridReact } from "ag-grid-react";
 import { optimizerOptions } from "../../lib";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { FilterType } from "./type";
 
 export const FilterByOptimizer = ({
   setGridData,
   mainGridData,
   gridRef,
-}: {
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
-  gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetBookingsData[];
-}) => {
+}: FilterType) => {
   const { onFilterByCheckBox } = useSideFilterData(
     setGridData,
     gridRef,

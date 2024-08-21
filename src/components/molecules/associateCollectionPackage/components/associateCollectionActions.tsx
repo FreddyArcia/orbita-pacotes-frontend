@@ -1,37 +1,18 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { useCourier } from "@/lib/CourierContext";
-import { TableDataProps } from "..";
+import { CloseDialogType, TableDataProps } from "..";
 import useWindowSize from "@/hooks/useWindowSize";
 
 export const AssociateCollectionActions = ({
   itemSelected,
   setAddNewColection,
+  handleCloseDialog,
 }: {
   itemSelected: TableDataProps | null;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
+  handleCloseDialog: (action: CloseDialogType) => void;
 }) => {
   const { width } = useWindowSize();
-  const { courier, setCourier } = useCourier();
-  const handleCloseDialog = (action: string) => {
-    setTimeout(() => {
-      setCourier({
-        ...courier,
-        isOpen: true,
-        duration: 3000,
-        type: "snackbar",
-        severity: action === "cancel" ? "error" : "success",
-        message:
-          action === "cancel"
-            ? "Dados não actualizados!"
-            : "Os dados foram actualizados!",
-      });
-    }, 100);
-    setCourier({
-      ...courier,
-      isOpen: false,
-      type: "dialog",
-    });
-  };
+
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
       <hr

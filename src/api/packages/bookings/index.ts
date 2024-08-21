@@ -9,6 +9,7 @@ import getBookingDetailsData from "../../testData/getBookingDetails.json";
 import {
   BookingRequirements,
   GetBookingDetailsResponse,
+  GetBookingsData,
   PreBookingRequirements,
 } from "./type";
 import { ApiResponsePackages } from "../type";
@@ -117,7 +118,7 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getBookingData as any,
+        data: getBookingData.data as GetBookingsData[],
       };
       return newData;
     }
@@ -143,7 +144,7 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
       return handleAppError({ ...response, status_code: 422 }, response.detail);
     }
 
-    const new_data = response.data;
+    const new_data = response.data as GetBookingsData[];
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
@@ -160,7 +161,7 @@ export const get_booking_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getBookingDetailsData.data as GetBookingDetailsResponse,
+        data: {...getBookingDetailsData.data} as GetBookingDetailsResponse,
       };
       return newData;
     }

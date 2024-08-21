@@ -4,7 +4,7 @@ import { DividingLineAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { PseudoTable } from "@/components/atoms/pseudoTable";
 import { formatNumberWithCommas } from "@/utils";
 
-export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
+export const ExtraInfo = ({ data, totalPrice }: { data: PreBookingInfo, totalPrice?: number }) => {
 
   const emissionConditions = data?.emission_conditions?.map((item) => {
     return [
@@ -89,7 +89,7 @@ export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
           </GridAtom>
         </GridAtom>
       )}
-      {data?.payment_dates.length > 0 && (
+      {data?.payment_dates.length > 0 || totalPrice && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <GridAtom direction="row" justifyContent="space-between" gap={2}>
@@ -98,7 +98,7 @@ export const ExtraInfo = ({ data }: { data: PreBookingInfo }) => {
             </GridAtom>
             <GridAtom style={{ width: "initial", flex: 1 }}>
               <TitleAtom type="span">
-                {formatNumberWithCommas(data.payment_dates[0].amount)} €
+                {formatNumberWithCommas(totalPrice || data.payment_dates[0].amount)} €
               </TitleAtom>
             </GridAtom>
           </GridAtom>

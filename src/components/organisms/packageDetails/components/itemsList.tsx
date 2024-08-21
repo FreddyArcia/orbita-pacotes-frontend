@@ -2,19 +2,20 @@ import { GridAtom, TitleAtom } from "@/components/atoms";
 import { formatNumberWithCommas } from "@/utils";
 
 interface PropsType {
-  value: number;
+  value: string;
   text?: string;
   simbol?: string;
 }
 
 const Item = ({ text, value, simbol }: PropsType) => {
+
   return (
     <GridAtom direction="row" justifyContent="space-between">
       <TitleAtom style={{ flex: "initial", width: "auto" }} type="span">
         {text}
       </TitleAtom>
       <TitleAtom style={{ flex: "initial", width: "auto" }} type="span">
-        {formatNumberWithCommas(Number(value.toFixed(2)))}
+        {formatNumberWithCommas(Number(value))}
         {simbol}
       </TitleAtom>
     </GridAtom>

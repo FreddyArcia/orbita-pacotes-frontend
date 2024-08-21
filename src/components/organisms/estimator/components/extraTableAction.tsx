@@ -1,16 +1,26 @@
 import { ButtonAtom } from "@/components/atoms";
-import { navigateTo } from "@/utils";
+import { AssociateCollection } from "@/components/molecules";
+import { useCourier } from "@/lib/CourierContext";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 
 export const ExtraActionNode = () => {
+  const { setCourier } = useCourier();
+
+  const handleEstimator = () => {
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      contentNode: <AssociateCollection onlyAdd={true} />,
+    });
+  };
   return (
     <ButtonAtom
       onClick={() => {
-        navigateTo("/");
+        handleEstimator();
       }}
       startIcon={<AddRoundedIcon />}
     >
-      Nova reserva
+      Nova coleção
     </ButtonAtom>
   );
 };

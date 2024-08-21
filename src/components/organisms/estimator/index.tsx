@@ -7,18 +7,19 @@ import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
 import { useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { GetEstimatorData } from "@/api/packages/bookings/type";
 
 export const EstimatorOrganism = () => {
-  const [gridData, setGridData] = useState<GetBookingsData[]>(testData);
+  const [gridData, setGridData] = useState<GetEstimatorData[]>(testData);
   const gridRef = useRef<AgGridReact>(null);
+
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <GridAtom>
           <TitleAtom type="h1">Orçamentador (Em construção)</TitleAtom>
         </GridAtom>
-        <GridAtom style={{ pointerEvents: "none", opacity: 0.2 }}>
+        <GridAtom>
           <SideFilterTableMolecule
             sideNode={
               <SideFilterData
@@ -34,11 +35,9 @@ export const EstimatorOrganism = () => {
                 length={20}
                 tableStyle="table"
                 rowData={gridData}
-                mainColDefs={colDefs(gridData)}
+                mainColDefs={colDefs()}
                 onCellClicked={(e) => {
-                  if (e.colDef.field !== "id") {
-                    navigateTo("/booking/detail");
-                  }
+                    navigateTo("estimator/detail/"+e.data.booking_uuid);
                 }}
                 externalGridRef={gridRef}
                 extraActionNode={<ExtraActionNode />}

@@ -18,6 +18,7 @@ type DialogAtomType = {
   onCallBack: (instruction: string) => void;
   description: React.ReactNode;
   actionDialog: React.ReactNode;
+  size: 'big' | 'regular' | 'small'
 };
 
 export const DialogAtom = ({
@@ -27,14 +28,18 @@ export const DialogAtom = ({
   description,
   onCallBack,
   actionDialog,
+  size,
 }: DialogAtomType) => {
   const { width } = useWindowSize();
+
+  if(!isDialogOpen) return;
+
   return (
     <Dialog
       open={isDialogOpen}
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description"
-      className="dialogAtom"
+      className={`dialogAtom ${size ?? 'regular'}`}
     >
       <GridAtom
         gap={1}

@@ -1,17 +1,12 @@
 import { GridAtom, InputTextAtom, LabelAtom } from "@/components/atoms";
 import useSideFilterData from "../../hook/useSideFilterData";
-import { AgGridReact } from "ag-grid-react";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { FilterType } from "./type";
 
 export const FilterByReference = ({
   setGridData,
   mainGridData,
   gridRef,
-}: {
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
-  gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetBookingsData[];
-}) => {
+}: FilterType) => {
   const { onFilterByTextBox } = useSideFilterData(
     setGridData,
     gridRef,

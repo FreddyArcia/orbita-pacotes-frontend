@@ -36,7 +36,7 @@ export const MultipleDataListBox = ({
             >
               <DataListBox
                 title={title}
-                subTitle={`${subTitle} ${rowIndex * 3 + colIndex + 1}`}
+                subTitle={subTitle ? `${subTitle} ${rowIndex * 3 + colIndex + 1}` : undefined}
                 data={item}
               />
             </View>

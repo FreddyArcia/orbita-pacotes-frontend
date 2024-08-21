@@ -192,7 +192,8 @@ export const hexToHSL = (hex: string): { h: number; s: number; l: number } => {
 };
 
 export const formatNumberWithCommas = (value: number): string => {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const prevValue = Number(value.toFixed(2)) 
+  return prevValue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 };
 export const msToH = (ms: number): number => Math.floor(ms / 3600000);
 

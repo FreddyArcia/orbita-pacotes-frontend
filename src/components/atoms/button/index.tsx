@@ -32,11 +32,11 @@ export const ButtonAtom = ({
       disabled={disabled ?? false}
       className={`
         generalBtn 
-        ${color+'_color' ?? ""} 
+        ${color ? color + "_color" : ""} 
         ${variant ?? ""} 
         ${adVariant ?? ""} 
         ${size ? "btn_" + size : ""}
-        ${className ?? className}
+        ${className ?? ""}
         `}
       variant={variant ?? "contained"}
       style={{ ...style }}

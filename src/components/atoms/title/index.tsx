@@ -1,5 +1,3 @@
-"use client";
-
 import ColumnAtom from "../column";
 import RowAtom from "../row";
 import { TypeTitle } from "./lib/typesTitle";

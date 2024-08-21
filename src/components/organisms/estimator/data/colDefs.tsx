@@ -1,56 +1,13 @@
 import { ColDefsType } from "@/components/atoms/table/type";
-import { ActionMenuTable } from "../components/actionMenuTable";
-import { GetBookingsData } from "@/api/packages/bookings/type";
 
-// import { ButtonAtom } from "../../../atoms";
-// import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
-// import { decoderPensionType } from "@/api/utils";
-
-// const CustomButtonComponent = () => {
-//   return (
-//     <ButtonAtom
-//       variant="outlined"
-//       onClick={() => {}}
-//       startIcon={<DoneRoundedIcon style={{ color: "var(--mainBtnColor)" }} />}
-//     >
-//       <span className="noSelected">Selecionar</span>
-//       <span className="Selected">Selecionado</span>
-//     </ButtonAtom>
-//   );
-// };
-
-// const RenderPensionType = (e: any) => {
-//   return <span>{decoderPensionType(e.value)}</span>;
-// };
-// const RenderPrice = (e: any) => {
-//   return (
-//     <span>{e.value > 0 ? "+" + e.value.toFixed(2) : e.value.toFixed(2)} €</span>
-//   );
-// };
-
-const handleActionMenu = (e: any, data: GetBookingsData[]) => {
-  return <ActionMenuTable id={e.value} data={data} />;
-};
-
-export const colDefs = (data: GetBookingsData[]): ColDefsType[] => [
+export const colDefs = (): ColDefsType[] => [
   {
-    field: "id",
-    sortable: false,
-    headerName: "",
-    cellClass: "customCell",
-    minWidth: 40,
-    cellRenderer: (e) => {
-      return handleActionMenu(e, data);
-    },
-    flex: 1,
-  },
-  {
-    field: "booking",
+    field: "created_at",
     sortable: true,
-    headerName: "Reserva",
+    headerName: "Criação",
     cellClass: "customCell",
     minWidth: 160,
-    flex: 3,
+    flex: 1,
   },
   {
     field: "refCode",
@@ -58,14 +15,24 @@ export const colDefs = (data: GetBookingsData[]): ColDefsType[] => [
     headerName: "Referência",
     cellClass: "customCell",
     minWidth: 140,
-    flex: 2,
+    flex: 1,
+  },
+  {
+    field: "holder",
+    sortable: true,
+    headerName: "Cliente",
+    cellClass: "customCell",
+    minWidth: 120,
+    flex: 1,
   },
   {
     field: "state",
     sortable: true,
     filter: "agSetColumnFilter",
-    headerName: "Estado",
+    headerName: "Estado",         
     cellClass: "customCell",
+    minWidth: 120,
+    flex: 1,
     cellStyle: (params: any) => {
       if (params.value === "---") {
         return { color: "#8c3e3e" };
@@ -77,29 +44,5 @@ export const colDefs = (data: GetBookingsData[]): ColDefsType[] => [
         return { color: "#7f93a0" };
       }
     },
-  },
-  {
-    field: "holder",
-    sortable: true,
-    headerName: "Titular",
-    cellClass: "customCell",
-    minWidth: 120,
-    flex: 1,
-  },
-  {
-    field: "checkin",
-    sortable: false,
-    headerName: "Check-in",
-    cellClass: "CellAction",
-    minWidth: 180,
-    flex: 1,
-  },
-  {
-    field: "checkout",
-    sortable: false,
-    headerName: "Check-out",
-    cellClass: "CellAction",
-    minWidth: 180,
-    flex: 1,
-  },
+  }
 ];

@@ -30,16 +30,16 @@ export const DataListBox = ({ title, subTitle, data }: BoxListProps) => {
             {subTitle}
           </Text>
         )}
-        <View style={styles.box}>
+        <View style={[styles.box, {gap: 6}]}>
           {data.map((item: BoxListData, index: number) => {
             if (!item.value) return;
             return (
               <View style={styles.box} key={index + 1}>
                 <Text style={styles.text}>
                   {item.option && (
-                    <Text style={styles.text_bold}>{item.option}:</Text>
+                    <Text style={[styles.text, {color: '#000'}]}>{item.option}:</Text>
                   )}{" "}
-                  <Text style={[styles.text, { opacity: 0.7 }]}>
+                  <Text style={[styles.text]}>
                     {item.value}
                   </Text>
                 </Text>

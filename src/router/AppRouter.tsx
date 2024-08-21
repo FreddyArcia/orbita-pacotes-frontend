@@ -11,6 +11,7 @@ import {
   PackageSalesReceiptPage,
 } from "../pages";
 import Layout from "../components/layout";
+import { EstimatorDetailPage } from "@/pages/estimatorDetail";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -60,8 +61,15 @@ const RouteLists = () => {
           element={<PackageSalesReceiptPage />}
         />
         <Route path="bookings" element={<BookingsPage />} />
-        <Route path="booking/detail/:booking_uuid" element={<BookingDetailPage />} />
+        <Route
+          path="booking/detail/:booking_uuid"
+          element={<BookingDetailPage />}
+        />
         <Route path="estimator" element={<EstimatorPage />} />
+        <Route
+          path="estimator/detail/:uuid"
+          element={<EstimatorDetailPage />}
+        />
         {/* <Route
           path="check_out"
           element={

@@ -72,7 +72,14 @@ export interface GetBookingsData {
   checkin: string;
   checkout: string;
 }
-
+export interface GetEstimatorData {
+  id: number;
+  booking_uuid: string;
+  colectionUUID: string;
+  created_at: string;
+  refCode: string;
+  state: string;
+}
 export type GetBookingDetailsResponse = {
   booking: BookingData;
   tax_data: Array<TaxData>;

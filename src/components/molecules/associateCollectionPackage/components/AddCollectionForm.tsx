@@ -6,6 +6,8 @@ import {
 } from "@/components/atoms";
 import { useState } from "react";
 import { AddCollectionActions } from "./AddCollectionActions";
+import { CloseDialogType, CollectionActionType } from "..";
+import TextAtom from "@/components/atoms/text";
 
 export interface FormDataProps {
   name?: string;
@@ -16,31 +18,63 @@ export interface FormDataProps {
 }
 export const AddCollectionForm = ({
   setAddNewColection,
+  handleCloseDialog,
+  onlyAdd,
+  action,
 }: {
+  handleCloseDialog: (action: CloseDialogType) => void;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
+  onlyAdd?: boolean;
+  action: CollectionActionType;
 }) => {
   const [formData, setFormData] = useState<FormDataProps | null>({
     code: "2d332wrt4p354y",
   });
   const [error, setError] = useState(false);
+
   const handleOnCallBack = (data: string) => {
     if (data === "error") {
       setError(true);
     }
     if (data === "continue") {
       console.log("[AddCollectionForm]", formData);
-      setAddNewColection(false);
+      if (onlyAdd) {
+        handleCloseDialog("success");
+      } else {
+        setAddNewColection(false);
+      }
     }
     if (data === "cancel") {
-      setAddNewColection(false);
+      if (onlyAdd) {
+        handleCloseDialog("cancel");
+      } else {
+        setAddNewColection(false);
+      }
     }
   };
   return (
     <GridAtom gap={3} style={{ width: "100%" }}>
-      <GridAtom gap={3}>
-        <TitleAtom type="h2">Criar nova coleção</TitleAtom>
-        <p>Agente: Nome do agente</p>
-      </GridAtom>
+      {action === "create" && (
+        <GridAtom gap={3}>
+          <TitleAtom type="h2">Criar nova coleção</TitleAtom>
+          <TextAtom>Agente: Nome do agente</TextAtom>
+        </GridAtom>
+      )}
+      {action === "duplicate" && (
+        <GridAtom gap={3}>
+          <TitleAtom type="h2">Duplicar coleção</TitleAtom>
+          <TextAtom>
+            Os pacotes adicionados à coleção de origem serão copiados para a
+            nova coleção.
+          </TextAtom>
+        </GridAtom>
+      )}
+      {action === "edit" && (
+        <GridAtom gap={3}>
+          <TitleAtom type="h2">Editar coleção</TitleAtom>
+          <TextAtom>Agente: Nome do agente</TextAtom>
+        </GridAtom>
+      )}
       <GridAtom gap={3}>
         <GridAtom direction="row" gap={3}>
           <GridAtom style={{ flex: 1 }}>

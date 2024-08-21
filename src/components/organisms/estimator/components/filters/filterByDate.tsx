@@ -1,19 +1,14 @@
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import useSideFilterData from "../../hook/useSideFilterData";
-import { AgGridReact } from "ag-grid-react";
 import { useMemo } from "react";
 import { parseDateToUx } from "@/components/atoms/inputDate/hook/parseDateToUx";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import { FilterType } from "./type";
 
 export const FilterByDate = ({
   setGridData,
   mainGridData,
   gridRef,
-}: {
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
-  gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetBookingsData[];
-}) => {
+}: FilterType) => {
   const { onFilterBySelect } = useSideFilterData(
     setGridData,
     gridRef,
@@ -22,8 +17,8 @@ export const FilterByDate = ({
 
   const dateOptions = useMemo(() => {
     return mainGridData.map((item) => ({
-      option: parseDateToUx(item.booking),
-      value: item.booking,
+      option: parseDateToUx(item.created_at),
+      value: item.created_at,
     }));
   }, []);
 

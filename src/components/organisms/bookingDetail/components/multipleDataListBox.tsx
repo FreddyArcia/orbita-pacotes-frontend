@@ -18,14 +18,14 @@ export const MultipleDataListBox = ({
             key={index + 1}
             style={{
               width: "auto",
-              flex: '1 0 33%',
-              maxWidth: 380,
+              flex: '1 0 33.333%',
+              maxWidth: 430,
               minWidth: 280,
             }}
           >
             <DataListBox
               title={title}
-              subTitle={`${subTitle} ${index + 1}`}
+              subTitle={subTitle ? `${subTitle} ${index + 1}` : undefined}
               data={item}
             />
           </GridAtom>

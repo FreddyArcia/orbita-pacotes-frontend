@@ -11,6 +11,7 @@ import {
 } from "@/api/packages/type";
 import { convertDateFormat, numberOfNights, summarizeTime } from "@/api/utils";
 import { renderDistributionsToString } from "@/components/molecules/mainPackage/rendering/hotel/lib/renderDistributions";
+import { formatNumberWithCommas } from "@/utils";
 
 export const useBookingDetail = (
   bookingData: GetBookingDetailsResponse | null
@@ -19,7 +20,7 @@ export const useBookingDetail = (
     if (!bookingData) return undefined;
     const { package_services } = bookingData.selected_data;
     const presetData = package_services.map((ser: PackageServices) => [
-      { option: "Título",value: ser.title },
+      { option: "Título", value: ser.title },
       { option: "Descrição", value: ser.description },
       { option: "Quantidade", value: ser.quantity ?? "" },
       { option: "Data", value: ser.date ?? "" },
@@ -69,10 +70,6 @@ export const useBookingDetail = (
           stay.check_out,
           true
         )}  (${numberOfNights(`${stay.check_in} - ${stay.check_out}`)} Noites)`,
-      },
-      {
-        option: "Pensão",
-        value: stay.hotels[0].pension_type ?? "",
       },
       {
         option: "Hóspedes",
@@ -167,21 +164,56 @@ export const useBookingDetail = (
     if (!bookingData) return undefined;
     const { package_details } = bookingData.selected_data;
     const presetData = [
-      { option: "Valor Pendente", value: "" },
-      { option: "Tipo de Pagamento", value: "" },
-      { option: "Preço (PVP)", value: package_details.price_pvp },
-      { option: "Comissionável", value: package_details.commissionable_price },
+      {
+        option: "Valor Pendente",
+        value:
+          formatNumberWithCommas(Number(package_details.total_price)) + " €",
+      },
+      { option: "Tipo de Pagamento", value: "---" },
+      {
+        option: "Preço (PVP)",
+        value: formatNumberWithCommas(Number(package_details.price_pvp)) + " €",
+      },
+      {
+        option: "Comissionável",
+        value:
+          formatNumberWithCommas(Number(package_details.commissionable_price)) +
+          "€",
+      },
       {
         option: "Não comissionável",
-        value: package_details.noncommissionable_price,
+        value:
+          formatNumberWithCommas(
+            Number(package_details.noncommissionable_price)
+          ) + " €",
       },
-      { option: "Comissão (%)", value: package_details.commition_percentage },
-      { option: "Comissão (€)", value: package_details.commition_value },
+      {
+        option: "Comissão (%)",
+        value:
+          formatNumberWithCommas(Number(package_details.commition_percentage)) +
+          " %",
+      },
+      {
+        option: "Comissão (€)",
+        value:
+          formatNumberWithCommas(Number(package_details.commition_value)) +
+          " €",
+      },
       {
         option: "Imposto de comissão",
-        value: package_details.committion_taxes,
+        value:
+          formatNumberWithCommas(Number(package_details.committion_taxes)) +
+          " €",
       },
-      { option: "Preço líquido", value: package_details.net_price },
+      {
+        option: "Preço líquido",
+        value: formatNumberWithCommas(Number(package_details.net_price)) + " €",
+      },
+      {
+        option: "Preço total",
+        value:
+          formatNumberWithCommas(Number(package_details.total_price)) + " €",
+      },
     ];
     return presetData;
   }, [bookingData]);
@@ -193,6 +225,21 @@ export const useBookingDetail = (
       { option: "Referência da agência", value: agency_data[0].ref },
       { option: "Agente", value: agency_data[0].name },
       { option: "Telefone do cliente", value: agency_data[0].client_phone },
+    ];
+    return presetData;
+  }, [bookingData]);
+
+  const taxInfoData: BoxListData[] | undefined = useMemo(() => {
+    if (!bookingData) return undefined;
+    const { tax_data } = bookingData;
+    const presetData = [
+      { option: "NIF", value: tax_data[0].nif },
+      { option: "Nome", value: `${tax_data[0].name} ${tax_data[0].last_name}` },
+      { option: "Empresa", value: tax_data[0].company },
+      { option: "Cidade", value: tax_data[0].city },
+      { option: "País", value: tax_data[0].country },
+      { option: "Morada", value: tax_data[0].address },
+      { option: "Código postal", value: tax_data[0].zip_code },
     ];
     return presetData;
   }, [bookingData]);
@@ -223,6 +270,7 @@ export const useBookingDetail = (
     flightData,
     paymentInfo,
     agentInfoData,
+    taxInfoData,
     generalInfoData,
   };
 };

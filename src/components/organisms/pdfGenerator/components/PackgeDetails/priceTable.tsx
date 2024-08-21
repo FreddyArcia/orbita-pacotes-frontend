@@ -9,8 +9,10 @@ export const PriceTableMolecule = (data: FullPackageData) => {
 
   const price = useMemo(() => {
     const { fullPrice } = handlePackFullPrice(data);
-    return fullPrice;
+    return Number(fullPrice);
   }, [data]);
+
+  const commitionPercentage = Number(data.package_details.commition_percentage)
 
   return (
     <View style={styles.section}>
@@ -36,7 +38,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.commissionable_price.toFixed(2))
+                Number(data.package_details.commissionable_price)
               )}
               €
             </Text>
@@ -52,7 +54,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.noncommissionable_price.toFixed(2))
+                Number(data.package_details.noncommissionable_price)
               )}
               €
             </Text>
@@ -68,7 +70,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details.commition_percentage.toFixed(2))
+                Number(commitionPercentage.toFixed(2))
               )}
               %
             </Text>
@@ -84,7 +86,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details?.commition_value!.toFixed(2))
+                Number(data.package_details?.commition_value!)
               )}
               €
             </Text>
@@ -99,7 +101,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details?.committion_taxes!.toFixed(2))
+                Number(data.package_details?.committion_taxes!)
               )}
               €
             </Text>
@@ -114,7 +116,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details?.net_price!.toFixed(2))
+                Number(data.package_details?.net_price!)
               )}
               €
             </Text>

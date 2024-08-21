@@ -25,7 +25,7 @@ const Header = () => {
   const [packData] = useAtom(packDataStore);
   const price = useMemo(() => {
     const { fullPrice } = handlePackFullPrice(packData);
-    return fullPrice;
+    return Number(fullPrice);
   }, [packData]);
   return (
     <GridAtom

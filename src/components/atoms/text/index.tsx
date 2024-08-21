@@ -16,7 +16,7 @@ export const TextAtom = ({
 }: TextAtomProps) => {
   return (
     <p
-      className={`${className} textAtom style_${type ?? 'small'} text-gray-100 `}
+      className={`${className} textAtom style_${type ?? 'small'}`}
       style={{ ...style }}
     >
       {children}

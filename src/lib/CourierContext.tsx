@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 export interface Courier {
+  size?: 'big' | 'regular' | 'small'
   severity?: "error" | "info" | "success" | "warning";
   type?: "snackbar" | "alert" | "modal" | "dialog" | "loading";
   isOpen: boolean;

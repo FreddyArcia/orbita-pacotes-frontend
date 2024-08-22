@@ -2,6 +2,7 @@ export * from './accordion';
 export * from './addSubtractControl';
 export * from './button';
 export * from './card';
+export * from './column';
 export * from './container';
 export * from './dialog';
 export * from './dividingLine';
@@ -25,6 +26,7 @@ export * from './popper'
 export * from './range'
 export * from './range/price'
 export * from './roomDistributionAndPension';
+export * from './row';
 export * from './select';
 export * from './selectCheckmarks';
 export * from './sideBar';
@@ -35,5 +37,6 @@ export * from './stepper';
 export * from './table';
 export * from './tabView'
 export * from './tag';
+export * from './text';
 export * from './title';
 export * from './titleAndAction';

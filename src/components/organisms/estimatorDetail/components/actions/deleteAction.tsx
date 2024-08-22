@@ -3,11 +3,19 @@ import RowAtom from "@/components/atoms/row";
 import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import StarRoundedIcon from "@mui/icons-material/StarRounded";
+import { BarActionsType } from "../barActions";
 
-export const DeleteAction = () => {
+export const DeleteAction = ({
+  onCallBack,
+  action,
+}: {
+  onCallBack: (action: BarActionsType) => void;
+  action: BarActionsType;
+}) => {
   const { courier, setCourier } = useCourier();
-  const handleCloseDialog = (action: string) => {
-    if (action === "delete") {
+  const handleCloseDialog = (action: BarActionsType) => {
+    if (action === "delete-item-collection") {
       setTimeout(() => {
         setCourier({
           ...courier,
@@ -35,8 +43,16 @@ export const DeleteAction = () => {
       contentNode: (
         <GridAtom gap={4} style={{ width: "100%" }}>
           <GridAtom gap={1}>
-            <TitleAtom type="h2">Eliminar coleção?</TitleAtom>
-            <TextAtom>Todas as informações serão apagadas. Esta ação será permanente.</TextAtom>
+            <TitleAtom type="h2">
+              {action !== "delete-client-list"
+                ? "Eliminar coleção?"
+                : "Retirar destaque?"}
+            </TitleAtom>
+            {action !== "delete-client-list" && (
+              <TextAtom>
+                Todas as informações serão apagadas. Esta ação será permanente.
+              </TextAtom>
+            )}
           </GridAtom>
           <RowAtom justifyContent="space-between" gap={2}>
             <ButtonAtom
@@ -54,10 +70,11 @@ export const DeleteAction = () => {
               size="small"
               color="warning"
               onClick={() => {
-                handleCloseDialog("delete");
+                onCallBack(action);
+                handleCloseDialog(action);
               }}
             >
-              Eliminar
+              {action !== "delete-client-list" ? "Eliminar" : "Retirar"}
             </ButtonAtom>
           </RowAtom>
         </GridAtom>
@@ -68,13 +85,17 @@ export const DeleteAction = () => {
   return (
     <ButtonAtom
       startIcon={
-        <DeleteOutlinedIcon style={{ color: "var(--mainBtnColor)" }} />
+        action !== "delete-client-list" ? (
+          <DeleteOutlinedIcon style={{ color: "var(--mainBtnColor)" }} />
+        ) : (
+          <StarRoundedIcon style={{ color: "var(--mainBtnColor)" }} />
+        )
       }
       onClick={handleAction}
       adVariant="linkStyle"
       style={{ textDecoration: "none", fontWeight: 400 }}
     >
-      Eliminar
+      {action !== "delete-client-list" ? "Eliminar" : "Retirar destaque "}
     </ButtonAtom>
   );
 };

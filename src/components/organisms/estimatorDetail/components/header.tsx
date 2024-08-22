@@ -15,14 +15,21 @@ import { DeleteAction } from "./actions/deleteAction";
 import { DuplicateAction } from "./actions/duplicateAction";
 import { EditAction } from "./actions/editAction";
 import { DeactivateAction } from "./actions/deactivateAction";
+import { navigateTo } from "@/utils";
 
-type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
+export type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
 
-export const Header = ({}: {}) => {
-  const [actualState, setActualState] = useState<BudgetStatus>("in-progress");
+export const Header = ({
+  state,
+  onCallBack,
+}: {
+  onCallBack: (newState: BudgetStatus) => void;
+  state: BudgetStatus;
+}) => {
+  const [actualState, setActualState] = useState<BudgetStatus>(state);
 
   const handleStateSelect = (value: BudgetStatus) => {
-    console.log("[handleStateSelect]", value);
+    onCallBack(value);
     setActualState(value);
   };
   return (
@@ -70,7 +77,12 @@ export const Header = ({}: {}) => {
             <EditAction />
             <DuplicateAction />
             <DeactivateAction />
-            <DeleteAction />
+            <DeleteAction
+              action='delete-collection'
+              onCallBack={() => {
+                navigateTo("/estimator");
+              }}
+            />
           </RowAtom>
         </ColumnAtom>
       </RowAtom>

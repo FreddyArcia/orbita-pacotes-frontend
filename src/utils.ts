@@ -215,3 +215,24 @@ export function clearStrings(input: string): string {
 
   return slug;
 }
+
+export const downloadFile = async (url: string, fileName: string) => {
+  const cleanedFileName = clearStrings(fileName);
+
+  try {
+      const response = await fetch(url);
+      if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+      }
+      const blob = await response.blob();
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.download = cleanedFileName;
+      link.target = '_blanck';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  } catch (error) {
+      console.error('Error downloading the file:', error);
+  }
+};

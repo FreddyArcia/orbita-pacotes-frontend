@@ -20,4 +20,5 @@ interface CardAtomPropsIt {
   children?: React.ReactNode;
   collapseData?: CollapseData;
   style?: React.CSSProperties;
+  styleMainBody?: React.CSSProperties;
 }

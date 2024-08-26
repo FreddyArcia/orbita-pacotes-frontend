@@ -15,6 +15,7 @@ export const TableAtom = ({
   onCellClicked,
   externalGridRef,
   extraActionNode,
+  suppressSelection,
   clearRowsSelected,
   defaultSelectedRowId,
   defaultSelectedRowIds,
@@ -86,6 +87,7 @@ export const TableAtom = ({
         containerStyle={containerStyle}
         rowMultiSelectWithClick={!isOnlyOne}
         rowSelection={isOnlyOne ? "single" : "multiple"}
+        suppressRowClickSelection={suppressSelection}
         className={"ag-theme-alpine customGridStyles " + tableStyle}
       />
     </GridAtom>

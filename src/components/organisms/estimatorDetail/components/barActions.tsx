@@ -32,7 +32,7 @@ export const BarActions = ({
 }) => {
   const nSelectedItems = useMemo(() => selectedItems.length, [selectedItems]);
   const nItems = useMemo(() => data.length, [data]);
-  
+
   const [allSelected, setAllSelected] = useState(nSelectedItems === nItems);
 
   useEffect(() => setAllSelected(nSelectedItems === nItems), [nSelectedItems]);
@@ -78,7 +78,7 @@ export const BarActions = ({
                 />
               </ColumnAtom>
             )}
-            {state !== "in-progress" && variant === "selected-by-clients" && (
+            {variant === "selected-by-clients" && (
               <ColumnAtom style={{ flex: "none", width: "auto" }}>
                 <DeleteAction
                   action="delete-client-list"
@@ -89,18 +89,18 @@ export const BarActions = ({
                 />
               </ColumnAtom>
             )}
-            {state === "in-progress" && (
+            <ColumnAtom style={{ flex: "none", width: "auto" }}>
+              <SendAction />
+            </ColumnAtom>
+            
               <ColumnAtom style={{ flex: "none", width: "auto" }}>
-                <SendAction />
+                <PdfGenerator
+                  data={{}}
+                  type="BookingDetail"
+                  variant="outlined-icon"
+                />
               </ColumnAtom>
-            )}
-            {variant !== "selected-by-clients" && <ColumnAtom style={{ flex: "none", width: "auto" }}>
-              <PdfGenerator
-                data={{}}
-                type="BookingDetail"
-                variant="outlined-icon"
-              />
-            </ColumnAtom>}
+            
             <ColumnAtom style={{ flex: "none", width: "auto" }}>
               <DeleteAction
                 action="delete-item-collection"

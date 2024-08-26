@@ -19,6 +19,7 @@ export interface ColDefsType {
 type TableStyle = "table" | "list";
 
 export interface TableAtomProps {
+  suppressSelection?: boolean;
   extraActionNode?: React.ReactNode; 
   mainColDefs: ColDefsType[];
   rowData: any;

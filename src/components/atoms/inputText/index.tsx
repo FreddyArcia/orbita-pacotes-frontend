@@ -21,6 +21,9 @@ export type InputAtomProps = {
   style?: React.CSSProperties | undefined;
   minlength?: number;
   maxlength?: number;
+  multiline?: boolean;
+  rows?: number;
+  variant?: "main" | "ghost";
 };
 export const InputTextAtom = ({
   cleanValue,
@@ -36,6 +39,8 @@ export const InputTextAtom = ({
   style,
   minlength,
   maxlength,
+  multiline,
+  variant,
 }: InputAtomProps): ReactElement => {
   const [error, setError] = useState(false);
   const [value, setValue] = useState(defaultValue ?? "");
@@ -60,13 +65,17 @@ export const InputTextAtom = ({
   return (
     <TextField
       style={style}
-      className="customTextField"
+      className={`customTextField ${multiline ? "TextArea" : ""} ${
+        variant ?? "main"
+      }`}
       error={error && value == ""}
       helperText={
         important && error && value == "" ? "Este campo é obrigatório." : ""
       }
+      multiline={multiline}
+      rows={multiline && variant !== 'ghost' ? 4 : undefined}
       type={type ?? "text"}
-      inputProps={{ max: maxlength!, min: minlength!}}
+      inputProps={{ max: maxlength!, min: minlength! }}
       id={id ?? ""}
       name={name ?? ""}
       onChange={(e) => {

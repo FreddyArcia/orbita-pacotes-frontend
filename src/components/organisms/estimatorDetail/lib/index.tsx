@@ -9,15 +9,19 @@ export const stateOptions = [
 ];
 
 export const collecctionData = {
-  state: "in-progress", // "in-progress" | "sent" | "pending" | "reserved"
+  active: true, // | false,
+  state: "pending", // "in-progress" | "sent" | "pending" | "reserved"
   featured_package: [], // "q34t-5e6uy-j678j-34t-strhs4-tryg2"
+  reserved_package: [],
+  notes_books: [], //
+  client_name: "",
 };
 
 export const updateFeaturedPackage = (
   prev: CollectionDataIt,
   ids: Array<string>
 ) => {
-  return prev.collecction_detail.featured_package.filter((item) =>
+  return prev.collection_detail.featured_package.filter((item) =>
     ids.every((id) => id !== item)
   );
 };
@@ -26,7 +30,7 @@ export const updatePackageList = (
   prev: CollectionDataIt,
   ids: Array<string>
 ) => {
-  return prev.package_list.filter((item) =>
+  return prev.searched_packages.filter((item) =>
     ids.every((id) => id !== item.uuid_id)
   );
 };
@@ -42,8 +46,8 @@ export const deleteAction = (
     newData = updateFeaturedPackage(prev, ids);
     return {
       ...prev,
-      collecction_detail: {
-        ...prev.collecction_detail,
+      collection_detail: {
+        ...prev.collection_detail,
         featured_package: newData ?? [],
       },
     };
@@ -51,7 +55,7 @@ export const deleteAction = (
     newData = updatePackageList(prev, ids);
     return {
       ...prev,
-      package_list: newData,
+      searched_packages: newData,
     };
   }
 };
@@ -61,12 +65,12 @@ export const addAction = (
   prev: CollectionDataIt
 ): CollectionDataIt => {
   const updatedFeaturedPackage = Array.from(
-    new Set([...prev.collecction_detail.featured_package, ...ids])
+    new Set([...prev.collection_detail.featured_package, ...ids])
   );
   return {
     ...prev,
-    collecction_detail: {
-      ...prev.collecction_detail,
+    collection_detail: {
+      ...prev.collection_detail,
       featured_package: updatedFeaturedPackage,
     },
   };

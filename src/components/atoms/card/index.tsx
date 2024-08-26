@@ -37,6 +37,7 @@ export const CardAtom = ({
   children,
   collapseData,
   style,
+  styleMainBody
 }: CardAtomPropsIt) => {
   const [expanded, setExpanded] = useState(false);
   const [haveImg, setHaveImg] = useState(false);
@@ -88,7 +89,7 @@ export const CardAtom = ({
           alt="Paella dish"
         />
       )}
-      <CardContent>{children}</CardContent>
+      <CardContent className="CardAtomMainBody" style={styleMainBody}>{children}</CardContent>
       {collapseData?.cardActions && !collapseData?.inHeader && (
         <div className={`CardActions ${collapseData.fullAction ? 'FullAction' : ""}`}>
           <CardActions disableSpacing>

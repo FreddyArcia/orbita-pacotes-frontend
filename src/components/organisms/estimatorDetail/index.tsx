@@ -25,7 +25,7 @@ export interface CollectionDataIt {
 }
 export const EstimatorDetailOrganism = () => {
   const { uuid } = useParams();
-  const [switchView, setSwitchView] = useState<HeaderVariant>("notes");
+  const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
 
   const CollectionData: CollectionDataIt = useMemo(
     () => ({

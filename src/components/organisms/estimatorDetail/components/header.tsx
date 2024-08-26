@@ -15,7 +15,7 @@ import { EditAction } from "./actions/editAction";
 import { DeactivateAction } from "./actions/deactivateAction";
 import { navigateTo } from "@/utils";
 import { GoToNotesAction } from "./actions/goToNotesAction";
-import FileUploader from "./testInputFile";
+// import FileUploader from "./testInputFile";
 
 export type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
 export type HeaderVariant = "collection" | "notes" | "package-details";
@@ -94,7 +94,7 @@ export const Header = ({
             </RowAtom>
           </ColumnAtom>
         )}
-        <FileUploader />
+        {/* <FileUploader /> */}
       </RowAtom>
     </CardAtom>
   );

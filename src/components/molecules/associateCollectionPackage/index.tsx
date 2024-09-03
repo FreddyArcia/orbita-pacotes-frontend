@@ -80,7 +80,7 @@ export const AssociateCollection = ({
         </GridAtom>
       ) : (
         <GridAtom>
-          <TitleAtom type="h2">Associar a coleção</TitleAtom>
+          <TitleAtom type="h2">Associar a coleção 1</TitleAtom>
           <p>Selecione coleção para associar a esta reserva.</p>
         </GridAtom>
       )}

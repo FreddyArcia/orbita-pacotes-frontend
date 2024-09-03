@@ -44,7 +44,7 @@ export const SummaryPackage = ({
           >
             <HotelInfo
               hotel_stays={data?.package_hotel.hotel_stays}
-              onCallBack={setStartListValue}
+              onCallBack={step !== 3 ? setStartListValue : undefined}
             />
           </GridAtom>
 
@@ -53,7 +53,7 @@ export const SummaryPackage = ({
           <GridAtom style={{ flex: 2, minWidth: 280 }} p={2} p_sm={3} p_xs={1}>
             <FlightInfo
               package_flight={data?.package_flight}
-              onCallBack={setStartListValue}
+              onCallBack={step !== 3 ? setStartListValue : undefined}
             />
           </GridAtom>
 
@@ -68,7 +68,7 @@ export const SummaryPackage = ({
             <ServiceInfo
               package_services={data?.package_services}
               allServicesInclided={allServicesInclided!}
-              onCallBack={setStartListValue}
+              onCallBack={step !== 3 ? setStartListValue : undefined}
             />
           </GridAtom>
 

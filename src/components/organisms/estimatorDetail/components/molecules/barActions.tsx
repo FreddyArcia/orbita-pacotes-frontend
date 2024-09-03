@@ -1,18 +1,19 @@
 import { InputCheckBoxAtom } from "@/components/atoms";
 import ColumnAtom from "@/components/atoms/column";
 import RowAtom from "@/components/atoms/row";
-import PdfGenerator from "../../pdfGenerator";
+import PdfGenerator from "../../../pdfGenerator";
 import { FullPackageData } from "@/api/packages/type";
 import { useEffect, useMemo, useState } from "react";
 import { BudgetStatus } from "./header";
 import { CollectionListVariant } from "./collectionList";
-import { AddAction, SendAction, DeleteAction } from "./actions";
+import { AddAction, DeleteAction, SendAction } from "../atoms/actions";
 
 export type BarActionsType =
-  | "delete-collection"
-  | "delete-item-collection"
-  | "add-client-list"
   | "delete-client-list"
+  | "delete-item-collection"
+  | "delete-collection"
+  | "add-client-list"
+  | "see-package-details"
   | "cancel";
 
 export const BarActions = ({
@@ -92,15 +93,15 @@ export const BarActions = ({
             <ColumnAtom style={{ flex: "none", width: "auto" }}>
               <SendAction />
             </ColumnAtom>
-            
-              <ColumnAtom style={{ flex: "none", width: "auto" }}>
-                <PdfGenerator
-                  data={{}}
-                  type="BookingDetail"
-                  variant="outlined-icon"
-                />
-              </ColumnAtom>
-            
+
+            <ColumnAtom style={{ flex: "none", width: "auto" }}>
+              <PdfGenerator
+                data={{}}
+                type="BookingDetail"
+                variant="outlined-icon"
+              />
+            </ColumnAtom>
+
             <ColumnAtom style={{ flex: "none", width: "auto" }}>
               <DeleteAction
                 action="delete-item-collection"

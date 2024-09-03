@@ -4,7 +4,7 @@ import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { Alert } from "@mui/material";
-import { scrollToTop } from "../../../../hooks/useScrolling";
+import { scrollToTop } from "@/utils";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;

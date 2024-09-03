@@ -6,8 +6,8 @@ import {
   TabViewDataType,
   TableAtom,
 } from "@/components/atoms";
-import { testFilesData } from "../lib/testData";
-import { defautColDefs } from "../lib/defautColDefs";
+import { testFilesData } from "../../lib/testData";
+import { defautColDefs } from "../../lib/defautColDefs";
 import { downloadFile } from "@/utils";
 
 const notesTabData: Array<TabViewDataType> = [

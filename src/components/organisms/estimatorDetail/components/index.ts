@@ -1,4 +1,2 @@
-export * from './actions';
-export * from './barActions';
-export * from './collectionList';
-export * from './header';
+export * from './atoms';
+export * from './molecules';

@@ -203,6 +203,7 @@ export const navigateTo = (path: string) => {
   window.location.hash = `#${path}`;
 };
 
+
 export function clearStrings(input: string): string {
   const lowerCaseString = input.toLowerCase();
 
@@ -235,4 +236,18 @@ export const downloadFile = async (url: string, fileName: string) => {
   } catch (error) {
       console.error('Error downloading the file:', error);
   }
+};
+
+export const scrollToTop = (): void => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  });
+};
+
+export const scrollToTopSive = (size: number) => {
+  window.scrollTo({
+    top: size,
+    behavior: "smooth",
+  });
 };

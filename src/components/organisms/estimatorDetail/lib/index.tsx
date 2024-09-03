@@ -1,6 +1,19 @@
+import { FullPackageData } from "@/api/packages/type";
 import { CollectionDataIt } from "..";
-import { BarActionsType } from "../components";
+import { ActionsListType, BarActionsType } from "../components";
 
+export const collectionActions: ActionsListType = [
+  "select-state",
+  "go-to-notes",
+  "edit",
+  "duplicate",
+  "deactivate",
+  "delete",
+];
+export const notesActions: ActionsListType  = [
+  "deactivate",
+  "delete",
+];
 export const stateOptions = [
   { option: "Em progresso", value: "in-progress" },
   { option: "Enviado", value: "sent" },
@@ -74,4 +87,11 @@ export const addAction = (
       featured_package: updatedFeaturedPackage,
     },
   };
+};
+
+export const seePackageDetail = (
+  id: string,
+  searched_packages: FullPackageData[]
+): FullPackageData => {
+  return searched_packages.filter((pack) => pack.uuid_id === id)[0];
 };

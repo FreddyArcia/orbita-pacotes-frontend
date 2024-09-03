@@ -3,5 +3,7 @@ export * from './deactivateAction';
 export * from './deleteAction';
 export * from './duplicateAction';
 export * from './editAction';
+export * from './goToNotesAction';
 export * from './itemListAction';
+export * from './selectStateAction';
 export * from './sendAction';

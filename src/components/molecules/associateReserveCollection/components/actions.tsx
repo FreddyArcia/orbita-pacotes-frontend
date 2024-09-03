@@ -1,28 +1,15 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { FormDataProps } from "./AddEstimatorForm";
+import { CloseDialogType, TableDataProps } from "..";
 import useWindowSize from "@/hooks/useWindowSize";
 
-export const AddEstimatorActions = ({
-  formData,
-  onCallBack,
+export const Actions = ({
+  itemSelected,
+  handleCloseDialog,
 }: {
-  formData: FormDataProps | null;
-  onCallBack: (data: string) => void;
+  itemSelected: TableDataProps | null;
+  handleCloseDialog: (action: CloseDialogType) => void;
 }) => {
   const { width } = useWindowSize();
-  const handleValidateFields = (formData: FormDataProps | null) => {
-    if (
-      !formData ||
-      !formData.name ||
-      !formData.last_name ||
-      !formData.email ||
-      !formData.phone ||
-      !formData.code
-    ) {
-      return true;
-    }
-    return false;
-  };
 
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
@@ -36,27 +23,30 @@ export const AddEstimatorActions = ({
       />
       <GridAtom
         direction="row"
-        justifyContent="flex-end"
+        justifyContent="space-between"
         gap={4}
         style={{ flexFlow: "wrap" }}
       >
-        <GridAtom direction="row" gap={4} style={{ flex: 2, maxWidth: 280 }}>
+        <GridAtom style={{ flex: 1 }} />
+        <GridAtom direction="row" gap={4} style={{ flex: 2, maxWidth: 240 }}>
           <ButtonAtom
             variant="outlined"
             className="linkStyle"
             style={{ flex: "initial", minWidth: 100 }}
-            onClick={() => onCallBack("cancel")}
+            onClick={() => {
+              handleCloseDialog("cancel");
+            }}
           >
             Cancelar
           </ButtonAtom>
           <ButtonAtom
-            disabled={handleValidateFields(formData)}
+            disabled={!itemSelected}
             style={{ flex: "initial", minWidth: 100 }}
             onClick={() => {
-              onCallBack("continue");
+              handleCloseDialog("save");
             }}
           >
-            Criar coleção
+            Guardar
           </ButtonAtom>
         </GridAtom>
       </GridAtom>

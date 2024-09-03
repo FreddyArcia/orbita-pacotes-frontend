@@ -4,7 +4,7 @@ import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
-import { BarActionsType } from "../barActions";
+import { BarActionsType } from "../../molecules/barActions";
 
 export const DeleteAction = ({
   onCallBack,

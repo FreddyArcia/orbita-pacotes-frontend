@@ -1,7 +1,7 @@
 import { GridAtom } from "@/components/atoms";
-import { CollectionList } from "./collectionList";
-import { CollectionDataIt } from "..";
-import { BarActionsType } from "./barActions";
+import { CollectionList } from "../molecules/collectionList";
+import { CollectionDataIt } from "../..";
+import { BarActionsType } from "../molecules/barActions";
 
 export const CollectionsSection = ({
   data,

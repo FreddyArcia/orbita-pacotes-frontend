@@ -14,7 +14,7 @@ export const ActionsModule = ({ onCallBack }: { onCallBack: () => void }) => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection />,
+      contentNode: <AssociateCollection onCallBack={()=>{}}/>,
     });
   };
 

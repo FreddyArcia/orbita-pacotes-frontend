@@ -27,6 +27,7 @@ export type ResponsePackagesData =
   | ListCollectionsData[]
   //Global
   | string
+  | boolean
   | Array<any>;
 
 export interface ApiResponsePackages {

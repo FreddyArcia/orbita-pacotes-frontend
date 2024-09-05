@@ -1,6 +1,6 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { FormDataProps } from "./AddCollectionForm";
 import useWindowSize from "@/hooks/useWindowSize";
+import { FormDataProps } from "./AddCollectionForm";
 
 export const AddCollectionActions = ({
   formData,
@@ -17,7 +17,7 @@ export const AddCollectionActions = ({
       !formData.last_name ||
       !formData.email ||
       !formData.phone ||
-      !formData.code
+      !formData.reference_code
     ) {
       return true;
     }

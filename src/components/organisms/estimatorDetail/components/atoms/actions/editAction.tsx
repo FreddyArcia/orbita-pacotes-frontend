@@ -10,7 +10,7 @@ export const EditAction = () => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection onlyAdd action="edit" />,
+      contentNode: <AssociateCollection onlyAdd action="edit" onCallBack={()=>{}}/>,
     });
   };
 

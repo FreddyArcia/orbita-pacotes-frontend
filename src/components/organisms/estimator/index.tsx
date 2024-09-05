@@ -13,10 +13,14 @@ export const EstimatorOrganism = () => {
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
 
-  useEffect(() => {
+  const handleGetCollections = () => {
     get_collections()
       .then((rep) => setGridData(rep.data as ListCollectionsData[]))
       .catch((error) => console.error(error));
+  };
+
+  useEffect(() => {
+    handleGetCollections();
   }, []);
 
   if (!gridData) {
@@ -50,7 +54,7 @@ export const EstimatorOrganism = () => {
                   navigateTo("estimator/detail/" + e.data.collection_uuid);
                 }}
                 externalGridRef={gridRef}
-                extraActionNode={<ExtraActionNode />}
+                extraActionNode={<ExtraActionNode onCallBack={handleGetCollections} />}
               />
             }
           />

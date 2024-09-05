@@ -10,7 +10,7 @@ export const DuplicateAction = () => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection onlyAdd action="duplicate" />,
+      contentNode: <AssociateCollection onlyAdd action="duplicate" onCallBack={()=>{}}/>,
     });
   };
 

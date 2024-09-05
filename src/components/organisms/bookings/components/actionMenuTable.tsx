@@ -31,6 +31,7 @@ export const ActionMenuTable = ({
       contentNode: (
         <AssociateCollection
           moveCollection={!!haveColectionUUID?.colectionUUID}
+          onCallBack={()=>{}}
         />
       ),
     });

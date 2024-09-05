@@ -27,10 +27,12 @@ export const AssociateCollection = ({
   moveCollection,
   onlyAdd,
   action,
+  onCallBack,
 }: {
   moveCollection?: boolean;
   onlyAdd?: boolean;
   action?: CollectionActionType;
+  onCallBack: (action: CloseDialogType) => void;
 }) => {
   const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
   const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
@@ -38,6 +40,7 @@ export const AssociateCollection = ({
   const { courier, setCourier } = useCourier();
 
   const handleCloseDialog = (action: CloseDialogType) => {
+    onCallBack(action)
     if (action === "success") {
       setTimeout(() => {
         setCourier({

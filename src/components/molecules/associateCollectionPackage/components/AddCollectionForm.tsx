@@ -8,14 +8,11 @@ import { useState } from "react";
 import { AddCollectionActions } from "./AddCollectionActions";
 import { CloseDialogType, CollectionActionType } from "..";
 import TextAtom from "@/components/atoms/text";
+import { create_collection } from "@/api/packages/collections";
+import { CreateCollectionRequest } from "@/api/packages/collections/type";
 
-export interface FormDataProps {
-  name?: string;
-  last_name?: string;
-  email?: string;
-  phone?: string;
-  code?: string;
-}
+export type FormDataProps = Partial<CreateCollectionRequest>;
+
 export const AddCollectionForm = ({
   setAddNewColection,
   handleCloseDialog,
@@ -27,9 +24,7 @@ export const AddCollectionForm = ({
   onlyAdd?: boolean;
   action: CollectionActionType;
 }) => {
-  const [formData, setFormData] = useState<FormDataProps | null>({
-    code: "2d332wrt4p354y",
-  });
+  const [formData, setFormData] = useState<FormDataProps | null>(null);
   const [error, setError] = useState(false);
 
   const handleOnCallBack = (data: string) => {
@@ -37,11 +32,20 @@ export const AddCollectionForm = ({
       setError(true);
     }
     if (data === "continue") {
-      console.log("[AddCollectionForm]", formData);
-      if (onlyAdd) {
-        handleCloseDialog("success");
-      } else {
-        setAddNewColection(false);
+      if (formData) {
+        create_collection({ data: formData as CreateCollectionRequest })
+          .then((response) => {
+            if (response) {
+              if (onlyAdd) {
+                handleCloseDialog("success");
+              } else {
+                setAddNewColection(false);
+              }
+            }
+          })
+          .catch(() => {
+            handleCloseDialog("error");
+          });
       }
     }
     if (data === "cancel") {
@@ -155,10 +159,11 @@ export const AddCollectionForm = ({
               id="code"
               type="text"
               name="code"
-              erroForm={error && !formData?.code}
-              defaultValue={formData?.code}
+              erroForm={error && !formData?.reference_code}
+              defaultValue={formData?.reference_code}
+              placeholder="e.g. 954876354"
               onChangeCallback={(value) =>
-                setFormData({ ...formData, code: value as string })
+                setFormData({ ...formData, reference_code: value as string })
               }
             />
           </GridAtom>

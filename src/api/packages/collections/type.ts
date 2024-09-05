@@ -59,3 +59,12 @@ export interface ListCollectionsData {
     state: BudgetStatus;
     holder: string;
   }
+
+  // CreateCollection
+  export interface CreateCollectionRequest {
+    reference_code: string;
+    name: string;
+    last_name: string;
+    email: string;
+    phone: string;
+  }

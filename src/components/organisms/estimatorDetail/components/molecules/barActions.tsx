@@ -4,9 +4,9 @@ import RowAtom from "@/components/atoms/row";
 import PdfGenerator from "../../../pdfGenerator";
 import { FullPackageData } from "@/api/packages/type";
 import { useEffect, useMemo, useState } from "react";
-import { BudgetStatus } from "./header";
 import { CollectionListVariant } from "./collectionList";
 import { AddAction, DeleteAction, SendAction } from "../atoms/actions";
+import { BudgetStatus } from "@/api/packages/collections/type";
 
 export type BarActionsType =
   | "delete-client-list"

@@ -7,16 +7,16 @@ import {
   FilterByReference,
   FilterByState,
 } from "./filters";
-import { GetEstimatorData } from "@/api/packages/bookings/type";
+import { ListCollectionsData } from "@/api/packages/collections/type";
 
 export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
 }: {
-  setGridData: React.Dispatch<React.SetStateAction<GetEstimatorData[]>>;
+  setGridData: React.Dispatch<React.SetStateAction<ListCollectionsData[] | null>>;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetEstimatorData[];
+  mainGridData: ListCollectionsData[];
 }) => {
   const { width, clearFilters } = useSideFilterData(
     setGridData,

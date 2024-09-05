@@ -1,8 +1,8 @@
 import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import useSideFilterData from "../../hook/useSideFilterData";
 import { useMemo } from "react";
-import { parseDateToUx } from "@/components/atoms/inputDate/hook/parseDateToUx";
 import { FilterType } from "./type";
+import { uxDateFormat } from "@/utils";
 
 export const FilterByDate = ({
   setGridData,
@@ -17,7 +17,7 @@ export const FilterByDate = ({
 
   const dateOptions = useMemo(() => {
     return mainGridData.map((item) => ({
-      option: parseDateToUx(item.created_at),
+      option: uxDateFormat(item.created_at),
       value: item.created_at,
     }));
   }, []);

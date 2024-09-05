@@ -6,10 +6,11 @@ import {
 } from "@/components/atoms";
 import { Hotels } from "@/api/packages/type";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 import { renderDistributions, renderPensionType } from "./lib";
 import { SvgIcon } from "@/assets/icons";
 import { useMemo } from "react";
+import { uxDateFormat } from "@/utils";
 
 export type LayoutHotelInfo = {
   hotelOperStars?: LayoutHotelOperStars;
@@ -35,7 +36,6 @@ export const HotelInfoMolecule = ({
   };
 }) => {
   const hotelTitleStyle = useMemo(() => {
-
     if (layout?.hotelTitleStyle === "tagBlue") {
       return {
         backgroundColor: "#F0FAFE",
@@ -47,7 +47,7 @@ export const HotelInfoMolecule = ({
       return {};
     }
   }, [layout?.hotelTitleStyle]);
-  
+
   return (
     <GridAtom gap={2}>
       <HotelOperatorAndStarsAtom
@@ -56,7 +56,7 @@ export const HotelInfoMolecule = ({
         tagLabel={operator}
         title={hotel.hotel_name}
         layout={{ ...layout?.hotelOperStars }}
-        style={{...hotelTitleStyle}}
+        style={{ ...hotelTitleStyle }}
       />
       <GridAtom pl={layout?.hotelTitleStyle === "tagBlue" ? 3 : 0} gap={2}>
         {hotel.hotel_address && (
@@ -66,8 +66,7 @@ export const HotelInfoMolecule = ({
           icon={SvgIcon.calendarIconV2}
           labelNode={
             <span style={{ lineHeight: 1.4 }}>
-              {convertDateFormat(date.check_in)} -{" "}
-              {convertDateFormat(date.check_out)}{" "}
+              {uxDateFormat(date.check_in)} - {uxDateFormat(date.check_out)}{" "}
               {date.nights && `(${date.nights} Noites)`}
             </span>
           }
@@ -83,12 +82,14 @@ export const HotelInfoMolecule = ({
             icon={SvgIcon.userIcon}
             labelNode={
               <span style={{ lineHeight: 1.4 }}>
-                {distributionsText(
-                  dist.rooms,
-                  dist.adults,
-                  dist.childrens,
-                  dist.small
-                ).text}
+                {
+                  distributionsText(
+                    dist.rooms,
+                    dist.adults,
+                    dist.childrens,
+                    dist.small
+                  ).text
+                }
               </span>
             }
           />

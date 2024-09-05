@@ -10,9 +10,9 @@ import {
 import {
   ActionsListType,
   ActionsType,
-  BudgetStatus,
   HeaderVariant,
 } from "./header";
+import { BudgetStatus } from "@/api/packages/collections/type";
 
 export const HeaderRenderActions = ({
   currentState,

@@ -11,7 +11,6 @@ import {
 } from "./lib";
 import {
   BarActionsType,
-  BudgetStatus,
   Header,
   HeaderVariant,
 } from "./components";
@@ -20,6 +19,7 @@ import { CollectionsSection } from "./components/views/collectionsSection";
 import { NotesSection } from "./components/views/notesSection";
 import { PackageDetailsSection } from "./components/views/packageDetailsSection";
 import { scrollToTop } from "@/utils";
+import { BudgetStatus } from "@/api/packages/collections/type";
 
 export type CollecctionDetailType = {
   state: BudgetStatus;

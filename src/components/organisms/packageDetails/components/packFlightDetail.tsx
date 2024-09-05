@@ -1,8 +1,9 @@
 import { PackageFlight } from "@/api/packages/type";
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 import { SvgIcon } from "@/assets/icons";
 import { CardAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { uxDateFormat } from "@/utils";
 import { useAtom } from "jotai";
 import { useMemo } from "react";
 
@@ -131,10 +132,10 @@ export const PackFlightDetail = () => {
                     </TitleAtom>
 
                     <TitleAtom type="span" style={{ width: 90 }}>
-                      {convertDateFormat(from.take_off_data.flight_date, true)}
+                      {uxDateFormat(from.take_off_data.flight_date, true)}
                     </TitleAtom>
                     <TitleAtom type="span" style={{ width: 90 }}>
-                      {convertDateFormat(from.landing_data.flight_date, true)}
+                      {uxDateFormat(from.landing_data.flight_date, true)}
                     </TitleAtom>
                     <TitleAtom
                       type="span"
@@ -211,10 +212,10 @@ export const PackFlightDetail = () => {
                       {quantity}
                     </TitleAtom>
                     <TitleAtom type="span" style={{ width: 90 }}>
-                      {convertDateFormat(to.take_off_data.flight_date, true)}
+                      {uxDateFormat(to.take_off_data.flight_date, true)}
                     </TitleAtom>
                     <TitleAtom type="span" style={{ width: 90 }}>
-                      {convertDateFormat(to.landing_data.flight_date, true)}
+                      {uxDateFormat(to.landing_data.flight_date, true)}
                     </TitleAtom>
                     <TitleAtom
                       type="span"

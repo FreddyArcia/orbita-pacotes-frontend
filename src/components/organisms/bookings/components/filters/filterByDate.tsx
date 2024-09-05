@@ -2,8 +2,8 @@ import { GridAtom, LabelAtom, SelectAtom } from "@/components/atoms";
 import useSideFilterData from "../../hook/useSideFilterData";
 import { AgGridReact } from "ag-grid-react";
 import { useMemo } from "react";
-import { parseDateToUx } from "@/components/atoms/inputDate/hook/parseDateToUx";
 import { GetBookingsData } from "@/api/packages/bookings/type";
+import { uxDateFormat } from "@/utils";
 
 export const FilterByDate = ({
   setGridData,
@@ -22,7 +22,7 @@ export const FilterByDate = ({
 
   const dateOptions = useMemo(() => {
     return mainGridData.map((item) => ({
-      option: parseDateToUx(item.booking),
+      option: uxDateFormat(item.booking),
       value: item.booking,
     }));
   }, []);

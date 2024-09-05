@@ -1,4 +1,4 @@
-import { convertDateFormat } from "../../../../../api/utils";
+import { uxDateFormat } from "@/utils";
 import { GridAtom, TitleAtom } from "../../../../atoms";
 import { HolderInfoType } from "../../../../organisms/checkOut/type";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
@@ -27,7 +27,7 @@ export const holderInfo = (haolder: HolderInfoType, setActiveStep: any) => {
 
         <TitleAtom type="h4">
           <strong>Data de Nascimento:</strong>{" "}
-          {convertDateFormat(haolder.birthdate ?? "")}
+          {uxDateFormat(haolder.birthdate ?? "")}
         </TitleAtom>
 
         <TitleAtom type="h4">

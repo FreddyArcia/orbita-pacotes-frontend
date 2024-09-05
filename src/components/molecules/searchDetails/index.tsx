@@ -1,7 +1,8 @@
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
 import { FullAvailabilityRequest } from "@/api/packages/filterAndSearch/type";
+import { uxDateFormat } from "@/utils";
 export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest | null }) => {
   if (!data) {
     return <>...</>;
@@ -39,7 +40,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         >
           <TitleAtom type="h6">Datas</TitleAtom>
           <TitleAtom type="h3">
-            {convertDateFormat(data.check_in_dates.date, true)}
+            {uxDateFormat(data.check_in_dates.date, true)}
           </TitleAtom>
         </GridAtom>
         <DividingLineAtom />

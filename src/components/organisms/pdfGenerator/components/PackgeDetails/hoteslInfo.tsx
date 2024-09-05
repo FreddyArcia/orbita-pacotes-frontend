@@ -2,7 +2,7 @@ import { Text, View } from "@react-pdf/renderer";
 import { styles } from "../../style";
 import { FullPackageData, Hotels } from "@/api/packages/type";
 import { useMemo } from "react";
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 import {
   BedIcon,
   CalendarIcon,
@@ -15,6 +15,7 @@ import {
   renderPensionTypev2,
   transformDistributions,
 } from "@/components/molecules/hotelInfo/lib";
+import { uxDateFormat } from "@/utils";
 
 export const HotelsInfo = (data?: FullPackageData) => {
   const packHotelsStays = useMemo(
@@ -105,8 +106,8 @@ export const HotelsInfo = (data?: FullPackageData) => {
                     </View>
                     <View>
                       <Text style={styles.text}>
-                        {convertDateFormat(stays.check_in)} -{" "}
-                        {convertDateFormat(stays.check_out)}
+                        {uxDateFormat(stays.check_in)} -{" "}
+                        {uxDateFormat(stays.check_out)}
                       </Text>
                     </View>
                   </View>

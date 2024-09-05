@@ -4,9 +4,10 @@ import RowAtom from "@/components/atoms/row";
 import { useEffect, useState } from "react";
 import { HeaderRenderActions } from "./HeaderRenderActions";
 import { collectionActions, notesActions } from "../../lib";
+import { BudgetStatus } from "@/api/packages/collections/type";
 // import FileUploader from "./testInputFile";
 
-export type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
+
 export type HeaderVariant = "collection" | "notes" | "package-details";
 export type ActionsType =
   | "select-state"

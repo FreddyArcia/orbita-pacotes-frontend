@@ -1,6 +1,7 @@
 import { ColumnAtom, RowAtom, SelectAtom, TextAtom } from "@/components/atoms";
-import { BudgetStatus } from "../../molecules";
+
 import { stateOptions } from "../../../lib";
+import { BudgetStatus } from "@/api/packages/collections/type";
 
 export const SelectStateAction = ({
   currentState,

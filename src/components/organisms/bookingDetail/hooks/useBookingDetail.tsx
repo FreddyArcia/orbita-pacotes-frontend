@@ -9,9 +9,9 @@ import {
   PackageFlight,
   PackageServices,
 } from "@/api/packages/type";
-import { convertDateFormat, numberOfNights, summarizeTime } from "@/api/utils";
+import { numberOfNights, summarizeTime } from "@/api/utils";
 import { renderDistributionsToString } from "@/components/molecules/mainPackage/rendering/hotel/lib/renderDistributions";
-import { formatNumberWithCommas } from "@/utils";
+import { formatNumberWithCommas, uxDateFormat } from "@/utils";
 
 export const useBookingDetail = (
   bookingData: GetBookingDetailsResponse | null
@@ -40,7 +40,7 @@ export const useBookingDetail = (
       { option: "Nacionalidade", value: guest.nationality },
       {
         option: "Data de Nascimento",
-        value: convertDateFormat(guest.birthday, true),
+        value: uxDateFormat(guest.birthday, true),
       },
       { option: "Email", value: guest.email },
       { option: "Empresa", value: guest.company },
@@ -66,7 +66,7 @@ export const useBookingDetail = (
       },
       {
         option: "Data",
-        value: `${convertDateFormat(stay.check_in, true)} - ${convertDateFormat(
+        value: `${uxDateFormat(stay.check_in, true)} - ${uxDateFormat(
           stay.check_out,
           true
         )}  (${numberOfNights(`${stay.check_in} - ${stay.check_out}`)} Noites)`,
@@ -96,7 +96,7 @@ export const useBookingDetail = (
         {
           option: "Día de saída",
           value:
-            convertDateFormat(
+            uxDateFormat(
               outbound_flight.flight_dates.take_off_data.flight_date,
               true
             ) +
@@ -106,7 +106,7 @@ export const useBookingDetail = (
         {
           option: "Día de chegada",
           value:
-            convertDateFormat(
+            uxDateFormat(
               outbound_flight.flight_dates.landing_data.flight_date,
               true
             ) +
@@ -129,7 +129,7 @@ export const useBookingDetail = (
         {
           option: "Día de saída",
           value:
-            convertDateFormat(
+            uxDateFormat(
               inbound_flight.flight_dates.take_off_data.flight_date,
               true
             ) +
@@ -139,7 +139,7 @@ export const useBookingDetail = (
         {
           option: "Día de chegada",
           value:
-            convertDateFormat(
+            uxDateFormat(
               inbound_flight.flight_dates.landing_data.flight_date,
               true
             ) +
@@ -256,7 +256,7 @@ export const useBookingDetail = (
       { option: "Operadora", value: booking.provider },
       {
         option: "Data de criação de reserva",
-        value: convertDateFormat(booking.updated_at, true),
+        value: uxDateFormat(booking.updated_at, true),
       },
       { option: "Estado", value: booking.booking_status },
     ];

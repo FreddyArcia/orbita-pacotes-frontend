@@ -4,6 +4,7 @@ import {
   GetBookingsResponse,
   PreBookingResponse,
 } from "./bookings/type";
+import { ListCollectionsData } from "./collections/type";
 import {
   Continent,
   FullAvailabilityRequest,
@@ -12,16 +13,21 @@ import {
 } from "./filterAndSearch/type";
 
 export type ResponsePackagesData =
+  //Search
   | Array<Continent>
   | ProductDetailsResponse
   | FullPackageData
   | getAvailabilityFlowResponse
-  | string
-  | Array<any>
+  //Booking
   | PreBookingResponse
   | BookingResponse
   | GetBookingsResponse
-  | GetBookingDetailsResponse;
+  | GetBookingDetailsResponse
+  //Collections
+  | ListCollectionsData[]
+  //Global
+  | string
+  | Array<any>;
 
 export interface ApiResponsePackages {
   status_code: number;
@@ -40,7 +46,7 @@ export interface PackageDataIt {
 
 export type FullPackageData = {
   package_search?: FullAvailabilityRequest;
-} & PackageDataIt
+} & PackageDataIt;
 
 export interface FullPackageDetails {
   price_pvp?: string;

@@ -1,4 +1,6 @@
+import { BudgetStatus } from "@/api/packages/collections/type";
 import { ColDefsType } from "@/components/atoms/table/type";
+import { uxDateFormat } from "@/utils";
 
 export const colDefs = (): ColDefsType[] => [
   {
@@ -6,6 +8,7 @@ export const colDefs = (): ColDefsType[] => [
     sortable: true,
     headerName: "Criação",
     cellClass: "customCell",
+    cellRenderer: (e) => uxDateFormat(e.value, true),
     minWidth: 160,
     flex: 1,
   },
@@ -34,12 +37,13 @@ export const colDefs = (): ColDefsType[] => [
     minWidth: 120,
     flex: 1,
     cellStyle: (params: any) => {
-      if (params.value === "---") {
-        return { color: "#8c3e3e" };
-      } else if (params.value === "active") {
-        return { color: "#4992B1" };
-      } else if (params.value === "canceled") {
+      const value: BudgetStatus = params.value
+      if (value === 'in-progress') {
         return { color: "#414b52" };
+      } else if (value === 'pending') {
+        return { color: "#4992B1" };
+      } else if (value === 'sent') {
+        return { color: "#397189" };
       } else {
         return { color: "#7f93a0" };
       }

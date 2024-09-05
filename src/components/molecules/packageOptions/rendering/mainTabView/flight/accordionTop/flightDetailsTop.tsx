@@ -1,5 +1,5 @@
-import { convertDateFormat } from "@/api/utils";
 import { GridAtom, TitleAtom } from "../../../../../../atoms";
+import { uxDateFormat } from "@/utils";
 
 export interface FlightDataProps {
   airlineName: string;
@@ -33,7 +33,7 @@ const FlightData = ({
         </GridAtom>
         <GridAtom style={{ flex: 2, marginTop: 3 }}>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {day} {convertDateFormat(flight_date, true)}
+            {day} {uxDateFormat(flight_date, true)}
           </TitleAtom>
         </GridAtom>
       </GridAtom>

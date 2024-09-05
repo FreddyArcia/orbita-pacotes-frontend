@@ -1,10 +1,11 @@
 import { GridAtom, TitleAtom } from "@/components/atoms";
 import { useMemo } from "react";
 import { PackageFlight } from "@/api/packages/type";
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
 import { SvgIcon } from "@/assets/icons";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { uxDateFormat } from "@/utils";
 
 export const FlightInfo = ({
   flight,
@@ -68,8 +69,8 @@ export const FlightInfo = ({
               <img src={icon} alt="icon Flight" />
             </GridAtom>
             <TitleAtom type="h3">
-              {convertDateFormat(date.take_off_data.flight_date, true)} -{" "}
-              {convertDateFormat(date.landing_data.flight_date, true)}
+              {uxDateFormat(date.take_off_data.flight_date, true)} -{" "}
+              {uxDateFormat(date.landing_data.flight_date, true)}
             </TitleAtom>
           </GridAtom>
           <TitleAtom type="h3">Quantidade: {quantity}</TitleAtom>

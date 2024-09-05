@@ -64,21 +64,6 @@ export const decoderBookingType = (bookingType: string) => {
   return { bookingTypeDecoded };
 };
 
-export const convertDateFormat = (
-  dateStr: string,
-  resume?: boolean
-): string => {
-  //dateStr YYYY-MM-DD
-  const date = dateStr?.split(" ")[0];
-  const dateParts = date?.split("-");
-  if (!dateParts) {
-    return dateStr;
-  }
-  if (resume) {
-    return `${dateParts[2]}/${dateParts[1]}/${dateParts[0].replace("20", "")}`;
-  }
-  return `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
-};
 
 export const summarizeTime = (time: string): string => {
   return time.split(":").slice(0, 2).join(":");

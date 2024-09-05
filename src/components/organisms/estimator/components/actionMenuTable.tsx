@@ -4,7 +4,7 @@ import { useCourier } from "@/lib/CourierContext";
 import { useMemo, useState } from "react";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import { Menu, MenuItem } from "@mui/material";
-import { GetEstimatorData } from "@/api/packages/bookings/type";
+import { ListCollectionsData } from "@/api/packages/collections/type";
 
 
 export const ActionMenuTable = ({
@@ -12,7 +12,7 @@ export const ActionMenuTable = ({
   id,
 }: {
   id?: number;
-  data?: GetEstimatorData[];
+  data?: ListCollectionsData[];
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -31,14 +31,14 @@ export const ActionMenuTable = ({
       type: "dialog",
       contentNode: (
         <AssociateCollection
-          moveCollection={!!haveColectionUUID?.colectionUUID}
+          moveCollection={!!haveColectionUUID?.collection_uuid}
         />
       ),
     });
   };
 
   const haveColectionUUID = useMemo(() => {
-    return data?.find((item: GetEstimatorData) => item.id === id);
+    return data?.find((item: ListCollectionsData) => item.id === id);
   }, [data, id]);
 
   return (
@@ -60,7 +60,7 @@ export const ActionMenuTable = ({
           "aria-labelledby": "basic-button",
         }}
       >
-        {haveColectionUUID?.colectionUUID ? (
+        {haveColectionUUID?.collection_uuid ? (
           <GridAtom style={{width: '100%'}}>
             <MenuItem style={{width: '100%'}} onClick={handleEstimator}>Mover de coleção</MenuItem>
             <MenuItem onClick={handleEstimator}>

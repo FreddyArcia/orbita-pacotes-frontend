@@ -2,16 +2,26 @@ import { SideFilterTableMolecule } from "@/components/molecules/sideFilterTable"
 import { ContainerAtom, GridAtom, TableAtom, TitleAtom } from "../../atoms";
 import { ExtraActionNode } from "./components/extraTableAction";
 import { SideFilterData } from "./components/sideFilterData";
-import testData from "./data/testData.json";
 import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-import { GetEstimatorData } from "@/api/packages/bookings/type";
+import { ListCollectionsData } from "@/api/packages/collections/type";
+import { get_collections } from "@/api/packages/collections";
 
 export const EstimatorOrganism = () => {
-  const [gridData, setGridData] = useState<GetEstimatorData[]>(testData);
+  const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
+
+  useEffect(() => {
+    get_collections()
+      .then((rep) => setGridData(rep.data as ListCollectionsData[]))
+      .catch((error) => console.error(error));
+  }, []);
+
+  if (!gridData) {
+    return;
+  }
 
   return (
     <ContainerAtom>
@@ -24,7 +34,7 @@ export const EstimatorOrganism = () => {
             sideNode={
               <SideFilterData
                 gridRef={gridRef}
-                mainGridData={testData}
+                mainGridData={gridData}
                 setGridData={setGridData}
               />
             }
@@ -32,12 +42,12 @@ export const EstimatorOrganism = () => {
               <TableAtom
                 filter
                 onlyOne
-                length={20}
+                length={10}
                 tableStyle="table"
                 rowData={gridData}
                 mainColDefs={colDefs()}
                 onCellClicked={(e) => {
-                    navigateTo("estimator/detail/"+e.data.booking_uuid);
+                  navigateTo("estimator/detail/" + e.data.collection_uuid);
                 }}
                 externalGridRef={gridRef}
                 extraActionNode={<ExtraActionNode />}

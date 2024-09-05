@@ -251,3 +251,24 @@ export const scrollToTopSive = (size: number) => {
     behavior: "smooth",
   });
 };
+
+export const uxDateFormat = (
+  dateStr: string,
+  smallYear?: boolean
+): string => {
+  //dateStr YYYY-MM-DD || 2024-08-27 13:51:56.429414 || 2024-08-23T10:27:19.840703
+  const date = dateStr?.split("T")[0]?.split(" ")[0];
+  const dateParts = date?.split("-");
+  
+  if (!dateParts || dateParts.length !== 3) {
+    return dateStr;
+  }
+
+  const [year, month, day] = dateParts;
+
+  if (smallYear) {
+    return `${day}/${month}/${year.slice(-2)}`;
+  }
+
+  return `${day}/${month}/${year}`;
+};

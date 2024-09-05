@@ -3,11 +3,11 @@ import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { useMemo, useState } from "react";
 import { BarActions, BarActionsType } from "./barActions";
-import { BudgetStatus } from "./header";
 import { RenderItem } from "./collectItemList";
 import { useCourier } from "@/lib/CourierContext";
 import { AssociateReserve } from "@/components/molecules/associateReserveCollection";
 import AddIcon from "@mui/icons-material/Add";
+import { BudgetStatus } from "@/api/packages/collections/type";
 
 export type CollectionListVariant =
   | "selected-by-clients"

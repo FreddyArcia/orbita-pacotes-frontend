@@ -1,7 +1,8 @@
 import { Text, View } from "@react-pdf/renderer";
 import { styles } from "../../style";
 import { FullPackageData } from "@/api/packages/type";
-import { convertDateFormat, distributionsText } from "@/api/utils";
+import { distributionsText } from "@/api/utils";
+import { uxDateFormat } from "@/utils";
 export const SummaryMolecule = (data: FullPackageData) => {
   return (
     <View style={styles.section}>
@@ -24,7 +25,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={styles.small_text}>Datas</Text>
             <Text style={styles.text_bold}>
-              {convertDateFormat(data.package_search.check_in_dates.date, true)}
+              {uxDateFormat(data.package_search.check_in_dates.date, true)}
             </Text>
           </View>
         )}

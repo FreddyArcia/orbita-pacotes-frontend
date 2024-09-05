@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { Text, View } from "@react-pdf/renderer";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
 import { styles } from "../../style";
-import { convertDateFormat } from "@/api/utils";
 import { FlightBackIcon, FlightIcon } from "../icons";
+import { uxDateFormat } from "@/utils";
 
 export const FlightInfo = (data: FullPackageData) => {
   const packFlightsStays = useMemo(() => data.package_flight, [data]);
@@ -79,7 +79,7 @@ export const FlightInfo = (data: FullPackageData) => {
                   <View style={styles.row}>
                     <View style={styles.column}>
                       <Text style={styles.text}>
-                        {convertDateFormat(
+                        {uxDateFormat(
                           from.take_off_data.flight_date,
                           true
                         )}
@@ -87,7 +87,7 @@ export const FlightInfo = (data: FullPackageData) => {
                     </View>
                     <View style={styles.column}>
                       <Text style={styles.text}>
-                        {convertDateFormat(from.landing_data.flight_date, true)}
+                        {uxDateFormat(from.landing_data.flight_date, true)}
                       </Text>
                     </View>
                     <View style={styles.column}>
@@ -135,12 +135,12 @@ export const FlightInfo = (data: FullPackageData) => {
                   <View style={styles.row}>
                     <View style={styles.column}>
                       <Text style={styles.text}>
-                        {convertDateFormat(to.take_off_data.flight_date, true)}
+                        {uxDateFormat(to.take_off_data.flight_date, true)}
                       </Text>
                     </View>
                     <View style={styles.column}>
                       <Text style={styles.text}>
-                        {convertDateFormat(to.landing_data.flight_date, true)}
+                        {uxDateFormat(to.landing_data.flight_date, true)}
                       </Text>
                     </View>
                     <View style={styles.column}>

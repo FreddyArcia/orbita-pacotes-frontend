@@ -3,7 +3,7 @@ import { ApiResponsePackages } from "../type";
 import {
   ListCollectionsData,
   GetCollectionsData,
-  CreateCollectionRequest
+  CreateCollectionRequest,
 } from "./type";
 import {
   appfolder_op,
@@ -59,6 +59,53 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
   }
 };
 
+export const get_collection_details = async ({
+  collection_uuid,
+}: {
+  collection_uuid: string;
+}): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: cleanDataGetCollections(
+          getCollectionsData.data as GetCollectionsData[]
+        ),
+      };
+      return newData;
+    }
+
+    const prev_data = { collection_uuid };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/get_collection_details`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [get_collection_details]", response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data: ListCollectionsData[] = cleanDataGetCollections(
+      response.data as GetCollectionsData[]
+    );
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[get_collection_details]");
+  }
+};
+
 export const create_collection = async ({
   data,
 }: {
@@ -97,5 +144,167 @@ export const create_collection = async ({
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
     return handleAppError(error, "[create_collection]");
+  }
+};
+
+export const update_collection = async ({
+    data,
+  }: {
+    data: CreateCollectionRequest & { collection_uuid: string };
+  }): Promise<ApiResponsePackages> => {
+    try {
+      if (devmode) {
+        const newData = {
+          ...base_devdata,
+          data: true,
+        };
+        return newData;
+      }
+  
+      const prev_data = { ...data };
+  
+      console.log("[PREV] [prev_data] [update_collection]", prev_data);
+  
+      const response: AppResponse = await executeWorkspaceScript(
+        `f/${appfolder_op}/update_collection`,
+        prev_data
+      );
+  
+      console.log("[INITIAL] [response] [update_collection]", response);
+  
+      if (response.error) {
+        handleAppError(response, String(response.error.message));
+      }
+  
+      if (response.status_code === 400) {
+        return handleAppError(response, response.detail);
+      }
+  
+      const new_data = true;
+  
+      return handleAppResponse(new_data, response.detail);
+    } catch (error: any) {
+      return handleAppError(error, "[update_collection]");
+    }
+  };
+
+export const duplicate_collection = async ({
+  data,
+}: {
+  data: CreateCollectionRequest & { collection_uuid: string };
+}): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data };
+
+    console.log("[PREV] [prev_data] [create_collection]", prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/duplicate_collection`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [duplicate_collection]", response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[duplicate_collection]");
+  }
+};
+
+export const deactivate_collection = async ({
+  collection_uuid,
+  activate,
+}: {
+  collection_uuid: string;
+  activate: boolean;
+}): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { collection_uuid, activate };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/deactivate_collection`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [deactivate_collection]", response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[deactivate_collection]");
+  }
+};
+
+export const delete_collection = async ({
+  collection_uuid,
+}: {
+  collection_uuid: string;
+}): Promise<ApiResponsePackages> => {
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { collection_uuid };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/delete_collection`,
+      prev_data
+    );
+
+    console.log("[INITIAL] [response] [delete_collection]", response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, "[delete_collection]");
   }
 };

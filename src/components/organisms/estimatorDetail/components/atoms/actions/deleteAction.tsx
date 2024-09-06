@@ -5,11 +5,14 @@ import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { BarActionsType } from "../../molecules/barActions";
+import { delete_collection } from "@/api/packages/collections";
 
 export const DeleteAction = ({
+  uuid,
   onCallBack,
   action,
 }: {
+  uuid?: string;
   onCallBack: (action: BarActionsType) => void;
   action: BarActionsType;
 }) => {
@@ -70,8 +73,19 @@ export const DeleteAction = ({
               size="small"
               color="warning"
               onClick={() => {
-                onCallBack(action);
-                handleCloseDialog(action);
+                if (action === "delete-collection" && uuid) {
+                  delete_collection({ collection_uuid: uuid }).then(
+                    (response) => {
+                      if (response) {
+                        onCallBack(action);
+                        handleCloseDialog(action);
+                      }
+                    }
+                  );
+                } else {
+                  onCallBack(action);
+                  handleCloseDialog(action);
+                }
               }}
             >
               {action !== "delete-client-list" ? "Eliminar" : "Retirar"}

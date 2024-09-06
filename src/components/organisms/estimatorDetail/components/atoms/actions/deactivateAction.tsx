@@ -1,10 +1,17 @@
+import { deactivate_collection } from "@/api/packages/collections";
 import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import RowAtom from "@/components/atoms/row";
 import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import DoNotDisturbAltOutlinedIcon from "@mui/icons-material/DoNotDisturbAltOutlined";
 
-export const DeactivateAction = () => {
+export const DeactivateAction = ({
+  uuid,
+  onCallBack,
+}: {
+  uuid?: string;
+  onCallBack: () => void;
+}) => {
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (action: string) => {
     if (action === "delete") {
@@ -54,7 +61,17 @@ export const DeactivateAction = () => {
               size="small"
               color="warning"
               onClick={() => {
-                handleCloseDialog("delete");
+                if (uuid) {
+                  deactivate_collection({
+                    collection_uuid: uuid,
+                    activate: false,
+                  }).then((response) => {
+                    if (response) {
+                      onCallBack();
+                      handleCloseDialog("delete");
+                    }
+                  });
+                }
               }}
             >
               Inativar

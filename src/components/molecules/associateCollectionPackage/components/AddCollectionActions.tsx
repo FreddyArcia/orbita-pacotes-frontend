@@ -1,11 +1,14 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import useWindowSize from "@/hooks/useWindowSize";
 import { FormDataProps } from "./AddCollectionForm";
+import { CollectionActionType } from "..";
 
 export const AddCollectionActions = ({
+  action,
   formData,
   onCallBack,
 }: {
+  action?: CollectionActionType;
   formData: FormDataProps | null;
   onCallBack: (data: string) => void;
 }) => {
@@ -56,7 +59,7 @@ export const AddCollectionActions = ({
               onCallBack("continue");
             }}
           >
-            Criar coleção
+            {action === "create" ? "Criar coleção" : "Guardar"}
           </ButtonAtom>
         </GridAtom>
       </GridAtom>

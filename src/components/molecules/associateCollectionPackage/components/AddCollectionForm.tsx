@@ -4,12 +4,19 @@ import {
   LabelAtom,
   TitleAtom,
 } from "@/components/atoms";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AddCollectionActions } from "./AddCollectionActions";
 import { CloseDialogType, CollectionActionType } from "..";
 import TextAtom from "@/components/atoms/text";
-import { create_collection } from "@/api/packages/collections";
-import { CreateCollectionRequest } from "@/api/packages/collections/type";
+import {
+  create_collection,
+  duplicate_collection,
+  update_collection,
+} from "@/api/packages/collections";
+import {
+  CreateCollectionRequest,
+  GetCollectionsData,
+} from "@/api/packages/collections/type";
 
 export type FormDataProps = Partial<CreateCollectionRequest>;
 
@@ -18,23 +25,25 @@ export const AddCollectionForm = ({
   handleCloseDialog,
   onlyAdd,
   action,
+  data,
 }: {
   handleCloseDialog: (action: CloseDialogType) => void;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
   onlyAdd?: boolean;
   action: CollectionActionType;
+  data?: Partial<GetCollectionsData>;
 }) => {
   const [formData, setFormData] = useState<FormDataProps | null>(null);
   const [error, setError] = useState(false);
 
-  const handleOnCallBack = (data: string) => {
-    if (data === "error") {
+  const handleOnCallBack = (response: string) => {
+    if (response === "error") {
       setError(true);
     }
-    if (data === "continue") {
-      if (formData) {
-        create_collection({ data: formData as CreateCollectionRequest })
-          .then((response) => {
+    if (response === "continue") {
+      if (formData && action === "create") {
+        create_collection({ data: formData as CreateCollectionRequest }).then(
+          (response) => {
             if (response) {
               if (onlyAdd) {
                 handleCloseDialog("success");
@@ -42,13 +51,32 @@ export const AddCollectionForm = ({
                 setAddNewColection(false);
               }
             }
-          })
-          .catch(() => {
-            handleCloseDialog("error");
-          });
+          }
+        );
+      } else if (formData && action === "edit" ) {
+        console.log('GATO', data)
+        const preData = {
+          data: {
+            ...(formData as CreateCollectionRequest),
+            collection_uuid: data?.collection_uuid!,
+          },
+        };
+        update_collection(preData).then((response) => {
+          if (response) handleCloseDialog("success");
+        });
+      } else if (formData && action === "duplicate") {
+        const preData = {
+          data: {
+            ...(formData as CreateCollectionRequest),
+            collection_uuid: data?.collection_uuid!,
+          },
+        };
+        duplicate_collection(preData).then((response) => {
+          if (response) handleCloseDialog("success");
+        });
       }
     }
-    if (data === "cancel") {
+    if (response === "cancel") {
       if (onlyAdd) {
         handleCloseDialog("cancel");
       } else {
@@ -56,6 +84,20 @@ export const AddCollectionForm = ({
       }
     }
   };
+
+  useEffect(() => {
+    if (data) {
+      const preData: FormDataProps = {
+        reference_code: data.reference_code,
+        name: data.person_data![0].name,
+        last_name: data.person_data![0].last_name,
+        email: data.person_data![0].email,
+        phone: data.person_data![0].phone,
+      };
+      setFormData(preData);
+    }
+  }, []);
+
   return (
     <GridAtom gap={3} style={{ width: "100%" }}>
       {action === "create" && (
@@ -88,6 +130,7 @@ export const AddCollectionForm = ({
               type="text"
               name="name"
               erroForm={error && !formData?.name}
+              defaultValue={formData?.name}
               placeholder="e.g. João"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, name: value as string })
@@ -104,6 +147,7 @@ export const AddCollectionForm = ({
               id="ast_name"
               type="text"
               name="name"
+              defaultValue={formData?.last_name}
               erroForm={error && !formData?.last_name}
               placeholder="e.g. Santos"
               onChangeCallback={(value) =>
@@ -123,6 +167,7 @@ export const AddCollectionForm = ({
               id="email"
               type="email"
               name="email"
+              defaultValue={formData?.email}
               erroForm={error && !formData?.email}
               placeholder="e.g. orbita@orbitaviagens.com"
               onChangeCallback={(value) =>
@@ -140,6 +185,7 @@ export const AddCollectionForm = ({
               id="phone"
               type="tel"
               name="phone"
+              defaultValue={formData?.phone}
               erroForm={error && !formData?.phone}
               placeholder="e.g. +351 253 924 243"
               onChangeCallback={(value) =>
@@ -170,7 +216,12 @@ export const AddCollectionForm = ({
         </GridAtom>
       </GridAtom>
       {error && <>Texto de error</>}
-      <AddCollectionActions formData={formData} onCallBack={handleOnCallBack} />
+      
+      <AddCollectionActions
+        action={action}
+        formData={formData}
+        onCallBack={handleOnCallBack}
+      />
     </GridAtom>
   );
 };

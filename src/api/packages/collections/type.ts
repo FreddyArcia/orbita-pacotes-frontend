@@ -1,4 +1,9 @@
-export type BudgetStatus = "in-progress" | "sent" | "pending" | "reserved";
+export type BudgetStatus =
+  | "in-progress"
+  | "sent"
+  | "pending"
+  | "reserved"
+  | "inactive";
 
 interface ProviderData {
   token: string;
@@ -26,45 +31,45 @@ interface PersonData {
   name: string;
   email: string;
   phone: string;
-  company: string;
-  birthday: string;
-  zip_code: string;
+  company: string | null;
+  birthday: string | null;
+  zip_code: string | null;
   last_name: string;
   person_data_id: number;
 }
 
 export interface GetCollectionsData {
-    notes: string | null;
-    state: BudgetStatus;
-    active: boolean;
-    user_id: string;
-    bookings: Booking[];
-    created_at: string;
-    updated_at: string;
-    person_data: PersonData[];
-    collection_id: number;
-    reference_code: string;
-    collection_uuid: string;
-  }
+  notes: string | null;
+  state: BudgetStatus;
+  active: boolean;
+  user_id: string;
+  bookings: Booking[];
+  created_at: string;
+  updated_at: string;
+  person_data: PersonData[];
+  collection_id: number;
+  reference_code: string;
+  collection_uuid: string;
+}
 
 export interface GetCollectionsResponse {
-  data: Array<GetCollectionsData>
+  data: Array<GetCollectionsData>;
 }
 
 export interface ListCollectionsData {
-    id: number;
-    collection_uuid: string;
-    created_at: string;
-    refCode: string;
-    state: BudgetStatus;
-    holder: string;
-  }
+  id: number;
+  collection_uuid: string;
+  created_at: string;
+  refCode: string;
+  state: BudgetStatus;
+  holder: string;
+}
 
-  // CreateCollection
-  export interface CreateCollectionRequest {
-    reference_code: string;
-    name: string;
-    last_name: string;
-    email: string;
-    phone: string;
-  }
+// CreateCollection
+export interface CreateCollectionRequest {
+  reference_code: string;
+  name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+}

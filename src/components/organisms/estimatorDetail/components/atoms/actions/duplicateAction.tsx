@@ -1,16 +1,32 @@
+import { GetCollectionsData } from "@/api/packages/collections/type";
 import { ButtonAtom } from "@/components/atoms";
 import { AssociateCollection } from "@/components/molecules";
 import { useCourier } from "@/lib/CourierContext";
 import LibraryAddIcon from "@mui/icons-material/LibraryAdd";
 
-export const DuplicateAction = () => {
+export const DuplicateAction = ({
+  data,
+  onCallBack,
+}: {
+  data: Partial<GetCollectionsData>;
+  onCallBack: () => void;
+}) => {
   const { setCourier } = useCourier();
 
   const handleAction = () => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection onlyAdd action="duplicate" onCallBack={()=>{}}/>,
+      contentNode: (
+        <AssociateCollection
+          data={data}
+          onlyAdd
+          action="duplicate"
+          onCallBack={() => {
+            onCallBack();
+          }}
+        />
+      ),
     });
   };
 

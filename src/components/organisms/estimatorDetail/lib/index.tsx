@@ -10,10 +10,7 @@ export const collectionActions: ActionsListType = [
   "deactivate",
   "delete",
 ];
-export const notesActions: ActionsListType  = [
-  "deactivate",
-  "delete",
-];
+export const notesActions: ActionsListType = ["deactivate", "delete"];
 export const stateOptions = [
   { option: "Em progresso", value: "in-progress" },
   { option: "Enviado", value: "sent" },
@@ -23,11 +20,22 @@ export const stateOptions = [
 
 export const collecctionData = {
   active: true, // | false,
-  state: "pending", // "in-progress" | "sent" | "pending" | "reserved"
+  state: "in-progress", // "in-progress" | "sent" | "pending" | "reserved" | "inactive"
   featured_package: [], // "q34t-5e6uy-j678j-34t-strhs4-tryg2"
   reserved_package: [],
-  notes_books: [], //
-  client_name: "",
+  notes: '', //
+  person_data: [
+    {
+      name: "Otro Test",
+      email: "bmx.arcia@gmail.com",
+      phone: "910217425",
+      company: null,
+      birthday: null,
+      zip_code: null,
+      last_name: "Más",
+      person_data_id: 18,
+    },
+  ],
 };
 
 export const updateFeaturedPackage = (

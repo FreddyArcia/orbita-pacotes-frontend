@@ -1,5 +1,5 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { CloseDialogType, TableDataProps } from "..";
+import { CloseDialogType, CollectionActionType, TableDataProps } from "..";
 import useWindowSize from "@/hooks/useWindowSize";
 
 export const AssociateCollectionActions = ({
@@ -7,6 +7,7 @@ export const AssociateCollectionActions = ({
   setAddNewColection,
   handleCloseDialog,
 }: {
+  action?: CollectionActionType;
   itemSelected: TableDataProps | null;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
   handleCloseDialog: (action: CloseDialogType) => void;

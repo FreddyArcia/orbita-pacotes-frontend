@@ -4,9 +4,11 @@ import RowAtom from "@/components/atoms/row";
 import { useEffect, useState } from "react";
 import { HeaderRenderActions } from "./HeaderRenderActions";
 import { collectionActions, notesActions } from "../../lib";
-import { BudgetStatus } from "@/api/packages/collections/type";
+import {
+  BudgetStatus,
+  GetCollectionsData,
+} from "@/api/packages/collections/type";
 // import FileUploader from "./testInputFile";
-
 
 export type HeaderVariant = "collection" | "notes" | "package-details";
 export type ActionsType =
@@ -19,20 +21,20 @@ export type ActionsType =
 export type ActionsListType = Array<ActionsType>;
 
 export const Header = ({
-  state,
+  data,
   onCallBack,
   variant,
   setVariant,
 }: {
-  onCallBack: (newState: BudgetStatus) => void;
-  state: BudgetStatus;
+  data: Partial<GetCollectionsData>;
+  onCallBack: (newState: BudgetStatus, action: ActionsType) => void;
   variant: HeaderVariant;
   setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
 }) => {
-  const [currentState, setCurrentState] = useState<BudgetStatus>(state);
+  const [_currentState, setCurrentState] = useState<BudgetStatus>(data.state!);
 
-  const handleStateSelect = (value: BudgetStatus) => {
-    onCallBack(value);
+  const handleStateSelect = (value: BudgetStatus, action: ActionsType) => {
+    onCallBack(value, action);
     setCurrentState(value);
   };
 
@@ -49,7 +51,11 @@ export const Header = ({
 
   return (
     <CardAtom>
-      <RowAtom gap={4} p={2} pr={3} pl={3} style={{ minHeight: 72 }} alignItems="center">
+      <RowAtom
+        gap={4}
+        style={{ minHeight: 72, padding: "16px 24px" }}
+        alignItems="center"
+      >
         {variant === "collection" && (
           <ColumnAtom style={{ flex: "none", width: "auto" }}>
             <TitleAtom startIcon={<IconGoBack url="/estimator" />} type="h1">
@@ -72,12 +78,14 @@ export const Header = ({
         <ColumnAtom flex={1}>
           <RowAtom gap={6} justifyContent="flex-end">
             <HeaderRenderActions
-              currentState={currentState}
+              data={data}
               actionsList={actionsList}
               variant={variant}
               onCallBack={(actionName, value) => {
+                actionName === "edit" && onCallBack(data.state!, actionName);
                 actionName === "go-to-notes" && setVariant("notes");
-                actionName === "select-state" && handleStateSelect(value!);
+                actionName === "select-state" &&
+                  handleStateSelect(value!, actionName);
               }}
             />
           </RowAtom>

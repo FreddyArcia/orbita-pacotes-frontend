@@ -10,6 +10,7 @@ import {
   seePackageDetail,
 } from "./lib";
 import {
+  ActionsType,
   BarActionsType,
   Header,
   HeaderVariant,
@@ -19,10 +20,13 @@ import { CollectionsSection } from "./components/views/collectionsSection";
 import { NotesSection } from "./components/views/notesSection";
 import { PackageDetailsSection } from "./components/views/packageDetailsSection";
 import { scrollToTop } from "@/utils";
-import { BudgetStatus } from "@/api/packages/collections/type";
+import {
+  BudgetStatus,
+  GetCollectionsData,
+} from "@/api/packages/collections/type";
+import { get_collection_details } from "@/api/packages/collections";
 
-export type CollecctionDetailType = {
-  state: BudgetStatus;
+export type CollecctionDetailType = Partial<GetCollectionsData> & {
   featured_package: Array<string>;
 };
 
@@ -31,14 +35,17 @@ export interface CollectionDataIt {
   collection_detail: CollecctionDetailType;
 }
 export const EstimatorDetailOrganism = () => {
-  const { uuid } = useParams();
+  const { uuid: collection_uuid } = useParams();
   const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
   const [packageData, setPackageData] = useState<FullPackageData | null>(null);
 
   const CollectionData: CollectionDataIt = useMemo(
     () => ({
       searched_packages: testColectionPacks,
-      collection_detail: collecctionData as CollecctionDetailType,
+      collection_detail: {
+        ...(collecctionData as CollecctionDetailType),
+        collection_uuid,
+      },
     }),
     [testColectionPacks]
   );
@@ -59,46 +66,70 @@ export const EstimatorDetailOrganism = () => {
     scrollToTop();
     // Envia la data al back
   };
-  const handleCollectionState = (newState: BudgetStatus) => {
-    setOptimistData((prev) => ({
-      ...prev,
-      collection_detail: { ...prev.collection_detail, state: newState },
-    }));
+  const handleCollectionState = (
+    newState: BudgetStatus,
+    action: ActionsType
+  ) => {
+    if (action === "select-state") {
+      setOptimistData((prev) => ({
+        ...prev,
+        collection_detail: { ...prev.collection_detail, state: newState },
+      }));
+      // Envia la data al back
+    }
+    if (action === "edit") {
+      getCollectionById(collection_uuid!);
+    }
+  };
 
-    // Envia la data al back
+  const getCollectionById = (collection_uuid: string) => {
+    get_collection_details({ collection_uuid }).then((response) => {
+      if (response) {
+        console.log(response);
+      }
+    });
   };
 
   useEffect(() => {
-    if (uuid) {
+    if (collection_uuid) {
+      getCollectionById(collection_uuid);
       console.log(
         "[EstimatorDetailOrganism] [uuid] %c%s",
         "color: #00c3ff",
-        uuid,
+        collection_uuid,
         optimistData
       );
     }
-  }, [uuid, optimistData]);
+  }, [collection_uuid, optimistData]);
+
+  if (!collection_uuid) {
+    return;
+  }
 
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <Header
+          data={{
+            ...optimistData.collection_detail,
+          }}
           variant={switchView}
           setVariant={setSwitchView}
-          state={optimistData.collection_detail.state}
           onCallBack={handleCollectionState}
         />
-        <ClientData />
-        {switchView === "collection" && (
-          <CollectionsSection
-            data={optimistData}
-            onCallBack={handleCollectionData}
-          />
-        )}
-        {switchView === "notes" && <NotesSection />}
-        {switchView === "package-details" && packageData && (
-          <PackageDetailsSection data={packageData} />
-        )}
+        <>
+          <ClientData />
+          {switchView === "collection" && (
+            <CollectionsSection
+              data={optimistData}
+              onCallBack={handleCollectionData}
+            />
+          )}
+          {switchView === "notes" && <NotesSection />}
+          {switchView === "package-details" && packageData && (
+            <PackageDetailsSection data={packageData} />
+          )}
+        </>
       </GridAtom>
     </ContainerAtom>
   );

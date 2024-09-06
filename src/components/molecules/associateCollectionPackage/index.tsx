@@ -6,6 +6,7 @@ import { AssociateCollectionActions } from "./components/associateCollectionActi
 import { AddCollectionForm } from "./components/AddCollectionForm";
 import { ItemColectionDetail } from "./components/itemColectionDetail";
 import { useCourier } from "@/lib/CourierContext";
+import { GetCollectionsData } from "@/api/packages/collections/type";
 
 export interface TableDataProps {
   id?: number;
@@ -24,11 +25,13 @@ export type CollectionActionType =
   | "duplicate";
 
 export const AssociateCollection = ({
+  data,
   moveCollection,
   onlyAdd,
   action,
   onCallBack,
 }: {
+  data?: Partial<GetCollectionsData>;
   moveCollection?: boolean;
   onlyAdd?: boolean;
   action?: CollectionActionType;
@@ -40,7 +43,7 @@ export const AssociateCollection = ({
   const { courier, setCourier } = useCourier();
 
   const handleCloseDialog = (action: CloseDialogType) => {
-    onCallBack(action)
+    onCallBack(action);
     if (action === "success") {
       setTimeout(() => {
         setCourier({
@@ -63,6 +66,7 @@ export const AssociateCollection = ({
   if (addNewColection || onlyAdd) {
     return (
       <AddCollectionForm
+        data={data}
         action={action ?? "create"}
         onlyAdd={onlyAdd}
         setAddNewColection={setAddNewColection}
@@ -101,6 +105,7 @@ export const AssociateCollection = ({
         />
       </GridAtom>
       <AssociateCollectionActions
+        action={action}
         itemSelected={itemSelected}
         setAddNewColection={setAddNewColection}
         handleCloseDialog={handleCloseDialog}

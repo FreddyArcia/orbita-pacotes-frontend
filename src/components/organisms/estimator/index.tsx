@@ -23,9 +23,6 @@ export const EstimatorOrganism = () => {
     handleGetCollections();
   }, []);
 
-  if (!gridData) {
-    return;
-  }
 
   return (
     <ContainerAtom>
@@ -38,7 +35,7 @@ export const EstimatorOrganism = () => {
             sideNode={
               <SideFilterData
                 gridRef={gridRef}
-                mainGridData={gridData}
+                mainGridData={gridData! ?? []}
                 setGridData={setGridData}
               />
             }
@@ -48,7 +45,7 @@ export const EstimatorOrganism = () => {
                 onlyOne
                 length={10}
                 tableStyle="table"
-                rowData={gridData}
+                rowData={gridData! ?? []}
                 mainColDefs={colDefs()}
                 onCellClicked={(e) => {
                   navigateTo("estimator/detail/" + e.data.collection_uuid);

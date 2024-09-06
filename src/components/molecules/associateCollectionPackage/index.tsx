@@ -10,7 +10,6 @@ import {
   ListCollectionsData,
 } from "@/api/packages/collections/type";
 
-
 export type CloseDialogType = "cancel" | "error" | "success" | "save";
 export type CollectionActionType =
   | "associate"
@@ -20,22 +19,28 @@ export type CollectionActionType =
   | "duplicate";
 
 export const AssociateCollection = ({
-  bookingId,
   data,
-  moveCollection,
-  onlyAdd,
   action,
+  bookingId,
+  collectionId,
+  onlyAdd,
   onCallBack,
 }: {
-  bookingId?: string;
   data?: Partial<GetCollectionsData>;
-  moveCollection?: boolean;
-  onlyAdd?: boolean;
   action?: CollectionActionType;
+  bookingId?: string;
+  collectionId?: string;
+  onlyAdd?: boolean;
   onCallBack: (action: CloseDialogType) => void;
 }) => {
-  const { gridData, itemSelected, setItemSelected, handleActions } =
-    useAssociateCollection(bookingId, data, action, onCallBack);
+  const {
+    gridData,
+    dataActualCollection,
+    dataToMoveBooking,
+    itemSelected,
+    setItemSelected,
+    handleActions,
+  } = useAssociateCollection(action, bookingId, collectionId, onCallBack);
 
   const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
 
@@ -53,13 +58,13 @@ export const AssociateCollection = ({
 
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
-      {moveCollection ? (
+      {action === "move" ? (
         <GridAtom gap={2}>
           <GridAtom gap={1}>
             <TitleAtom type="h2">Mover de coleção</TitleAtom>
             <p>Selecione coleção para a qual pretende mover esta reserva.</p>
           </GridAtom>
-          {gridData && <ItemColectionDetail data={gridData[0]} />}
+          {dataActualCollection && <ItemColectionDetail data={dataActualCollection} />}
         </GridAtom>
       ) : (
         <GridAtom>
@@ -69,7 +74,7 @@ export const AssociateCollection = ({
       )}
       <GridAtom>
         <TableAtom
-          rowData={action === 'duplicate' ? gridData : gridData}
+          rowData={action === "move" ? dataToMoveBooking! : gridData!}
           mainColDefs={colDefs()}
           tableStyle="list"
           length={5}
@@ -81,7 +86,6 @@ export const AssociateCollection = ({
         />
       </GridAtom>
       <AssociateCollectionActions
-        action={action}
         itemSelected={itemSelected}
         setAddNewColection={setAddNewColection}
         handleCloseDialog={handleActions}

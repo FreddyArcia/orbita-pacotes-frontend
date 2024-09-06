@@ -360,6 +360,51 @@ export const remove_booking_collection = async ({
   }
 };
 
+export const move_booking_collection = async ({
+  data,
+}: {
+  data: {
+    old_collection_uuid: string;
+    new_collection_uuid: string;
+    booking_uuid: string;
+  };
+}): Promise<ApiResponsePackages> => {
+  const folder = "move_booking_collection";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
 export const duplicate_collection = async ({
   data,
 }: {

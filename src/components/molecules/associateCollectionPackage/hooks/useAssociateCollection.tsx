@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCourier } from "@/lib/CourierContext";
 import {
-  GetCollectionsData,
   ListCollectionsData,
 } from "@/api/packages/collections/type";
 import {
   get_collections,
   link_booking_collection,
+  move_booking_collection,
 } from "@/api/packages/collections";
 import { CloseDialogType, CollectionActionType } from "..";
 
 export const useAssociateCollection = (
-  bookingId?: string,
-  _data?: Partial<GetCollectionsData>,
   action?: CollectionActionType,
+  bookingId?: string,
+  collectionId?:string,
   onCallBack?: (action: CloseDialogType) => void
 ) => {
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
@@ -21,6 +21,16 @@ export const useAssociateCollection = (
     null
   );
   const { courier, setCourier } = useCourier();
+
+  const dataActualCollection = useMemo(
+    () => gridData?.filter((item) => item.collection_uuid === collectionId)[0],
+    [gridData]
+  );
+
+  const dataToMoveBooking = useMemo(
+    () => gridData?.filter((item) => item.collection_uuid !== collectionId),
+    [gridData]
+  );
 
   const showSnackbar = (message: string) => {
     setTimeout(() => {
@@ -48,10 +58,26 @@ export const useAssociateCollection = (
     closeDialog();
   };
 
-  const handleSaveAssociate = async (actionDialog: CloseDialogType) => {
+  const handleAssociate = async (actionDialog: CloseDialogType) => {
     const response = await link_booking_collection({
       data: {
         collection_uuid: itemSelected?.collection_uuid!,
+        booking_uuid: bookingId!,
+      },
+    });
+
+    if (response.data === true) {
+      showSnackbar(`A reserva foi acrescentada com sucesso à coleção.`);
+      onCallBack && onCallBack(actionDialog);
+      closeDialog();
+    }
+  };
+
+  const handleMove = async (actionDialog: CloseDialogType) => {
+    const response = await move_booking_collection({
+      data: {
+        old_collection_uuid: collectionId!,
+        new_collection_uuid: itemSelected?.collection_uuid!,
         booking_uuid: bookingId!,
       },
     });
@@ -75,7 +101,10 @@ export const useAssociateCollection = (
     switch (actionDialog) {
       case "save":
         if (action === "associate") {
-          await handleSaveAssociate(actionDialog);
+          await handleAssociate(actionDialog);
+        }
+        if (action === "move") {
+          await handleMove(actionDialog);
         }
         break;
       case "success":
@@ -98,6 +127,8 @@ export const useAssociateCollection = (
   }, []);
 
   return {
+    dataToMoveBooking,
+    dataActualCollection,
     gridData,
     itemSelected,
     setItemSelected,

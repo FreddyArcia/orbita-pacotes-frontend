@@ -25,18 +25,21 @@ export const ActionMenuTable = ({
   };
   const { courier, setCourier } = useCourier();
 
-  const handleEstimator = () => {
+  const handleArchive = () => {
     handleClose();
-    setCourier({
-      isOpen: true,
-      type: "dialog",
-      contentNode: (
-        <AssociateCollection
-          moveCollection={!!itemSelected?.collections[0].collection_uuid}
-          onCallBack={() => {}}
-        />
-      ),
-    });
+  };
+
+  const showSnackbar = (message: string) => {
+    setTimeout(() => {
+      setCourier({
+        ...courier,
+        isOpen: true,
+        duration: 3000,
+        type: "snackbar",
+        severity: "success",
+        message,
+      });
+    }, 100);
   };
 
   const handleAddToCollection = (bookingId: string) => {
@@ -53,17 +56,22 @@ export const ActionMenuTable = ({
       ),
     });
   };
-  const showSnackbar = (message: string) => {
-    setTimeout(() => {
-      setCourier({
-        ...courier,
-        isOpen: true,
-        duration: 3000,
-        type: "snackbar",
-        severity: "success",
-        message,
-      });
-    }, 100);
+
+  const handleMove = async (bookingId: string, data: GetBookingsData) => {
+    handleClose();
+
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      contentNode: (
+        <AssociateCollection
+          action="move"
+          bookingId={bookingId}
+          collectionId={data.collections![0].collection_uuid!}
+          onCallBack={() => {}}
+        />
+      ),
+    });
   };
 
   const handleDeassociate = async (bookingId: string) => {
@@ -91,7 +99,13 @@ export const ActionMenuTable = ({
           description="Ao desassociá-la, poderá voltar a associá-la a outra coleção."
           textBtn="Deassociar"
           actionBtnColor="warning"
-          onCancelBack={() => setCourier({ isOpen: false, type: "dialog", contentNode: undefined })}
+          onCancelBack={() =>
+            setCourier({
+              isOpen: false,
+              type: "dialog",
+              contentNode: undefined,
+            })
+          }
           onCallBack={() => handleDeassociate(bookingId)}
         />
       ),
@@ -99,11 +113,7 @@ export const ActionMenuTable = ({
   };
 
   const itemSelected = useMemo(() => {
-    const filter = data?.find(
-      (item: GetBookingsData) => item.booking_uuid === id
-    );
-    console.log("[itemSelected] [filter]", filter?.holder);
-    return filter;
+    return data?.find((item: GetBookingsData) => item.booking_uuid === id);
   }, [data, id]);
 
   return (
@@ -127,7 +137,10 @@ export const ActionMenuTable = ({
       >
         {itemSelected?.collections?.length! > 0 ? (
           <GridAtom style={{ width: "100%" }}>
-            <MenuItem style={{ width: "100%" }} onClick={handleEstimator}>
+            <MenuItem
+              style={{ width: "100%" }}
+              onClick={() => handleMove(id!, itemSelected!)}
+            >
               Mover de coleção
             </MenuItem>
             <MenuItem onClick={() => handleRemoveToCollection(id!)}>
@@ -142,7 +155,7 @@ export const ActionMenuTable = ({
             Associar a coleção
           </MenuItem>
         )}
-        <MenuItem onClick={handleEstimator}>Arquivar</MenuItem>
+        <MenuItem onClick={handleArchive}>Arquivar</MenuItem>
       </Menu>
     </GridAtom>
   );

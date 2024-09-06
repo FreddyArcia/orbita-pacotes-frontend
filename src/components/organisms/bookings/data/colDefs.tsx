@@ -1,31 +1,6 @@
 import { ColDefsType } from "@/components/atoms/table/type";
 import { ActionMenuTable } from "../components/actionMenuTable";
 import { GetBookingsData } from "@/api/packages/bookings/type";
-// import { ButtonAtom } from "../../../atoms";
-// import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
-// import { decoderPensionType } from "@/api/utils";
-
-// const CustomButtonComponent = () => {
-//   return (
-//     <ButtonAtom
-//       variant="outlined"
-//       onClick={() => {}}
-//       startIcon={<DoneRoundedIcon style={{ color: "var(--mainBtnColor)" }} />}
-//     >
-//       <span className="noSelected">Selecionar</span>
-//       <span className="Selected">Selecionado</span>
-//     </ButtonAtom>
-//   );
-// };
-
-// const RenderPensionType = (e: any) => {
-//   return <span>{decoderPensionType(e.value)}</span>;
-// };
-// const RenderPrice = (e: any) => {
-//   return (
-//     <span>{e.value > 0 ? "+" + e.value.toFixed(2) : e.value.toFixed(2)} €</span>
-//   );
-// };
 
 const handleActionMenu = (e: any, data: GetBookingsData[]) => {
   return <ActionMenuTable id={e.value} data={data} />;

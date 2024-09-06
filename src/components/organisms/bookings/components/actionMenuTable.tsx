@@ -31,7 +31,22 @@ export const ActionMenuTable = ({
       contentNode: (
         <AssociateCollection
           moveCollection={!!haveColectionUUID?.colectionUUID}
-          onCallBack={()=>{}}
+          onCallBack={() => {}}
+        />
+      ),
+    });
+  };
+
+  const handleAddToCollection = (bookingId: string) => {
+    handleClose();
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      contentNode: (
+        <AssociateCollection
+          action="associate"
+          bookingId={bookingId}
+          onCallBack={() => {}}
         />
       ),
     });
@@ -61,14 +76,21 @@ export const ActionMenuTable = ({
         }}
       >
         {haveColectionUUID?.colectionUUID ? (
-          <GridAtom style={{width: '100%'}}>
-            <MenuItem style={{width: '100%'}} onClick={handleEstimator}>Mover de coleção</MenuItem>
+          <GridAtom style={{ width: "100%" }}>
+            <MenuItem style={{ width: "100%" }} onClick={handleEstimator}>
+              Mover de coleção
+            </MenuItem>
             <MenuItem onClick={handleEstimator}>
               Desassociar de coleção
             </MenuItem>
           </GridAtom>
         ) : (
-          <MenuItem style={{width: '100%'}} onClick={handleEstimator}>Associar a coleção</MenuItem>
+          <MenuItem
+            style={{ width: "100%" }}
+            onClick={() => handleAddToCollection(String(id))}
+          >
+            Associar a coleção
+          </MenuItem>
         )}
         <MenuItem onClick={handleEstimator}>Arquivar</MenuItem>
       </Menu>

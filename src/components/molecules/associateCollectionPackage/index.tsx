@@ -1,20 +1,16 @@
 import { GridAtom, TableAtom, TitleAtom } from "@/components/atoms";
-import { defautColDefs } from "./data/defautColDefs";
-import testData from "./data/defaultResultApi.json";
+import { colDefs } from "./data/colDefs";
+// import testData from "./data/defaultResultApi.json";
 import { useState } from "react";
 import { AssociateCollectionActions } from "./components/associateCollectionActions";
 import { AddCollectionForm } from "./components/AddCollectionForm";
 import { ItemColectionDetail } from "./components/itemColectionDetail";
-import { useCourier } from "@/lib/CourierContext";
-import { GetCollectionsData } from "@/api/packages/collections/type";
+import { useAssociateCollection } from "./hooks/useAssociateCollection";
+import {
+  GetCollectionsData,
+  ListCollectionsData,
+} from "@/api/packages/collections/type";
 
-export interface TableDataProps {
-  id?: number;
-  name?: string;
-  customer?: string;
-  date_created?: string;
-  stage?: string;
-}
 
 export type CloseDialogType = "cancel" | "error" | "success" | "save";
 export type CollectionActionType =
@@ -25,49 +21,24 @@ export type CollectionActionType =
   | "duplicate";
 
 export const AssociateCollection = ({
+  bookingId,
   data,
   moveCollection,
   onlyAdd,
   action,
   onCallBack,
 }: {
+  bookingId?: string;
   data?: Partial<GetCollectionsData>;
   moveCollection?: boolean;
   onlyAdd?: boolean;
   action?: CollectionActionType;
   onCallBack: (action: CloseDialogType) => void;
 }) => {
+  const { gridData, itemSelected, setItemSelected, handleActions } =
+    useAssociateCollection(bookingId, data, action, onCallBack);
+
   const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
-  const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
-
-  const { courier, setCourier } = useCourier();
-
-  const handleCloseDialog = (actionDialog: CloseDialogType) => {
-    onCallBack(actionDialog);
-    if (actionDialog === "success") {
-      setTimeout(() => {
-        setCourier({
-          ...courier,
-          isOpen: true,
-          duration: 3000,
-          type: "snackbar",
-          severity: "success",
-          message: `Coleção ${
-            action === "create"
-              ? "criada"
-              : action === "edit"
-              ? "editada"
-              : "duplicada"
-          } com sucesso.`,
-        });
-      }, 100);
-    }
-    setCourier({
-      ...courier,
-      isOpen: false,
-      type: "dialog",
-    });
-  };
 
   if (addNewColection || onlyAdd) {
     return (
@@ -76,7 +47,7 @@ export const AssociateCollection = ({
         action={action ?? "create"}
         onlyAdd={onlyAdd}
         setAddNewColection={setAddNewColection}
-        handleCloseDialog={handleCloseDialog}
+        handleCloseDialog={handleActions}
       />
     );
   }
@@ -89,22 +60,22 @@ export const AssociateCollection = ({
             <TitleAtom type="h2">Mover de coleção</TitleAtom>
             <p>Selecione coleção para a qual pretende mover esta reserva.</p>
           </GridAtom>
-          <ItemColectionDetail data={testData[0]} />
+          {gridData && <ItemColectionDetail data={gridData[0]} />}
         </GridAtom>
       ) : (
         <GridAtom>
-          <TitleAtom type="h2">Associar a coleção 1</TitleAtom>
+          <TitleAtom type="h2">Associar a coleção</TitleAtom>
           <p>Selecione coleção para associar a esta reserva.</p>
         </GridAtom>
       )}
       <GridAtom>
         <TableAtom
-          rowData={testData}
-          mainColDefs={defautColDefs()}
+          rowData={gridData}
+          mainColDefs={colDefs()}
           tableStyle="list"
           length={5}
           filter
-          onCellClicked={(e: { data: TableDataProps }) => {
+          onCellClicked={(e: { data: ListCollectionsData }) => {
             console.log("[EstimatorContent TableAtom]", e.data);
             setItemSelected(e.data);
           }}
@@ -114,7 +85,7 @@ export const AssociateCollection = ({
         action={action}
         itemSelected={itemSelected}
         setAddNewColection={setAddNewColection}
-        handleCloseDialog={handleCloseDialog}
+        handleCloseDialog={handleActions}
       />
     </GridAtom>
   );

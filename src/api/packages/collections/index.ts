@@ -32,7 +32,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
     const prev_data = { user: username };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_collections`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -80,7 +80,7 @@ export const get_collection_details = async ({
     const prev_data = { collection_uuid };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_collection_details`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -128,7 +128,7 @@ export const create_collection = async ({
     console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/create_collection`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -170,7 +170,7 @@ export const update_collection = async ({
     console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/update_collection`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -212,7 +212,7 @@ export const update_collection_state = async ({
     console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/update_collection_state`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -276,6 +276,48 @@ export const update_collection_notes = async ({
   }
 };
 
+export const link_booking_collection = async ({
+    data,
+  }: {
+    data: { collection_uuid: string; booking_uuid: string };
+  }): Promise<ApiResponsePackages> => {
+    const folder = "link_booking_collection";
+    try {
+      if (devmode) {
+        const newData = {
+          ...base_devdata,
+          data: true,
+        };
+        return newData;
+      }
+  
+      const prev_data = { ...data };
+  
+      console.log(`[PREV] [${folder}]`, prev_data);
+  
+      const response: AppResponse = await executeWorkspaceScript(
+        `f/${appfolder_op}/${folder}`,
+        prev_data
+      );
+  
+      console.log(`[RESPONSE] [${folder}]`, response);
+  
+      if (response.error) {
+        handleAppError(response, String(response.error.message));
+      }
+  
+      if (response.status_code === 400) {
+        return handleAppError(response, response.detail);
+      }
+  
+      const new_data = true;
+  
+      return handleAppResponse(new_data, response.detail);
+    } catch (error: any) {
+      return handleAppError(error, `[${folder}]`);
+    }
+  };
+
 export const duplicate_collection = async ({
   data,
 }: {
@@ -296,7 +338,7 @@ export const duplicate_collection = async ({
     console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/duplicate_collection`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -338,7 +380,7 @@ export const deactivate_collection = async ({
     const prev_data = { collection_uuid, activate };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/deactivate_collection`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
@@ -378,7 +420,7 @@ export const delete_collection = async ({
     const prev_data = { collection_uuid };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/delete_collection`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 

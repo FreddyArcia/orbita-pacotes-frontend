@@ -1,6 +1,7 @@
+import { ListCollectionsData } from "@/api/packages/collections/type";
 import { GridAtom, TitleAtom } from "@/components/atoms";
 
-export const ItemColectionDetail = ({ data }: { data: any }) => {
+export const ItemColectionDetail = ({ data }: { data: ListCollectionsData }) => {
   return (
     <GridAtom gap={2}>
       <GridAtom>
@@ -14,7 +15,7 @@ export const ItemColectionDetail = ({ data }: { data: any }) => {
             Criação
           </TitleAtom>
           <TitleAtom type="span" style={{ color: "#78858C" }}>
-            {data.date_created}
+            {data.created_at}
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ width: "auto", flex: 1 }} gap={1}>
@@ -22,7 +23,7 @@ export const ItemColectionDetail = ({ data }: { data: any }) => {
             Referência
           </TitleAtom>
           <TitleAtom type="span" style={{ color: "#78858C" }}>
-            {data.code}
+            {data.refCode}
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ width: "auto", flex: 1 }} gap={1}>
@@ -30,7 +31,7 @@ export const ItemColectionDetail = ({ data }: { data: any }) => {
             Cliente
           </TitleAtom>
           <TitleAtom type="span" style={{ color: "#78858C" }}>
-            {data.customer}
+            {data.holder}
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ width: "auto", flex: 1 }} gap={1}>

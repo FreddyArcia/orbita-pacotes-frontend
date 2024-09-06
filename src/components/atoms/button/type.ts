@@ -3,7 +3,7 @@ import { ButtonHTMLAttributes, MouseEventHandler } from "react";
 type BtnVariant = "text" | "contained" | "outlined";
 type BtnAditionalsVariant = "linkStyle" | "ghostStyle" | "selectStyle" | 'listStyle';
 type BtnSize = "small" | "large" | "medium";
-type BtnColor =
+export type BtnColor =
   | "inherit"
   | "primary"
   | "secondary"

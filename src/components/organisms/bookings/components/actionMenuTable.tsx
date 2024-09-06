@@ -5,12 +5,14 @@ import { useMemo, useState } from "react";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import { Menu, MenuItem } from "@mui/material";
 import { GetBookingsData } from "@/api/packages/bookings/type";
+import { remove_booking_collection } from "@/api/packages/collections";
+import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 
 export const ActionMenuTable = ({
   data,
   id,
 }: {
-  id?: number;
+  id?: string;
   data?: GetBookingsData[];
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -21,7 +23,7 @@ export const ActionMenuTable = ({
   const handleClose = () => {
     setAnchorEl(null);
   };
-  const { setCourier } = useCourier();
+  const { courier, setCourier } = useCourier();
 
   const handleEstimator = () => {
     handleClose();
@@ -30,7 +32,7 @@ export const ActionMenuTable = ({
       type: "dialog",
       contentNode: (
         <AssociateCollection
-          moveCollection={!!haveColectionUUID?.colectionUUID}
+          moveCollection={!!itemSelected?.collections[0].collection_uuid}
           onCallBack={() => {}}
         />
       ),
@@ -51,9 +53,57 @@ export const ActionMenuTable = ({
       ),
     });
   };
+  const showSnackbar = (message: string) => {
+    setTimeout(() => {
+      setCourier({
+        ...courier,
+        isOpen: true,
+        duration: 3000,
+        type: "snackbar",
+        severity: "success",
+        message,
+      });
+    }, 100);
+  };
 
-  const haveColectionUUID = useMemo(() => {
-    return data?.find((item: GetBookingsData) => item.id === id);
+  const handleDeassociate = async (bookingId: string) => {
+    const response = await remove_booking_collection({
+      data: {
+        collection_uuid: itemSelected!.collections[0].collection_uuid!,
+        booking_uuid: bookingId!,
+      },
+    });
+
+    if (response.data === true) {
+      showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);
+      setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+    }
+  };
+
+  const handleRemoveToCollection = (bookingId: string) => {
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      size: "small",
+      contentNode: (
+        <DialogTemplate
+          title="Pretende desassociar esta ação?"
+          description="Ao desassociá-la, poderá voltar a associá-la a outra coleção."
+          textBtn="Deassociar"
+          actionBtnColor="warning"
+          onCancelBack={() => setCourier({ isOpen: false, type: "dialog", contentNode: undefined })}
+          onCallBack={() => handleDeassociate(bookingId)}
+        />
+      ),
+    });
+  };
+
+  const itemSelected = useMemo(() => {
+    const filter = data?.find(
+      (item: GetBookingsData) => item.booking_uuid === id
+    );
+    console.log("[itemSelected] [filter]", filter?.holder);
+    return filter;
   }, [data, id]);
 
   return (
@@ -75,19 +125,19 @@ export const ActionMenuTable = ({
           "aria-labelledby": "basic-button",
         }}
       >
-        {haveColectionUUID?.colectionUUID ? (
+        {itemSelected?.collections?.length! > 0 ? (
           <GridAtom style={{ width: "100%" }}>
             <MenuItem style={{ width: "100%" }} onClick={handleEstimator}>
               Mover de coleção
             </MenuItem>
-            <MenuItem onClick={handleEstimator}>
+            <MenuItem onClick={() => handleRemoveToCollection(id!)}>
               Desassociar de coleção
             </MenuItem>
           </GridAtom>
         ) : (
           <MenuItem
             style={{ width: "100%" }}
-            onClick={() => handleAddToCollection(String(id))}
+            onClick={() => handleAddToCollection(id!)}
           >
             Associar a coleção
           </MenuItem>

@@ -1,6 +1,5 @@
 import { GridAtom, TableAtom, TitleAtom } from "@/components/atoms";
 import { colDefs } from "./data/colDefs";
-// import testData from "./data/defaultResultApi.json";
 import { useState } from "react";
 import { AssociateCollectionActions } from "./components/associateCollectionActions";
 import { AddCollectionForm } from "./components/AddCollectionForm";
@@ -70,7 +69,7 @@ export const AssociateCollection = ({
       )}
       <GridAtom>
         <TableAtom
-          rowData={gridData}
+          rowData={action === 'duplicate' ? gridData : gridData}
           mainColDefs={colDefs()}
           tableStyle="list"
           length={5}

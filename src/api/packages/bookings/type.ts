@@ -64,7 +64,7 @@ export interface GetBookingsResponse {
 export interface GetBookingsData {
   id: number;
   booking_uuid: string;
-  colectionUUID: string;
+  collections: Array<{ collection_uuid?: string | null }>;
   booking: string;
   refCode: string;
   state: string;

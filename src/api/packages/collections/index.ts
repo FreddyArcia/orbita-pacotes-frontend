@@ -17,6 +17,7 @@ import getCollectionsData from "@/api/testData/getCollections.json";
 import { cleanDataGetCollections } from "./lib/cleanDataGetCollections";
 
 export const get_collections = async (): Promise<ApiResponsePackages> => {
+  const folder = "get_collections";
   try {
     if (devmode) {
       const newData = {
@@ -35,7 +36,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
       prev_data
     );
 
-    console.log("[INITIAL] [response] [get_collections]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -55,7 +56,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_collections]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -64,6 +65,7 @@ export const get_collection_details = async ({
 }: {
   collection_uuid: string;
 }): Promise<ApiResponsePackages> => {
+  const folder = "get_collection_details";
   try {
     if (devmode) {
       const newData = {
@@ -82,7 +84,7 @@ export const get_collection_details = async ({
       prev_data
     );
 
-    console.log("[INITIAL] [response] [get_collection_details]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -102,7 +104,7 @@ export const get_collection_details = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_collection_details]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -111,6 +113,7 @@ export const create_collection = async ({
 }: {
   data: CreateCollectionRequest;
 }): Promise<ApiResponsePackages> => {
+    const folder = "create_collection";
   try {
     if (devmode) {
       const newData = {
@@ -122,14 +125,14 @@ export const create_collection = async ({
 
     const prev_data = { ...data };
 
-    console.log("[PREV] [prev_data] [create_collection]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/create_collection`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [create_collection]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -143,7 +146,7 @@ export const create_collection = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[create_collection]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -152,6 +155,7 @@ export const update_collection = async ({
 }: {
   data: CreateCollectionRequest & { collection_uuid: string };
 }): Promise<ApiResponsePackages> => {
+  const folder = "update_collection";
   try {
     if (devmode) {
       const newData = {
@@ -163,14 +167,14 @@ export const update_collection = async ({
 
     const prev_data = { ...data };
 
-    console.log("[PREV] [prev_data] [update_collection]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/update_collection`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [update_collection]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -184,7 +188,7 @@ export const update_collection = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[update_collection]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -193,6 +197,7 @@ export const update_collection_state = async ({
 }: {
   data: { collection_uuid: string; new_state: string };
 }): Promise<ApiResponsePackages> => {
+  const folder = "update_collection_state";
   try {
     if (devmode) {
       const newData = {
@@ -204,14 +209,14 @@ export const update_collection_state = async ({
 
     const prev_data = { ...data };
 
-    console.log("[PREV] [prev_data] [update_collection_state]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/update_collection_state`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [update_collection_state]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -225,7 +230,49 @@ export const update_collection_state = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[update_collection_state]");
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
+export const update_collection_notes = async ({
+  data,
+}: {
+  data: { collection_uuid: string; notes: string };
+}): Promise<ApiResponsePackages> => {
+  const folder = "update_collection_notes";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -234,6 +281,7 @@ export const duplicate_collection = async ({
 }: {
   data: CreateCollectionRequest & { collection_uuid: string };
 }): Promise<ApiResponsePackages> => {
+  const folder = "duplicate_collection";
   try {
     if (devmode) {
       const newData = {
@@ -245,14 +293,14 @@ export const duplicate_collection = async ({
 
     const prev_data = { ...data };
 
-    console.log("[PREV] [prev_data] [create_collection]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/duplicate_collection`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [duplicate_collection]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -266,7 +314,7 @@ export const duplicate_collection = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[duplicate_collection]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -277,6 +325,7 @@ export const deactivate_collection = async ({
   collection_uuid: string;
   activate: boolean;
 }): Promise<ApiResponsePackages> => {
+  const folder = "deactivate_collection";
   try {
     if (devmode) {
       const newData = {
@@ -293,7 +342,7 @@ export const deactivate_collection = async ({
       prev_data
     );
 
-    console.log("[INITIAL] [response] [deactivate_collection]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -307,7 +356,7 @@ export const deactivate_collection = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[deactivate_collection]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -316,6 +365,7 @@ export const delete_collection = async ({
 }: {
   collection_uuid: string;
 }): Promise<ApiResponsePackages> => {
+  const folder = "delete_collection";
   try {
     if (devmode) {
       const newData = {
@@ -332,7 +382,7 @@ export const delete_collection = async ({
       prev_data
     );
 
-    console.log("[INITIAL] [response] [delete_collection]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -346,6 +396,6 @@ export const delete_collection = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[delete_collection]");
+    return handleAppError(error, `[${folder}]`);
   }
 };

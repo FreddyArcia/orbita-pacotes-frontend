@@ -125,7 +125,7 @@ export const EstimatorDetailOrganism = () => {
               onCallBack={handleCollectionData}
             />
           )}
-          {switchView === "notes" && <NotesSection />}
+          {switchView === "notes" && <NotesSection uuid={collection_uuid} notes="Hola Mundo!!" />}
           {switchView === "package-details" && packageData && (
             <PackageDetailsSection data={packageData} />
           )}

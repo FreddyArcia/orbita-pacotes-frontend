@@ -28,6 +28,11 @@
   border: 1px solid transparent;
 }
 
+.MuiButtonBase-root.generalBtn.outlined.Mui-disabled {
+  border: 1px solid #C7C7CA;
+  color: #C7C7CA;
+}
+
 .MuiButtonBase-root.generalBtn:hover,
 .MuiButtonBase-root.generalBtn.focus:hover,
 .MuiButtonBase-root.generalBtn.focus {

@@ -1,4 +1,5 @@
 import {
+  ButtonAtom,
   CardAtom,
   GridAtom,
   InputTextAtom,
@@ -9,52 +10,98 @@ import {
 import { testFilesData } from "../../lib/testData";
 import { defautColDefs } from "../../lib/defautColDefs";
 import { downloadFile } from "@/utils";
+import { useEffect, useState } from "react";
+import { update_collection_notes } from "@/api/packages/collections";
 
-const notesTabData: Array<TabViewDataType> = [
-  {
-    id: 1,
-    header: "Notas",
-    body: (
-      <GridAtom pt={2} style={{ minHeight: "100%" }}>
-        <InputTextAtom
-          style={{ minHeight: 348 }}
-          variant="ghost"
-          multiline
-          onChangeCallback={() => {}}
-          placeholder="Escreva aqui as suas notas sobre esta coleção..."
-        />
-      </GridAtom>
-    ),
-  },
-  {
-    id: 2,
-    header: "Ficheiros",
-    body: (
-      <GridAtom pt={2} style={{ minHeight: 300 }}>
-        <TableAtom
-          suppressSelection={true}
-          rowData={testFilesData}
-          mainColDefs={defautColDefs((action, key, data) => {
-            if(action === 'download') {
-              downloadFile(key, data.name)
-            }
-            console.log(action, key, data);
-          })}
-          onCellClicked={() => {}}
-          tableStyle="list"
-          length={5}
-        />
-      </GridAtom>
-    ),
-  },
-];
+const NotesTab = ({ uuid, notes }: { uuid: string; notes: string }) => {
+  const [noteData, setNoteData] = useState<string>(notes);
+  const [noteIsDifferent, setNoteIsDifferent] = useState<boolean>(false);
 
-export const NotesSection = () => {
+  const handleUpdateNotes = () => {
+    setNoteIsDifferent(false);
+    update_collection_notes({
+      data: { collection_uuid: uuid, notes: noteData },
+    });
+  };
+
+  const handleDifferent = (value: string) => {
+    if (value !== notes) {
+      setNoteIsDifferent(true);
+    } else {
+      setNoteIsDifferent(false);
+    }
+  };
+
+  useEffect(() => {
+    handleDifferent(noteData);
+  }, [noteData]);
+
+  return (
+    <GridAtom pt={2} style={{ minHeight: "100%" }}>
+      <InputTextAtom
+        style={{ minHeight: 312 }}
+        variant="ghost"
+        multiline
+        defaultValue={noteData}
+        onChangeCallback={(value) => {
+          setNoteData(value as string);
+        }}
+        placeholder="Escreva aqui as suas notas sobre esta coleção..."
+      />
+      <ButtonAtom
+        variant="outlined"
+        disabled={!noteIsDifferent}
+        onClick={handleUpdateNotes}
+      >
+        Guardar
+      </ButtonAtom>
+    </GridAtom>
+  );
+};
+
+const notesTabData = (uuid: string, notes: string): Array<TabViewDataType> => {
+  return [
+    {
+      id: 1,
+      header: "Notas",
+      body: <NotesTab uuid={uuid} notes={notes} />,
+    },
+    {
+      id: 2,
+      header: "Ficheiros",
+      body: (
+        <GridAtom pt={2} style={{ minHeight: 300 }}>
+          <TableAtom
+            suppressSelection={true}
+            rowData={testFilesData}
+            mainColDefs={defautColDefs((action, key, data) => {
+              if (action === "download") {
+                downloadFile(key, data.name);
+              }
+              console.log(action, key, data);
+            })}
+            onCellClicked={() => {}}
+            tableStyle="list"
+            length={5}
+          />
+        </GridAtom>
+      ),
+    },
+  ];
+};
+
+export const NotesSection = ({
+  uuid,
+  notes,
+}: {
+  uuid: string;
+  notes: string;
+}) => {
   return (
     <CardAtom className="AJA">
       <GridAtom p={2} style={{ minHeight: "100%" }}>
         <TabViewAtomV2
-          data={notesTabData}
+          data={notesTabData(uuid, notes)}
           ariaLabel="NotesSection"
           indexInit={0}
         />

@@ -27,6 +27,7 @@ export const preBooking_flow = async ({
   provider,
   data,
 }: PreBookingRequirements): Promise<ApiResponsePackages> => {
+  const folder = "prebooking_flow";
   try {
     if (devmode) {
       const newData = {
@@ -43,14 +44,14 @@ export const preBooking_flow = async ({
       request_uuid: request_uuid,
     };
 
-    console.log("[INIT] [PREV] [preBooking_flow]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceFlow(
-      `f/${appfolder_op}/prebooking_flow`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log("[INIT] [response] [preBooking_flow]", prev_data);
+    console.log(`[RESPONSE] [${folder}]`, prev_data);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -66,13 +67,14 @@ export const preBooking_flow = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[preBooking_flow]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
 export const booking_flow = async ({
   data,
 }: BookingRequirements): Promise<ApiResponsePackages> => {
+  const folder = "booking_flow";
   try {
     if (devmode) {
       const newData = {
@@ -84,14 +86,14 @@ export const booking_flow = async ({
 
     const prev_data = { ...data, user: username };
 
-    console.log("[INIT] [PREV] [booking_flow]", prev_data);
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceFlow(
-      `f/${appfolder_op}/booking_flow`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log("[INIT] [response] [booking_flow]", response);
+    console.log(`[RESPONSE] [${folder}]`, prev_data);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -109,11 +111,12 @@ export const booking_flow = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[booking_flow]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
 export const get_bookings = async (): Promise<ApiResponsePackages> => {
+  const folder = "get_bookings";
   try {
     if (devmode) {
       const newData = {
@@ -126,11 +129,11 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
     const prev_data = { user: username };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_bookings`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [get_bookings]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -148,7 +151,7 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_bookings]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
@@ -157,11 +160,12 @@ export const get_booking_details = async ({
 }: {
   booking_uuid: string;
 }): Promise<ApiResponsePackages> => {
+  const folder = "get_booking_details";
   try {
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: {...getBookingDetailsData.data} as GetBookingDetailsResponse,
+        data: { ...getBookingDetailsData.data } as GetBookingDetailsResponse,
       };
       return newData;
     }
@@ -169,11 +173,11 @@ export const get_booking_details = async ({
     const prev_data = { user: username, booking_uuid: booking_uuid };
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_booking_details`,
+      `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log("[INITIAL] [response] [get_booking_details]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -191,6 +195,6 @@ export const get_booking_details = async ({
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_booking_details]");
+    return handleAppError(error, `[${folder}]`);
   }
 };

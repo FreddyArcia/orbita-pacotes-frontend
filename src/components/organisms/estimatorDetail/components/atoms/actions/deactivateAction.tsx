@@ -14,7 +14,7 @@ export const DeactivateAction = ({
 }) => {
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (action: string) => {
-    if (action === "delete") {
+    if (action === "ok") {
       setTimeout(() => {
         setCourier({
           ...courier,
@@ -68,7 +68,7 @@ export const DeactivateAction = ({
                   }).then((response) => {
                     if (response) {
                       onCallBack();
-                      handleCloseDialog("delete");
+                      handleCloseDialog("ok");
                     }
                   });
                 }

@@ -83,6 +83,7 @@ export const Header = ({
               variant={variant}
               onCallBack={(actionName, value) => {
                 actionName === "edit" && onCallBack(data.state!, actionName);
+
                 actionName === "go-to-notes" && setVariant("notes");
                 actionName === "select-state" &&
                   handleStateSelect(value!, actionName);

@@ -29,6 +29,7 @@ export const HeaderRenderActions = ({
         return (
           <SelectStateAction
             key={index + 1}
+            uuid={data.collection_uuid!}
             currentState={data.state!}
             onCallBack={(value) => onCallBack(action, value)}
           />

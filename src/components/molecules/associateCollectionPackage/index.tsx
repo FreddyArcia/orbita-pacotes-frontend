@@ -42,9 +42,9 @@ export const AssociateCollection = ({
 
   const { courier, setCourier } = useCourier();
 
-  const handleCloseDialog = (action: CloseDialogType) => {
-    onCallBack(action);
-    if (action === "success") {
+  const handleCloseDialog = (actionDialog: CloseDialogType) => {
+    onCallBack(actionDialog);
+    if (actionDialog === "success") {
       setTimeout(() => {
         setCourier({
           ...courier,
@@ -52,7 +52,13 @@ export const AssociateCollection = ({
           duration: 3000,
           type: "snackbar",
           severity: "success",
-          message: "Coleção criada com sucesso.",
+          message: `Coleção ${
+            action === "create"
+              ? "criada"
+              : action === "edit"
+              ? "editada"
+              : "duplicada"
+          } com sucesso.`,
         });
       }, 100);
     }

@@ -72,9 +72,9 @@ export const HotelsInfo = (data?: FullPackageData) => {
                       <View
                         style={{ flexDirection: "row", alignItems: "center" }}
                       >
-                        {renderStars(hotel.stars)}
+                        {renderStars(Number(hotel.stars))}
                       </View>
-                      {hotel.stars > 5 && (
+                      {Number(hotel.stars) > 5 && (
                         <Text
                           style={{
                             fontSize: "12px",
@@ -83,7 +83,7 @@ export const HotelsInfo = (data?: FullPackageData) => {
                             left: 3,
                           }}
                         >
-                          (+{hotel.stars - 5})
+                          (+{Number(hotel.stars) - 5})
                         </Text>
                       )}
                     </View>

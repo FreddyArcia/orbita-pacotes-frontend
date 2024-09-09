@@ -1,3 +1,5 @@
+import { GetBookingDetailsResponse, PersonData } from "../bookings/type";
+
 export type BudgetStatus =
   | "in-progress"
   | "sent"
@@ -5,49 +7,16 @@ export type BudgetStatus =
   | "reserved"
   | "inactive";
 
-interface ProviderData {
-  token: string;
-  booking_data: {
-    alerts: any[];
-    status: string;
-    bookingReference: string;
-  };
-}
-
-interface Booking {
-  user_id: string;
-  provider: string;
-  booking_id: number;
-  created_at: string;
-  updated_at: string;
-  is_external: boolean;
-  booking_uuid: string;
-  provider_data: ProviderData;
-  booking_status: string;
-  provider_token: string;
-}
-
-interface PersonData {
-  name: string;
-  email: string;
-  phone: string;
-  company: string | null;
-  birthday: string | null;
-  zip_code: string | null;
-  last_name: string;
-  person_data_id: number;
-}
-
 export interface GetCollectionsData {
   notes: string | null;
   state: BudgetStatus;
   active: boolean;
   user_id: string;
-  bookings: Booking[];
+  bookings: Array<Partial<GetBookingDetailsResponse>>;
   created_at: string;
   updated_at: string;
   person_data: PersonData[];
-  collection_id: number;
+  collection_id?: number;
   reference_code: string;
   collection_uuid: string;
 }
@@ -73,3 +42,18 @@ export interface CreateCollectionRequest {
   email: string;
   phone: string;
 }
+
+export interface CollectionData {
+  state: string;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+  reference_code: string;
+  collection_uuid: string;
+}
+
+export interface GetCollectionsDetailsResponse {
+  data: GetCollectionsDetailsData;
+}
+
+export type GetCollectionsDetailsData = GetCollectionsData

@@ -48,7 +48,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
               {
                 id: "outbound_flight",
                 header: <AccordionTop flight={itemFlight.outbound_flight} />,
-                content: <AccordionBottom flight={itemFlight}/>,
+                content: <AccordionBottom flight={itemFlight} />,
               },
             ]}
           />
@@ -64,7 +64,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
                     returnFlight
                   />
                 ),
-                content: <AccordionBottom flight={itemFlight} returnFlight/>,
+                content: <AccordionBottom flight={itemFlight} returnFlight />,
               },
             ]}
           />
@@ -87,7 +87,11 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
               fontWeight: 700,
             }}
           >
-            +{formatNumberWithCommas(Number(itemFlight.price.toFixed(2)))} €
+            +
+            {formatNumberWithCommas(
+              Number(Number(itemFlight.price).toFixed(2))
+            )}{" "}
+            €
           </TitleAtom>
           {flightId_ST === itemFlight.id ? (
             <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>

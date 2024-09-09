@@ -23,6 +23,7 @@ import { scrollToTop } from "@/utils";
 import {
   BudgetStatus,
   GetCollectionsData,
+  GetCollectionsDetailsData,
 } from "@/api/packages/collections/type";
 import { get_collection_details } from "@/api/packages/collections";
 
@@ -38,6 +39,8 @@ export const EstimatorDetailOrganism = () => {
   const { uuid: collection_uuid } = useParams();
   const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
   const [packageData, setPackageData] = useState<FullPackageData | null>(null);
+  const [collectionData, setCollectionData] =
+    useState<GetCollectionsDetailsData | null>(null);
 
   const CollectionData: CollectionDataIt = useMemo(
     () => ({
@@ -85,7 +88,7 @@ export const EstimatorDetailOrganism = () => {
   const getCollectionById = (collection_uuid: string) => {
     get_collection_details({ collection_uuid }).then((response) => {
       if (response) {
-        console.log(response);
+        setCollectionData(response.data as GetCollectionsDetailsData);
       }
     });
   };
@@ -93,14 +96,20 @@ export const EstimatorDetailOrganism = () => {
   useEffect(() => {
     if (collection_uuid) {
       getCollectionById(collection_uuid);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (collectionData) {
       console.log(
         "[EstimatorDetailOrganism] [uuid] %c%s",
         "color: #00c3ff",
         collection_uuid,
-        optimistData
+        optimistData,
+        collectionData
       );
     }
-  }, [collection_uuid, optimistData]);
+  }, [collectionData]);
 
   if (!collection_uuid) {
     return;
@@ -125,7 +134,9 @@ export const EstimatorDetailOrganism = () => {
               onCallBack={handleCollectionData}
             />
           )}
-          {switchView === "notes" && <NotesSection uuid={collection_uuid} notes="Hola Mundo!!" />}
+          {switchView === "notes" && (
+            <NotesSection uuid={collection_uuid} notes="Hola Mundo!!" />
+          )}
           {switchView === "package-details" && packageData && (
             <PackageDetailsSection data={packageData} />
           )}

@@ -141,17 +141,17 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
   packData?.package_hotel?.hotel_stays!.map((stay: HotelStays) => {
     stay.hotels.map((hotel: Hotels) => {
       hotel.distributions.map((distribution: Distributions) => {
-        priceHotel += distribution.rooms[0].price;
+        priceHotel += Number(distribution.rooms[0].price);
       });
     });
   });
 
   packData?.package_flight.map((flight: PackageFlight) => {
-    priceFligth += flight.price;
+    priceFligth += Number(flight.price);
   });
 
   packData?.package_services.map((service: PackageServices) => {
-    priceServices += service.price;
+    priceServices += Number(service.price);
   });
   if (packData?.package_details.total_price) {
     const TotalPrice = Number(packData?.package_details.total_price);

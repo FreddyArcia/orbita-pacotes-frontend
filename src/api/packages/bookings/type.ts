@@ -81,20 +81,24 @@ export type GetBookingDetailsResponse = {
   selected_data: FullPackageData;
 } & PreBookingInfo;
 
+interface ProviderData {
+  token: string;
+  booking_data: {
+    alerts: any[];
+    status: string;
+    bookingReference: string;
+  };
+}
+
 export interface BookingData {
+  user_id?: string;
   provider: string;
+  booking_id?: number;
   created_at: string;
   updated_at: string;
-  is_external: false;
+  is_external: boolean;
   booking_uuid: string;
-  provider_data: {
-    token: string;
-    booking_data: {
-      alerts: any[];
-      status: string;
-      bookingReference: string;
-    };
-  };
+  provider_data: ProviderData
   booking_status: string;
   provider_token: string;
 }
@@ -133,10 +137,11 @@ export interface PersonData {
   name: string;
   email: string;
   phone: string;
-  company: string;
-  birthday: string;
-  zip_code: string;
+  company: string | null;
+  birthday: string | null;
+  zip_code: string | null;
   last_name: string;
+  person_data_id?: number;
 }
 
 export interface ObservationsData {

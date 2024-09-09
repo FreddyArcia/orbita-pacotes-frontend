@@ -12,7 +12,7 @@ interface HotelOperatorAndStarsProps {
   useTag: boolean;
   tagLabel?: string;
   className?: string;
-  starsCuantity: number;
+  starsCuantity: number | string;
   style?: React.CSSProperties;
   layout?: LayoutHotelOperStars;
 };
@@ -64,8 +64,8 @@ export const HotelOperatorAndStarsAtom = ({
                 top: -1,
               }}
             >
-              {renderStars(starsCuantity)}
-              {starsCuantity > 5 && (
+              {renderStars(Number(starsCuantity))}
+              {Number(starsCuantity) > 5 && (
                 <span
                   style={{
                     fontSize: "12px",
@@ -74,7 +74,7 @@ export const HotelOperatorAndStarsAtom = ({
                     left: 3,
                   }}
                 >
-                  (+{starsCuantity - 5})
+                  (+{Number(starsCuantity) - 5})
                 </span>
               )}
             </span>

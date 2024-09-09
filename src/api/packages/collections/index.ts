@@ -4,6 +4,7 @@ import {
   ListCollectionsData,
   GetCollectionsData,
   CreateCollectionRequest,
+  GetCollectionsDetailsData,
 } from "./type";
 import {
   appfolder_op,
@@ -14,6 +15,7 @@ import {
 } from "@/api/lib";
 import { executeWorkspaceScript, username } from "@/utils";
 import getCollectionsData from "@/api/testData/getCollections.json";
+import getCollectionsDetailsData from "@/api/testData/getCollectionsDetails.json";
 import { cleanDataGetCollections } from "./lib/cleanDataGetCollections";
 
 export const get_collections = async (): Promise<ApiResponsePackages> => {
@@ -70,9 +72,7 @@ export const get_collection_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: cleanDataGetCollections(
-          getCollectionsData.data as GetCollectionsData[]
-        ),
+        data: getCollectionsDetailsData.data as GetCollectionsDetailsData,
       };
       return newData;
     }
@@ -98,9 +98,7 @@ export const get_collection_details = async ({
       return handleAppError({ ...response, status_code: 422 }, response.detail);
     }
 
-    const new_data: ListCollectionsData[] = cleanDataGetCollections(
-      response.data as GetCollectionsData[]
-    );
+    const new_data = response.data as GetCollectionsDetailsData;
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {

@@ -9,7 +9,7 @@ export const colDefs = (): ColDefsType[] => [
     headerName: "Criação",
     cellClass: "customCell",
     cellRenderer: (e) => uxDateFormat(e.value, true),
-    minWidth: 160,
+    minWidth: 140,
     flex: 1,
   },
   {
@@ -26,7 +26,7 @@ export const colDefs = (): ColDefsType[] => [
     headerName: "Cliente",
     cellClass: "customCell",
     minWidth: 120,
-    flex: 1,
+    flex: 2,
   },
   {
     field: "state",

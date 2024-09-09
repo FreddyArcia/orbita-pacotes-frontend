@@ -4,7 +4,7 @@ import {
   GetBookingsResponse,
   PreBookingResponse,
 } from "./bookings/type";
-import { ListCollectionsData } from "./collections/type";
+import { GetCollectionsDetailsData, ListCollectionsData } from "./collections/type";
 import {
   Continent,
   FullAvailabilityRequest,
@@ -25,6 +25,7 @@ export type ResponsePackagesData =
   | GetBookingDetailsResponse
   //Collections
   | ListCollectionsData[]
+  | GetCollectionsDetailsData
   //Global
   | string
   | boolean
@@ -95,7 +96,7 @@ export interface Hotels {
   hotel_address: string;
   hotel_description: string;
   distributions: Array<Distributions>;
-  stars: number;
+  stars: number | string;
 }
 
 export interface Distributions {
@@ -107,14 +108,14 @@ export interface Rooms {
   id: number | string;
   room_type: string;
   pension_type: string | null;
-  price: number;
+  price: number | string;
 }
 
 // [PackageFlight]
 
 export interface PackageFlight {
   id: number;
-  price: number;
+  price: number | string;
   currency: string;
   option_type: string;
   outbound_flight: FlightDetails;
@@ -124,7 +125,7 @@ export interface PackageFlight {
 
 export interface FlightDetails {
   id: number;
-  price: number;
+  price: number | string;
   currency: string;
   flight_time: string;
   flight_class: string;
@@ -166,7 +167,7 @@ export interface PackageServices {
   title: string;
   description: string;
   image: string;
-  price: number;
+  price: number | string;
   option_type: string;
   selection_type: string | null;
   date?: string;

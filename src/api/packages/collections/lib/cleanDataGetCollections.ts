@@ -4,7 +4,7 @@ export const cleanDataGetCollections = (
   arrayA: GetCollectionsData[]
 ): ListCollectionsData[] => {
   return arrayA.map((item) => ({
-    id: item.collection_id,
+    id: item.collection_id!,
     collection_uuid: item.collection_uuid,
     created_at: item.created_at.split(' ')[0],
     refCode: item.reference_code,

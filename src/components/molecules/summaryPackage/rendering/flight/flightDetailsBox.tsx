@@ -7,7 +7,7 @@ import { DividingLineAtom, GridAtom } from "../../../../atoms";
 
 export interface FlightDetailsBoxProps {
   id: number;
-  price: number;
+  price: number | string;
   currency: string;
   baggage_weight: string;
   flight_time: string;

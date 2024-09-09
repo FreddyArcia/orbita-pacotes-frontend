@@ -1,0 +1,382 @@
+{
+  "data": {
+    "notes": null,
+    "state": "in-progress",
+    "active": true,
+    "user_id": "automacao",
+    "bookings": [
+        {
+            "booking": {
+                "provider": "newblue",
+                "created_at": "2024-09-06 14:14:21.474644",
+                "updated_at": "2024-09-06 14:14:21.474644",
+                "is_external": false,
+                "booking_uuid": "6f26df36-cfc3-4978-b7b3-d4f9b5f7ebec",
+                "provider_data": {
+                    "token": "6000080",
+                    "booking_data": {
+                        "alerts": [],
+                        "status": "OK",
+                        "bookingReference": "6000080"
+                    }
+                },
+                "booking_status": "active",
+                "provider_token": "6000080",
+                "collection_uuid": null
+            },
+            "tax_data": [
+                {
+                    "nif": "",
+                    "city": "",
+                    "name": "",
+                    "address": "",
+                    "company": "",
+                    "country": "  ",
+                    "zip_code": "",
+                    "last_name": "",
+                    "tax_information": false
+                }
+            ],
+            "guest_data": [
+                {
+                    "name": "João",
+                    "email": "orbita@orbitaviagens.com",
+                    "title": "sr",
+                    "company": "+351 253 924 243",
+                    "birthday": "1980-09-21",
+                    "insurance": "masculine",
+                    "last_name": "Santos",
+                    "nationality": "PT"
+                },
+                {
+                    "name": "João",
+                    "email": "orbita@orbitaviagens.com",
+                    "title": "sr",
+                    "company": "+351 253 924 243",
+                    "birthday": "1980-09-21",
+                    "insurance": "masculine",
+                    "last_name": "Santos",
+                    "nationality": "PT"
+                }
+            ],
+            "agency_data": [
+                {
+                    "ref": "Ref123456",
+                    "name": "João",
+                    "phone": "+351 253 924 243",
+                    "client_phone": "+351 253 924 243"
+                }
+            ],
+            "person_data": [
+                {
+                    "name": "João",
+                    "email": "orbita@orbitaviagens.com",
+                    "phone": "+351 253 924 243",
+                    "company": "Orbita Viagens",
+                    "birthday": "1990-10-02",
+                    "zip_code": "1600-239",
+                    "last_name": "Santos",
+                    "collection_uuid": null
+                }
+            ],
+            "observations": [
+                {
+                    "text": "A la llegada al país deben presentarse los formulario de migración, aduana y el de salud pública-COVID19. Se tramitan de forma online en: inm.gob.mx/fmme/publico/solicitud.html y www.vuelaseguro.com"
+                },
+                {
+                    "text": "Derecho de Aprovechamiento de Bienes de Dominio Público: El estado de Quintana Roo aplica una nueva tasa obligatoria de 244 pesos (aprox. 11,77 Usd) a los visitantes extranjeros mayores de 15 años. Esta tasa deberá abonarse a la salida del país. Se aconseja tramitar el pago online en: www.visitax.gob.mx antes de la llegada o durante su estancia.   "
+                },
+                {
+                    "text": "\t\r\nLa tasa de salida del país está incluida en el precio del viaje"
+                }
+            ],
+            "payment_dates": [],
+            "selected_data": {
+                "package_hotel": {
+                    "hotel_stays": [
+                        {
+                            "id": 10,
+                            "hotels": [
+                                {
+                                    "id": 10,
+                                    "image": "https://cdn-newblue.optigest.net/w2m_esp/202010/HTL_2032.jpg",
+                                    "stars": "3",
+                                    "token": null,
+                                    "hotel_name": "Starfish Montehabana",
+                                    "hotel_state": "OK",
+                                    "pension_type": null,
+                                    "distributions": [
+                                        {
+                                            "id": 10,
+                                            "rooms": [
+                                                {
+                                                    "id": 10,
+                                                    "price": "0.00",
+                                                    "token": null,
+                                                    "currency": null,
+                                                    "room_type": "Standard ",
+                                                    "pension_type": ""
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "hotel_address": "Calle 70, entre 5ta y 7ma, Miramar, Playa",
+                                    "operator_name": null,
+                                    "hotel_description": "Estancia en La Habana"
+                                }
+                            ],
+                            "check_in": "2024-12-25",
+                            "check_out": "2025-01-01"
+                        }
+                    ]
+                },
+                "package_flight": [
+                    {
+                        "id": 6,
+                        "price": 10,
+                        "currency": "0.00",
+                        "option_type": "Euro",
+                        "multi_flight": null,
+                        "inbound_flight": {
+                            "id": 11,
+                            "price": "OK",
+                            "token": null,
+                            "currency": "0.00",
+                            "flight_time": "Euro",
+                            "flight_class": "14:30:00",
+                            "flight_dates": {
+                                "landing_data": {
+                                    "day": "THU",
+                                    "time": "11:30:00",
+                                    "location": "Madrid",
+                                    "airlineName": "World2Fly",
+                                    "flight_date": "2025-01-02",
+                                    "airport_code": "MAD",
+                                    "flight_number": "1506"
+                                },
+                                "take_off_data": {
+                                    "day": "WED",
+                                    "time": "21:00:00",
+                                    "location": "Havana",
+                                    "airlineName": "World2Fly",
+                                    "flight_date": "2025-01-01",
+                                    "airport_code": "HAV",
+                                    "flight_number": "1506"
+                                }
+                            },
+                            "baggage_weight": "R",
+                            "kind_flight_fare": ""
+                        },
+                        "outbound_flight": {
+                            "id": 12,
+                            "price": "OK",
+                            "token": null,
+                            "currency": "0.00",
+                            "flight_time": "Euro",
+                            "flight_class": "4:10:00",
+                            "flight_dates": {
+                                "landing_data": {
+                                    "day": "WED",
+                                    "time": "18:40:00",
+                                    "location": "Havana",
+                                    "airlineName": "World2Fly",
+                                    "flight_date": "2024-12-25",
+                                    "airport_code": "HAV",
+                                    "flight_number": "1505"
+                                },
+                                "take_off_data": {
+                                    "day": "WED",
+                                    "time": "14:30:00",
+                                    "location": "Madrid",
+                                    "airlineName": "World2Fly",
+                                    "flight_date": "2024-12-25",
+                                    "airport_code": "MAD",
+                                    "flight_number": "1505"
+                                }
+                            },
+                            "baggage_weight": "R",
+                            "kind_flight_fare": ""
+                        }
+                    }
+                ],
+                "package_details": {
+                    "currency": "Euro",
+                    "net_price": "390.00",
+                    "price_pvp": "0.00",
+                    "total_price": "3560.00",
+                    "product_code": "W2HAVIF",
+                    "commition_value": "3170.00",
+                    "committion_taxes": "0.00",
+                    "commissionable_price": "3170.00",
+                    "commition_percentage": "10.96",
+                    "noncommissionable_price": "390.00"
+                },
+                "package_services": [
+                    {
+                        "id": 46,
+                        "type": "transfer",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Traslado Privado Aeropuerto - Hotel en La Habana (Aeropuerto /  Starfish Montehabana)",
+                        "currency": "included",
+                        "description": "Transfer service from the airport to the lodging",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 47,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Asistencia en destino Cuba (Aeropuerto /  Aeropuerto)",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 48,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Asignación de Asientos",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 49,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Facturación en mostrador y embarque preferente",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 50,
+                        "type": "origin service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Sala VIP en Aeropuerto Madrid",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 51,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Fast Track en aeropuerto de Madrid",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 52,
+                        "type": "origin service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Menu Gourmet Pasta",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 53,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Set Comfort W2Fly a bordo",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 54,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Servicio bebidas en el vuelo - ABSOLUT",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 55,
+                        "type": "service",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Pulsera Absolut",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 56,
+                        "type": "visa",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Visado Cuba",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 57,
+                        "type": "insurance",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Seguro Inclusión PLUS",
+                        "currency": "included",
+                        "description": "",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    },
+                    {
+                        "id": 58,
+                        "type": "transfer",
+                        "image": "",
+                        "price": "0.00",
+                        "title": "Traslado Privado Hotel en La habana / Aeropuerto Habana (Starfish Montehabana /  Aeropuerto)",
+                        "currency": "included",
+                        "description": "Transfer service from the lodging to the airport",
+                        "option_type": "single",
+                        "selection_type": "Euro"
+                    }
+                ]
+            },
+            "emission_conditions": [],
+            "cancellation_conditions": []
+        }
+    ],
+    "created_at": "2024-09-06 14:15:36.778085",
+    "updated_at": "2024-09-06 14:15:36.778085",
+    "person_data": [
+        {
+            "name": "Raceland",
+            "email": "test@raceland.pt",
+            "phone": "910217425",
+            "company": null,
+            "birthday": null,
+            "zip_code": null,
+            "last_name": "Test"
+        }
+    ],
+    "reference_code": "951623847",
+    "collection_uuid": "ba686df7-4c0f-470b-a786-746798fdb45a",
+    "storage_objects": [],
+    "availability_requests": []
+}
+}

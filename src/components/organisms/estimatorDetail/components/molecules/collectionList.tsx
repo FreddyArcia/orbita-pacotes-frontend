@@ -8,6 +8,7 @@ import { useCourier } from "@/lib/CourierContext";
 import { AssociateReserve } from "@/components/molecules/associateReserveCollection";
 import AddIcon from "@mui/icons-material/Add";
 import { BudgetStatus } from "@/api/packages/collections/type";
+import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 
 export type CollectionListVariant =
   | "selected-by-clients"
@@ -17,12 +18,14 @@ export type CollectionListVariant =
 
 export const CollectionList = ({
   data,
+  bookings,
   featured_package,
   variant,
   onCallBack,
   state,
 }: {
-  data?: FullPackageData[];
+  data?: FullPackageData[] | null;
+  bookings?: Array<Partial<GetBookingDetailsResponse>> | null;
   featured_package: string[];
   variant: CollectionListVariant;
   state: BudgetStatus;
@@ -52,8 +55,9 @@ export const CollectionList = ({
           return true;
         }
       }),
-    [featured_package, variant, data]
+    [featured_package, variant, data, bookings]
   );
+
   if (!data || !filtredData || filtredData?.length! === 0) {
     if (variant === "selected-by-clients") {
       return (
@@ -121,9 +125,11 @@ export const CollectionList = ({
         </TitleAtom>
       )}
       {variant === "não-selecionado" && (
-        <TitleAtom type="h2">{state === "reserved"
-        ? "Pacote(s) não reservado(s)"
-        : "Não selecionados"}</TitleAtom>
+        <TitleAtom type="h2">
+          {state === "reserved"
+            ? "Pacote(s) não reservado(s)"
+            : "Não selecionados"}
+        </TitleAtom>
       )}
       <BarActions
         selectedItems={selectedItems}

@@ -1,4 +1,5 @@
 import { GetBookingDetailsResponse, PersonData } from "../bookings/type";
+import { FullPackageData } from "../type";
 
 export type BudgetStatus =
   | "in-progress"
@@ -56,4 +57,7 @@ export interface GetCollectionsDetailsResponse {
   data: GetCollectionsDetailsData;
 }
 
-export type GetCollectionsDetailsData = GetCollectionsData
+export type GetCollectionsDetailsData = GetCollectionsData & {
+  availability_requests: FullPackageData[] | []
+  storage_objects: Array<any>;
+};

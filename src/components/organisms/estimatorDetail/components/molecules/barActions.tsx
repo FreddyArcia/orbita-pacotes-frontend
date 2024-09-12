@@ -12,6 +12,7 @@ export type BarActionsType =
   | "delete-client-list"
   | "delete-item-collection"
   | "delete-collection"
+  | "deactivate-booking"
   | "add-client-list"
   | "see-package-details"
   | "cancel";

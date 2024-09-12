@@ -8,6 +8,7 @@ import {
   addAction,
   deleteAction,
   seePackageDetail,
+  deactivateAction,
 } from "./lib";
 import {
   ActionsType,
@@ -40,7 +41,7 @@ export const EstimatorDetailOrganism = () => {
   const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
   const [packageData, setPackageData] = useState<FullPackageData | null>(null);
   const [collectionData, setCollectionData] =
-    useState<GetCollectionsDetailsData | null>(null);
+    useState<Partial<GetCollectionsDetailsData> | null>(null);
 
   const CollectionData: CollectionDataIt = useMemo(
     () => ({
@@ -53,7 +54,8 @@ export const EstimatorDetailOrganism = () => {
     [testColectionPacks]
   );
 
-  const [optimistData, setOptimistData] = useState(CollectionData);
+  const [optimistData, setOptimistData] =
+    useState<CollectionDataIt>(CollectionData);
 
   const handleCollectionData = (ids: Array<string>, action: BarActionsType) => {
     if (action.includes("see")) {
@@ -65,10 +67,15 @@ export const EstimatorDetailOrganism = () => {
       setOptimistData((prev) => deleteAction(ids, prev, action));
     } else if (action.includes("add")) {
       setOptimistData((prev) => addAction(ids, prev));
+    } else if (action.includes("deactivate")) {
+      setCollectionData((prev) =>
+        deactivateAction(ids, prev as GetCollectionsDetailsData)
+      );
     }
     scrollToTop();
     // Envia la data al back
   };
+
   const handleCollectionState = (
     newState: BudgetStatus,
     action: ActionsType
@@ -78,6 +85,7 @@ export const EstimatorDetailOrganism = () => {
         ...prev,
         collection_detail: { ...prev.collection_detail, state: newState },
       }));
+      setCollectionData((prev) => ({ ...prev, state: newState }));
       // Envia la data al back
     }
     if (action === "edit") {
@@ -105,13 +113,12 @@ export const EstimatorDetailOrganism = () => {
         "[EstimatorDetailOrganism] [uuid] %c%s",
         "color: #00c3ff",
         collection_uuid,
-        optimistData,
         collectionData
       );
     }
   }, [collectionData]);
 
-  if (!collection_uuid) {
+  if (!collection_uuid || !collectionData) {
     return;
   }
 
@@ -119,7 +126,7 @@ export const EstimatorDetailOrganism = () => {
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <Header
-          data={collectionData}
+          data={collectionData as GetCollectionsDetailsData}
           variant={switchView}
           setVariant={setSwitchView}
           onCallBack={handleCollectionState}
@@ -128,12 +135,16 @@ export const EstimatorDetailOrganism = () => {
           <ClientData />
           {switchView === "collection" && (
             <CollectionsSection
-              data={optimistData}
+              data={collectionData as GetCollectionsDetailsData}
+              dataOld={optimistData}
               onCallBack={handleCollectionData}
             />
           )}
           {switchView === "notes" && (
-            <NotesSection uuid={collection_uuid} notes={collectionData?.notes ?? ''} />
+            <NotesSection
+              uuid={collection_uuid}
+              notes={collectionData?.notes ?? ""}
+            />
           )}
           {switchView === "package-details" && packageData && (
             <PackageDetailsSection data={packageData} />

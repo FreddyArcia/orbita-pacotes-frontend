@@ -18,19 +18,23 @@ export const HeaderRenderActions = ({
   actionsList,
   onCallBack,
 }: {
-  data: Partial<GetCollectionsData>;
+  data: GetCollectionsData | null;
   actionsList: ActionsListType;
   variant: HeaderVariant;
   onCallBack: (actionName: ActionsType, value?: BudgetStatus) => void;
 }) => {
+  if (!data) {
+    return;
+  }
+  const { collection_uuid, state } = data;
   return actionsList.map((action: ActionsType, index: number) => {
     switch (action) {
       case "select-state": {
         return (
           <SelectStateAction
             key={index + 1}
-            uuid={data.collection_uuid!}
-            currentState={data.state!}
+            uuid={collection_uuid!}
+            currentState={state}
             onCallBack={(value) => onCallBack(action, value)}
           />
         );
@@ -64,11 +68,11 @@ export const HeaderRenderActions = ({
         );
       }
       case "deactivate": {
-        if (data.state !== "inactive") {
+        if (state !== "inactive") {
           return (
             <DeactivateAction
               key={index + 1}
-              uuid={data.collection_uuid}
+              uuid={collection_uuid}
               onCallBack={() => {
                 navigateTo("/estimator");
               }}
@@ -80,7 +84,7 @@ export const HeaderRenderActions = ({
       case "delete": {
         return (
           <DeleteAction
-            uuid={data.collection_uuid}
+            uuid={collection_uuid}
             key={index + 1}
             action="delete-collection"
             onCallBack={() => {

@@ -20,18 +20,20 @@ export type ActionsType =
   | "delete";
 export type ActionsListType = Array<ActionsType>;
 
+interface HeaderProps {
+  data: GetCollectionsData | null;
+  onCallBack: (newState: BudgetStatus, action: ActionsType) => void;
+  variant: HeaderVariant;
+  setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
+}
+
 export const Header = ({
   data,
   onCallBack,
   variant,
   setVariant,
-}: {
-  data: Partial<GetCollectionsData>;
-  onCallBack: (newState: BudgetStatus, action: ActionsType) => void;
-  variant: HeaderVariant;
-  setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
-}) => {
-  const [_currentState, setCurrentState] = useState<BudgetStatus>(data.state!);
+}: HeaderProps) => {
+  const [_currentState, setCurrentState] = useState<BudgetStatus>(data?.state as BudgetStatus);
 
   const handleStateSelect = (value: BudgetStatus, action: ActionsType) => {
     onCallBack(value, action);
@@ -48,6 +50,10 @@ export const Header = ({
       setActionsList(collectionActions);
     }
   }, [variant]);
+
+  if(!data) {
+    return;
+  }
 
   return (
     <CardAtom>

@@ -119,9 +119,7 @@ export const EstimatorDetailOrganism = () => {
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <Header
-          data={{
-            ...optimistData.collection_detail,
-          }}
+          data={collectionData}
           variant={switchView}
           setVariant={setSwitchView}
           onCallBack={handleCollectionState}
@@ -135,7 +133,7 @@ export const EstimatorDetailOrganism = () => {
             />
           )}
           {switchView === "notes" && (
-            <NotesSection uuid={collection_uuid} notes="Hola Mundo!!" />
+            <NotesSection uuid={collection_uuid} notes={collectionData?.notes ?? ''} />
           )}
           {switchView === "package-details" && packageData && (
             <PackageDetailsSection data={packageData} />

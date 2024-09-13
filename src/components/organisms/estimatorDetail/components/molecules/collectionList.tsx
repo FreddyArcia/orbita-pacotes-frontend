@@ -20,7 +20,6 @@ export type CollectionListVariant =
 interface CollectionListProps {
   collection_uuid: string;
   data: Array<AvaReq_Collections> | [];
-  featured_package: string[];
   variant: CollectionListVariant;
   state: BudgetStatus;
   onCallBack: (
@@ -32,7 +31,6 @@ interface CollectionListProps {
 export const CollectionList = ({
   collection_uuid,
   data,
-  featured_package,
   variant,
   onCallBack,
   state,
@@ -57,7 +55,7 @@ export const CollectionList = ({
           return true;
         }
       }),
-    [featured_package, variant, data]
+    [variant, data]
   );
 
   if (!data || !filtredData || filtredData?.length! === 0) {

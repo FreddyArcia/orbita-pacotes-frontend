@@ -1,15 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ContainerAtom, GridAtom } from "../../atoms";
 import { FullPackageData } from "@/api/packages/type";
-import testColectionPacks from "@/api/testData/testColectionPacks.json";
-import {
-  collecctionData,
-  addAction,
-  deleteAction,
-  seePackageDetail,
-  deactivateAction,
-} from "./lib";
+import { addAction, deleteAction, deactivateAction } from "./lib";
 import {
   ActionsType,
   BarActionsType,
@@ -43,26 +36,15 @@ export const EstimatorDetailOrganism = () => {
   const [collectionData, setCollectionData] =
     useState<Partial<CollectionsDetails> | null>(null);
 
-  const CollectionData: CollectionDataIt = useMemo(
-    () => ({
-      searched_packages: testColectionPacks,
-      collection_detail: {
-        ...(collecctionData as CollecctionDetailType),
-        collection_uuid,
-      },
-    }),
-    [testColectionPacks]
-  );
-
-  const [optimistData, setOptimistData] =
-    useState<CollectionDataIt>(CollectionData);
-
   const handleCollectionData = (ids: Array<string>, action: BarActionsType) => {
     if (action.includes("see")) {
+      const selectedDateToSeeDetails =
+        collectionData?.availability_requests?.find(
+          (i) => i.package_details_uuid === ids[0]
+        )!.availability_requests.selected_data!;
+
+      setPackageData(selectedDateToSeeDetails);
       setSwitchView("package-details");
-      setPackageData(
-        seePackageDetail(ids[0], CollectionData.searched_packages)
-      );
     } else if (action.includes("delete")) {
       setCollectionData((prev) => {
         if (prev) {
@@ -97,12 +79,7 @@ export const EstimatorDetailOrganism = () => {
     action: ActionsType
   ) => {
     if (action === "select-state") {
-      setOptimistData((prev) => ({
-        ...prev,
-        collection_detail: { ...prev.collection_detail, state: newState },
-      }));
       setCollectionData((prev) => ({ ...prev, state: newState }));
-      // Envia la data al back
     }
     if (action === "edit") {
       getCollectionById(collection_uuid!);
@@ -152,12 +129,19 @@ export const EstimatorDetailOrganism = () => {
           {switchView === "collection" && (
             <CollectionsSection
               data={collectionData as CollectionsDetails}
-              dataOld={optimistData}
               onCallBack={handleCollectionData}
             />
           )}
           {switchView === "notes" && (
             <NotesSection
+              onCallBack={(value) => {
+                setCollectionData((prev) => {
+                  if (prev) {
+                    return { ...prev, notes: value };
+                  }
+                  return prev;
+                });
+              }}
               uuid={collection_uuid}
               notes={collectionData?.notes ?? ""}
             />

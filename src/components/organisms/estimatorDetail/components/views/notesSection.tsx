@@ -13,7 +13,15 @@ import { downloadFile } from "@/utils";
 import { useEffect, useState } from "react";
 import { update_collection_notes } from "@/api/packages/collections";
 
-const NotesTab = ({ uuid, notes }: { uuid: string; notes: string }) => {
+const NotesTab = ({
+  uuid,
+  notes,
+  onCallBack,
+}: {
+  uuid: string;
+  notes: string;
+  onCallBack: (value: string) => void;
+}) => {
   const [noteData, setNoteData] = useState<string>(notes);
   const [noteIsDifferent, setNoteIsDifferent] = useState<boolean>(false);
 
@@ -21,7 +29,7 @@ const NotesTab = ({ uuid, notes }: { uuid: string; notes: string }) => {
     setNoteIsDifferent(false);
     update_collection_notes({
       data: { collection_uuid: uuid, notes: noteData },
-    });
+    }).then(() => onCallBack(noteData));
   };
 
   const handleDifferent = (value: string) => {
@@ -59,12 +67,16 @@ const NotesTab = ({ uuid, notes }: { uuid: string; notes: string }) => {
   );
 };
 
-const notesTabData = (uuid: string, notes: string): Array<TabViewDataType> => {
+const notesTabData = (
+  uuid: string,
+  notes: string,
+  onCallBack: (value: string) => void
+): Array<TabViewDataType> => {
   return [
     {
       id: 1,
       header: "Notas",
-      body: <NotesTab uuid={uuid} notes={notes} />,
+      body: <NotesTab onCallBack={onCallBack} uuid={uuid} notes={notes} />,
     },
     {
       id: 2,
@@ -93,15 +105,17 @@ const notesTabData = (uuid: string, notes: string): Array<TabViewDataType> => {
 export const NotesSection = ({
   uuid,
   notes,
+  onCallBack,
 }: {
   uuid: string;
   notes: string;
+  onCallBack: (value: string) => void;
 }) => {
   return (
     <CardAtom className="AJA">
       <GridAtom p={2} style={{ minHeight: "100%" }}>
         <TabViewAtomV2
-          data={notesTabData(uuid, notes)}
+          data={notesTabData(uuid, notes, onCallBack)}
           ariaLabel="NotesSection"
           indexInit={0}
         />

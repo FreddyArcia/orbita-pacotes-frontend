@@ -1,6 +1,5 @@
 import { GridAtom } from "@/components/atoms";
 import { CollectionList } from "../molecules/collectionList";
-import { CollectionDataIt } from "../..";
 import { BarActionsType } from "../molecules/barActions";
 import {
   BudgetStatus,
@@ -10,16 +9,13 @@ import { BookingList } from "../molecules/bookingList";
 
 interface CollectionsSectionProps {
   data: GetCollectionsDetailsData | null;
-  dataOld: CollectionDataIt;
   onCallBack: (ids: Array<string>, action: BarActionsType) => void;
 }
 
 export const CollectionsSection = ({
   data,
-  dataOld,
   onCallBack,
 }: CollectionsSectionProps) => {
-  const { collection_detail } = dataOld;
 
   if (!data) {
     return;
@@ -33,7 +29,6 @@ export const CollectionsSection = ({
         <CollectionList
           collection_uuid={data.collection_uuid}
           data={availability_requests}
-          featured_package={collection_detail.featured_package}
           variant={"selected-by-clients"}
           onCallBack={onCallBack}
           state={state}
@@ -58,7 +53,6 @@ export const CollectionsSection = ({
       <CollectionList
         collection_uuid={data.collection_uuid}
         data={availability_requests}
-        featured_package={collection_detail.featured_package}
         variant={state !== "in-progress" ? "não-selecionado" : "all"}
         onCallBack={onCallBack}
         state={state}

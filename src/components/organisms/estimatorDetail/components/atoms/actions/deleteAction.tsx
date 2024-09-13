@@ -5,14 +5,16 @@ import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { BarActionsType } from "../../molecules/barActions";
-import { delete_collection } from "@/api/packages/collections";
+import {
+  delete_collection,
+} from "@/api/packages/collections";
 
 export const DeleteAction = ({
   uuid,
   onCallBack,
   action,
 }: {
-  uuid?: string;
+  uuid: string;
   onCallBack: (action: BarActionsType) => void;
   action: BarActionsType;
 }) => {
@@ -39,6 +41,19 @@ export const DeleteAction = ({
   };
 
   const handleAction = () => {
+    const handleDelete = () => {
+      if (action === "delete-collection" && uuid) {
+        delete_collection({ collection_uuid: uuid }).then((response) => {
+          if (response) {
+            onCallBack(action);
+            handleCloseDialog(action);
+          }
+        });
+      } else {
+        onCallBack(action);
+        handleCloseDialog(action);
+      }
+    };
     setCourier({
       isOpen: true,
       type: "dialog",
@@ -72,21 +87,7 @@ export const DeleteAction = ({
               style={{ flex: "initial", minWidth: 100 }}
               size="small"
               color="warning"
-              onClick={() => {
-                if (action === "delete-collection" && uuid) {
-                  delete_collection({ collection_uuid: uuid }).then(
-                    (response) => {
-                      if (response) {
-                        onCallBack(action);
-                        handleCloseDialog(action);
-                      }
-                    }
-                  );
-                } else {
-                  onCallBack(action);
-                  handleCloseDialog(action);
-                }
-              }}
+              onClick={handleDelete}
             >
               {action !== "delete-client-list" ? "Eliminar" : "Retirar"}
             </ButtonAtom>

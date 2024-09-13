@@ -37,11 +37,20 @@ export const AddCollectionForm = ({
   const [error, setError] = useState(false);
 
   const handleOnCallBack = (response: string) => {
+    console.log(
+      "[AddCollectionActions handleOnCallBack]",
+      formData,
+      response,
+      action
+    );
     if (response === "error") {
       setError(true);
     }
     if (response === "continue") {
-      if (formData && action === "create") {
+      if (
+        (formData && action === "create") ||
+        (formData && action === "move")
+      ) {
         create_collection({ data: formData as CreateCollectionRequest }).then(
           (response) => {
             if (response) {
@@ -53,8 +62,7 @@ export const AddCollectionForm = ({
             }
           }
         );
-      } else if (formData && action === "edit" ) {
-        console.log('GATO', data)
+      } else if (formData && action === "edit") {
         const preData = {
           data: {
             ...(formData as CreateCollectionRequest),
@@ -216,7 +224,7 @@ export const AddCollectionForm = ({
         </GridAtom>
       </GridAtom>
       {error && <>Texto de error</>}
-      
+
       <AddCollectionActions
         action={action}
         formData={formData}

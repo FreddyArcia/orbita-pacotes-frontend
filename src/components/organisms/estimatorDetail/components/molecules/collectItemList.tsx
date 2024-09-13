@@ -9,55 +9,59 @@ import { ItemsAction } from "../atoms";
 type ActionType = "reserve" | "select" | "detail";
 
 export const RenderItem = ({
-    itemData,
-    onCallBack,
-    selectedItems,
-  }: {
-    itemData: FullPackageData;
-    selectedItems: string[];
-    onCallBack: (uuid_id: string, action: "add" | "remove" | "see") => void;
-  }) => {
-    const [, setSearchFormData] = useAtom(searchFormDataStore);
-    const [isSelected, setIsSelected] = useState(false);
-    const handleActions = (action: ActionType) => {
-      switch (action) {
-        case "reserve": {
-          setSearchFormData(itemData.package_search!);
-          navigateTo("/custom-package");
-          break;
-        }
-        case "select": {
-          onCallBack(itemData.uuid_id!, isSelected ? "remove" : "add");
-          setIsSelected(!isSelected);
-          break;
-        }
-        case "detail": {
-          onCallBack(itemData.uuid_id!, "see");
-          break;
-        }
-        default: {
-          console.log("[handleActions]: Action not mash!");
-          break;
-        }
+  itemData,
+  onCallBack,
+  selectedItems,
+  uuid_id,
+}: {
+  itemData: FullPackageData;
+  selectedItems: string[];
+  onCallBack: (uuid_id: string, action: "add" | "remove" | "see") => void;
+  uuid_id: string;
+}) => {
+  const [, setSearchFormData] = useAtom(searchFormDataStore);
+  const [isSelected, setIsSelected] = useState(false);
+  const handleActions = (action: ActionType) => {
+    console.log("[handleActions]", uuid_id, action);
+    switch (action) {
+      case "reserve": {
+        setSearchFormData(itemData.package_search!);
+        navigateTo("/custom-package");
+        break;
       }
-    };
-    useEffect(
-      () => setIsSelected(!!selectedItems.find((i) => i === itemData.uuid_id!)),
-      [selectedItems, itemData]
-    );
-    return (
-      <SummaryPackage
-        isSelected={isSelected}
-        sectionPriceNode={
-          <ItemsAction
-            data={itemData}
-            isSelected={isSelected}
-            onCallBack={handleActions}
-          />
-        }
-        data={itemData}
-        step={1}
-        onCallBack={() => {}}
-      />
-    );
+      case "select": {
+        onCallBack(uuid_id, isSelected ? "remove" : "add");
+        setIsSelected(!isSelected);
+        break;
+      }
+      case "detail": {
+        onCallBack(uuid_id, "see");
+        break;
+      }
+      default: {
+        console.log("[handleActions]: Action not mash!");
+        break;
+      }
+    }
   };
+  useEffect(
+    () => setIsSelected(!!selectedItems.find((i) => i === uuid_id)),
+    [selectedItems, itemData]
+  );
+
+  return (
+    <SummaryPackage
+      isSelected={isSelected}
+      sectionPriceNode={
+        <ItemsAction
+          data={itemData}
+          isSelected={isSelected}
+          onCallBack={handleActions}
+        />
+      }
+      data={itemData}
+      step={1}
+      onCallBack={() => {}}
+    />
+  );
+};

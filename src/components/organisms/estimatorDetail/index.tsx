@@ -24,7 +24,7 @@ import { scrollToTop } from "@/utils";
 import {
   BudgetStatus,
   GetCollectionsData,
-  GetCollectionsDetailsData,
+  GetCollectionsDetailsData as CollectionsDetails,
 } from "@/api/packages/collections/type";
 import { get_collection_details } from "@/api/packages/collections";
 
@@ -41,7 +41,7 @@ export const EstimatorDetailOrganism = () => {
   const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
   const [packageData, setPackageData] = useState<FullPackageData | null>(null);
   const [collectionData, setCollectionData] =
-    useState<Partial<GetCollectionsDetailsData> | null>(null);
+    useState<Partial<CollectionsDetails> | null>(null);
 
   const CollectionData: CollectionDataIt = useMemo(
     () => ({
@@ -64,13 +64,29 @@ export const EstimatorDetailOrganism = () => {
         seePackageDetail(ids[0], CollectionData.searched_packages)
       );
     } else if (action.includes("delete")) {
-      setOptimistData((prev) => deleteAction(ids, prev, action));
+      setCollectionData((prev) => {
+        if (prev) {
+          const result = deleteAction(ids, prev as CollectionsDetails, action);
+          return result;
+        }
+        return prev;
+      });
     } else if (action.includes("add")) {
-      setOptimistData((prev) => addAction(ids, prev));
+      setCollectionData((prev) => {
+        if (prev) {
+          const result = addAction(ids, prev as CollectionsDetails);
+          return result;
+        }
+        return prev;
+      });
     } else if (action.includes("deactivate")) {
-      setCollectionData((prev) =>
-        deactivateAction(ids, prev as GetCollectionsDetailsData)
-      );
+      setCollectionData((prev) => {
+        if (prev) {
+          const result = deactivateAction(ids, prev as CollectionsDetails);
+          return result;
+        }
+        return prev;
+      });
     }
     scrollToTop();
     // Envia la data al back
@@ -96,7 +112,7 @@ export const EstimatorDetailOrganism = () => {
   const getCollectionById = (collection_uuid: string) => {
     get_collection_details({ collection_uuid }).then((response) => {
       if (response) {
-        setCollectionData(response.data as GetCollectionsDetailsData);
+        setCollectionData(response.data as CollectionsDetails);
       }
     });
   };
@@ -126,7 +142,7 @@ export const EstimatorDetailOrganism = () => {
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <Header
-          data={collectionData as GetCollectionsDetailsData}
+          data={collectionData as CollectionsDetails}
           variant={switchView}
           setVariant={setSwitchView}
           onCallBack={handleCollectionState}
@@ -135,7 +151,7 @@ export const EstimatorDetailOrganism = () => {
           <ClientData />
           {switchView === "collection" && (
             <CollectionsSection
-              data={collectionData as GetCollectionsDetailsData}
+              data={collectionData as CollectionsDetails}
               dataOld={optimistData}
               onCallBack={handleCollectionData}
             />

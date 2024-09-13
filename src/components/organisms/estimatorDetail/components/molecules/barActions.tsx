@@ -2,11 +2,14 @@ import { InputCheckBoxAtom } from "@/components/atoms";
 import ColumnAtom from "@/components/atoms/column";
 import RowAtom from "@/components/atoms/row";
 import PdfGenerator from "../../../pdfGenerator";
-import { FullPackageData } from "@/api/packages/type";
 import { useEffect, useMemo, useState } from "react";
 import { CollectionListVariant } from "./collectionList";
 import { AddAction, DeleteAction, SendAction } from "../atoms/actions";
-import { BudgetStatus } from "@/api/packages/collections/type";
+import {
+  AvaReq_Collections,
+  BudgetStatus,
+} from "@/api/packages/collections/type";
+import { update_collection_selected_searched_packages } from "@/api/packages/collections";
 
 export type BarActionsType =
   | "delete-client-list"
@@ -18,6 +21,7 @@ export type BarActionsType =
   | "cancel";
 
 export const BarActions = ({
+  collection_uuid,
   selectedItems,
   data,
   variant,
@@ -25,8 +29,9 @@ export const BarActions = ({
   onCallBack,
   state,
 }: {
+  collection_uuid: string;
   selectedItems: string[];
-  data: FullPackageData[];
+  data: Array<AvaReq_Collections>;
   variant: CollectionListVariant;
   setSelectedItems: React.Dispatch<React.SetStateAction<string[]>>;
   state: BudgetStatus;
@@ -44,10 +49,32 @@ export const BarActions = ({
       setSelectedItems([]);
       setAllSelected(false);
     } else {
-      const newData: Array<string> = data.map((i) => i.uuid_id ?? "");
+      const newData: Array<string> = data.map(
+        (i) => i.package_details_uuid ?? ""
+      );
       setSelectedItems(newData);
       setAllSelected(true);
     }
+  };
+
+  const handleSelectedSearched = (
+    selected: boolean,
+    action: BarActionsType
+  ) => {
+    const prevData = {
+      collection_uuid,
+      availability_request_uuids: selectedItems,
+      selected: selected,
+    };
+
+    update_collection_selected_searched_packages({
+      data: prevData,
+    }).then((response) => {
+      if (response) {
+        setSelectedItems([]);
+        onCallBack(selectedItems, action);
+      }
+    });
   };
 
   return (
@@ -73,21 +100,16 @@ export const BarActions = ({
             {state !== "in-progress" && variant !== "selected-by-clients" && (
               <ColumnAtom style={{ flex: "none", width: "auto" }}>
                 <AddAction
-                  onCallBack={(action) => {
-                    setSelectedItems([]);
-                    onCallBack(selectedItems, action);
-                  }}
+                  onCallBack={(action) => handleSelectedSearched(true, action)}
                 />
               </ColumnAtom>
             )}
             {variant === "selected-by-clients" && (
               <ColumnAtom style={{ flex: "none", width: "auto" }}>
                 <DeleteAction
+                  uuid={collection_uuid}
                   action="delete-client-list"
-                  onCallBack={(action) => {
-                    setSelectedItems([]);
-                    onCallBack(selectedItems, action);
-                  }}
+                  onCallBack={(action) => handleSelectedSearched(false, action)}
                 />
               </ColumnAtom>
             )}
@@ -105,6 +127,7 @@ export const BarActions = ({
 
             <ColumnAtom style={{ flex: "none", width: "auto" }}>
               <DeleteAction
+                uuid={collection_uuid}
                 action="delete-item-collection"
                 onCallBack={(action) => {
                   setSelectedItems([]);

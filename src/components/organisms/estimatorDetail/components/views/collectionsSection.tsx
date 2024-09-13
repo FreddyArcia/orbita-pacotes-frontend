@@ -8,15 +8,17 @@ import {
 } from "@/api/packages/collections/type";
 import { BookingList } from "../molecules/bookingList";
 
+interface CollectionsSectionProps {
+  data: GetCollectionsDetailsData | null;
+  dataOld: CollectionDataIt;
+  onCallBack: (ids: Array<string>, action: BarActionsType) => void;
+}
+
 export const CollectionsSection = ({
   data,
   dataOld,
   onCallBack,
-}: {
-  data: GetCollectionsDetailsData | null;
-  dataOld: CollectionDataIt;
-  onCallBack: (ids: Array<string>, action: BarActionsType) => void;
-}) => {
+}: CollectionsSectionProps) => {
   const { collection_detail } = dataOld;
 
   if (!data) {
@@ -29,6 +31,7 @@ export const CollectionsSection = ({
     if (state === "sent" || state === "pending") {
       return (
         <CollectionList
+          collection_uuid={data.collection_uuid}
           data={availability_requests}
           featured_package={collection_detail.featured_package}
           variant={"selected-by-clients"}
@@ -51,14 +54,12 @@ export const CollectionsSection = ({
 
   return (
     <GridAtom gap={8}>
-      {state !== "in-progress" &&
-        renderSelectedByClients(state)}
+      {state !== "in-progress" && renderSelectedByClients(state)}
       <CollectionList
+        collection_uuid={data.collection_uuid}
         data={availability_requests}
         featured_package={collection_detail.featured_package}
-        variant={
-          state !== "in-progress" ? "não-selecionado" : "all"
-        }
+        variant={state !== "in-progress" ? "não-selecionado" : "all"}
         onCallBack={onCallBack}
         state={state}
       />

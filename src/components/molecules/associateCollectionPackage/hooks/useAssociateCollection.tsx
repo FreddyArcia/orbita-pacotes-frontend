@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useCourier } from "@/lib/CourierContext";
-import {
-  ListCollectionsData,
-} from "@/api/packages/collections/type";
+import { ListCollectionsData } from "@/api/packages/collections/type";
 import {
   get_collections,
   link_booking_collection,
@@ -13,7 +11,7 @@ import { CloseDialogType, CollectionActionType } from "..";
 export const useAssociateCollection = (
   action?: CollectionActionType,
   bookingId?: string,
-  collectionId?:string,
+  collectionId?: string,
   onCallBack?: (action: CloseDialogType) => void
 ) => {
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
@@ -97,6 +95,12 @@ export const useAssociateCollection = (
     });
   };
 
+  const handleGetCollections = async () => {
+    await get_collections()
+      .then((rep) => setGridData(rep.data as ListCollectionsData[]))
+      .catch((error) => console.error(error));
+  };
+
   const handleActions = async (actionDialog: CloseDialogType) => {
     switch (actionDialog) {
       case "save":
@@ -116,12 +120,6 @@ export const useAssociateCollection = (
     }
   };
 
-  const handleGetCollections = () => {
-    get_collections()
-      .then((rep) => setGridData(rep.data as ListCollectionsData[]))
-      .catch((error) => console.error(error));
-  };
-
   useEffect(() => {
     handleGetCollections();
   }, []);
@@ -134,5 +132,6 @@ export const useAssociateCollection = (
     setItemSelected,
     handleActions,
     setGridData,
+    handleGetCollections,
   };
 };

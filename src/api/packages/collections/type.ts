@@ -57,7 +57,31 @@ export interface GetCollectionsDetailsResponse {
   data: GetCollectionsDetailsData;
 }
 
+export interface AvaReq_Collections {
+  availability_requests: {
+    id: number;
+    selected: boolean;
+    provider: string;
+    availability_request_uuid: string;
+    selected_data: FullPackageData;
+    created_at: string;
+    deleted_at: string;
+  };
+  check_in_date: {
+    date: string;
+    uuid_id: string;
+  };
+  package_details_uuid: string;
+  package_nights: Array<Number>;
+  distributions: Array<{
+    adults: number;
+    uuid_id: string;
+    children: number;
+    children_ages: null | Array<number>;
+  }>;
+}
+
 export type GetCollectionsDetailsData = GetCollectionsData & {
-  availability_requests: FullPackageData[] | []
+  availability_requests: Array<AvaReq_Collections> | [];
   storage_objects: Array<any>;
 };

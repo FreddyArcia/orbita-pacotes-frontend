@@ -1,4 +1,3 @@
-import { FullPackageData } from "@/api/packages/type";
 import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { useMemo, useState } from "react";
@@ -7,8 +6,10 @@ import { RenderItem } from "./collectItemList";
 import { useCourier } from "@/lib/CourierContext";
 import { AssociateReserve } from "@/components/molecules/associateReserveCollection";
 import AddIcon from "@mui/icons-material/Add";
-import { BudgetStatus } from "@/api/packages/collections/type";
-import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
+import {
+  AvaReq_Collections,
+  BudgetStatus,
+} from "@/api/packages/collections/type";
 
 export type CollectionListVariant =
   | "selected-by-clients"
@@ -16,16 +17,9 @@ export type CollectionListVariant =
   | "all"
   | null;
 
-export const CollectionList = ({
-  data,
-  bookings,
-  featured_package,
-  variant,
-  onCallBack,
-  state,
-}: {
-  data?: FullPackageData[] | null;
-  bookings?: Array<Partial<GetBookingDetailsResponse>> | null;
+interface CollectionListProps {
+  collection_uuid: string;
+  data: Array<AvaReq_Collections> | [];
   featured_package: string[];
   variant: CollectionListVariant;
   state: BudgetStatus;
@@ -34,7 +28,15 @@ export const CollectionList = ({
     action: BarActionsType,
     variant: CollectionListVariant
   ) => void;
-}) => {
+}
+export const CollectionList = ({
+  collection_uuid,
+  data,
+  featured_package,
+  variant,
+  onCallBack,
+  state,
+}: CollectionListProps) => {
   const [selectedItems, setSelectedItems] = useState<Array<string>>([]);
   const { setCourier } = useCourier();
   const handleEstimator = () => {
@@ -48,14 +50,14 @@ export const CollectionList = ({
     () =>
       data?.filter((item) => {
         if (variant === "selected-by-clients") {
-          return featured_package.some((id) => id === item.uuid_id);
+          return item.availability_requests.selected;
         } else if (variant === "não-selecionado") {
-          return featured_package.every((id) => id !== item.uuid_id);
+          return !item.availability_requests.selected;
         } else {
           return true;
         }
       }),
-    [featured_package, variant, data, bookings]
+    [featured_package, variant, data]
   );
 
   if (!data || !filtredData || filtredData?.length! === 0) {
@@ -132,6 +134,7 @@ export const CollectionList = ({
         </TitleAtom>
       )}
       <BarActions
+        collection_uuid={collection_uuid}
         selectedItems={selectedItems}
         variant={variant}
         state={state}
@@ -139,11 +142,12 @@ export const CollectionList = ({
         setSelectedItems={setSelectedItems}
         onCallBack={(ids, action) => onCallBack(ids, action, variant)}
       />
-      {filtredData.map((itemData: FullPackageData, index) => {
+      {filtredData.map((itemData: AvaReq_Collections, index) => {
         return (
           <RenderItem
             key={index + 1}
-            itemData={itemData}
+            itemData={itemData.availability_requests.selected_data}
+            uuid_id={itemData.package_details_uuid}
             selectedItems={selectedItems}
             onCallBack={handleItemSelection}
           />

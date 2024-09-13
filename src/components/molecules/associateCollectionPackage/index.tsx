@@ -40,6 +40,7 @@ export const AssociateCollection = ({
     itemSelected,
     setItemSelected,
     handleActions,
+    handleGetCollections,
   } = useAssociateCollection(action, bookingId, collectionId, onCallBack);
 
   const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
@@ -50,7 +51,10 @@ export const AssociateCollection = ({
         data={data}
         action={action ?? "create"}
         onlyAdd={onlyAdd}
-        setAddNewColection={setAddNewColection}
+        setAddNewColection={(value) => {
+          handleGetCollections();
+          setAddNewColection(value);
+        }}
         handleCloseDialog={handleActions}
       />
     );
@@ -64,7 +68,9 @@ export const AssociateCollection = ({
             <TitleAtom type="h2">Mover de coleção</TitleAtom>
             <p>Selecione coleção para a qual pretende mover esta reserva.</p>
           </GridAtom>
-          {dataActualCollection && <ItemColectionDetail data={dataActualCollection} />}
+          {dataActualCollection && (
+            <ItemColectionDetail data={dataActualCollection} />
+          )}
         </GridAtom>
       ) : (
         <GridAtom>

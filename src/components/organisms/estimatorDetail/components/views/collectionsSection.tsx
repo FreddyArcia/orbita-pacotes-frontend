@@ -1,5 +1,8 @@
 import { GridAtom } from "@/components/atoms";
-import { CollectionList } from "../molecules/collectionList";
+import {
+  CollectionList,
+  CollectionListVariant,
+} from "../molecules/collectionList";
 import { BarActionsType } from "../molecules/barActions";
 import {
   BudgetStatus,
@@ -7,9 +10,15 @@ import {
 } from "@/api/packages/collections/type";
 import { BookingList } from "../molecules/bookingList";
 
+type OnCallBack = {
+  action: BarActionsType;
+  ids: Array<string>;
+  variant?: CollectionListVariant;
+};
+
 interface CollectionsSectionProps {
   data: GetCollectionsDetailsData | null;
-  onCallBack: (ids: Array<string>, action: BarActionsType) => void;
+  onCallBack: ({ ids, action, variant }: OnCallBack) => void;
 }
 
 export const CollectionsSection = ({
@@ -30,7 +39,9 @@ export const CollectionsSection = ({
           collection_uuid={data.collection_uuid}
           data={availability_requests}
           variant={"selected-by-clients"}
-          onCallBack={onCallBack}
+          onCallBack={(ids, action, variant) =>
+            onCallBack({ ids: ids, action: action, variant: variant })
+          }
           state={state}
         />
       );
@@ -39,7 +50,20 @@ export const CollectionsSection = ({
         <BookingList
           collection_uuid={data.collection_uuid}
           bookings={bookings}
-          onCallBack={(ids) => onCallBack(ids, "deactivate-booking")}
+          onCallBack={({ ids, action }) => {
+            if (action === "reload") {
+              onCallBack({
+                ids: ids!,
+                action: "reload",
+              });
+            } else {
+              onCallBack({
+                ids: ids!,
+                action: "deactivate-booking",
+                variant: null,
+              });
+            }
+          }}
           state={state}
         />
       );
@@ -54,7 +78,9 @@ export const CollectionsSection = ({
         collection_uuid={data.collection_uuid}
         data={availability_requests}
         variant={state !== "in-progress" ? "não-selecionado" : "all"}
-        onCallBack={onCallBack}
+        onCallBack={(ids, action, variant) =>
+          onCallBack({ ids: ids, action: action, variant: variant })
+        }
         state={state}
       />
     </GridAtom>

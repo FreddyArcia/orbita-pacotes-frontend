@@ -8,7 +8,6 @@ import {
   BudgetStatus,
   GetCollectionsData,
 } from "@/api/packages/collections/type";
-// import FileUploader from "./testInputFile";
 
 export type HeaderVariant = "collection" | "notes" | "package-details";
 export type ActionsType =
@@ -19,7 +18,6 @@ export type ActionsType =
   | "deactivate"
   | "delete";
 export type ActionsListType = Array<ActionsType>;
-
 interface HeaderProps {
   data: GetCollectionsData | null;
   onCallBack: (newState: BudgetStatus, action: ActionsType) => void;
@@ -89,7 +87,6 @@ export const Header = ({
               variant={variant}
               onCallBack={(actionName, value) => {
                 actionName === "edit" && onCallBack(data.state!, actionName);
-
                 actionName === "go-to-notes" && setVariant("notes");
                 actionName === "select-state" &&
                   handleStateSelect(value!, actionName);
@@ -97,7 +94,6 @@ export const Header = ({
             />
           </RowAtom>
         </ColumnAtom>
-        {/* <FileUploader /> */}
       </RowAtom>
     </CardAtom>
   );

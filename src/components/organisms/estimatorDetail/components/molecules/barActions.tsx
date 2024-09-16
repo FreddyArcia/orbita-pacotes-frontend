@@ -18,7 +18,8 @@ export type BarActionsType =
   | "deactivate-booking"
   | "add-client-list"
   | "see-package-details"
-  | "cancel";
+  | "cancel"
+  | "reload";
 
 export const BarActions = ({
   collection_uuid,

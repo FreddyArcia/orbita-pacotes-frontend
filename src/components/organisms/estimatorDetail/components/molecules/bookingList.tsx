@@ -7,6 +7,11 @@ import { BudgetStatus } from "@/api/packages/collections/type";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { RenderBookingItem } from "./bookingItemList";
 
+type OnCallBack = {
+  action?: "reload";
+  ids?: Array<string>;
+};
+
 export const BookingList = ({
   bookings,
   collection_uuid,
@@ -16,21 +21,26 @@ export const BookingList = ({
   bookings?: Array<Partial<GetBookingDetailsResponse>> | null;
   collection_uuid: string;
   state: BudgetStatus;
-  onCallBack: (ids: Array<string>) => void;
+  onCallBack: ({ action, ids }: OnCallBack) => void;
 }) => {
   const { setCourier } = useCourier();
   const handleEstimator = () => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateReserve />,
+      contentNode: (
+        <AssociateReserve
+          collection_uuid={collection_uuid}
+          onCallBack={() => onCallBack({ action: "reload" })}
+        />
+      ),
     });
   };
 
   if (!bookings || bookings?.length! === 0) {
     return (
       <GridAtom style={{ width: "100%" }} gap={2}>
-        <TitleAtom type="h2">"Pacote(s) reservado(s)"</TitleAtom>
+        <TitleAtom type="h2">Pacote(s) reservado(s)</TitleAtom>
         {state === "reserved" && (
           <ButtonAtom
             style={{}}
@@ -52,13 +62,13 @@ export const BookingList = ({
   }
 
   const handleItemSelection = (uuid_id: string) => {
-    onCallBack([uuid_id]);
+    onCallBack({ ids: [uuid_id] });
   };
 
   return (
     <GridAtom gap={4}>
       {bookings && bookings.length > 0 ? (
-        <TitleAtom type="h2">"Pacote(s) reservado(s)"</TitleAtom>
+        <TitleAtom type="h2">Pacote(s) reservado(s)</TitleAtom>
       ) : (
         <TitleAtom type="h2">Pacote(s) não reservado(s)</TitleAtom>
       )}

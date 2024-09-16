@@ -1,11 +1,16 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { CloseDialogType, TableDataProps } from "..";
 import useWindowSize from "@/hooks/useWindowSize";
+import { CircularProgress } from "@mui/material";
 
 export const Actions = ({
+  loading,
+  setLoading,
   itemSelected,
   handleCloseDialog,
 }: {
+  loading: boolean;
+  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   itemSelected: TableDataProps | null;
   handleCloseDialog: (action: CloseDialogType) => void;
 }) => {
@@ -43,10 +48,11 @@ export const Actions = ({
             disabled={!itemSelected}
             style={{ flex: "initial", minWidth: 100 }}
             onClick={() => {
+              setLoading(true);
               handleCloseDialog("save");
             }}
           >
-            Guardar
+            {loading ? <CircularProgress size={24} /> : "Guardar"}
           </ButtonAtom>
         </GridAtom>
       </GridAtom>

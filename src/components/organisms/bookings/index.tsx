@@ -6,9 +6,9 @@ import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
 import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-import { get_bookings } from "@/api/packages/bookings";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 import { useCourier } from "@/lib/CourierContext";
+import { handleGetBookings } from "./lib";
 
 export interface DataGrid {
   id: number;
@@ -27,39 +27,13 @@ export const BookingsOrganism = () => {
   const gridRef = useRef<AgGridReact>(null);
 
   const handleOnCellClicked = (booking_uuid: string) => {
-    navigateTo("/booking/detail/"+booking_uuid);
+    navigateTo("/booking/detail/" + booking_uuid);
   };
 
   useEffect(() => {
-    get_bookings().then((response) => {
-      if (response.status_code === 422) {
-        console.error("[error] [get_bookings]", response);
-        setGridData([]);
-        setCourier({
-          severity: "error",
-          type: "snackbar",
-          isOpen: true,
-          duration: 9000,
-          title: "Nenhum dado",
-          message:
-            "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
-        });
-      } else if (response.errorData) {
-        console.error("[error] [get_bookings]", response);
-        setGridData([]);
-        setCourier({
-          severity: "error",
-          type: "snackbar",
-          isOpen: true,
-          duration: 9000,
-          title: response.errorData.name,
-          message: response.errorData.body,
-        });
-      } else {
-        setGridData(response.data as GetBookingsData[]);
-      }
-    });
+    handleGetBookings(setCourier, setGridData);
   }, []);
+
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
@@ -81,7 +55,9 @@ export const BookingsOrganism = () => {
               length={20}
               tableStyle="table"
               rowData={gridData}
-              mainColDefs={colDefs(gridData)}
+              mainColDefs={colDefs(gridData, () =>
+                handleGetBookings(setCourier, setGridData)
+              )}
               onCellClicked={(e) => {
                 if (e.colDef.field !== "booking_uuid") {
                   handleOnCellClicked(e.data.booking_uuid);

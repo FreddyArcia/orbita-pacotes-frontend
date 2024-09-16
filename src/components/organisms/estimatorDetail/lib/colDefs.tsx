@@ -4,11 +4,15 @@ import SaveAltRoundedIcon from "@mui/icons-material/SaveAltRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
 import { uxDateFormat } from "@/utils";
 
-export const colDefs: (
-  onCallBack: (action: "download" | "delete", key: string, calData: any) => void
-) => ColDefsType[] = (
-  onCallBack: (action: "download" | "delete", id: string, calData: any) => void
-) => {
+type OnCallBack = (
+  action: "download" | "delete",
+  key: string,
+  calData: any
+) => void;
+
+type ColDefsProps = (onCallBack: OnCallBack) => ColDefsType[];
+
+export const colDefs: ColDefsProps = (onCallBack) => {
   const renderIcons = (e: any) => (
     <RowAtom gap={1}>
       <ButtonAtom

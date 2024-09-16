@@ -8,12 +8,16 @@ import { GetBookingsData } from "@/api/packages/bookings/type";
 import { remove_booking_collection } from "@/api/packages/collections";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 
+type ActionType = "add" | "move" | "deassociate" | "archive";
+
 export const ActionMenuTable = ({
   data,
   id,
+  onCallBack,
 }: {
   id?: string;
   data?: GetBookingsData[];
+  onCallBack: (action: ActionType) => void;
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -26,6 +30,7 @@ export const ActionMenuTable = ({
   const { courier, setCourier } = useCourier();
 
   const handleArchive = () => {
+    onCallBack("archive");
     handleClose();
   };
 
@@ -51,7 +56,7 @@ export const ActionMenuTable = ({
         <AssociateCollection
           action="associate"
           bookingId={bookingId}
-          onCallBack={() => {}}
+          onCallBack={() => onCallBack("add")}
         />
       ),
     });
@@ -68,7 +73,7 @@ export const ActionMenuTable = ({
           action="move"
           bookingId={bookingId}
           collectionId={data.collections![0].collection_uuid!}
-          onCallBack={() => {}}
+          onCallBack={() => onCallBack("move")}
         />
       ),
     });
@@ -106,7 +111,9 @@ export const ActionMenuTable = ({
               contentNode: undefined,
             })
           }
-          onCallBack={() => handleDeassociate(bookingId)}
+          onCallBack={() =>
+            handleDeassociate(bookingId).then(() => onCallBack("deassociate"))
+          }
         />
       ),
     });

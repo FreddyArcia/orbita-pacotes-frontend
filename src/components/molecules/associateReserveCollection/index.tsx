@@ -3,73 +3,68 @@ import { colDefs } from "./data/ColDefs";
 import { useEffect, useState } from "react";
 import { Actions } from "./components/actions";
 import { useCourier } from "@/lib/CourierContext";
-import { get_bookings } from "@/api/packages/bookings";
 import { GetBookingsData } from "@/api/packages/bookings/type";
+import { link_booking_collection } from "@/api/packages/collections";
+import { handleGetBookings } from "@/components/organisms/bookings/lib";
 
 export interface TableDataProps {
-  id?: number;
-  name?: string;
-  customer?: string;
-  date_created?: string;
-  stage?: string;
+  booking_uuid: string;
 }
 
 export type CloseDialogType = "cancel" | "error" | "success" | "save";
 
-export const AssociateReserve = () => {
+export const AssociateReserve = ({
+  collection_uuid,
+  onCallBack,
+}: {
+  collection_uuid?: string;
+  onCallBack?: () => void;
+}) => {
   const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
   const [gridData, setGridData] = useState<GetBookingsData[]>([]);
+  const [loading, setLoading] = useState(false);
+
   const { courier, setCourier } = useCourier();
 
-  const handleCloseDialog = (action: CloseDialogType) => {
-    if (action === "success") {
-      setTimeout(() => {
+  const handleCloseDialog = async (action: CloseDialogType) => {
+    if (action === "save") {
+      if (collection_uuid && itemSelected) {
+        const newData = {
+          collection_uuid: collection_uuid,
+          booking_uuid: itemSelected.booking_uuid,
+        };
+        await link_booking_collection({ data: newData }).then(() => {
+          handleGetBookings(setCourier, setGridData);
+        });
+        onCallBack!();
+
+        setTimeout(() => {
+          setCourier({
+            ...courier,
+            isOpen: true,
+            duration: 3000,
+            type: "snackbar",
+            severity: "success",
+            message: "Coleção criada com sucesso.",
+          });
+        }, 100);
         setCourier({
           ...courier,
-          isOpen: true,
-          duration: 3000,
-          type: "snackbar",
-          severity: "success",
-          message: "Coleção criada com sucesso.",
+          isOpen: false,
+          type: "dialog",
         });
-      }, 100);
+      }
+    } else {
+      setCourier({
+        ...courier,
+        isOpen: false,
+        type: "dialog",
+      });
     }
-    setCourier({
-      ...courier,
-      isOpen: false,
-      type: "dialog",
-    });
   };
 
   useEffect(() => {
-    get_bookings().then((response) => {
-      if (response.status_code === 422) {
-        console.error("[error] [get_bookings]", response);
-        setGridData([]);
-        setCourier({
-          severity: "error",
-          type: "snackbar",
-          isOpen: true,
-          duration: 9000,
-          title: "Nenhum dado",
-          message:
-            "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
-        });
-      } else if (response.errorData) {
-        console.error("[error] [get_bookings]", response);
-        setGridData([]);
-        setCourier({
-          severity: "error",
-          type: "snackbar",
-          isOpen: true,
-          duration: 9000,
-          title: response.errorData.name,
-          message: response.errorData.body,
-        });
-      } else {
-        setGridData(response.data as GetBookingsData[]);
-      }
-    });
+    handleGetBookings(setCourier, setGridData);
   }, []);
 
   return (
@@ -86,12 +81,14 @@ export const AssociateReserve = () => {
           length={5}
           filter
           onCellClicked={(e: { data: TableDataProps }) => {
-            console.log("[EstimatorContent TableAtom]", e.data);
+            console.log("[EstimatorContent TableAtom]", e.data.booking_uuid);
             setItemSelected(e.data);
           }}
         />
       </GridAtom>
       <Actions
+        loading={loading}
+        setLoading={setLoading}
         itemSelected={itemSelected}
         handleCloseDialog={handleCloseDialog}
       />

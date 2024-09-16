@@ -144,6 +144,7 @@ export const EstimatorDetailOrganism = () => {
               }}
               uuid={collection_uuid}
               notes={collectionData?.notes ?? ""}
+              fileData={collectionData.storage_objects!}
             />
           )}
           {switchView === "package-details" && packageData && (

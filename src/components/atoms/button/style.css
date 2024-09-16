@@ -20,17 +20,15 @@
   color: var(--mainBtnColor);
 }
 .MuiButtonBase-root.generalBtn.outlined.focus {
-  background-color: #F0FAFE;
+  background-color: #f0fafe;
   color: var(--mainBtnColor);
 }
 
-.MuiButtonBase-root.generalBtn.Mui-disabled {
-  border: 1px solid transparent;
-}
+
 
 .MuiButtonBase-root.generalBtn.outlined.Mui-disabled {
-  border: 1px solid #C7C7CA;
-  color: #C7C7CA;
+  border: 1px solid #c7c7ca;
+  color: #c7c7ca;
 }
 
 .MuiButtonBase-root.generalBtn:hover,
@@ -43,7 +41,7 @@
 }
 
 /* warning_color */
-.MuiButtonBase-root.generalBtn.warning_color {
+.MuiButtonBase-root.generalBtn.warning_color:not(.Mui-disabled) {
   background-color: #d82f39;
   border: 1px solid #d82f39;
 }
@@ -52,6 +50,7 @@
   background-color: #bb2b34;
   border-color: #bb2b34;
 }
+
 
 .generalBtn:not(.linkStyle) .MuiButton-startIcon {
   margin-right: 8px;
@@ -98,6 +97,9 @@
   min-height: initial;
 }
 
+.MuiButtonBase-root.generalBtn.Mui-disabled {
+  border: 1px solid transparent;
+}
 /* selectStyle */
 .MuiButtonBase-root.generalBtn.selectStyle {
   background-color: #ffffff;

@@ -5,6 +5,8 @@ import {
   GetCollectionsData,
   CreateCollectionRequest,
   GetCollectionsDetailsData,
+  GetCollectionFileResponse,
+  UploadCollectionFileResponse,
 } from "./type";
 import {
   appfolder_op,
@@ -13,7 +15,7 @@ import {
   handleAppError,
   handleAppResponse,
 } from "@/api/lib";
-import { executeWorkspaceScript, username } from "@/utils";
+import { ToDay, executeWorkspaceScript, username } from "@/utils";
 import getCollectionsData from "@/api/testData/getCollections.json";
 import getCollectionsDetailsData from "@/api/testData/getCollectionsDetails.json";
 import { cleanDataGetCollections } from "./lib/cleanDataGetCollections";
@@ -204,9 +206,7 @@ export const update_collection_state = async ({
       };
       return newData;
     }
-
     const prev_data = { ...data };
-
     console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
@@ -555,6 +555,135 @@ export const delete_collection = async ({
       prev_data
     );
 
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
+export const upload_collection_file = async ({
+  data,
+}: {
+  data: { collection_uuid: string; file_data: string; file_name: string };
+}): Promise<ApiResponsePackages> => {
+  const folder = "upload_collection_file";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: {
+          file_path: `automacao/ba686df7-4c0f-470b-a786-746798fdb45a/f9cf041a-e76d-4871-a44f-cb4dbfc8c14a/${data.file_name}`,
+          object_id: "d161c50d-3afd-4581-95f6-aeee5e17619e",
+          created_at: ToDay().date,
+          bucket: "pacotes",
+        },
+      };
+      return newData;
+    }
+    const prev_data = { ...data };
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = response.data as UploadCollectionFileResponse;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
+export const get_collection_file = async ({
+  data,
+}: {
+  data: { collection_uuid: string; object_id: string; bucket_name: string };
+}): Promise<ApiResponsePackages> => {
+  const folder = "get_collection_file";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: {
+          signed_url:
+            "http://orbitadb.raceland-sa.com:8000//storage/v1/object/sign/pacotes/automacao/ba686df7-4c0f-470b-a786-746798fdb45a/c0a6a64b-d42e-4851-93d4-649e10e4bc1b/Escadas.webp?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJwYWNvdGVzL2F1dG9tYWNhby9iYTY4NmRmNy00YzBmLTQ3MGItYTc4Ni03NDY3OThmZGI0NWEvYzBhNmE2NGItZDQyZS00ODUxLTkzZDQtNjQ5ZTEwZTRiYzFiL0VzY2FkYXMud2VicCIsImlhdCI6MTcyNjQ4MzgyNywiZXhwIjoxNzI2NDgzODg3fQ.AIgEF-vJo9Zlo6SrLGuqlBTAbDOHlhO30x0o9hl_-x0",
+        },
+      };
+      return newData;
+    }
+    const prev_data = { ...data };
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = response.data as GetCollectionFileResponse;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
+export const delete_collection_files = async ({
+  data,
+}: {
+  data: {
+    collection_uuid: string;
+    object_ids: Array<string>;
+    bucket_name: string;
+  };
+}): Promise<ApiResponsePackages> => {
+  const folder = "delete_collection_files";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+    const prev_data = { ...data };
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
     console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {

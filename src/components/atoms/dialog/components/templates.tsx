@@ -6,8 +6,11 @@ import {
   TitleAtom,
 } from "@/components/atoms";
 import { BtnColor } from "@/components/atoms/button/type";
+import { CircularProgress } from "@mui/material";
+import { useState } from "react";
 
 export const DialogTemplate = ({
+  isLoading,
   actionBtnColor,
   title,
   textBtn,
@@ -15,6 +18,7 @@ export const DialogTemplate = ({
   onCallBack,
   onCancelBack,
 }: {
+  isLoading?: boolean;
   actionBtnColor?: BtnColor;
   title: string;
   textBtn: string;
@@ -22,6 +26,7 @@ export const DialogTemplate = ({
   onCallBack: () => void;
   onCancelBack: () => void;
 }) => {
+  const [loading, setLoading] = useState(isLoading ?? false);
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
       <GridAtom gap={1}>
@@ -42,9 +47,13 @@ export const DialogTemplate = ({
           style={{ flex: "initial", minWidth: 100 }}
           size="small"
           color={actionBtnColor}
-          onClick={onCallBack}
+          onClick={() => {
+            setLoading(true);
+            onCallBack();
+          }}
+          disabled={loading}
         >
-          {textBtn}
+          {loading ? <CircularProgress size={24} /> : textBtn}
         </ButtonAtom>
       </RowAtom>
     </GridAtom>

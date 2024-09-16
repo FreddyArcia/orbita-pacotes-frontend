@@ -86,7 +86,9 @@ export const TableAtom = ({
         pagination={handlePagination()}
         containerStyle={containerStyle}
         rowMultiSelectWithClick={!isOnlyOne}
-        rowSelection={isOnlyOne ? "single" : "multiple"}
+        rowSelection={
+          !suppressSelection ? (isOnlyOne ? "single" : "multiple") : undefined
+        }
         suppressRowClickSelection={suppressSelection}
         className={"ag-theme-alpine customGridStyles " + tableStyle}
       />

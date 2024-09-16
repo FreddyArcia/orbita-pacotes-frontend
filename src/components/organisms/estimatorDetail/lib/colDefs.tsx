@@ -2,16 +2,18 @@ import { ButtonAtom, RowAtom } from "@/components/atoms";
 import { ColDefsType } from "@/components/atoms/table/type";
 import SaveAltRoundedIcon from "@mui/icons-material/SaveAltRounded";
 import DeleteRoundedIcon from "@mui/icons-material/DeleteRounded";
+import { uxDateFormat } from "@/utils";
 
-export const defautColDefs: (
-  onCallBack: (action: "download" | "delete", key: string, data: any) => void
-) => ColDefsType[] = (onCallBack: (action: "download" | "delete", id: string, data: any) => void) => {
-  
+export const colDefs: (
+  onCallBack: (action: "download" | "delete", key: string, calData: any) => void
+) => ColDefsType[] = (
+  onCallBack: (action: "download" | "delete", id: string, calData: any) => void
+) => {
   const renderIcons = (e: any) => (
     <RowAtom gap={1}>
       <ButtonAtom
         onClick={() => {
-          onCallBack("download", e.data.url, e.data);
+          onCallBack("download", e.value, e.data);
         }}
         adVariant="ghostStyle"
       >
@@ -34,6 +36,7 @@ export const defautColDefs: (
       sortable: true,
       headerName: "Nome",
       cellClass: "customCell",
+      cellRenderer: (e) => e.value.split("/")[3].split(".")[0],
       flex: 8,
     },
     {
@@ -41,6 +44,7 @@ export const defautColDefs: (
       sortable: true,
       headerName: "Tipo",
       cellClass: "customCell",
+      cellRenderer: (e) => e.data.name.split("/")[3].split(".")[1],
       flex: 1,
     },
     {
@@ -48,10 +52,13 @@ export const defautColDefs: (
       sortable: true,
       headerName: "Data de criação",
       cellClass: "customCell",
+      cellRenderer: (e) => {
+        return uxDateFormat(e.value);
+      },
       flex: 2,
     },
     {
-      field: "id",
+      field: "uuid",
       sortable: true,
       headerName: "",
       cellClass: "customCell",

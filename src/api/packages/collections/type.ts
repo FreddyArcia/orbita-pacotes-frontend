@@ -81,7 +81,31 @@ export interface AvaReq_Collections {
   }>;
 }
 
+export interface FileData {
+  name: string;
+  uuid: string;
+  created_at: string;
+  bucket: string;
+  // metadata?: {
+  //   eTag: string;
+  //   size: number;
+  //   mimetype: string;
+  //   cacheControl: string;
+  //   lastModified: string;
+  //   contentLength: number;
+  //   httpStatusCode: number;
+  // };
+  // updated_at?: string;
+}
+
 export type GetCollectionsDetailsData = GetCollectionsData & {
   availability_requests: Array<AvaReq_Collections> | [];
-  storage_objects: Array<any>;
+  storage_objects: Array<FileData>;
 };
+export interface UploadCollectionFileResponse {
+  file_path: string;
+  object_id: string;
+}
+export interface GetCollectionFileResponse {
+  signed_url: string;
+}

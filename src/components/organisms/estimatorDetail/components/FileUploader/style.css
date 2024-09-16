@@ -1,0 +1,37 @@
+input.hiddenImputFile {
+  opacity: 0;
+  position: absolute;
+  height: 0px;
+  width: 0px;
+  overflow: hidden;
+  z-index: -9;
+  top: -1px;
+  left: -1px;
+  padding: 0px;
+}
+.filesListUl {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.filesListLi {
+  padding: 8px 16px;
+  border-radius: 8px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  border: 1px solid var(--Foundation-Primary-primary-100, #c1c7ca);
+}
+.onDropBox {
+  width: 100%;
+  height: 200px;
+  border: 2px dashed #c1c7ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  background: #fafbfb;
+  border-radius: 8px;
+}

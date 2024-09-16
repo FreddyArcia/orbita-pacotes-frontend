@@ -4,7 +4,7 @@ import {
   GetBookingsResponse,
   PreBookingResponse,
 } from "./bookings/type";
-import { GetCollectionsDetailsData, ListCollectionsData } from "./collections/type";
+import { GetCollectionFileResponse, GetCollectionsDetailsData, ListCollectionsData, UploadCollectionFileResponse } from "./collections/type";
 import {
   Continent,
   FullAvailabilityRequest,
@@ -26,6 +26,8 @@ export type ResponsePackagesData =
   //Collections
   | ListCollectionsData[]
   | GetCollectionsDetailsData
+  | GetCollectionFileResponse
+  | UploadCollectionFileResponse
   //Global
   | string
   | boolean

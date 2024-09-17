@@ -1,8 +1,6 @@
 import { FullPackageData } from "@/api/packages/type";
 import { ActionsListType, BarActionsType } from "../components";
-import {
-  GetCollectionsDetailsData,
-} from "@/api/packages/collections/type";
+import { GetCollectionsDetailsData } from "@/api/packages/collections/type";
 
 export const collectionActions: ActionsListType = [
   "select-state",
@@ -25,7 +23,7 @@ export const deleteFeaturedPackage = (
   ids: Array<string>
 ): GetCollectionsDetailsData => {
   const mewData = prev.availability_requests.filter(
-    (item) => ids.some((i) => i !== item.package_details_uuid) && item
+    (item) => ids.some((i) => i !== item.availability_request_uuid) && item
   );
   return {
     ...prev,
@@ -38,14 +36,11 @@ export const deletePackageList = (
   ids: Array<string>
 ): GetCollectionsDetailsData => {
   const updateSelectedData = prev.availability_requests.map((item) => {
-    const someIds = ids.some((i) => i === item.package_details_uuid);
+    const someIds = ids.some((i) => i === item.availability_request_uuid);
     if (someIds) {
       const newData = {
         ...item,
-        availability_requests: {
-          ...item.availability_requests,
-          selected: false,
-        },
+        selected: false,
       };
       return newData;
     }
@@ -62,14 +57,11 @@ export const addPackageList = (
   ids: Array<string>
 ): GetCollectionsDetailsData => {
   const updateSelectedData = prev.availability_requests.map((item) => {
-    const someIds = ids.some((i) => i === item.package_details_uuid);
+    const someIds = ids.some((i) => i === item.availability_request_uuid);
     if (someIds) {
       const newData = {
         ...item,
-        availability_requests: {
-          ...item.availability_requests,
-          selected: true,
-        },
+        selected: true,
       };
       return newData;
     }

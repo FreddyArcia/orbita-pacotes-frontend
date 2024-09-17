@@ -8,4 +8,5 @@ export interface SummaryPackageProps {
   allServicesInclided?: boolean;
   sectionPriceNode?: React.ReactNode;
   isSelected?: boolean;
+  request_uuid?: string;
 }

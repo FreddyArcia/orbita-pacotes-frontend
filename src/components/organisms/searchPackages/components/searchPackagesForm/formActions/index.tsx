@@ -6,7 +6,7 @@ import { mandatoryFields } from "../lib";
 interface ActionsFormProps {
   error: boolean | null;
   refreshPage: () => void;
-  callBack: () => void;
+  onCallBack: () => void;
   formData: FormDataToSeach | null;
 }
 
@@ -14,7 +14,7 @@ export const FormActions = ({
   error,
   formData,
   refreshPage,
-  callBack,
+  onCallBack,
 }: ActionsFormProps) => {
   return (
     <GridAtom>
@@ -47,10 +47,10 @@ export const FormActions = ({
           <ButtonAtom
             disabled={!mandatoryFields(formData!)}
             onClick={() => {
-              callBack();
+              onCallBack();
             }}
           >
-            Persquisar
+            Pesquisar
           </ButtonAtom>
         </Grid>
       </GridAtom>

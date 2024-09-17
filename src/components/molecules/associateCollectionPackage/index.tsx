@@ -5,34 +5,14 @@ import { AssociateCollectionActions } from "./components/associateCollectionActi
 import { AddCollectionForm } from "./components/AddCollectionForm";
 import { ItemColectionDetail } from "./components/itemColectionDetail";
 import { useAssociateCollection } from "./hooks/useAssociateCollection";
-import {
-  GetCollectionsData,
-  ListCollectionsData,
-} from "@/api/packages/collections/type";
+import { ListCollectionsData } from "@/api/packages/collections/type";
+import { AssociateCollectionProps } from "./type";
 
-export type CloseDialogType = "cancel" | "error" | "success" | "save";
-export type CollectionActionType =
-  | "associate"
-  | "create"
-  | "edit"
-  | "move"
-  | "duplicate";
+export const AssociateCollection = (
+  props: Partial<AssociateCollectionProps>
+) => {
+  const { onlyAdd, data, action } = props;
 
-export const AssociateCollection = ({
-  data,
-  action,
-  bookingId,
-  collectionId,
-  onlyAdd,
-  onCallBack,
-}: {
-  data?: Partial<GetCollectionsData>;
-  action?: CollectionActionType;
-  bookingId?: string;
-  collectionId?: string;
-  onlyAdd?: boolean;
-  onCallBack: (action: CloseDialogType) => void;
-}) => {
   const {
     gridData,
     dataActualCollection,
@@ -41,7 +21,7 @@ export const AssociateCollection = ({
     setItemSelected,
     handleActions,
     handleGetCollections,
-  } = useAssociateCollection(action, bookingId, collectionId, onCallBack);
+  } = useAssociateCollection(props);
 
   const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
 
@@ -83,6 +63,7 @@ export const AssociateCollection = ({
           rowData={action === "move" ? dataToMoveBooking! : gridData!}
           mainColDefs={colDefs()}
           tableStyle="list"
+          onlyOne={true}
           length={5}
           filter
           onCellClicked={(e: { data: ListCollectionsData }) => {

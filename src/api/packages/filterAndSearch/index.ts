@@ -7,13 +7,14 @@ import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
 import { ApiResponsePackages, FullPackageData } from "../type";
 import {
+  AvailabilityFlowResponse,
   Continent,
   FormDataToSeach,
   FullAvailabilityRequest,
   ProductDetailsResponse,
   getAvailabilityFlowResponse,
 } from "./type";
-import localData from "../../../api/testData/testPack.json";
+// import localData from "../../../api/testData/testPack.json";
 import {
   appfolder_op,
   base_devdata,
@@ -24,6 +25,7 @@ import {
 import { AppResponse } from "@/api/type";
 
 export const get_destinations = async (): Promise<ApiResponsePackages> => {
+  const folder = "get_destinations";
   try {
     if (devmode) {
       const newData = {
@@ -34,9 +36,12 @@ export const get_destinations = async (): Promise<ApiResponsePackages> => {
     }
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_destinations`,
+      `f/${appfolder_op}/${folder}`,
       {}
     );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
     const prev_result = response.data as Array<Continent>;
 
     if (!prev_result) {
@@ -47,13 +52,14 @@ export const get_destinations = async (): Promise<ApiResponsePackages> => {
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_destinations]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
 export const get_package_details = async (
   uuid_id: string
 ): Promise<ApiResponsePackages> => {
+  const folder = "get_package_details";
   try {
     if (devmode) {
       const newData = {
@@ -62,46 +68,65 @@ export const get_package_details = async (
       };
       return newData;
     }
+    const prev_data = { uuid_id: uuid_id };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
-      `f/${appfolder_op}/get_package_details`,
-      { uuid_id: uuid_id }
+      `f/${appfolder_op}/${folder}`,
+      prev_data
     );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     const new_data = response.data as ProductDetailsResponse;
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
-    return handleAppError(error, "[get_package_details]");
+    return handleAppError(error, `[${folder}]`);
   }
 };
 
-export const get_availability_flow = async (
-  data: FormDataToSeach
-): Promise<ApiResponsePackages> => {
+export const availability_flow = async ({
+  data,
+  request_uuid,
+}: {
+  data?: FormDataToSeach;
+  request_uuid?: string;
+}): Promise<ApiResponsePackages> => {
+  const folder = "availability_flow";
   try {
     if (devmode) {
-      const newData = {
+      return {
         ...base_devdata,
-        data: localData as any,
+        data: {
+          request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
+        },
       };
-      return newData;
     }
 
-    const newData = {
-      formatted_form_data: data,
-      user: username,
-      provider: data.provider,
+    const prev_data = () => {
+      if (request_uuid) {
+        return {
+          user: username,
+          request_uuid: request_uuid,
+        };
+      }
+      return {
+        provider: data?.provider,
+        user: username,
+        formatted_form_data: data,
+      };
     };
 
-    console.log("[INIT] [PREV] [get_availability_flow]", newData);
+    console.log(`[PREV] [${folder}]`, prev_data());
 
     const response: AppResponse = await executeWorkspaceFlow(
-      `f/${appfolder_op}/get_availability_flow`,
-      newData
+      `f/${appfolder_op}/${folder}`,
+      prev_data()
     );
 
-    console.log("[INIT] [response] [get_availability_flow]", response);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (!!response.error) {
       try {
@@ -110,30 +135,28 @@ export const get_availability_flow = async (
           .replace(/(\w+):/g, '"$1":')
           .replace(/: ([^",]+)([,}])/g, ': "$1"$2');
 
-        console.info(
-          "[response.error.message] [get_availability_flow]",
-          fixedMessage.split(", ")[4]
-        );
         return handleAppError(response.error, fixedMessage.split(", ")[4]);
       } catch (parseError) {
-        console.error("Error parsing JSON: ", parseError);
+        console.error(`[${folder}]`, " Error parsing JSON: ", parseError);
         return handleAppError(response.error, "Error parsing error message.");
       }
     }
 
-    const prev_data = response.data as getAvailabilityFlowResponse;
-
-    console.info("prev_data [get_availability_flow]", prev_data);
-
-    const new_data: FullPackageData = {
-      ...prev_data.standard_availability_data,
-      package_search: prev_data.request_data as FullAvailabilityRequest,
-      uuid_id: prev_data.request_uuid as string,
+    const resp_data = () => {
+      if (request_uuid) {
+        const data = response.data as getAvailabilityFlowResponse;
+        const new_data: FullPackageData = {
+          ...data.standard_availability_data,
+          package_search: data.request_data as FullAvailabilityRequest,
+          uuid_id: data.request_uuid as string,
+        };
+        return new_data as FullPackageData;
+      }
+      return response.data as AvailabilityFlowResponse;
     };
 
-    return handleAppResponse(new_data, response.detail);
+    return handleAppResponse(resp_data(), response.detail);
   } catch (error: any) {
-    console.error("[INIT] [error] [get_availability_flow] =>", error);
-    return handleAppError(error, "[get_availability_flow]");
+    return handleAppError(error, `[${folder}]`);
   }
 };

@@ -58,27 +58,11 @@ export interface GetCollectionsDetailsResponse {
 }
 
 export interface AvaReq_Collections {
-  availability_requests: {
-    id: number;
     selected: boolean;
     provider: string;
     availability_request_uuid: string;
     selected_data: FullPackageData;
-    created_at: string;
-    deleted_at: string;
-  };
-  check_in_date: {
-    date: string;
-    uuid_id: string;
-  };
-  package_details_uuid: string;
-  package_nights: Array<Number>;
-  distributions: Array<{
-    adults: number;
-    uuid_id: string;
-    children: number;
-    children_ages: null | Array<number>;
-  }>;
+
 }
 
 export interface FileData {

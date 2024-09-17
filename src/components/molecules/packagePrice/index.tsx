@@ -13,13 +13,8 @@ export const PriceInfo = ({
   small,
   step,
   onCallBack,
-}: {
-  style?: React.CSSProperties;
-  textColor?: string;
-  small?: boolean;
-  step: number;
-  onCallBack: (step: number) => void;
-}) => {
+  request_uuid,
+}: PriceInfoProps) => {
   const [packData] = useAtom(packDataStore);
   const guestNumber: number = packData?.package_search?.distributions
     ? summarizeGuests(packData?.package_search?.distributions, false)
@@ -88,7 +83,13 @@ export const PriceInfo = ({
           )}
         </GridAtom>
       </GridAtom>
-      {!small && <ActionsModule step={step} onCallBack={onCallBack} />}
+      {!small && (
+        <ActionsModule
+          request_uuid={request_uuid}
+          step={step}
+          onCallBack={onCallBack}
+        />
+      )}
     </GridAtom>
   );
 };

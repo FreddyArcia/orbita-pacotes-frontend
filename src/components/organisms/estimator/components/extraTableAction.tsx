@@ -1,5 +1,6 @@
 import { ButtonAtom } from "@/components/atoms";
-import { AssociateCollection, CloseDialogType } from "@/components/molecules";
+import { AssociateCollection } from "@/components/molecules";
+import { CloseDialogType } from "@/components/molecules/associateCollectionPackage/type";
 import { useCourier } from "@/lib/CourierContext";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 

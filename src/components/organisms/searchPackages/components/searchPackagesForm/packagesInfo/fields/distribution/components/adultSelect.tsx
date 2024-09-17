@@ -1,4 +1,7 @@
-import { DistributionsPDR, DistributionsToSeach } from "@/api/packages/filterAndSearch/type";
+import {
+  DistributionsPDR,
+  DistributionsToSeach,
+} from "@/api/packages/filterAndSearch/type";
 import { SelectAtom } from "@/components/atoms";
 import { useMemo } from "react";
 import { noDistribution } from "../../../../lib";
@@ -19,15 +22,20 @@ export const AdultSelect = ({
   const adultList = useMemo(() => {
     const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
 
-    const maxFromData = apiData?.reduce((max, item) => {
-      if (item && item.adults > max) {
-        return item.adults;
-      }
-      return max;
-    }, 0);
+    if (apiData.length > 0) {
+      // Obtener valores únicos de `adults` desde `apiData`
+      const uniqueAdults = Array.from(
+        new Set(apiData.map((item) => item.adults))
+      ).sort((a, b) => a - b); // Ordenar de menor a mayor
 
-    const maxAdults = maxFromData > 0 ? maxFromData : 6;
-    return Array.from({ length: maxAdults }, (_, i) => ({
+      // Crear lista de opciones formateadas
+      return uniqueAdults.map((value) => ({
+        value,
+        option: formatOption(value),
+      }));
+    }
+
+    return Array.from({ length: 6 }, (_, i) => ({
       value: i + 1,
       option: formatOption(i + 1),
     }));
@@ -82,6 +90,3 @@ export const AdultSelect = ({
     />
   );
 };
-
-// Mui-selected Mui-selected
-//

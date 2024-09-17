@@ -4,16 +4,23 @@ import { ListCollectionsData } from "@/api/packages/collections/type";
 import {
   get_collections,
   link_booking_collection,
+  link_collection_search_package,
   move_booking_collection,
 } from "@/api/packages/collections";
-import { CloseDialogType, CollectionActionType } from "..";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
+import { AssociateCollectionProps, CloseDialogType } from "../type";
+import { showSnackbar } from "../libs/showSnackbar";
+import { closeDialog } from "../libs/closeDialog";
 
-export const useAssociateCollection = (
-  action?: CollectionActionType,
-  bookingId?: string,
-  collectionId?: string,
-  onCallBack?: (action: CloseDialogType) => void
-) => {
+export const useAssociateCollection = ({
+  onCallBack,
+  action,
+  bookingId,
+  collectionId,
+  requestId,
+}: Partial<AssociateCollectionProps>) => {
+  const [packData] = useAtom(packDataStore);
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const [itemSelected, setItemSelected] = useState<ListCollectionsData | null>(
     null
@@ -30,19 +37,6 @@ export const useAssociateCollection = (
     [gridData]
   );
 
-  const showSnackbar = (message: string) => {
-    setTimeout(() => {
-      setCourier({
-        ...courier,
-        isOpen: true,
-        duration: 3000,
-        type: "snackbar",
-        severity: "success",
-        message,
-      });
-    }, 100);
-  };
-
   const handleSuccess = (actionDialog: CloseDialogType) => {
     const message = `Coleção ${
       action === "create"
@@ -51,23 +45,48 @@ export const useAssociateCollection = (
         ? "editada"
         : "duplicada"
     } com sucesso.`;
-    showSnackbar(message);
+    showSnackbar(setCourier, courier, message);
     onCallBack && onCallBack(actionDialog);
-    closeDialog();
+    closeDialog(setCourier, courier);
   };
 
   const handleAssociate = async (actionDialog: CloseDialogType) => {
-    const response = await link_booking_collection({
-      data: {
-        collection_uuid: itemSelected?.collection_uuid!,
-        booking_uuid: bookingId!,
-      },
-    });
+    if (bookingId) {
+      const response = await link_booking_collection({
+        data: {
+          collection_uuid: itemSelected?.collection_uuid!,
+          booking_uuid: bookingId,
+        },
+      });
 
-    if (response.data === true) {
-      showSnackbar(`A reserva foi acrescentada com sucesso à coleção.`);
-      onCallBack && onCallBack(actionDialog);
-      closeDialog();
+      if (response.data === true) {
+        showSnackbar(
+          setCourier,
+          courier,
+          `A reserva foi acrescentada com sucesso à coleção.`
+        );
+        onCallBack && onCallBack(actionDialog);
+        closeDialog(setCourier, courier);
+      }
+    }
+    if (requestId) {
+      const response = await link_collection_search_package({
+        data: {
+          collection_uuid: itemSelected?.collection_uuid!,
+          selected_data: packData,
+          request_uuid: requestId,
+        },
+      });
+
+      if (response.data === true) {
+        showSnackbar(
+          setCourier,
+          courier,
+          `A pesquisa foi acrescentada com sucesso à coleção.`
+        );
+        onCallBack && onCallBack(actionDialog);
+        closeDialog(setCourier, courier);
+      }
     }
   };
 
@@ -81,18 +100,14 @@ export const useAssociateCollection = (
     });
 
     if (response.data === true) {
-      showSnackbar(`A reserva foi acrescentada com sucesso à coleção.`);
+      showSnackbar(
+        setCourier,
+        courier,
+        `A reserva foi acrescentada com sucesso à coleção.`
+      );
       onCallBack && onCallBack(actionDialog);
-      closeDialog();
+      closeDialog(setCourier, courier);
     }
-  };
-
-  const closeDialog = () => {
-    setCourier({
-      ...courier,
-      isOpen: false,
-      type: "dialog",
-    });
   };
 
   const handleGetCollections = async () => {
@@ -104,18 +119,14 @@ export const useAssociateCollection = (
   const handleActions = async (actionDialog: CloseDialogType) => {
     switch (actionDialog) {
       case "save":
-        if (action === "associate") {
-          await handleAssociate(actionDialog);
-        }
-        if (action === "move") {
-          await handleMove(actionDialog);
-        }
+        if (action === "associate") await handleAssociate(actionDialog);
+        if (action === "move") await handleMove(actionDialog);
         break;
       case "success":
         handleSuccess(actionDialog);
         break;
       case "cancel":
-        closeDialog();
+        closeDialog(setCourier, courier);
         break;
     }
   };

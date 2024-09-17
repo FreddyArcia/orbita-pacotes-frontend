@@ -19,7 +19,6 @@ export const handlePackSelected = (
   console.log("\n[PREV] [get_package_details]", data?.uuid_id!);
   get_package_details(data?.uuid_id!)
     .then((response: ApiResponsePackages) => {
-      console.log("\n[response] [get_package_details]", response);
       const newData = response.data as ProductDetailsResponse | string;
       if (typeof newData === "string") {
         setDataToFields((prev: DataTofieldsIt | null) => {

@@ -11,11 +11,13 @@ export const MainPackageMolecule = ({
   onCallBack,
   setStartListValue,
   allServicesInclided,
+  request_uuid,
 }: {
   step: number;
   onCallBack: (step: number) => void;
   setStartListValue: React.Dispatch<React.SetStateAction<number>>;
   allServicesInclided?: boolean;
+  request_uuid?: string;
 }) => {
   const [packData] = useAtom(packDataStore);
 
@@ -31,6 +33,7 @@ export const MainPackageMolecule = ({
     <GridAtom gap={3} direction="row">
       {step === 1 && <TitleAtom type="h2">Pacote Recomendado</TitleAtom>}
       <SummaryPackage
+        request_uuid={request_uuid}
         data={packData}
         step={step}
         onCallBack={onCallBack}

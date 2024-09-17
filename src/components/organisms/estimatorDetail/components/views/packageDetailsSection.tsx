@@ -11,6 +11,7 @@ import {
   PackServicesDetail,
 } from "@/components/organisms/packageDetails/components";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { navigateTo } from "@/utils";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 
@@ -27,9 +28,9 @@ export const PackageDetailsSection = ({ data }: { data: FullPackageData }) => {
   return (
     <GridAtom gap={6}>
       <MainPackageMolecule
-        step={3}
+        step={2}
         allServicesInclided
-        onCallBack={() => {}}
+        onCallBack={() => {navigateTo(`/custom-package/${packData.uuid_id}`)}}
         setStartListValue={() => {}}
       />
       <DividingLineAtom orientation="h" />

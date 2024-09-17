@@ -18,8 +18,8 @@ export const useEstimatorDetail = (collection_uuid: string) => {
   const handleCollectionData = (ids: Array<string>, action: BarActionsType) => {
     if (action.includes("see")) {
       const itemDetailsData = collectionData?.availability_requests?.find(
-        (i) => i.package_details_uuid === ids[0]
-      )!.availability_requests.selected_data!;
+        (i) => i.availability_request_uuid === ids[0]
+      )!.selected_data!;
 
       if (itemDetailsData) {
         setPackageData(itemDetailsData);

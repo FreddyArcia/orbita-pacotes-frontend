@@ -35,9 +35,9 @@ export const RoomsDist = ({
 
   const handleAdultSelected = (
     data: Array<DistributionsToSeach>,
-    _nAdults: number
+    nAdults: number
   ) => {
-    // console.log("[handleAdultSelected]", data, nAdults);
+    console.log("[handleAdultSelected]", data, nAdults);
     setChildSelectorData(data);
     setChildren((prev) => {
       if (!prev) {
@@ -45,7 +45,7 @@ export const RoomsDist = ({
         newArr[nRoom - 1] = "NA";
         return newArr;
       }
-      // console.log("[handleAdultSelected setChildren prev]", data);
+      console.log("[handleAdultSelected setChildren prev]", data);
 
       const updatedChildren = prev.slice(0, nRoom - 1);
       updatedChildren.push(data[0].children as number);

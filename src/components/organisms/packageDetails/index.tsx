@@ -1,31 +1,36 @@
-import { GridAtom, ContainerAtom, TitleAtom } from "../../atoms";
-import { MainPackageMolecule } from "../../molecules";
-import { CircularProgress } from "@mui/material";
+import { useEffect } from "react";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { CircularProgress } from "@mui/material";
 import { delay, navigateTo } from "@/utils";
-import { useEffect } from "react";
-import { PackPriceDetail } from "./components/packPriceDetail";
-import { PackHotelDetail } from "./components/packHotelDetail";
-import { PackFlightDetail } from "./components/packFlightDetail";
-import { PackServicesDetail } from "./components/packServicesDetail";
-import { ActionsModule } from "./components/ActionsModule";
+import { GridAtom, ContainerAtom, TitleAtom } from "../../atoms";
+import { MainPackageMolecule } from "../../molecules";
+import {
+  ActionsModule,
+  PackPriceDetail,
+  PackHotelDetail,
+  PackFlightDetail,
+  PackServicesDetail,
+} from "./components";
 import "./style.css";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
 import { useCourier } from "@/lib/CourierContext";
-import { preBooking_flow } from "@/api/packages/bookings";
 import { preBookingDataStore } from "@/store/packages/preBooking";
+import { preBooking_flow } from "@/api/packages/bookings";
 import { PreBookingResponse } from "@/api/packages/bookings/type";
+import { useNavigate } from "react-router-dom";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
   const [, setPreBookingData] = useAtom(preBookingDataStore);
   const { setCourier } = useCourier();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!packData) {
       delay(1000);
-      navigateTo("/custom-package");
+      navigate(-1); // goBack
+      // navigateTo(`/custom-package/`);
     }
   }, [packData]);
 
@@ -42,11 +47,9 @@ export const PackageDetailsOrganisms = () => {
         package_hotel: packData.package_hotel,
         package_flight: packData.package_flight,
         package_services: packData.package_services,
-        package_details: packData.package_details
+        package_details: packData.package_details,
       },
     };
-
-    // console.log("[PREV] [preBooking_flow]", preData.data);
 
     preBooking_flow({ ...preData })
       .then((response) => {
@@ -130,7 +133,10 @@ export const PackageDetailsOrganisms = () => {
           <PackFlightDetail />
           <PackServicesDetail />
 
-          <ActionsModule onCallBack={handleGoTocheckOut} />
+          <ActionsModule
+            request_uuid={packData.uuid_id}
+            onCallBack={handleGoTocheckOut}
+          />
         </GridAtom>
       </GridAtom>
     </ContainerAtom>

@@ -1,5 +1,5 @@
 import { AppResponse } from "@/api/type";
-import { ApiResponsePackages } from "../type";
+import { ApiResponsePackages, FullPackageData } from "../type";
 import {
   ListCollectionsData,
   GetCollectionsData,
@@ -320,6 +320,52 @@ export const update_collection_selected_searched_packages = async ({
   }
 };
 
+export const link_collection_search_package = async ({
+  data,
+}: {
+  data: {
+    collection_uuid: string;
+    selected_data: FullPackageData;
+    request_uuid: string;
+  };
+}): Promise<ApiResponsePackages> => {
+  const folder = "link_collection_search_package";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
 export const link_booking_collection = async ({
   data,
 }: {
@@ -449,6 +495,7 @@ export const move_booking_collection = async ({
     return handleAppError(error, `[${folder}]`);
   }
 };
+
 export const duplicate_collection = async ({
   data,
 }: {

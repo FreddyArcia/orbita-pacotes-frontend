@@ -2,12 +2,9 @@ import {
   MainPackageMolecule,
   PackageOptionsMolecule,
 } from "@/components/molecules";
-import { get_availability_flow } from "@/api/packages/filterAndSearch";
-import { ApiResponsePackages, FullPackageData } from "@/api/packages/type";
+import { FullPackageData } from "@/api/packages/type";
 import { GridAtom } from "@/components/atoms";
 import { useSmoothScroll } from "@/hooks/useScrolling";
-import { useCourier } from "@/lib/CourierContext";
-import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { navigateTo } from "@/utils";
 import { Box } from "@mui/material";
 import { useAtom } from "jotai";
@@ -18,21 +15,19 @@ import { groupedServices } from "@/components/molecules/packageOptions/utils/gro
 import { filterFirstItems } from "../utils/filterFirstItems";
 
 interface RecommendedPackOrganismProps {
-  setApiRespData: React.Dispatch<React.SetStateAction<FullPackageData | null>>;
   apiRespData: FullPackageData | null;
   fullDataForJotai: any;
+  request_uuid: string;
 }
 
 export const RecommendedPackOrganism = ({
   apiRespData,
-  setApiRespData,
   fullDataForJotai,
+  request_uuid,
 }: RecommendedPackOrganismProps) => {
   const [startListValue, setStartListValue] = useState(0);
   const [packData, setPackData] = useAtom(packDataStore);
-  const [searchFormData] = useAtom(searchFormDataStore);
   const [sectionRef, scrollToSection] = useSmoothScroll<HTMLDivElement>();
-  const { setCourier } = useCourier();
   const [, setAllServicesIncluded] = useState(false);
 
   const newPackageServices = useMemo(() => {
@@ -49,56 +44,6 @@ export const RecommendedPackOrganism = ({
     }
   }, [fullDataForJotai]);
 
-  useEffect(() => {
-    setCourier({
-      type: "loading",
-      isOpen: true,
-    });
-
-    if (searchFormData) {
-      get_availability_flow(searchFormData)
-        .then((response: ApiResponsePackages) => {
-          console.log('get_availability_flow response: ', response)
-          if (
-            response.status_code === 400 ||
-            response.status_code === 401 ||
-            response.status_code === 422
-          ) {
-            setCourier({
-              type: "snackbar",
-              duration: 20000,
-              severity: "warning",
-              isOpen: true,
-              message: `${response.detail}`,
-            });
-
-            navigateTo("/");
-          }
-          const result = response.data;
-          setApiRespData(result as FullPackageData);
-        })
-        .catch((error) => {
-          setCourier({
-            type: "snackbar",
-            duration: 20000,
-            severity: "warning",
-            isOpen: true,
-            message: `${error}`,
-          });
-
-          navigateTo("/");
-        })
-        .finally(() => {
-          setTimeout(() => {
-            setCourier({
-              type: "loading",
-              isOpen: false,
-            });
-          }, 100);
-        });
-    }
-  }, [searchFormData]);
-
   if (!packData?.package_hotel) {
     return;
   }
@@ -107,6 +52,7 @@ export const RecommendedPackOrganism = ({
     <GridAtom gap={2}>
       <MainPackageMolecule
         step={1}
+        request_uuid={request_uuid}
         onCallBack={() => navigateTo("/package-details")}
         allServicesInclided
         setStartListValue={(n) => {

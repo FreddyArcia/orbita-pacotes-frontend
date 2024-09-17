@@ -1,7 +1,7 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import useWindowSize from "@/hooks/useWindowSize";
 import { FormDataProps } from "./AddCollectionForm";
-import { CollectionActionType } from "..";
+import { CollectionActionType } from "../type";
 
 export const AddCollectionActions = ({
   action,

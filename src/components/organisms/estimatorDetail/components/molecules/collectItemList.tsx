@@ -26,7 +26,7 @@ export const RenderItem = ({
     switch (action) {
       case "reserve": {
         setSearchFormData(itemData.package_search!);
-        navigateTo("/custom-package");
+        navigateTo(`/custom-package/${itemData.uuid_id}`)
         break;
       }
       case "select": {

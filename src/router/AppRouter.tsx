@@ -46,7 +46,7 @@ const RouteLists = () => {
       <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
-        <Route path="custom-package" element={<CustomPackagePage />} />
+        <Route path="custom-package/:uuid" element={<CustomPackagePage />} />
         <Route path="package-details" element={<PackageDetailsPage />} />
         <Route
           path="check_out"

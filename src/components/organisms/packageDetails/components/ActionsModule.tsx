@@ -6,7 +6,13 @@ import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import PdfGenerator from "@/components/organisms/pdfGenerator";
 
-export const ActionsModule = ({ onCallBack }: { onCallBack: () => void }) => {
+export const ActionsModule = ({
+  onCallBack,
+  request_uuid,
+}: {
+  onCallBack: () => void;
+  request_uuid?: string;
+}) => {
   const [packData] = useAtom(packDataStore);
   const { setCourier } = useCourier();
 
@@ -14,14 +20,24 @@ export const ActionsModule = ({ onCallBack }: { onCallBack: () => void }) => {
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection onCallBack={()=>{}}/>,
+      contentNode: (
+        <AssociateCollection
+          action="associate"
+          requestId={request_uuid}
+          onCallBack={() => {}}
+        />
+      ),
     });
   };
 
   return (
     <GridAtom direction="row" justifyContent="space-between" gap={1}>
       <GridAtom direction="row" gap={2} style={{ width: "initial" }}>
-        <PdfGenerator data={packData} type='PackgeDetails' btnLabel="PDF de orçamento" />
+        <PdfGenerator
+          data={packData}
+          type="PackgeDetails"
+          btnLabel="PDF de orçamento"
+        />
         <ButtonAtom
           style={{}}
           onClick={handleEstimator}

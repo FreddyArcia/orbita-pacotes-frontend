@@ -85,8 +85,12 @@ export interface DistributionsPDR {
   children_min_age?: number;
 }
 
+// availability_flow
+export interface AvailabilityFlowResponse {
+  request_uuid : string
+}
 
-// getAvailabilityFlowResponse
+// get_availability_flow
 export interface getAvailabilityFlowResponse {
   request_data?: FullAvailabilityRequest;
   request_uuid?: string;

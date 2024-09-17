@@ -51,7 +51,7 @@ export const BarActions = ({
       setAllSelected(false);
     } else {
       const newData: Array<string> = data.map(
-        (i) => i.package_details_uuid ?? ""
+        (i) => i.availability_request_uuid ?? ""
       );
       setSelectedItems(newData);
       setAllSelected(true);

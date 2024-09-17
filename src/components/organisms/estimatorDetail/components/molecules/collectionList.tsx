@@ -48,9 +48,9 @@ export const CollectionList = ({
     () =>
       data?.filter((item) => {
         if (variant === "selected-by-clients") {
-          return item.availability_requests.selected;
+          return item.selected;
         } else if (variant === "não-selecionado") {
-          return !item.availability_requests.selected;
+          return !item.selected;
         } else {
           return true;
         }
@@ -144,8 +144,8 @@ export const CollectionList = ({
         return (
           <RenderItem
             key={index + 1}
-            itemData={itemData.availability_requests.selected_data}
-            uuid_id={itemData.package_details_uuid}
+            itemData={itemData.selected_data}
+            uuid_id={itemData.availability_request_uuid}
             selectedItems={selectedItems}
             onCallBack={handleItemSelection}
           />

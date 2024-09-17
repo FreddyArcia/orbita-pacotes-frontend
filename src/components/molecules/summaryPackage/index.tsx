@@ -15,6 +15,7 @@ export const SummaryPackage = ({
   allServicesInclided,
   sectionPriceNode,
   isSelected,
+  request_uuid,
 }: SummaryPackageProps) => {
   if (!data) {
     return (
@@ -81,7 +82,7 @@ export const SummaryPackage = ({
             p_xs={1}
           >
             {sectionPriceNode ?? (
-              <PriceInfo step={step} onCallBack={onCallBack} />
+              <PriceInfo request_uuid={request_uuid} step={step} onCallBack={onCallBack} />
             )}
           </GridAtom>
         </GridAtom>

@@ -6,7 +6,6 @@ import {
 } from "@/components/atoms";
 import { useEffect, useState } from "react";
 import { AddCollectionActions } from "./AddCollectionActions";
-import { CloseDialogType, CollectionActionType } from "..";
 import TextAtom from "@/components/atoms/text";
 import {
   create_collection,
@@ -17,6 +16,7 @@ import {
   CreateCollectionRequest,
   GetCollectionsData,
 } from "@/api/packages/collections/type";
+import { CloseDialogType, CollectionActionType } from "../type";
 
 export type FormDataProps = Partial<CreateCollectionRequest>;
 

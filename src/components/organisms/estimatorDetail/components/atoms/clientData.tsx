@@ -9,7 +9,7 @@ export const ClientData = ({
 }) => {
   if (!collectionData) return;
 
-  const { person_data, created_at, reference_code } = collectionData;
+  const { person_data, created_at, reference_code, user_id } = collectionData;
 
   if (!person_data) return;
   return (
@@ -24,7 +24,7 @@ export const ClientData = ({
       </ColumnAtom>
       <ColumnAtom gap={1} alignItems="flex-end">
         <TextAtom>{uxDateFormat(created_at!, true)}</TextAtom>
-        <TextAtom>Nome do agente</TextAtom>
+        <TextAtom>{user_id}</TextAtom>
       </ColumnAtom>
     </RowAtom>
   );

@@ -6,9 +6,11 @@ import { AssociateCollection } from "@/components/molecules";
 export const ActionsModule = ({
   step,
   onCallBack,
+  request_uuid,
 }: {
   step: number;
   onCallBack: (step: number) => void;
+  request_uuid?: string;
 }) => {
   const { setCourier } = useCourier();
 
@@ -16,7 +18,13 @@ export const ActionsModule = ({
     setCourier({
       isOpen: true,
       type: "dialog",
-      contentNode: <AssociateCollection onCallBack={()=>{}} />,
+      contentNode: (
+        <AssociateCollection
+          action="associate"
+          requestId={request_uuid}
+          onCallBack={() => {}}
+        />
+      ),
     });
   };
 

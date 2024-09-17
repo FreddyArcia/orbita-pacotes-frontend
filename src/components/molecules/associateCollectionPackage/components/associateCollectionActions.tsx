@@ -1,7 +1,7 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { CloseDialogType } from "..";
 import useWindowSize from "@/hooks/useWindowSize";
 import { ListCollectionsData } from "@/api/packages/collections/type";
+import { CloseDialogType } from "../type";
 
 export const AssociateCollectionActions = ({
   itemSelected,

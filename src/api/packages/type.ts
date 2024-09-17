@@ -6,6 +6,7 @@ import {
 } from "./bookings/type";
 import { GetCollectionFileResponse, GetCollectionsDetailsData, ListCollectionsData, UploadCollectionFileResponse } from "./collections/type";
 import {
+  AvailabilityFlowResponse,
   Continent,
   FullAvailabilityRequest,
   ProductDetailsResponse,
@@ -18,6 +19,7 @@ export type ResponsePackagesData =
   | ProductDetailsResponse
   | FullPackageData
   | getAvailabilityFlowResponse
+  | AvailabilityFlowResponse
   //Booking
   | PreBookingResponse
   | BookingResponse

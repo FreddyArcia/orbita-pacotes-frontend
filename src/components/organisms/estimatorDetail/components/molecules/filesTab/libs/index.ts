@@ -1,6 +1,6 @@
 import { get_collection_file } from "@/api/packages/collections";
 import { GetCollectionFileResponse } from "@/api/packages/collections/type";
-import { downloadFile } from "@/utils";
+import { fetchAndDownloadFile } from "@/utils";
 
 // Convierte un archivo según el formato solicitado
 export const convertFile = async (
@@ -79,6 +79,6 @@ export const handleDownload = async (calData: {
   };
   await get_collection_file({ data: preData }).then((response) => {
     const repData = response.data as GetCollectionFileResponse;
-    downloadFile(repData.signed_url, calData.name);
+    fetchAndDownloadFile(repData.signed_url, calData.name.split('/')[3])
   });
 };

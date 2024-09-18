@@ -5,7 +5,7 @@ import {
   TabViewDataType,
 } from "@/components/atoms";
 import { FileData } from "@/api/packages/collections/type";
-import "./style.css";
+import "../style.css";
 import { NotesTab } from "../molecules/NotesTab";
 import { FilesTab } from "../molecules/filesTab";
 

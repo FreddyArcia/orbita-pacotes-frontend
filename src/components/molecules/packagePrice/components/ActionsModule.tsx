@@ -10,7 +10,7 @@ export const ActionsModule = ({
   request_uuid,
   onEstimatorCallBack,
 }: {
-  step: number;
+  step: number | boolean;
   onCallBack: (step: number) => void;
   onEstimatorCallBack?: () => void;
   request_uuid?: string;
@@ -49,7 +49,9 @@ export const ActionsModule = ({
       )}
       <ButtonAtom
         style={{ width: "100%" }}
-        onClick={onEstimatorCallBack ?? handleEstimator}
+        onClick={() => {
+          onEstimatorCallBack ? onEstimatorCallBack() : handleEstimator();
+        }}
         variant="outlined"
         startIcon={step === 4 ? <ArrowBackIosRoundedIcon /> : <AddIcon />}
       >

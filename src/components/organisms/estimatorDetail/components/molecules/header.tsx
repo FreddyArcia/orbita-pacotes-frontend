@@ -6,6 +6,7 @@ import { HeaderRenderActions } from "./HeaderRenderActions";
 import { collectionActions, notesActions } from "../../lib";
 import { BudgetStatus } from "@/api/packages/collections/type";
 import { HeaderActionsType, HeaderProps } from "../../type";
+import "../style.css";
 
 export const Header = ({
   data,
@@ -42,20 +43,16 @@ export const Header = ({
 
   return (
     <CardAtom>
-      <RowAtom
-        gap={4}
-        style={{ minHeight: 72, padding: "16px 24px" }}
-        alignItems="center"
-      >
+      <RowAtom className="HeaderMlEstimator">
         {variant === "collection" && (
-          <ColumnAtom style={{ flex: "none", width: "auto" }}>
+          <ColumnAtom style={{ flex: "none", width: "auto", minWidth: 240 }}>
             <TitleAtom startIcon={<IconGoBack url="/estimator" />} type="h1">
               Detalhes de coleção
             </TitleAtom>
           </ColumnAtom>
         )}
         {(variant === "notes" || variant === "package-details") && (
-          <ColumnAtom style={{ flex: "none", width: "auto" }}>
+          <ColumnAtom style={{ flex: "none", width: "auto", minWidth: 200 }}>
             <TitleAtom
               startIcon={
                 <IconGoBack onCallBack={() => setVariant("collection")} />
@@ -66,8 +63,8 @@ export const Header = ({
             </TitleAtom>
           </ColumnAtom>
         )}
-        <ColumnAtom flex={1}>
-          <RowAtom gap={6} justifyContent="flex-end">
+        <ColumnAtom flex={1} style={ {minWidth: 240}}>
+          <RowAtom className="HeaderRenderActionsBox">
             <HeaderRenderActions
               data={data}
               actionsList={actionsList}

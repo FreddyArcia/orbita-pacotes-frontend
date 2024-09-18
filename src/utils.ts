@@ -239,6 +239,57 @@ export const downloadFile = async (url: string, fileName: string) => {
   }
 };
 
+export const fetchAndDownloadFile = async (
+  apiUrl: string,
+  fileName: string
+) => {
+  try {
+    const response = await fetch(apiUrl);
+
+    if (!response.ok) {
+      throw new Error(
+        `Error fetching the file: ${response.status} ${response.statusText}`
+      );
+    }
+
+    const contentType = response.headers.get("Content-Type");
+
+    const blob = await response.blob();
+
+    let fileExtension = "";
+    if (contentType) {
+      const mimeTypeMap: { [key: string]: string } = {
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+        'image/svg+xml': '.svg', 
+        "application/pdf": ".pdf",
+        'text/csv': '.csv',
+        "text/plain": ".txt",
+        // Tipos de archivos de Microsoft Office
+        "application/msword": ".doc",
+        "application/vnd.ms-excel": ".xls",
+        "application/vnd.ms-powerpoint": ".ppt",
+      };
+      fileExtension = mimeTypeMap[contentType] || "";
+    }
+
+    const finalFileName = fileName.includes(".")
+      ? fileName
+      : `${fileName}${fileExtension}`;
+
+    const link = document.createElement("a");
+    link.href = window.URL.createObjectURL(blob);
+    link.download = finalFileName;
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    console.error("Error downloading the file:", error);
+  }
+};
+
 export const scrollToTop = (): void => {
   window.scrollTo({
     top: 0,

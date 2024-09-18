@@ -89,7 +89,7 @@ export interface UploadCollectionFileResponse {
   file_path: string;
   object_id: string;
   created_at: string;
-  bucket: string;
+  bucket_name: string;
 }
 export interface GetCollectionFileResponse {
   signed_url: string;

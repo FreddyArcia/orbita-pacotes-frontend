@@ -34,4 +34,6 @@ input.hiddenImputFile {
   margin-top: 10px;
   background: #fafbfb;
   border-radius: 8px;
+  overflow: hidden;
+  position: relative;
 }

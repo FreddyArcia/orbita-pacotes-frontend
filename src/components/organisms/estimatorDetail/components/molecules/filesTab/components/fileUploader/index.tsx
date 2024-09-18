@@ -3,23 +3,16 @@ import { CircularProgress } from "@mui/material";
 import {
   ButtonAtom,
   GridAtom,
-  LabelAtom,
   RowAtom,
   TextAtom,
   TitleAtom,
 } from "@/components/atoms";
-import ClearIcon from "@mui/icons-material/Clear";
-import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
-import {
-  convertFile,
-  formatFileSize,
-  handleDragOver,
-  handleDrop,
-  handleFileChange,
-} from "../../libs";
+import { convertFile, handleDragOver, handleFileChange } from "../../libs";
 import { upload_collection_file } from "@/api/packages/collections";
 import "./style.css";
 import { UploadCollectionFileResponse } from "@/api/packages/collections/type";
+import { DragAndDropArea } from "../dragAndDropArea";
+import { FilesToUpload } from "../filesToUpload";
 
 export const FileUploader = ({
   onCallBack,
@@ -74,59 +67,13 @@ export const FileUploader = ({
       />
 
       {files.length > 0 ? (
-        <GridAtom style={{ width: "100%" }} p={1}>
-          <ul className="filesListUl">
-            {files.map((file, index) => (
-              <li className="filesListLi" key={index}>
-                <RowAtom justifyContent="space-between" alignItems="center">
-                  <RowAtom style={{ flex: 1 }} alignItems="center" gap={2}>
-                    <InsertDriveFileIcon
-                      style={{ fontSize: 24, color: "#78858C" }}
-                    />
-                    <GridAtom style={{ flex: 1 }}>
-                      <TextAtom>{file.name}</TextAtom>
-                      <TextAtom style={{ color: "#A3ABB0", fontSize: 14 }}>
-                        {formatFileSize(file.size)}
-                      </TextAtom>
-                    </GridAtom>
-                  </RowAtom>
-                  <ButtonAtom
-                    adVariant="ghostStyle"
-                    style={{ padding: 8 }}
-                    onClick={() => {
-                      handleRemoveFile(file);
-                    }}
-                  >
-                    <ClearIcon />
-                  </ButtonAtom>
-                </RowAtom>
-              </li>
-            ))}
-          </ul>
-        </GridAtom>
+        <FilesToUpload files={files} handleRemoveFile={handleRemoveFile} />
       ) : (
-        <div
-          className="onDropBox"
-          onDrop={(event) => handleDrop(event, setFiles)}
-          onDragOver={handleDragOver}
-        >
-          {loading ? (
-            <CircularProgress />
-          ) : (
-            <LabelAtom htmlFor="upFile" style={{ textAlign: "center" }}>
-              Arraste ou
-              <span
-                style={{
-                  color: "#4992B1",
-                  textDecoration: "underline",
-                  display: "block",
-                }}
-              >
-                carregue documentos
-              </span>
-            </LabelAtom>
-          )}
-        </div>
+        <DragAndDropArea
+          loading={loading}
+          setFiles={setFiles}
+          handleDragOver={handleDragOver}
+        />
       )}
       <RowAtom gap={2} justifyContent="flex-end">
         <ButtonAtom

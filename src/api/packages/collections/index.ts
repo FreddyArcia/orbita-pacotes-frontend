@@ -634,7 +634,7 @@ export const upload_collection_file = async ({
           file_path: `automacao/ba686df7-4c0f-470b-a786-746798fdb45a/f9cf041a-e76d-4871-a44f-cb4dbfc8c14a/${data.file_name}`,
           object_id: "d161c50d-3afd-4581-95f6-aeee5e17619e",
           created_at: ToDay().date,
-          bucket: "pacotes",
+          bucket_name: "pacotes",
         },
       };
       return newData;

@@ -32,7 +32,7 @@ export const useFilesTab = ({
           name: uploadData.file_path,
           uuid: uploadData.object_id,
           created_at: ToDay().date,
-          bucket: uploadData.bucket ?? "pacotes", // TODO: ESTO DEBE LLAGAR DESDE EL APY
+          bucket: uploadData.bucket_name ?? "pacotes", // TODO: ESTO DEBE LLAGAR DESDE EL APY
         };
         return [...prev, newItem];
       });

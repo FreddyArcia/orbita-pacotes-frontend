@@ -2,6 +2,7 @@ import { Fade, Paper, Popper } from "@mui/material";
 import "./style.css";
 import { ButtonAtom, GridAtom } from "..";
 import CloseIcon from "@mui/icons-material/Close";
+import { useEffect } from "react";
 
 export interface PopperAtomPropsIt {
   id: string;
@@ -20,12 +21,32 @@ export const PopperAtom = ({
 }: PopperAtomPropsIt) => {
   const open = Boolean(anchorEl);
   const newId = open ? id : undefined;
-  const handleClosePopper = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
+
+  const handleClosePopper = () => {
+    setAnchorEl(null);
   };
+
+  const handleClickOutside = (event: MouseEvent) => {
+    if (anchorEl && !anchorEl.contains(event.target as Node)) {
+      handleClosePopper();
+    }
+  };
+
+  useEffect(() => {
+    if (open) {
+      document.addEventListener("mousedown", handleClickOutside);
+    } else {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [anchorEl, open]);
+
   return (
     <Popper
-    className={className}
+      className={className}
       id={newId}
       open={open}
       anchorEl={anchorEl}
@@ -66,11 +87,11 @@ export const PopperAtom = ({
                   height: 36,
                   minWidth: "initial",
                   borderRadius: 500,
-                  margin: '-10px -10px -24px 0',
+                  margin: "-10px -10px -24px 0",
                   zIndex: 9,
-                  position: 'relative'
+                  position: "relative",
                 }}
-                onClick={handleClosePopper}
+                onClick={() => handleClosePopper()}
               >
                 <CloseIcon style={{ width: "100%" }} />
               </ButtonAtom>

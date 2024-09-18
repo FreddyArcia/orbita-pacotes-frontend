@@ -40,6 +40,7 @@ export const colDefs: ColDefsProps = (onCallBack) => {
       sortable: true,
       headerName: "Nome",
       cellClass: "customCell",
+      minWidth: 170,
       cellRenderer: (e) => e.value.split("/")[3].split(".")[0],
       flex: 8,
     },
@@ -48,6 +49,7 @@ export const colDefs: ColDefsProps = (onCallBack) => {
       sortable: true,
       headerName: "Tipo",
       cellClass: "customCell",
+      minWidth: 80,
       cellRenderer: (e) => e.data.name.split("/")[3].split(".")[1],
       flex: 1,
     },
@@ -56,6 +58,7 @@ export const colDefs: ColDefsProps = (onCallBack) => {
       sortable: true,
       headerName: "Data de criação",
       cellClass: "customCell",
+      minWidth: 130,
       cellRenderer: (e) => {
         return uxDateFormat(e.value);
       },
@@ -67,6 +70,7 @@ export const colDefs: ColDefsProps = (onCallBack) => {
       headerName: "",
       cellClass: "customCell",
       cellRenderer: renderIcons,
+      minWidth: 110,
       flex: 1,
     },
   ];

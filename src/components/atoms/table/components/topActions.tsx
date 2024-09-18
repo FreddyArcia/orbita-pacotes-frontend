@@ -38,7 +38,7 @@ export const TopActions = ({
       direction="row"
       gap={2}
       style={{ width: "100%" }}
-      alignItems="center"
+      alignItems='flex-start'
       justifyContent="space-between"
     >
       <GridAtom
@@ -46,7 +46,7 @@ export const TopActions = ({
         gap={2}
         style={{ flex: 1, width: "auto" }}
       >
-        <GridAtom style={{ flex: 10, maxWidth: !!extraNode ? 270 : 700 }}>
+        <GridAtom style={{ flex: 10, maxWidth: !!extraNode ? 270 : 700, minWidth: 170 }}>
           <InputTextAtom
             id="filter-text-box"
             type="text"

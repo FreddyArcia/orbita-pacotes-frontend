@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Continent, Destinations } from "@/api/packages/filterAndSearch/type";
 import countryCodesPt from "@/api/data/countryCode_PT.json";
 
@@ -77,7 +77,15 @@ function useProcessContinents(
     processContinents();
   }, [data]);
 
-  return [processedContinents, loading];
+  const continentsData = useMemo(
+    () =>
+      processedContinents.sort((a, b) =>
+        a.continent.localeCompare(b.continent)
+      ),
+    [processedContinents]
+  );
+
+  return [continentsData, loading];
 }
 
 export default useProcessContinents;

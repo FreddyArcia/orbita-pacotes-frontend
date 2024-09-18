@@ -6,6 +6,7 @@ import {
   TitleAtom,
 } from "@/components/atoms";
 import { BtnColor } from "@/components/atoms/button/type";
+import { useCourier } from "@/lib/CourierContext";
 import { CircularProgress } from "@mui/material";
 import { useState } from "react";
 
@@ -24,9 +25,10 @@ export const DialogTemplate = ({
   textBtn: string;
   description: string;
   onCallBack: () => void;
-  onCancelBack: () => void;
+  onCancelBack?: () => void;
 }) => {
   const [loading, setLoading] = useState(isLoading ?? false);
+  const { courier, setCourier } = useCourier();
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
       <GridAtom gap={1}>
@@ -39,7 +41,16 @@ export const DialogTemplate = ({
           className="linkStyle"
           size="small"
           style={{ flex: "initial", minWidth: 100 }}
-          onClick={onCancelBack}
+          onClick={() =>
+            onCancelBack
+              ? onCancelBack()
+              : setCourier({
+                  ...courier,
+                  isOpen: false,
+                  type: "dialog",
+                  size: "small",
+                })
+          }
         >
           Cancelar
         </ButtonAtom>

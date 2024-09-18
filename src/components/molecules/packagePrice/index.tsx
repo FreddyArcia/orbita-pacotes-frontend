@@ -13,6 +13,7 @@ export const PriceInfo = ({
   small,
   step,
   onCallBack,
+  onEstimatorCallBack,
   request_uuid,
 }: PriceInfoProps) => {
   const [packData] = useAtom(packDataStore);
@@ -88,6 +89,7 @@ export const PriceInfo = ({
           request_uuid={request_uuid}
           step={step}
           onCallBack={onCallBack}
+          onEstimatorCallBack={onEstimatorCallBack}
         />
       )}
     </GridAtom>

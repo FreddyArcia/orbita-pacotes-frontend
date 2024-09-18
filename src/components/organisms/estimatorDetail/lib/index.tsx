@@ -1,8 +1,11 @@
 import { FullPackageData } from "@/api/packages/type";
-import { ActionsListType, BarActionsType } from "../components";
 import { GetCollectionsDetailsData } from "@/api/packages/collections/type";
+import { HeaderActionsType } from "../type";
 
-export const collectionActions: ActionsListType = [
+export * from './addAction'
+export * from './deleteAction'
+
+export const collectionActions: HeaderActionsType[] = [
   "select-state",
   "go-to-notes",
   "edit",
@@ -10,7 +13,7 @@ export const collectionActions: ActionsListType = [
   "deactivate",
   "delete",
 ];
-export const notesActions: ActionsListType = ["deactivate", "delete"];
+export const notesActions: HeaderActionsType[] = ["deactivate", "delete"];
 export const stateOptions = [
   { option: "Em progresso", value: "in-progress" },
   { option: "Enviado", value: "sent" },
@@ -18,60 +21,6 @@ export const stateOptions = [
   { option: "Reservado", value: "reserved" },
 ];
 
-export const deleteFeaturedPackage = (
-  prev: GetCollectionsDetailsData,
-  ids: Array<string>
-): GetCollectionsDetailsData => {
-  const mewData = prev.availability_requests.filter(
-    (item) => ids.some((i) => i !== item.availability_request_uuid) && item
-  );
-  return {
-    ...prev,
-    availability_requests: mewData,
-  };
-};
-
-export const deletePackageList = (
-  prev: GetCollectionsDetailsData,
-  ids: Array<string>
-): GetCollectionsDetailsData => {
-  const updateSelectedData = prev.availability_requests.map((item) => {
-    const someIds = ids.some((i) => i === item.availability_request_uuid);
-    if (someIds) {
-      const newData = {
-        ...item,
-        selected: false,
-      };
-      return newData;
-    }
-    return item;
-  });
-  return {
-    ...prev,
-    availability_requests: updateSelectedData,
-  };
-};
-
-export const addPackageList = (
-  prev: GetCollectionsDetailsData,
-  ids: Array<string>
-): GetCollectionsDetailsData => {
-  const updateSelectedData = prev.availability_requests.map((item) => {
-    const someIds = ids.some((i) => i === item.availability_request_uuid);
-    if (someIds) {
-      const newData = {
-        ...item,
-        selected: true,
-      };
-      return newData;
-    }
-    return item;
-  });
-  return {
-    ...prev,
-    availability_requests: updateSelectedData,
-  };
-};
 
 export const updateBookingList = (
   prev: GetCollectionsDetailsData,
@@ -82,17 +31,6 @@ export const updateBookingList = (
   );
 };
 
-export const deleteAction = (
-  ids: Array<string>,
-  prev: GetCollectionsDetailsData,
-  action: BarActionsType
-): GetCollectionsDetailsData => {
-  if (action === "delete-client-list") {
-    return deletePackageList(prev, ids);
-  } else {
-    return deleteFeaturedPackage(prev, ids);
-  }
-};
 export const deactivateAction = (
   ids: Array<string>,
   prev: GetCollectionsDetailsData
@@ -103,13 +41,6 @@ export const deactivateAction = (
     ...prev,
     bookings: newData,
   };
-};
-
-export const addAction = (
-  ids: Array<string>,
-  prev: GetCollectionsDetailsData
-): GetCollectionsDetailsData => {
-  return addPackageList(prev, ids);
 };
 
 export const seePackageDetail = (

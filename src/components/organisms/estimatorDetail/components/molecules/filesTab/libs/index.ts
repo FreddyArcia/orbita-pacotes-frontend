@@ -1,3 +1,7 @@
+import { get_collection_file } from "@/api/packages/collections";
+import { GetCollectionFileResponse } from "@/api/packages/collections/type";
+import { downloadFile } from "@/utils";
+
 // Convierte un archivo según el formato solicitado
 export const convertFile = async (
   file: File,
@@ -59,4 +63,21 @@ export const formatFileSize = (size: number): string => {
   const i = Math.floor(Math.log(size) / Math.log(1024));
   const sizes = ["bytes", "KB", "MB", "GB", "TB"];
   return `${(size / Math.pow(1024, i)).toFixed(2)} ${sizes[i]}`;
+};
+
+export const handleDownload = async (calData: {
+  uuid: string;
+  bucket: string;
+  name: string;
+  collection_uuid: string;
+}) => {
+  const preData = {
+    collection_uuid: calData.collection_uuid,
+    object_id: calData.uuid,
+    bucket_name: calData.bucket,
+  };
+  await get_collection_file({ data: preData }).then((response) => {
+    const repData = response.data as GetCollectionFileResponse;
+    downloadFile(repData.signed_url, calData.name);
+  });
 };

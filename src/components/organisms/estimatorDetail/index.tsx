@@ -38,7 +38,7 @@ export const EstimatorDetailOrganism = () => {
           onCallBack={handleCollectionState}
         />
         <>
-          <ClientData collectionData={colData as ColDetails}/>
+          <ClientData collectionData={colData as ColDetails} />
           {switchView === "collection" && (
             <CollectionsSection
               data={colData as ColDetails}
@@ -63,7 +63,10 @@ export const EstimatorDetailOrganism = () => {
             />
           )}
           {switchView === "package-details" && packageData && (
-            <PackageDetailsSection data={packageData} />
+            <PackageDetailsSection
+              data={packageData}
+              setVariant={setSwitchView}
+            />
           )}
         </>
       </GridAtom>

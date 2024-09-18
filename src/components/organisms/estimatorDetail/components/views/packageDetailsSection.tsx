@@ -14,24 +14,35 @@ import { packDataStore } from "@/store/packages/packDataAtom";
 import { navigateTo } from "@/utils";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
+import { HeaderVariant } from "../../type";
 
-export const PackageDetailsSection = ({ data }: { data: FullPackageData }) => {
+export const PackageDetailsSection = ({
+  data,
+  setVariant,
+}: {
+  data: FullPackageData;
+  setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
+}) => {
   const [packData, setPackData] = useAtom(packDataStore);
 
   useEffect(() => {
     setPackData(data);
   }, [data]);
-  
+
   if (!packData) {
     return;
   }
   return (
     <GridAtom gap={6}>
       <MainPackageMolecule
-        step={2}
+        step={4}
         allServicesInclided
-        onCallBack={() => {navigateTo(`/custom-package/${packData.uuid_id}`)}}
-        setStartListValue={() => {}}
+        onCallBack={() => {
+          navigateTo(`/custom-package/${packData.uuid_id}`);
+        }}
+        setStartListValue={() => {
+          setVariant("collection");
+        }}
       />
       <DividingLineAtom orientation="h" />
       <SearchDetailsMolecule data={data.package_search!} />

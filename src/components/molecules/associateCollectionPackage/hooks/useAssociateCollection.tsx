@@ -51,6 +51,14 @@ export const useAssociateCollection = ({
   };
 
   const handleAssociate = async (actionDialog: CloseDialogType) => {
+    console.log(
+      "[handleAssociate:]",
+      actionDialog,
+      "\n[requestId]:",
+      requestId,
+      "\n[bookingId]:",
+      bookingId
+    );
     if (bookingId) {
       const response = await link_booking_collection({
         data: {
@@ -68,8 +76,7 @@ export const useAssociateCollection = ({
         onCallBack && onCallBack(actionDialog);
         closeDialog(setCourier, courier);
       }
-    }
-    if (requestId) {
+    } else if (requestId) {
       const response = await link_collection_search_package({
         data: {
           collection_uuid: itemSelected?.collection_uuid!,
@@ -87,6 +94,9 @@ export const useAssociateCollection = ({
         onCallBack && onCallBack(actionDialog);
         closeDialog(setCourier, courier);
       }
+    } else {
+      onCallBack && onCallBack("error");
+      closeDialog(setCourier, courier);
     }
   };
 

@@ -16,10 +16,7 @@ export const AddAction = ({
         setCourier({
           ...courier,
           isOpen: true,
-          duration: 4000,
-          type: "snackbar",
-          severity: "success",
-          message: "Pacote(s) transferido(s) com sucesso.",
+          type: "loading",
         });
       }, 100);
     }

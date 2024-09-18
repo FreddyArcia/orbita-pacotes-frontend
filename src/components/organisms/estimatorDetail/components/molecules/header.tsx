@@ -4,26 +4,8 @@ import RowAtom from "@/components/atoms/row";
 import { useEffect, useState } from "react";
 import { HeaderRenderActions } from "./HeaderRenderActions";
 import { collectionActions, notesActions } from "../../lib";
-import {
-  BudgetStatus,
-  GetCollectionsData,
-} from "@/api/packages/collections/type";
-
-export type HeaderVariant = "collection" | "notes" | "package-details";
-export type ActionsType =
-  | "select-state"
-  | "go-to-notes"
-  | "edit"
-  | "duplicate"
-  | "deactivate"
-  | "delete";
-export type ActionsListType = Array<ActionsType>;
-interface HeaderProps {
-  data: GetCollectionsData | null;
-  onCallBack: (newState: BudgetStatus, action: ActionsType) => void;
-  variant: HeaderVariant;
-  setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
-}
+import { BudgetStatus } from "@/api/packages/collections/type";
+import { HeaderActionsType, HeaderProps } from "../../type";
 
 export const Header = ({
   data,
@@ -31,15 +13,20 @@ export const Header = ({
   variant,
   setVariant,
 }: HeaderProps) => {
-  const [_currentState, setCurrentState] = useState<BudgetStatus>(data?.state as BudgetStatus);
+  const [_currentState, setCurrentState] = useState<BudgetStatus>(
+    data?.state as BudgetStatus
+  );
 
-  const handleStateSelect = (value: BudgetStatus, action: ActionsType) => {
+  const handleStateSelect = (
+    value: BudgetStatus,
+    action: HeaderActionsType
+  ) => {
     onCallBack(value, action);
     setCurrentState(value);
   };
 
   const [actionsList, setActionsList] =
-    useState<ActionsListType>(collectionActions);
+    useState<Array<HeaderActionsType>>(collectionActions);
 
   useEffect(() => {
     if (variant === "notes") {
@@ -49,7 +36,7 @@ export const Header = ({
     }
   }, [variant]);
 
-  if(!data) {
+  if (!data) {
     return;
   }
 

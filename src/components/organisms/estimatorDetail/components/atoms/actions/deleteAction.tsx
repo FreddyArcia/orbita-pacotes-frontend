@@ -4,10 +4,8 @@ import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
-import { BarActionsType } from "../../molecules/barActions";
-import {
-  delete_collection,
-} from "@/api/packages/collections";
+import { delete_collection } from "@/api/packages/collections";
+import { BarActionsType } from "../../../type";
 
 export const DeleteAction = ({
   uuid,
@@ -19,19 +17,14 @@ export const DeleteAction = ({
   action: BarActionsType;
 }) => {
   const { courier, setCourier } = useCourier();
-  const handleCloseDialog = (action: BarActionsType) => {
-    if (action === "delete-item-collection") {
-      setTimeout(() => {
-        setCourier({
-          ...courier,
-          isOpen: true,
-          duration: 4000,
-          type: "snackbar",
-          severity: "success",
-          message: "Coleção eliminada com sucesso.",
-        });
-      }, 100);
-    }
+  const handleCloseDialog = (_action: BarActionsType) => {
+    setTimeout(() => {
+      setCourier({
+        ...courier,
+        isOpen: true,
+        type: "loading",
+      });
+    }, 100);
     setCourier({
       ...courier,
       isOpen: false,

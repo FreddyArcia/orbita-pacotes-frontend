@@ -19,7 +19,7 @@ export const DeactivateAction = ({
         setCourier({
           ...courier,
           isOpen: true,
-          duration: 4000,
+          duration: 7000,
           type: "snackbar",
           severity: "success",
           message: "A coleção foi inactivada.",

@@ -16,7 +16,7 @@ import {
   handleDragOver,
   handleDrop,
   handleFileChange,
-} from "./libs";
+} from "../../libs";
 import { upload_collection_file } from "@/api/packages/collections";
 import "./style.css";
 import { UploadCollectionFileResponse } from "@/api/packages/collections/type";

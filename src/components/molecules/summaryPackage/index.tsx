@@ -11,6 +11,7 @@ export const SummaryPackage = ({
   data,
   step,
   onCallBack,
+  onEstimatorCallBack,
   setStartListValue,
   allServicesInclided,
   sectionPriceNode,
@@ -82,7 +83,12 @@ export const SummaryPackage = ({
             p_xs={1}
           >
             {sectionPriceNode ?? (
-              <PriceInfo request_uuid={request_uuid} step={step} onCallBack={onCallBack} />
+              <PriceInfo
+                request_uuid={request_uuid}
+                step={step}
+                onCallBack={onCallBack}
+                onEstimatorCallBack={onEstimatorCallBack}
+              />
             )}
           </GridAtom>
         </GridAtom>

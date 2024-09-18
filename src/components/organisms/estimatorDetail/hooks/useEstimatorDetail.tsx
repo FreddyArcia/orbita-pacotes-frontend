@@ -1,6 +1,5 @@
 import { FullPackageData } from "@/api/packages/type";
 import { useEffect, useState } from "react";
-import { ActionsType, BarActionsType, HeaderVariant } from "../components";
 import {
   BudgetStatus,
   GetCollectionsDetailsData as ColDetails,
@@ -8,6 +7,7 @@ import {
 import { addAction, deactivateAction, deleteAction } from "../lib";
 import { scrollToTop } from "@/utils";
 import { get_collection_details } from "@/api/packages/collections";
+import { BarActionsType, HeaderActionsType, HeaderVariant } from "../type";
 
 export const useEstimatorDetail = (collection_uuid: string) => {
   const [switchView, setSwitchView] = useState<HeaderVariant>("collection");
@@ -41,7 +41,7 @@ export const useEstimatorDetail = (collection_uuid: string) => {
 
   const handleCollectionState = (
     newState: BudgetStatus,
-    action: ActionsType
+    action: HeaderActionsType
   ) => {
     if (action === "select-state") {
       setCollectionData((prev) => ({ ...prev, state: newState }));

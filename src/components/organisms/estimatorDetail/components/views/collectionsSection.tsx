@@ -1,31 +1,14 @@
 import { GridAtom } from "@/components/atoms";
-import {
-  CollectionList,
-  CollectionListVariant,
-} from "../molecules/collectionList";
-import { BarActionsType } from "../molecules/barActions";
-import {
-  BudgetStatus,
-  GetCollectionsDetailsData,
-} from "@/api/packages/collections/type";
+import { CollectionList } from "../molecules/collectionList";
+import { BudgetStatus } from "@/api/packages/collections/type";
 import { BookingList } from "../molecules/bookingList";
-
-type OnCallBack = {
-  action: BarActionsType;
-  ids: Array<string>;
-  variant?: CollectionListVariant;
-};
-
-interface CollectionsSectionProps {
-  data: GetCollectionsDetailsData | null;
-  onCallBack: ({ ids, action, variant }: OnCallBack) => void;
-}
+import { CollectionsSectionProps } from "../../type";
 
 export const CollectionsSection = ({
   data,
   onCallBack,
 }: CollectionsSectionProps) => {
-
+  
   if (!data) {
     return;
   }

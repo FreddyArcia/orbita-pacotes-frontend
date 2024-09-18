@@ -7,27 +7,18 @@ import {
   GoToNotesAction,
   SelectStateAction,
 } from "../atoms/actions";
-import { ActionsListType, ActionsType, HeaderVariant } from "./header";
-import {
-  BudgetStatus,
-  GetCollectionsData,
-} from "@/api/packages/collections/type";
+import { HeaderActionsType, HeaderRenderActionsProps } from "../../type";
 
 export const HeaderRenderActions = ({
   data,
   actionsList,
   onCallBack,
-}: {
-  data: GetCollectionsData | null;
-  actionsList: ActionsListType;
-  variant: HeaderVariant;
-  onCallBack: (actionName: ActionsType, value?: BudgetStatus) => void;
-}) => {
+}: HeaderRenderActionsProps) => {
   if (!data) {
     return;
   }
   const { collection_uuid, state } = data;
-  return actionsList.map((action: ActionsType, index: number) => {
+  return actionsList.map((action: HeaderActionsType, index: number) => {
     switch (action) {
       case "select-state": {
         return (

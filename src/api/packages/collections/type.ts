@@ -58,11 +58,10 @@ export interface GetCollectionsDetailsResponse {
 }
 
 export interface AvaReq_Collections {
-    selected: boolean;
-    provider: string;
-    availability_request_uuid: string;
-    selected_data: FullPackageData;
-
+  selected: boolean;
+  provider: string;
+  availability_request_uuid: string;
+  selected_data: FullPackageData;
 }
 
 export interface FileData {
@@ -89,6 +88,8 @@ export type GetCollectionsDetailsData = GetCollectionsData & {
 export interface UploadCollectionFileResponse {
   file_path: string;
   object_id: string;
+  created_at: string;
+  bucket: string;
 }
 export interface GetCollectionFileResponse {
   signed_url: string;

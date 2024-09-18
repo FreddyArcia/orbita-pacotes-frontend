@@ -7,7 +7,7 @@ import {
 import { FileData } from "@/api/packages/collections/type";
 import "./style.css";
 import { NotesTab } from "../molecules/NotesTab";
-import { FilesTab } from "../molecules/FilesTab";
+import { FilesTab } from "../molecules/filesTab";
 
 const notesTabData = (
   uuid: string,

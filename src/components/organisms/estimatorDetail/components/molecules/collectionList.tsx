@@ -1,49 +1,20 @@
-import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
+import { GridAtom, TitleAtom } from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { useMemo, useState } from "react";
-import { BarActions, BarActionsType } from "./barActions";
+import { BarActions } from "./barActions";
 import { RenderItem } from "./collectItemList";
-import { useCourier } from "@/lib/CourierContext";
-import { AssociateReserve } from "@/components/molecules/associateReserveCollection";
-import AddIcon from "@mui/icons-material/Add";
-import {
-  AvaReq_Collections,
-  BudgetStatus,
-} from "@/api/packages/collections/type";
+import { AvaReq_Collections } from "@/api/packages/collections/type";
+import { CollectionListProps } from "../../type";
 
-export type CollectionListVariant =
-  | "selected-by-clients"
-  | "não-selecionado"
-  | "all"
-  | null;
-
-interface CollectionListProps {
-  collection_uuid: string;
-  data: Array<AvaReq_Collections> | [];
-  variant: CollectionListVariant;
-  state: BudgetStatus;
-  onCallBack: (
-    ids: Array<string>,
-    action: BarActionsType,
-    variant: CollectionListVariant
-  ) => void;
-}
 export const CollectionList = ({
   collection_uuid,
   data,
   variant,
-  onCallBack,
   state,
+  onCallBack,
 }: CollectionListProps) => {
   const [selectedItems, setSelectedItems] = useState<Array<string>>([]);
-  const { setCourier } = useCourier();
-  const handleEstimator = () => {
-    setCourier({
-      isOpen: true,
-      type: "dialog",
-      contentNode: <AssociateReserve />,
-    });
-  };
+
   const filtredData = useMemo(
     () =>
       data?.filter((item) => {
@@ -58,30 +29,15 @@ export const CollectionList = ({
     [variant, data]
   );
 
-  if (!data || !filtredData || filtredData?.length! === 0) {
+  if (!filtredData || filtredData?.length! === 0) {
     if (variant === "selected-by-clients") {
       return (
         <GridAtom style={{ width: "100%" }} gap={2}>
-          <TitleAtom type="h2">
-            {state === "reserved"
-              ? "Pacote(s) reservado(s)"
-              : "Seleção do cliente"}
-          </TitleAtom>
-          {state === "reserved" && (
-            <ButtonAtom
-              style={{}}
-              onClick={handleEstimator}
-              variant="outlined"
-              adVariant="linkStyle"
-              startIcon={<AddIcon />}
-            >
-              Associar da página de reservas
-            </ButtonAtom>
-          )}
+          <TitleAtom type="h2">Seleção do cliente</TitleAtom>
+
           <TextAtom style={{ opacity: 0.7, width: "100%", maxWidth: 560 }}>
-            {state === "reserved"
-              ? "Não existe nenhuma reserva no DataSync associada com esta coleção. Selecione pacotes desta coleção ou associe pacotes da página de reservas."
-              : "Ainda não destacou nenhum pacote como selecionado pelo cliente. Para destacar pacote, vá a “Não selecionados” e selecione os pretendidos."}
+            Ainda não destacou nenhum pacote como selecionado pelo cliente. Para
+            destacar pacote, vá a “Não selecionados” e selecione os pretendidos.
           </TextAtom>
         </GridAtom>
       );
@@ -118,25 +74,19 @@ export const CollectionList = ({
   return (
     <GridAtom gap={4}>
       {variant === "selected-by-clients" && (
-        <TitleAtom type="h2">
-          {state === "reserved"
-            ? "Pacote(s) reservado(s)"
-            : "Seleção do cliente"}
-        </TitleAtom>
+        <TitleAtom type="h2">Seleção do cliente</TitleAtom>
       )}
       {variant === "não-selecionado" && (
-        <TitleAtom type="h2">
-          {state === "reserved"
-            ? "Pacote(s) não reservado(s)"
-            : "Não selecionados"}
-        </TitleAtom>
+        <TitleAtom type="h2">Não selecionados</TitleAtom>
       )}
       <BarActions
-        collection_uuid={collection_uuid}
-        selectedItems={selectedItems}
-        variant={variant}
-        state={state}
-        data={filtredData}
+        data={{
+          collection_uuid,
+          selectedItems,
+          variant,
+          state,
+          collectionsData: filtredData,
+        }}
         setSelectedItems={setSelectedItems}
         onCallBack={(ids, action) => onCallBack(ids, action, variant)}
       />

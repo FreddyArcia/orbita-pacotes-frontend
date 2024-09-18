@@ -72,14 +72,6 @@ export const BookingList = ({
       ) : (
         <TitleAtom type="h2">Pacote(s) não reservado(s)</TitleAtom>
       )}
-      {/* <BarActions
-        selectedItems={selectedItems}
-        variant={variant}
-        state={state}
-        data={filtredData}
-        setSelectedItems={setSelectedItems}
-        onCallBack={(ids, action) => onCallBack(ids, action, variant)}
-      /> */}
       {bookings.map((itemData: Partial<GetBookingDetailsResponse>, index) => {
         return (
           <RenderBookingItem

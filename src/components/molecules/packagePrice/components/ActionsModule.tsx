@@ -1,4 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
+import ArrowBackIosRoundedIcon from "@mui/icons-material/ArrowBackIosRounded";
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
 import { AssociateCollection } from "@/components/molecules";
@@ -7,9 +8,11 @@ export const ActionsModule = ({
   step,
   onCallBack,
   request_uuid,
+  onEstimatorCallBack,
 }: {
   step: number;
   onCallBack: (step: number) => void;
+  onEstimatorCallBack?: () => void;
   request_uuid?: string;
 }) => {
   const { setCourier } = useCourier();
@@ -30,11 +33,15 @@ export const ActionsModule = ({
 
   return (
     <GridAtom gap={1}>
-      {step === 1 && (
-        <ButtonAtom style={{ width: "100%" }} onClick={() => onCallBack(step)}>
-          Reservar
-        </ButtonAtom>
-      )}
+      {step === 1 ||
+        (step === 4 && (
+          <ButtonAtom
+            style={{ width: "100%" }}
+            onClick={() => onCallBack(step)}
+          >
+            Reservar
+          </ButtonAtom>
+        ))}
       {step === 2 && (
         <ButtonAtom style={{ width: "100%" }} onClick={() => onCallBack(step)}>
           Continuar Reserva
@@ -42,9 +49,9 @@ export const ActionsModule = ({
       )}
       <ButtonAtom
         style={{ width: "100%" }}
-        onClick={handleEstimator}
+        onClick={onEstimatorCallBack ?? handleEstimator}
         variant="outlined"
-        startIcon={<AddIcon />}
+        startIcon={step === 4 ? <ArrowBackIosRoundedIcon /> : <AddIcon />}
       >
         Orçamentador
       </ButtonAtom>

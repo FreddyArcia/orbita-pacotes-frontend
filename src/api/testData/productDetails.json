@@ -8,13 +8,6 @@
             "children_min_age": 0
         },
         {
-            "adults": 2,
-            "uuid_id": "8b752989-0013-4017-b5e2-724486df87b9",
-            "children": 0,
-            "children_max_age": 11,
-            "children_min_age": 0
-        },
-        {
             "adults": 3,
             "uuid_id": "31a18950-ec9a-4076-bc5f-4bed9383fe25",
             "children": 0,
@@ -39,13 +32,6 @@
             "adults": 6,
             "uuid_id": "29a92aec-2ac8-4c12-8f65-c103ce61db8a",
             "children": 0,
-            "children_max_age": 11,
-            "children_min_age": 0
-        },
-        {
-            "adults": 2,
-            "uuid_id": "9f6108ed-601e-4b8e-87b1-3478f55764b5",
-            "children": 1,
             "children_max_age": 11,
             "children_min_age": 0
         },

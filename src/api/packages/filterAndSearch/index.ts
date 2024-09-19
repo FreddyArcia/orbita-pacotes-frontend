@@ -90,9 +90,11 @@ export const get_package_details = async (
 export const availability_flow = async ({
   data,
   request_uuid,
+  collection_uuid,
 }: {
   data?: FormDataToSeach;
   request_uuid?: string;
+  collection_uuid?: string;
 }): Promise<ApiResponsePackages> => {
   const folder = "availability_flow";
   try {
@@ -108,15 +110,24 @@ export const availability_flow = async ({
     const prev_data = () => {
       if (request_uuid) {
         return {
+          provider: data?.provider,
           user: username,
           request_uuid: request_uuid,
         };
+      } else if (collection_uuid) {
+        return {
+          provider: data?.provider,
+          user: username,
+          collection_uuid: collection_uuid,
+          formatted_form_data: data,
+        };
+      } else {
+        return {
+          provider: data?.provider,
+          user: username,
+          formatted_form_data: data,
+        };
       }
-      return {
-        provider: data?.provider,
-        user: username,
-        formatted_form_data: data,
-      };
     };
 
     console.log(`[PREV] [${folder}]`, prev_data());

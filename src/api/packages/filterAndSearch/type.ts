@@ -43,7 +43,7 @@ export interface DistributionsToSeach {
   id?: number;
   adults?: number;
   children?: number | string;
-  children_ages?: Array<number>;
+  children_ages?: Array<number> | null;
   uuid_id?: string;
 }
 
@@ -138,7 +138,7 @@ export interface AvailabilityRequest {
     adults: number;
     uuid_id: string;
     children: number;
-    children_ages: Array<number> | null;
+    children_ages?: Array<number> | null;
   }>;
   check_in_dates: {
     date: string;

@@ -1,7 +1,6 @@
 import {
   DistributionsPDR,
   DistributionsToSeach,
-  FormDataToSeach,
 } from "@/api/packages/filterAndSearch/type";
 import {
   ButtonAtom,
@@ -15,21 +14,14 @@ import "./style.css";
 import { RoomsDist } from "./components/rooms";
 import { AcctionsBtn } from "./components/acctionsBnt";
 import { distributionsText } from "@/api/utils";
+import { DistributionFieldProps } from "./type";
 
 export const DistributionFieldMolecule = ({
   formData,
   dataToDistri,
   onCallBack,
   disabled,
-}: {
-  formData: FormDataToSeach | null;
-  dataToDistri: Array<DistributionsPDR>;
-  disabled: boolean;
-  onCallBack: (
-    data: (DistributionsToSeach & { children_ages?: Array<number> }) | null,
-    index: number
-  ) => void;
-}) => {
+}: DistributionFieldProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [nRooms, setNRooms] = useState(1);
   const [adults, setAdults] = useState<Array<number> | null>(null);
@@ -73,7 +65,6 @@ export const DistributionFieldMolecule = ({
     if (!formData?.distributions) {
       setAdults(null);
       setChildren(null);
-      
     }
   }, [formData?.distributions]);
 
@@ -99,10 +90,12 @@ export const DistributionFieldMolecule = ({
         </span>
       </ButtonAtom>
       <PopperAtom
+        closeOnClickOutside={false}
         id="destination"
         className={"PopperAtom"}
         anchorEl={anchorEl}
         setAnchorEl={setAnchorEl}
+        placement="top"
       >
         <GridAtom p={4} style={{ width: "83vw", maxWidth: 390 }}>
           <AcctionsBtn
@@ -119,13 +112,15 @@ export const DistributionFieldMolecule = ({
                   return (
                     <GridAtom key={item.id}>
                       <RoomsDist
-                        formData={formData}
-                        nRoom={item.id}
-                        apiData={item.data}
+                        data={{
+                          formData,
+                          nRoom: item.id,
+                          apiData: item.data,
+                          adults,
+                          children,
+                        }}
                         onCallBack={(data) => handleExtraRoom(data, item.id)}
-                        adults={adults}
                         setAdults={setAdults}
-                        children={children}
                         setChildren={setChildren}
                       />
                     </GridAtom>

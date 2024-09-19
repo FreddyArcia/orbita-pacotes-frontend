@@ -40,9 +40,10 @@ export const PackageDetailsSection = ({
         onCallBack={() => {
           navigateTo(`/custom-package/${packData.uuid_id}`);
         }}
-        setStartListValue={() => {
+        onEstimatorCallBack={() => {
           setVariant("collection");
         }}
+        setStartListValue={() => {}}
       />
       <DividingLineAtom orientation="h" />
       <SearchDetailsMolecule data={data.package_search!} />

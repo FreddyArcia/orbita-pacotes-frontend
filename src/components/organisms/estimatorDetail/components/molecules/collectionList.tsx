@@ -33,7 +33,7 @@ export const CollectionList = ({
     if (variant === "selected-by-clients") {
       return (
         <GridAtom style={{ width: "100%" }} gap={2}>
-          <TitleAtom type="h2">Seleção do cliente</TitleAtom>
+          <TitleAtom type="h2">Pacote(s) seleção(s) do cliente</TitleAtom>
 
           <TextAtom style={{ opacity: 0.7, width: "100%", maxWidth: 560 }}>
             Ainda não destacou nenhum pacote como selecionado pelo cliente. Para
@@ -43,10 +43,10 @@ export const CollectionList = ({
       );
     } else {
       return (
-        <GridAtom style={{ width: "100%" }}>
-          <TextAtom
-            style={{ opacity: 0.7, textAlign: "center", width: "100%" }}
-          >
+        <GridAtom style={{ width: "100%" }} gap={2}>
+          <TitleAtom type="h2">Pacote(s) Não selecionados</TitleAtom>
+
+          <TextAtom style={{ opacity: 0.7, width: "100%", maxWidth: 560 }}>
             Ainda não adicionou pacotes a esta coleção
           </TextAtom>
         </GridAtom>
@@ -74,10 +74,10 @@ export const CollectionList = ({
   return (
     <GridAtom gap={4}>
       {variant === "selected-by-clients" && (
-        <TitleAtom type="h2">Seleção do cliente</TitleAtom>
+        <TitleAtom type="h2">Pacote(s) seleção(s) do cliente</TitleAtom>
       )}
       {variant === "não-selecionado" && (
-        <TitleAtom type="h2">Não selecionados</TitleAtom>
+        <TitleAtom type="h2">Pacote(s) Não selecionados</TitleAtom>
       )}
       <BarActions
         data={{
@@ -96,6 +96,7 @@ export const CollectionList = ({
             key={index + 1}
             itemData={itemData.selected_data}
             uuid_id={itemData.availability_request_uuid}
+            collection_uuid={collection_uuid}
             selectedItems={selectedItems}
             onCallBack={handleItemSelection}
           />

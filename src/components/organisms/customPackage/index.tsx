@@ -10,15 +10,14 @@ import { FullPackageData } from "@/api/packages/type";
 import { RecommendedPackOrganism } from "./components/recommendedPack";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
 import { useParams } from "react-router-dom";
-import { useCourier } from "@/lib/CourierContext";
-import { availability_flow } from "@/api/packages/filterAndSearch";
 import { CircularProgress } from "@mui/material";
+import { useSearchPackage } from "@/hooks/useSearchPackage";
 
 export const CustomPackageOrganisms = () => {
   const { uuid: request_uuid } = useParams();
-  const { setCourier } = useCourier();
   const [apiRespData, setApiRespData] = useState<FullPackageData | null>(null);
   const [loading, setLoading] = useState(false);
+  const { handleSearchPackage } = useSearchPackage();
 
   if (!request_uuid) return;
 
@@ -31,22 +30,14 @@ export const CustomPackageOrganisms = () => {
   useEffect(() => {
     if (!apiRespData) {
       setLoading(true);
-      setCourier({
-        type: "loading",
-        isOpen: true,
-      });
-      availability_flow({ request_uuid: request_uuid })
-        .then((result) => {
-          const data = result.data as FullPackageData;
-          setApiRespData(data);
+      handleSearchPackage({ request_uuid: request_uuid })
+        .then((response) => {
+          if (response) {
+            const data = response as FullPackageData;
+            setApiRespData(data);
+          }
         })
-        .finally(() => {
-          setCourier({
-            type: "loading",
-            isOpen: false,
-          });
-          setLoading(false);
-        });
+        .finally(() => setLoading(false));
     }
   }, []);
 

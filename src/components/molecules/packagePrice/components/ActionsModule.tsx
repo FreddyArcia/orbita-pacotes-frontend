@@ -33,15 +33,11 @@ export const ActionsModule = ({
 
   return (
     <GridAtom gap={1}>
-      {step === 1 ||
-        (step === 4 && (
-          <ButtonAtom
-            style={{ width: "100%" }}
-            onClick={() => onCallBack(step)}
-          >
-            Reservar
-          </ButtonAtom>
-        ))}
+      {(step === 1 || step === 4) && (
+        <ButtonAtom style={{ width: "100%" }} onClick={() => onCallBack(step)}>
+          Reservar
+        </ButtonAtom>
+      )}
       {step === 2 && (
         <ButtonAtom style={{ width: "100%" }} onClick={() => onCallBack(step)}>
           Continuar Reserva
@@ -50,7 +46,11 @@ export const ActionsModule = ({
       <ButtonAtom
         style={{ width: "100%" }}
         onClick={() => {
-          onEstimatorCallBack ? onEstimatorCallBack() : handleEstimator();
+          if (step === 4 && onEstimatorCallBack) {
+            onEstimatorCallBack();
+          } else {
+            handleEstimator();
+          }
         }}
         variant="outlined"
         startIcon={step === 4 ? <ArrowBackIosRoundedIcon /> : <AddIcon />}

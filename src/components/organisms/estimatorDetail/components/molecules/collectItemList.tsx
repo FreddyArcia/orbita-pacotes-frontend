@@ -1,10 +1,10 @@
 import { FullPackageData } from "@/api/packages/type";
 import SummaryPackage from "@/components/molecules/summaryPackage";
 import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
-import { navigateTo } from "@/utils";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { ItemsAction } from "../atoms";
+import { useSearchPackage } from "@/hooks/useSearchPackage";
 
 type ActionType = "reserve" | "select" | "detail";
 
@@ -13,20 +13,26 @@ export const RenderItem = ({
   onCallBack,
   selectedItems,
   uuid_id,
+  collection_uuid,
 }: {
   itemData: FullPackageData;
   selectedItems: string[];
   onCallBack: (uuid_id: string, action: "add" | "remove" | "see") => void;
   uuid_id: string;
+  collection_uuid: string;
 }) => {
   const [, setSearchFormData] = useAtom(searchFormDataStore);
   const [isSelected, setIsSelected] = useState(false);
+  const { handleSearchPackage } = useSearchPackage();
   const handleActions = (action: ActionType) => {
     console.log("[handleActions]", uuid_id, action);
     switch (action) {
       case "reserve": {
         setSearchFormData(itemData.package_search!);
-        navigateTo(`/custom-package/${itemData.uuid_id}`)
+        handleSearchPackage({
+          data: itemData.package_search?.availability_request!,
+          collection_uuid,
+        });
         break;
       }
       case "select": {

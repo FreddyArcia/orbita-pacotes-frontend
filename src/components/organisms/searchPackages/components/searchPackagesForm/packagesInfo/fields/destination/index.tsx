@@ -58,6 +58,7 @@ export const DestinationFieldMolecule = ({
         </FormHelperText>
       )}
       <PopperAtom
+        closeOnClickOutside={true}
         id="destination"
         className={"PopperAtom"}
         anchorEl={anchorEl}

@@ -8,7 +8,6 @@ export const CollectionsSection = ({
   data,
   onCallBack,
 }: CollectionsSectionProps) => {
-  
   if (!data) {
     return;
   }
@@ -16,19 +15,7 @@ export const CollectionsSection = ({
   const { state, availability_requests, bookings } = data;
 
   const renderSelectedByClients = (state: BudgetStatus) => {
-    if (state === "sent" || state === "pending") {
-      return (
-        <CollectionList
-          collection_uuid={data.collection_uuid}
-          data={availability_requests}
-          variant={"selected-by-clients"}
-          onCallBack={(ids, action, variant) =>
-            onCallBack({ ids: ids, action: action, variant: variant })
-          }
-          state={state}
-        />
-      );
-    } else if (state === "reserved") {
+    if (state === "reserved") {
       return (
         <BookingList
           collection_uuid={data.collection_uuid}
@@ -60,7 +47,16 @@ export const CollectionsSection = ({
       <CollectionList
         collection_uuid={data.collection_uuid}
         data={availability_requests}
-        variant={state !== "in-progress" ? "não-selecionado" : "all"}
+        variant={"selected-by-clients"}
+        onCallBack={(ids, action, variant) =>
+          onCallBack({ ids: ids, action: action, variant: variant })
+        }
+        state={state}
+      />
+      <CollectionList
+        collection_uuid={data.collection_uuid}
+        data={availability_requests}
+        variant={"não-selecionado"}
         onCallBack={(ids, action, variant) =>
           onCallBack({ ids: ids, action: action, variant: variant })
         }

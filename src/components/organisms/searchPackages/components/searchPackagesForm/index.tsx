@@ -1,58 +1,27 @@
 import { Box, CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import PackagesInfoModule from "./packagesInfo";
+import { get_destinations } from "@/api/packages/filterAndSearch";
 import {
-  availability_flow,
-  get_destinations,
-} from "@/api/packages/filterAndSearch";
-import {
-  AvailabilityFlowResponse,
   Continent,
   FormDataToSeach,
 } from "@/api/packages/filterAndSearch/type";
 import { FormActions } from "./formActions";
 import "./style.css";
-import { navigateTo } from "@/utils";
-// import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
-// import { useAtom } from "jotai";
 import { ApiResponsePackages as ApiResp } from "@/api/packages/type";
 import { GridAtom, SpaceAtom, TitleAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
+import { useSearchPackage } from "@/hooks/useSearchPackage";
 
 export const SearchPackagesFormModules = () => {
   const { setCourier } = useCourier();
-  // const [, setSearchFormData] = useAtom(searchFormDataStore);
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [destinyPackData, setDestinyPackData] =
     useState<Array<Continent> | null>(null);
   const [errorField] = useState<boolean | null>(false);
 
+  const { handleSearchPackage } = useSearchPackage();
   const refreshPage = () => window.location.reload();
-
-  const handleSearchPackage = () => {
-    // setSearchFormData(formData);
-    // localStorage.setItem("searchFormData", JSON.stringify(formData!));
-    if (formData) {
-      setCourier({
-        type: "loading",
-        isOpen: true,
-      });
-      availability_flow({data: formData})
-        .then((response) => {
-          console.log('availability_flow', response)
-          if (response) {
-            const data = response.data as AvailabilityFlowResponse;
-            navigateTo(`custom-package/${data.request_uuid}`);
-          }
-        })
-        .finally(() => {
-          setCourier({
-            type: "loading",
-            isOpen: false,
-          });
-        });
-    }
-  };
 
   useEffect(() => {
     if (!destinyPackData) {
@@ -127,7 +96,7 @@ export const SearchPackagesFormModules = () => {
             formData={formData}
             error={errorField}
             refreshPage={refreshPage}
-            onCallBack={handleSearchPackage}
+            onCallBack={() => handleSearchPackage({ data: formData! })}
           />
           <SpaceAtom v={75} />
         </GridAtom>

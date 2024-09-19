@@ -44,10 +44,13 @@ export interface ApiResponsePackages {
 export interface PackageDataIt {
   // packData
   uuid_id?: string;
+  
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;
   package_services: Array<PackageServices>;
+
   package_details: FullPackageDetails;
+
 }
 
 export type FullPackageData = {

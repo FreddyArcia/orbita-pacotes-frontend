@@ -4,7 +4,7 @@ import { ListCollectionsData } from "@/api/packages/collections/type";
 import {
   get_collections,
   link_booking_collection,
-  link_collection_search_package,
+  create_search_package,
   move_booking_collection,
 } from "@/api/packages/collections";
 import { useAtom } from "jotai";
@@ -77,7 +77,7 @@ export const useAssociateCollection = ({
         closeDialog(setCourier, courier);
       }
     } else if (requestId) {
-      const response = await link_collection_search_package({
+      const response = await create_search_package({
         data: {
           collection_uuid: itemSelected?.collection_uuid!,
           selected_data: packData,

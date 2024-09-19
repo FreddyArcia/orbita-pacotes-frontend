@@ -25,8 +25,8 @@ export type SelectAtomType = {
   placeholder?: string;
   defaultValue?: string | number;
   options: OptionsSelectAtomIt[];
-  variant?: 'general' | 'linkStyle' | 'listStyle'
-  onChangeCallback: (value: string | number) => void
+  variant?: "general" | "linkStyle" | "listStyle";
+  onChangeCallback: (value: string | number) => void;
 };
 
 export const SelectAtom = ({
@@ -46,17 +46,19 @@ export const SelectAtom = ({
   const [error, setError] = useState(false);
 
   const [otionList, setOtionList] = useState(
-    !defaultValue || defaultValue === "" || defaultValue == 0
-      ? "NA"
-      : defaultValue
+    defaultValue === "" || defaultValue === undefined ? "NA" : defaultValue
   );
 
   useEffect(() => {
-    setOtionList(
-      !defaultValue || defaultValue === "" || defaultValue == 0
-        ? "NA"
-        : defaultValue
+    console.log(
+      "[name]",
+      name,
+      "\n [otionList]",
+      otionList,
+      "\n [defaultValue]",
+      defaultValue
     );
+    setOtionList(!defaultValue || defaultValue === "" ? "NA" : defaultValue);
   }, [defaultValue]);
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -78,13 +80,15 @@ export const SelectAtom = ({
   return (
     <GridAtom
       justifyContent="center"
-      className={`${variant+'_box' ?? ''} ${IconComponent ? "baxSelectWithIcon" : ""}`}
+      className={`${variant + "_box" ?? ""} ${
+        IconComponent ? "baxSelectWithIcon" : ""
+      }`}
     >
       {IconComponent && <IconComponent />}
       <Select
-        className={`customSelect ${variant ?? ''} ${IconComponent ? "withIcon" : ""} ${
-          error ? "erro" : ""
-        } ${variant + '_list' ?? ''}`}
+        className={`customSelect ${variant ?? ""} ${
+          IconComponent ? "withIcon" : ""
+        } ${error ? "erro" : ""} ${variant + "_list" ?? ""}`}
         error={error}
         id={id}
         name={name ?? id}
@@ -94,11 +98,17 @@ export const SelectAtom = ({
         IconComponent={KeyboardArrowDownIcon}
         placeholder={placeholder}
       >
-        {placeholder && <MenuItem selected={true} value="NA" style={{opacity: .5}}>
-          {placeholder}
-        </MenuItem>}
+        {placeholder && (
+          <MenuItem selected={true} value="NA" style={{ opacity: 0.5 }}>
+            {placeholder}
+          </MenuItem>
+        )}
         {options.map((option: OptionsSelectAtomIt) => (
-          <MenuItem key={option.option} value={option.value} className={`${variant + '_item' ?? ''}`}>
+          <MenuItem
+            key={option.option}
+            value={option.value}
+            className={`${variant + "_item" ?? ""}`}
+          >
             {option.option}
           </MenuItem>
         ))}

@@ -320,7 +320,7 @@ export const update_collection_selected_searched_packages = async ({
   }
 };
 
-export const link_collection_search_package = async ({
+export const create_search_package = async ({
   data,
 }: {
   data: {
@@ -329,7 +329,7 @@ export const link_collection_search_package = async ({
     request_uuid: string;
   };
 }): Promise<ApiResponsePackages> => {
-  const folder = "link_collection_search_package";
+  const folder = "create_search_package";
   try {
     if (devmode) {
       const newData = {

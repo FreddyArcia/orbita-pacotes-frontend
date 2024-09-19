@@ -1,39 +1,52 @@
-import { Fade, Paper, Popper } from "@mui/material";
+import { Fade, Paper, Popper, PopperPlacementType } from "@mui/material";
 import "./style.css";
 import { ButtonAtom, GridAtom } from "..";
 import CloseIcon from "@mui/icons-material/Close";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export interface PopperAtomPropsIt {
   id: string;
   children: React.ReactNode;
   anchorEl: null | HTMLElement;
-  setAnchorEl: (anchorEl: null | HTMLElement) => any;
   className?: string;
+  closeOnClickOutside?: boolean;
+  placement?: PopperPlacementType;
+  setAnchorEl: (anchorEl: null | HTMLElement) => any;
 }
 
 export const PopperAtom = ({
   id,
   children,
   anchorEl,
-  setAnchorEl,
   className,
+  placement,
+  closeOnClickOutside = false,
+  setAnchorEl,
 }: PopperAtomPropsIt) => {
   const open = Boolean(anchorEl);
   const newId = open ? id : undefined;
+
+  const popperRef = useRef<HTMLDivElement | null>(null); // Referencia al Popper
 
   const handleClosePopper = () => {
     setAnchorEl(null);
   };
 
   const handleClickOutside = (event: MouseEvent) => {
-    if (anchorEl && !anchorEl.contains(event.target as Node)) {
+    // Si closeOnClickOutside es true, comprobamos si el clic fue fuera del Popper y del anchorEl
+    if (
+      closeOnClickOutside &&
+      popperRef.current &&
+      !popperRef.current.contains(event.target as Node) &&
+      anchorEl &&
+      !anchorEl.contains(event.target as Node)
+    ) {
       handleClosePopper();
     }
   };
 
   useEffect(() => {
-    if (open) {
+    if (open && closeOnClickOutside) {
       document.addEventListener("mousedown", handleClickOutside);
     } else {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -42,7 +55,7 @@ export const PopperAtom = ({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [anchorEl, open]);
+  }, [anchorEl, open, closeOnClickOutside]);
 
   return (
     <Popper
@@ -51,7 +64,7 @@ export const PopperAtom = ({
       open={open}
       anchorEl={anchorEl}
       disablePortal={false}
-      placement="bottom-start"
+      placement={placement ?? "bottom-start"}
       transition
       modifiers={[
         {
@@ -78,7 +91,11 @@ export const PopperAtom = ({
     >
       {({ TransitionProps }) => (
         <Fade {...TransitionProps}>
-          <Paper className="PopperBox" elevation={5}>
+          <Paper
+            className="PopperBox"
+            elevation={5}
+            ref={popperRef} // Asignamos la referencia al Paper que contiene el Popper
+          >
             <GridAtom direction="row" justifyContent="flex-end">
               <ButtonAtom
                 style={{

@@ -1,35 +1,18 @@
-import {
-  DistributionsPDR,
-  DistributionsToSeach,
-  FormDataToSeach,
-} from "@/api/packages/filterAndSearch/type";
+import { DistributionsToSeach } from "@/api/packages/filterAndSearch/type";
 import { GridAtom } from "@/components/atoms";
 import { AdultSelect } from "./adultSelect";
 import { ChildSelect } from "./childSelect";
 import { useState } from "react";
+import { RoomsDistProps } from "../type";
 
 export const RoomsDist = ({
-  formData,
-  nRoom,
-  apiData,
-  onCallBack,
-  adults,
+  data,
   setAdults,
-  children,
   setChildren,
-}: {
-  formData: FormDataToSeach | null;
-  nRoom: number;
-  apiData: Array<DistributionsPDR>;
-  adults: number[] | null;
-  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  children: number[] | null;
-  setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  onCallBack: (
-    selectData: DistributionsToSeach & { children_ages?: Array<number> },
-    isChildSelect: boolean
-  ) => void;
-}) => {
+  onCallBack,
+}: RoomsDistProps) => {
+  const { formData, nRoom, apiData, adults, children } = data;
+
   const [childSelectorData, setChildSelectorData] =
     useState<Array<DistributionsToSeach> | null>(null);
 

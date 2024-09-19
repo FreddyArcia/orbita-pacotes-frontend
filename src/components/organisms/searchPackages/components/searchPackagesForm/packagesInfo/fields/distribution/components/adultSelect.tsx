@@ -22,22 +22,20 @@ export const AdultSelect = ({
   const adultList = useMemo(() => {
     const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
 
-    if (apiData.length > 0) {
-      // Obtener valores únicos de `adults` desde `apiData`
+    if (apiData?.length > 0) {
       const uniqueAdults = Array.from(
         new Set(apiData.map((item) => item.adults))
-      ).sort((a, b) => a - b); // Ordenar de menor a mayor
+      ).sort((a, b) => a - b);
 
-      // Crear lista de opciones formateadas
       return uniqueAdults.map((value) => ({
-        value,
+        value: value,
         option: formatOption(value),
       }));
     }
 
-    return Array.from({ length: 6 }, (_, i) => ({
-      value: i + 1,
-      option: formatOption(i + 1),
+    return Array.from({ length: 6 }, (_, item) => ({
+      value: item + 1,
+      option: formatOption(item + 1),
     }));
   }, [apiData]);
 
@@ -85,7 +83,7 @@ export const AdultSelect = ({
       name="adults"
       defaultValue={!!adults ? adults![nRoom - 1]?.toString() : ""}
       options={adultList}
-      placeholder="Selecionar"
+      placeholder={!adults ? "Selecionar" : undefined}
       onChangeCallback={handleSelected}
     />
   );

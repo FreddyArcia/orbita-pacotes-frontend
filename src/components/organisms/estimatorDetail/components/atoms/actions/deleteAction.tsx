@@ -21,10 +21,10 @@ export const DeleteAction = ({
     setTimeout(() => {
       setCourier({
         ...courier,
-        isOpen: true,
+        isOpen: false,
         type: "loading",
       });
-    }, 100);
+    }, 500);
     setCourier({
       ...courier,
       isOpen: false,
@@ -36,6 +36,11 @@ export const DeleteAction = ({
   const handleAction = () => {
     const handleDelete = () => {
       if (action === "delete-collection" && uuid) {
+        setCourier({
+          ...courier,
+          isOpen: true,
+          type: "loading",
+        });
         delete_collection({ collection_uuid: uuid }).then((response) => {
           if (response) {
             onCallBack(action);

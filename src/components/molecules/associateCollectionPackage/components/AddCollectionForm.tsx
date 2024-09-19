@@ -17,6 +17,7 @@ import {
   GetCollectionsData,
 } from "@/api/packages/collections/type";
 import { CloseDialogType, CollectionActionType } from "../type";
+import { username } from "@/utils";
 
 export type FormDataProps = Partial<CreateCollectionRequest>;
 
@@ -49,6 +50,7 @@ export const AddCollectionForm = ({
     if (response === "continue") {
       if (
         (formData && action === "create") ||
+        (formData && action === "associate") ||
         (formData && action === "move")
       ) {
         create_collection({ data: formData as CreateCollectionRequest }).then(
@@ -111,7 +113,7 @@ export const AddCollectionForm = ({
       {action === "create" && (
         <GridAtom gap={3}>
           <TitleAtom type="h2">Criar nova coleção</TitleAtom>
-          <TextAtom>Agente: Nome do agente</TextAtom>
+          <TextAtom>Agente: {username}</TextAtom>
         </GridAtom>
       )}
       {action === "duplicate" && (
@@ -126,7 +128,7 @@ export const AddCollectionForm = ({
       {action === "edit" && (
         <GridAtom gap={3}>
           <TitleAtom type="h2">Editar coleção</TitleAtom>
-          <TextAtom>Agente: Nome do agente</TextAtom>
+          <TextAtom>Agente: {username}</TextAtom>
         </GridAtom>
       )}
       <GridAtom gap={3}>

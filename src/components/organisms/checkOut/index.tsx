@@ -6,8 +6,8 @@ import { defaultDataForm } from "./testData";
 import { CheckOutSimpleMolecule } from "@/components/molecules";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
-import { navigateTo } from "@/utils";
 import { CircularProgress } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 export const CheckoutMainContext = createContext<FormContextType | undefined>(
   undefined
@@ -19,10 +19,11 @@ export type CheckoutOrganismType = {
 
 export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
   const [packData] = useAtom(packDataStore);
-
+  const navigate = useNavigate();
   useEffect(() => {
     if (!packData) {
-      navigateTo("/custom-package");
+      navigate(-1);
+      // navigateTo("/custom-package");
     }
   }, [packData]);
 

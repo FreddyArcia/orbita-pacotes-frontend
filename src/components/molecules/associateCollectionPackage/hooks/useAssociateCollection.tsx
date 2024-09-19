@@ -122,7 +122,11 @@ export const useAssociateCollection = ({
 
   const handleGetCollections = async () => {
     await get_collections()
-      .then((rep) => setGridData(rep.data as ListCollectionsData[]))
+      .then((rep) => {
+        const data = rep.data as ListCollectionsData[]
+        const sortData = data.sort((a, b)=> b.created_at.localeCompare(a.created_at))
+        setGridData(sortData) ;
+      })
       .catch((error) => console.error(error));
   };
 

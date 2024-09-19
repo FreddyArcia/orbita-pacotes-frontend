@@ -51,32 +51,9 @@
     "maxlength": 1000
   },
   {
-    "id": 4,
-    "label": "Seguro",
-    "name": "guest_insurance",
-    "type": "select",
-    "columnSize": 3,
-    "important": false,
-    "options": [
-      {
-        "option": "Seguro Default (0.00€)",
-        "value": "sd"
-      },
-      {
-        "option": "Seguro Total (100.00€)",
-        "value": "st"
-      }
-    ],
-    "default": "sd",
-    "placeholder": "e.g. Seguro Default (0.00€)",
-    "textError": "",
-    "minlength": 0,
-    "maxlength": 1000
-  },
-  {
     "id": 5,
     "label": "Sexo",
-    "name": "guest_insurance",
+    "name": "guest_sex",
     "type": "select",
     "columnSize": 3,
     "important": false,
@@ -375,7 +352,7 @@
   {
     "id": 8,
     "label": "Telefone",
-    "name": "guest_company",
+    "name": "guest_phone",
     "type": "phone",
     "columnSize": 3,
     "important": false,

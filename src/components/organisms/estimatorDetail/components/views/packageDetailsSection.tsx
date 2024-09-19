@@ -11,19 +11,22 @@ import {
   PackServicesDetail,
 } from "@/components/organisms/packageDetails/components";
 import { packDataStore } from "@/store/packages/packDataAtom";
-import { navigateTo } from "@/utils";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import { HeaderVariant } from "../../type";
+import { useSearchPackage } from "@/hooks/useSearchPackage";
 
 export const PackageDetailsSection = ({
   data,
+  collection_uuid,
   setVariant,
 }: {
   data: FullPackageData;
+  collection_uuid: string;
   setVariant: React.Dispatch<React.SetStateAction<HeaderVariant>>;
 }) => {
   const [packData, setPackData] = useAtom(packDataStore);
+  const { handleSearchPackage } = useSearchPackage();
 
   useEffect(() => {
     setPackData(data);
@@ -38,7 +41,10 @@ export const PackageDetailsSection = ({
         step={4}
         allServicesInclided
         onCallBack={() => {
-          navigateTo(`/custom-package/${packData.uuid_id}`);
+          handleSearchPackage({
+            data: packData.package_search?.availability_request,
+            collection_uuid: collection_uuid
+          });
         }}
         onEstimatorCallBack={() => {
           setVariant("collection");

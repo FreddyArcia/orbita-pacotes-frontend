@@ -64,6 +64,7 @@ export const EstimatorDetailOrganism = () => {
           )}
           {switchView === "package-details" && packageData && (
             <PackageDetailsSection
+              collection_uuid={collection_uuid}
               data={packageData}
               setVariant={setSwitchView}
             />

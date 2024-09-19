@@ -51,32 +51,9 @@
     "maxlength": 1000
   },
   {
-    "id": 4,
-    "label": "Seguro",
-    "name": "gateway_insurance",
-    "type": "select",
-    "columnSize": 3,
-    "important": false,
-    "options": [
-      {
-        "option": "Seguro Default (0.00€)",
-        "value": "sd"
-      },
-      {
-        "option": "Seguro Total (100.00€)",
-        "value": "st"
-      }
-    ],
-    "default": "",
-    "placeholder": "e.g. Seguro Default (0.00€)",
-    "textError": "Este campo é obrigatório",
-    "minlength": 0,
-    "maxlength": 1000
-  },
-  {
     "id": 5,
     "label": "Sexo",
-    "name": "gateway_insurance",
+    "name": "gateway_sex",
     "type": "select",
     "columnSize": 3,
     "important": false,
@@ -375,7 +352,7 @@
   {
     "id": 8,
     "label": "Telefone",
-    "name": "gateway_company",
+    "name": "gateway_phone",
     "type": "phone",
     "columnSize": 3,
     "important": false,

@@ -24,6 +24,7 @@ export const NavBarActions = ({
             <DeleteAction
               uuid={collection_uuid}
               action="delete-client-list"
+              ids={selectedItems}
               onCallBack={(action) => handleSelected(false, action)}
             />
           </ColumnAtom>
@@ -44,6 +45,7 @@ export const NavBarActions = ({
           <DeleteAction
             uuid={collection_uuid}
             action="delete-item-collection"
+            ids={selectedItems}
             onCallBack={(action) => {
               setSelectedItems([]);
               onCallBack(selectedItems, action);

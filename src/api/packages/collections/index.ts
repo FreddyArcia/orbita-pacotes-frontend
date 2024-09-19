@@ -366,6 +366,48 @@ export const create_search_package = async ({
   }
 };
 
+export const remove_collection_searched_packages = async ({
+  data,
+}: {
+  data: { collection_uuid: string; availability_request_uuids: Array<string> };
+}): Promise<ApiResponsePackages> => {
+  const folder = "remove_collection_searched_packages";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+
+    const prev_data = { ...data };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
 export const link_booking_collection = async ({
   data,
 }: {

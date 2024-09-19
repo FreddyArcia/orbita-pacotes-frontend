@@ -4,15 +4,20 @@ import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
-import { delete_collection } from "@/api/packages/collections";
+import {
+  delete_collection,
+  remove_collection_searched_packages,
+} from "@/api/packages/collections";
 import { BarActionsType } from "../../../type";
 
 export const DeleteAction = ({
   uuid,
   onCallBack,
   action,
+  ids,
 }: {
   uuid: string;
+  ids?: Array<string>;
   onCallBack: (action: BarActionsType) => void;
   action: BarActionsType;
 }) => {
@@ -47,6 +52,20 @@ export const DeleteAction = ({
             handleCloseDialog(action);
           }
         });
+      } else if (action === "delete-item-collection" && uuid) {
+        setCourier({
+          ...courier,
+          isOpen: true,
+          type: "loading",
+        });
+        remove_collection_searched_packages({
+          data: { collection_uuid: uuid, availability_request_uuids: ids! },
+        }).then((response) => {
+          if (response) {
+            onCallBack(action);
+            handleCloseDialog(action);
+          }
+        });
       } else {
         onCallBack(action);
         handleCloseDialog(action);
@@ -61,7 +80,9 @@ export const DeleteAction = ({
           <GridAtom gap={1}>
             <TitleAtom type="h2">
               {action !== "delete-client-list"
-                ? "Eliminar coleção?"
+                ? action !== "delete-item-collection"
+                  ? "Eliminar coleção?"
+                  : "Retirar o(s) pacote(s)?"
                 : "Retirar destaque?"}
             </TitleAtom>
             {action !== "delete-client-list" && (

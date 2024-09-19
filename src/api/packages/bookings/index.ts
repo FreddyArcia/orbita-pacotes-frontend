@@ -155,6 +155,56 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
   }
 };
 
+export const arquive_booking = async ({
+  booking_uuid,
+  archive,
+}: {
+  booking_uuid: string;
+  archive: boolean;
+}): Promise<ApiResponsePackages> => {
+  const folder = "arquive_booking";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true
+      };
+      return newData;
+    }
+
+    const prev_data = {
+      user: username,
+      booking_uuid: booking_uuid,
+      archive: archive,
+    };
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      handleAppError(response, String(response.error.message));
+    }
+
+    if (response.status_code === 400) {
+      return handleAppError(response, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 422 }, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
 export const get_booking_details = async ({
   booking_uuid,
 }: {

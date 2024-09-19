@@ -7,17 +7,20 @@ import { Menu, MenuItem } from "@mui/material";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 import { remove_booking_collection } from "@/api/packages/collections";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
+import { arquive_booking } from "@/api/packages/bookings";
 
-type ActionType = "add" | "move" | "deassociate" | "archive";
+type ActionType = "add" | "move" | "deassociate" | "archive" | "dearchive";
 
 export const ActionMenuTable = ({
   data,
   id,
   onCallBack,
+  fullItemData,
 }: {
   id?: string;
   data?: GetBookingsData[];
-  onCallBack: (action: ActionType) => void;
+  fullItemData: GetBookingsData;
+  onCallBack: (action: ActionType, booking_uuid: string) => void;
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -30,8 +33,50 @@ export const ActionMenuTable = ({
   const { courier, setCourier } = useCourier();
 
   const handleArchive = () => {
-    onCallBack("archive");
-    handleClose();
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      size: "small",
+      contentNode: (
+        <DialogTemplate
+          title={`Pretende ${
+            fullItemData?.state !== "arquived" ? "arquivar" : "desarquivar"
+          } esta reservas?`}
+          description={''}
+          textBtn={
+            fullItemData?.state !== "arquived" ? "Arquivar" : "Desarquivar"
+          }
+          onCancelBack={() =>
+            setCourier({
+              isOpen: false,
+              type: "dialog",
+              contentNode: undefined,
+            })
+          }
+          onCallBack={() =>
+            arquive_booking({
+              booking_uuid: id!,
+              archive: fullItemData.state !== "arquived",
+            }).then((responce) => {
+              if (responce) {
+                showSnackbar(
+                  `A reserva foi desassociada com sucesso à coleção.`
+                );
+                setCourier({
+                  isOpen: false,
+                  type: "dialog",
+                  contentNode: undefined,
+                });
+                onCallBack(
+                  fullItemData.state !== "arquived" ? "archive" : "dearchive",
+                  id!
+                );
+              }
+            })
+          }
+        />
+      ),
+    });
   };
 
   const showSnackbar = (message: string) => {
@@ -56,7 +101,7 @@ export const ActionMenuTable = ({
         <AssociateCollection
           action="associate"
           bookingId={bookingId}
-          onCallBack={() => onCallBack("add")}
+          onCallBack={() => onCallBack("add", id!)}
         />
       ),
     });
@@ -73,7 +118,7 @@ export const ActionMenuTable = ({
           action="move"
           bookingId={bookingId}
           collectionId={data.collections![0].collection_uuid!}
-          onCallBack={() => onCallBack("move")}
+          onCallBack={() => onCallBack("move", id!)}
         />
       ),
     });
@@ -112,7 +157,9 @@ export const ActionMenuTable = ({
             })
           }
           onCallBack={() =>
-            handleDeassociate(bookingId).then(() => onCallBack("deassociate"))
+            handleDeassociate(bookingId).then(() =>
+              onCallBack("deassociate", id!)
+            )
           }
         />
       ),
@@ -162,7 +209,9 @@ export const ActionMenuTable = ({
             Associar a coleção
           </MenuItem>
         )}
-        <MenuItem onClick={handleArchive}>Arquivar</MenuItem>
+        <MenuItem onClick={handleArchive}>
+          {fullItemData?.state !== "arquived" ? "Arquivar" : "Desarquivar"}
+        </MenuItem>
       </Menu>
     </GridAtom>
   );

@@ -67,7 +67,7 @@ export interface GetBookingsData {
   collections: Array<{ collection_uuid?: string | null }>;
   booking: string;
   refCode: string;
-  state: string;
+  state: "active" | "canceled" | "arquived";
   holder: string;
   checkin: string;
   checkout: string;

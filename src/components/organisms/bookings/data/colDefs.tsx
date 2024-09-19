@@ -2,7 +2,10 @@ import { ColDefsType } from "@/components/atoms/table/type";
 import { ActionMenuTable } from "../components/actionMenuTable";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 
-type OnCallBack = (action: "add" | "move" | "deassociate" | "archive") => void;
+type OnCallBack = (
+  action: "add" | "move" | "deassociate" | "archive" | "dearchive",
+  booking_uuid: string
+) => void;
 
 type ColDefsProps = (
   data: GetBookingsData[],
@@ -11,7 +14,14 @@ type ColDefsProps = (
 
 export const colDefs: ColDefsProps = (data, onCallBack) => {
   const handleActionMenu = (e: any, data: GetBookingsData[]) => {
-    return <ActionMenuTable onCallBack={onCallBack} id={e.value} data={data} />;
+    return (
+      <ActionMenuTable
+        onCallBack={onCallBack}
+        id={e.value}
+        data={data}
+        fullItemData={e.data}
+      />
+    );
   };
 
   return [

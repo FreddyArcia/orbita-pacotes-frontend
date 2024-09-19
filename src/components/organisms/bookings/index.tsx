@@ -55,9 +55,9 @@ export const BookingsOrganism = () => {
               length={20}
               tableStyle="table"
               rowData={gridData}
-              mainColDefs={colDefs(gridData, () =>
-                handleGetBookings(setCourier, setGridData)
-              )}
+              mainColDefs={colDefs(gridData, () => {
+                handleGetBookings(setCourier, setGridData);
+              })}
               onCellClicked={(e) => {
                 if (e.colDef.field !== "booking_uuid") {
                   handleOnCellClicked(e.data.booking_uuid);

@@ -28,9 +28,11 @@ const sizeWidth = (columnSize: number): string => {
 const FieldConstructor = ({
   field,
   children,
+  index,
 }: {
   field: FieldsStructure;
   children: React.ReactNode;
+  index: number
 }) => {
   const { width } = useWindowSize();
   return (
@@ -52,7 +54,7 @@ const FieldConstructor = ({
             : `100%`,
       }}
     >
-      <LabelAtom htmlFor={field.id.toString()} important={field.important}>
+      <LabelAtom htmlFor={`${field.id}_${field.name}_${index + 1}`} important={field.important}>
         {field.label}
       </LabelAtom>
       {children}
@@ -97,9 +99,9 @@ export const FieldsConstructor = ({
         switch (type) {
           case "text":  
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={field.type}
                   disabled={false}
@@ -117,9 +119,9 @@ export const FieldsConstructor = ({
             );
           case "number":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={field.type}
                   disabled={false}
@@ -137,9 +139,9 @@ export const FieldsConstructor = ({
             );
           case "radio":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputRadioAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   disabled={false}
                   important={field.important}
@@ -154,9 +156,9 @@ export const FieldsConstructor = ({
             );
           case "check":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputCheckBoxAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   disabled={false}
                   important={field.important}
@@ -171,9 +173,9 @@ export const FieldsConstructor = ({
             );
           case "date":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <DateInputsAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   disabled={false}
                   defaultValue={
                     defaultTextValue.length! === 0
@@ -188,9 +190,9 @@ export const FieldsConstructor = ({
             );
           case "select":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <SelectAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   disabled={false}
                   important={field.important}
@@ -206,9 +208,9 @@ export const FieldsConstructor = ({
             );
           case "textarea":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={"text"}
                   disabled={false}
@@ -226,9 +228,9 @@ export const FieldsConstructor = ({
             );
           case "email":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={field.type}
                   disabled={false}
@@ -246,9 +248,9 @@ export const FieldsConstructor = ({
             );
           case "phone":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={"tel"}
                   disabled={false}
@@ -266,9 +268,9 @@ export const FieldsConstructor = ({
             );
           case "password":
             return (
-              <FieldConstructor key={`${field.id}_${index + 1}`} field={field}>
+              <FieldConstructor key={`${field.id}_${index + 1}`} field={field} index={index}>
                 <InputTextAtom
-                  id={field.id.toString()}
+                  id={`${field.id}_${field.name}_${index + 1}`}
                   name={field.name}
                   type={field.type}
                   disabled={false}

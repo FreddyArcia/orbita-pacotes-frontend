@@ -16,7 +16,7 @@
         "placeholder": "e.g. 123456",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 2,
@@ -30,7 +30,7 @@
         "placeholder": "e.g. João",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 3,
@@ -40,11 +40,11 @@
         "columnSize": 3,
         "important": true,
         "options": null,
-        "default": "+351 253 924 243",
-        "placeholder": "e.g. +351 253 924 243",
+        "default": "+351 253924243",
+        "placeholder": "e.g. +351 253924243",
         "textError": "",
         "minlength": 0,
-        "maxlength": 18
+        "maxlength": 15
       },
       {
         "id": 4,
@@ -54,11 +54,11 @@
         "columnSize": 3,
         "important": true,
         "options": null,
-        "default": "+351 253 924 243",
-        "placeholder": "e.g. +351 253 924 243",
+        "default": "+351 253924243",
+        "placeholder": "e.g. +351 253924243",
         "textError": "",
         "minlength": 0,
-        "maxlength": 18
+        "maxlength": 15
       }
     ]
   },
@@ -79,7 +79,7 @@
         "textError": "",
         "placeholder": "e.g. João",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 2,
@@ -93,7 +93,7 @@
         "placeholder": "e.g. Santos",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 3,
@@ -107,7 +107,7 @@
         "placeholder": "e.g. Orbita Viagens",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 4,
@@ -121,7 +121,7 @@
         "placeholder": "",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 5,
@@ -135,7 +135,7 @@
         "placeholder": "e.g. orbita@orbitaviagens.com",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 6,
@@ -145,11 +145,11 @@
         "columnSize": 3,
         "important": false,
         "options": null,
-        "default": "+351 253 924 243",
-        "placeholder": "e.g. +351 253 924 243",
+        "default": "+351 253924243",
+        "placeholder": "e.g. +351 253924243",
         "textError": "",
         "minlength": 0,
-        "maxlength": 18
+        "maxlength": 15
       },
       {
         "id": 7,
@@ -163,7 +163,7 @@
         "placeholder": "e.g. 1600-239",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 8,
@@ -182,7 +182,7 @@
         "placeholder": "",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       }
     ]
   },
@@ -205,7 +205,7 @@
         "placeholder": "e.g. João",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 2,
@@ -219,7 +219,7 @@
         "placeholder": "e.g. Santos",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 3,
@@ -233,7 +233,7 @@
         "placeholder": "e.g. Orbita",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 4,
@@ -509,7 +509,7 @@
         "placeholder": "e.g. Portugal",
         "textError": "PT",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 6,
@@ -523,7 +523,7 @@
         "placeholder": "e.g. Rua....",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 7,
@@ -537,7 +537,7 @@
         "placeholder": "e.g. Porto",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       },
       {
         "id": 8,
@@ -551,7 +551,7 @@
         "placeholder": "e.g. 1600-239",
         "textError": "",
         "minlength": 0,
-        "maxlength": 1000
+        "maxlength": 200
       }
     ]
   }

@@ -73,22 +73,24 @@ export const InputTextAtom = ({
         important && error && value == "" ? "Este campo é obrigatório." : ""
       }
       multiline={multiline}
-      rows={multiline && variant !== 'ghost' ? 4 : undefined}
+      rows={multiline && variant !== "ghost" ? 4 : undefined}
       type={type ?? "text"}
-      inputProps={{ max: maxlength!, min: minlength! }}
+      inputProps={{ max: maxlength ?? 15, min: minlength ?? 0 }}
       id={id ?? ""}
       name={name ?? ""}
       onChange={(e) => {
-        setValue(
-          type === "number" && maxlength && Number(e.target.value) > maxlength
-            ? maxlength
-            : e.target.value
-        );
-        validationAction(
-          type === "number" && maxlength && Number(e.target.value) > maxlength
-            ? maxlength
-            : e.target.value
-        );
+        if (e.target.value.length <= (maxlength ?? 15)) {
+          setValue(
+            type === "number" && maxlength && Number(e.target.value) > maxlength
+              ? maxlength
+              : e.target.value
+          );
+          validationAction(
+            type === "number" && maxlength && Number(e.target.value) > maxlength
+              ? maxlength
+              : e.target.value
+          );
+        }
       }}
       // onBlur={(e) => {
       //   const newValue = e.target.value;

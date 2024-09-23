@@ -369,7 +369,7 @@
     "name": "guest_email",
     "type": "email",
     "columnSize": 3,
-    "important": true,
+    "important": false,
     "options": null,
     "default": "",
     "placeholder": "e.g. orbita@orbitaviagens.com",

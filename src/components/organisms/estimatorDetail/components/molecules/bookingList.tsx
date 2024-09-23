@@ -1,4 +1,10 @@
-import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
+import {
+  ButtonAtom,
+  ColumnAtom,
+  GridAtom,
+  RowAtom,
+  TitleAtom,
+} from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { useCourier } from "@/lib/CourierContext";
 import { AssociateReserve } from "@/components/molecules/associateReserveCollection";
@@ -6,6 +12,8 @@ import AddIcon from "@mui/icons-material/Add";
 import { BudgetStatus } from "@/api/packages/collections/type";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { RenderBookingItem } from "./bookingItemList";
+import { SendAction } from "../atoms";
+import PdfGenerator from "@/components/organisms/pdfGenerator";
 
 type OnCallBack = {
   action?: "reload";
@@ -18,7 +26,7 @@ export const BookingList = ({
   onCallBack,
   state,
 }: {
-  bookings?: Array<Partial<GetBookingDetailsResponse>> | null;
+  bookings: Array<Partial<GetBookingDetailsResponse>> | null;
   collection_uuid: string;
   state: BudgetStatus;
   onCallBack: ({ action, ids }: OnCallBack) => void;
@@ -30,6 +38,7 @@ export const BookingList = ({
       type: "dialog",
       contentNode: (
         <AssociateReserve
+          bookings={bookings as Array<GetBookingDetailsResponse>}
           collection_uuid={collection_uuid}
           onCallBack={() => onCallBack({ action: "reload" })}
         />
@@ -72,6 +81,29 @@ export const BookingList = ({
       ) : (
         <TitleAtom type="h2">Pacote(s) não reservado(s)</TitleAtom>
       )}
+      <RowAtom alignItems="center" gap={4} style={{ minHeight: 40 }}>
+        <ColumnAtom style={{ flex: "none", width: "auto" }}>
+          <ButtonAtom
+            style={{}}
+            onClick={handleEstimator}
+            variant="outlined"
+            adVariant="linkStyle"
+            startIcon={<AddIcon />}
+          >
+            Associar da página de reservas
+          </ButtonAtom>
+        </ColumnAtom>
+        <ColumnAtom style={{ flex: "none", width: "auto" }}>
+          <SendAction />
+        </ColumnAtom>
+        <ColumnAtom style={{ flex: "none", width: "auto" }}>
+          <PdfGenerator
+            data={{}}
+            type="PackgeDetails"
+            variant="outlined-icon"
+          />
+        </ColumnAtom>
+      </RowAtom>
       {bookings.map((itemData: Partial<GetBookingDetailsResponse>, index) => {
         return (
           <RenderBookingItem

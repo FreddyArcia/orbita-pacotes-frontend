@@ -3,11 +3,16 @@ import { colDefs } from "./data/ColDefs";
 import { useEffect, useState } from "react";
 import { Actions } from "./components/actions";
 import { useCourier } from "@/lib/CourierContext";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+import {
+  GetBookingDetailsResponse,
+  GetBookingsData,
+} from "@/api/packages/bookings/type";
 import { link_booking_collection } from "@/api/packages/collections";
-import { handleGetBookings } from "@/components/organisms/bookings/lib";
+// import { handleGetBookings } from "@/components/organisms/bookings/lib";
+import { useGetBookings } from "@/hooks/apiQueri/useGetBookings";
 
 export interface TableDataProps {
+  id: number;
   booking_uuid: string;
 }
 
@@ -15,44 +20,64 @@ export type CloseDialogType = "cancel" | "error" | "success" | "save";
 
 export const AssociateReserve = ({
   collection_uuid,
+  bookings,
   onCallBack,
 }: {
   collection_uuid?: string;
+  bookings: Array<GetBookingDetailsResponse> | null;
   onCallBack?: () => void;
 }) => {
   const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
   const [gridData, setGridData] = useState<GetBookingsData[]>([]);
+  const { handleGetBookings } = useGetBookings();
   const [loading, setLoading] = useState(false);
 
   const { courier, setCourier } = useCourier();
 
+  const handleFilter = (gridData: GetBookingsData[]): GetBookingsData[] => {
+    console.log(
+      "[handleFilter]",
+      "\n[gridData]",
+      gridData,
+      "\n[bookings]",
+      bookings
+    );
+    const dataFiltred = gridData.filter(
+      (i) => !bookings?.some((b) => b.booking.booking_uuid === i.booking_uuid)
+    );
+    return dataFiltred;
+  };
+
   const handleCloseDialog = async (action: CloseDialogType) => {
     if (action === "save") {
       if (collection_uuid && itemSelected) {
+        setLoading(true);
         const newData = {
           collection_uuid: collection_uuid,
           booking_uuid: itemSelected.booking_uuid,
         };
-        await link_booking_collection({ data: newData }).then(() => {
-          handleGetBookings(setCourier, setGridData);
-        });
-        onCallBack!();
+        await link_booking_collection({ data: newData })
+          .then(() => {
+            handleGetBookings(setGridData);
+            onCallBack!();
 
-        setTimeout(() => {
-          setCourier({
-            ...courier,
-            isOpen: true,
-            duration: 3000,
-            type: "snackbar",
-            severity: "success",
-            message: "Coleção criada com sucesso.",
-          });
-        }, 100);
-        setCourier({
-          ...courier,
-          isOpen: false,
-          type: "dialog",
-        });
+            setTimeout(() => {
+              setCourier({
+                ...courier,
+                isOpen: true,
+                duration: 7000,
+                type: "snackbar",
+                severity: "success",
+                message: "Coleção criada com sucesso.",
+              });
+            }, 200);
+            setCourier({
+              ...courier,
+              isOpen: false,
+              type: "dialog",
+            });
+          })
+          .finally(() => setLoading(false));
       }
     } else {
       setCourier({
@@ -64,7 +89,7 @@ export const AssociateReserve = ({
   };
 
   useEffect(() => {
-    handleGetBookings(setCourier, setGridData);
+    handleGetBookings(setGridData);
   }, []);
 
   return (
@@ -75,13 +100,15 @@ export const AssociateReserve = ({
       </GridAtom>
       <GridAtom>
         <TableAtom
-          rowData={gridData}
+          defaultSelectedRowId={itemSelected?.id}
+          rowData={handleFilter(gridData)}
           mainColDefs={colDefs()}
           tableStyle="list"
           length={5}
+          onlyOne
           filter
           onCellClicked={(e: { data: TableDataProps }) => {
-            console.log("[EstimatorContent TableAtom]", e.data.booking_uuid);
+            console.log("[TableAtom]", e.data);
             setItemSelected(e.data);
           }}
         />

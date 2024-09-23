@@ -14,7 +14,7 @@ import { packDataStore } from "@/store/packages/packDataAtom";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
 import { HeaderVariant } from "../../type";
-import { useSearchPackage } from "@/hooks/useSearchPackage";
+import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
 
 export const PackageDetailsSection = ({
   data,

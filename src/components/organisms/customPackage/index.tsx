@@ -11,7 +11,7 @@ import { RecommendedPackOrganism } from "./components/recommendedPack";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
 import { useParams } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
-import { useSearchPackage } from "@/hooks/useSearchPackage";
+import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
 
 export const CustomPackageOrganisms = () => {
   const { uuid: request_uuid } = useParams();

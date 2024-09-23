@@ -2,12 +2,15 @@ import { ButtonAtom, GridAtom } from "@/components/atoms";
 import useWindowSize from "@/hooks/useWindowSize";
 import { ListCollectionsData } from "@/api/packages/collections/type";
 import { CloseDialogType } from "../type";
+import { CircularProgress } from "@mui/material";
 
 export const AssociateCollectionActions = ({
+  loading,
   itemSelected,
   setAddNewColection,
   handleCloseDialog,
 }: {
+  loading: boolean;
   itemSelected: ListCollectionsData | null;
   setAddNewColection: React.Dispatch<React.SetStateAction<boolean>>;
   handleCloseDialog: (action: CloseDialogType) => void;
@@ -49,13 +52,13 @@ export const AssociateCollectionActions = ({
             Cancelar
           </ButtonAtom>
           <ButtonAtom
-            disabled={!itemSelected}
+            disabled={!itemSelected || loading}
             style={{ flex: "initial", minWidth: 100 }}
             onClick={() => {
               handleCloseDialog("save");
             }}
           >
-            Guardar
+            {loading ? <CircularProgress size={24} /> : "Guardar"}
           </ButtonAtom>
         </GridAtom>
       </GridAtom>

@@ -36,7 +36,7 @@ export const NavBarActions = ({
         <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <PdfGenerator
             data={{}}
-            type="BookingDetail"
+            type="PackgeDetails"
             variant="outlined-icon"
           />
         </ColumnAtom>

@@ -11,7 +11,7 @@ import "./style.css";
 import { ApiResponsePackages as ApiResp } from "@/api/packages/type";
 import { GridAtom, SpaceAtom, TitleAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
-import { useSearchPackage } from "@/hooks/useSearchPackage";
+import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
 
 export const SearchPackagesFormModules = () => {
   const { setCourier } = useCourier();

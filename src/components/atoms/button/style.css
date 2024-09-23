@@ -24,8 +24,6 @@
   color: var(--mainBtnColor);
 }
 
-
-
 .MuiButtonBase-root.generalBtn.outlined.Mui-disabled {
   border: 1px solid #c7c7ca;
   color: #c7c7ca;
@@ -50,7 +48,6 @@
   background-color: #bb2b34;
   border-color: #bb2b34;
 }
-
 
 .generalBtn:not(.linkStyle) .MuiButton-startIcon {
   margin-right: 8px;
@@ -82,6 +79,16 @@
 
 .generalBtn.linkStyle svg {
   transform: translateX(0px);
+}
+
+.MuiButtonBase-root.generalBtn.linkStyle.Mui-disabled,
+.MuiButtonBase-root.generalBtn.linkStyle.Mui-disabled:hover {
+  color: #c7c7ca;
+}
+
+.generalBtn.linkStyle.Mui-disabled svg,
+.generalBtn.linkStyle.Mui-disabled svg * {
+  fill: #c7c7ca;
 }
 
 .resetStyles.MuiButtonBase-root {

@@ -76,13 +76,29 @@ export const SelectStateAction = ({
   };
 
   return (
-    <ColumnAtom style={{ flex: "none", width: "auto" }}>
+    <ColumnAtom
+      style={{
+        flex: "none",
+        width: "auto",
+        pointerEvents: currentState === "inactive" ? "none" : "auto",
+      }}
+    >
       <RowAtom alignItems="center" gap={1}>
         <ColumnAtom style={{ flex: "none", width: "auto" }}>
-          <TextAtom style={{ color: "var(--hoverBtnColor)" }}>Estado:</TextAtom>
+          <TextAtom
+            style={{
+              color:
+                currentState === "inactive"
+                  ? "#C7C7CA"
+                  : "var(--hoverBtnColor)",
+            }}
+          >
+            Estado: {currentState === "inactive" ? "Inativo" : ""}
+          </TextAtom>
         </ColumnAtom>
         <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <SelectAtom
+            disabled={currentState === "inactive"}
             onChangeCallback={(value) => {
               handleChangeState(value as BudgetStatus);
               setDefaultValue(value as BudgetStatus);

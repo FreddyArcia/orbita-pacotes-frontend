@@ -21,6 +21,7 @@ export const useAssociateCollection = ({
   requestId,
 }: Partial<AssociateCollectionProps>) => {
   const [packData] = useAtom(packDataStore);
+  const [loading, setLoading] = useState<boolean>(false);
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const [itemSelected, setItemSelected] = useState<ListCollectionsData | null>(
     null
@@ -48,24 +49,17 @@ export const useAssociateCollection = ({
     showSnackbar(setCourier, courier, message);
     onCallBack && onCallBack(actionDialog);
     closeDialog(setCourier, courier);
+    setLoading(false);
   };
 
   const handleAssociate = async (actionDialog: CloseDialogType) => {
-    console.log(
-      "[handleAssociate:]",
-      actionDialog,
-      "\n[requestId]:",
-      requestId,
-      "\n[bookingId]:",
-      bookingId
-    );
     if (bookingId) {
       const response = await link_booking_collection({
         data: {
           collection_uuid: itemSelected?.collection_uuid!,
           booking_uuid: bookingId,
         },
-      });
+      }).finally(() => setLoading(false));
 
       if (response.data === true) {
         showSnackbar(
@@ -83,7 +77,7 @@ export const useAssociateCollection = ({
           selected_data: packData,
           request_uuid: requestId,
         },
-      });
+      }).finally(() => setLoading(false));
 
       if (response.data === true) {
         showSnackbar(
@@ -107,7 +101,7 @@ export const useAssociateCollection = ({
         new_collection_uuid: itemSelected?.collection_uuid!,
         booking_uuid: bookingId!,
       },
-    });
+    }).finally(() => setLoading(false));
 
     if (response.data === true) {
       showSnackbar(
@@ -121,16 +115,21 @@ export const useAssociateCollection = ({
   };
 
   const handleGetCollections = async () => {
+    setLoading(true);
     await get_collections()
       .then((rep) => {
-        const data = rep.data as ListCollectionsData[]
-        const sortData = data.sort((a, b)=> b.created_at.localeCompare(a.created_at))
-        setGridData(sortData) ;
+        const data = rep.data as ListCollectionsData[];
+        const sortData = data.sort((a, b) =>
+          b.created_at.localeCompare(a.created_at)
+        );
+        setGridData(sortData);
       })
-      .catch((error) => console.error(error));
+      .catch((error) => console.error(error))
+      .finally(() => setLoading(false));
   };
 
   const handleActions = async (actionDialog: CloseDialogType) => {
+    setLoading(true);
     switch (actionDialog) {
       case "save":
         if (action === "associate") await handleAssociate(actionDialog);
@@ -140,6 +139,7 @@ export const useAssociateCollection = ({
         handleSuccess(actionDialog);
         break;
       case "cancel":
+        setLoading(false);
         closeDialog(setCourier, courier);
         break;
     }
@@ -150,6 +150,7 @@ export const useAssociateCollection = ({
   }, []);
 
   return {
+    loading,
     dataToMoveBooking,
     dataActualCollection,
     gridData,

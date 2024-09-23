@@ -7,8 +7,9 @@ import { colDefs } from "./data/colDefs";
 import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
 import { GetBookingsData } from "@/api/packages/bookings/type";
-import { useCourier } from "@/lib/CourierContext";
-import { handleGetBookings } from "./lib";
+// import { handleGetBookings } from "./lib";
+import { useGetBookings } from "@/hooks/apiQueri/useGetBookings";
+import { CircularProgress } from "@mui/material";
 
 export interface DataGrid {
   id: number;
@@ -22,16 +23,16 @@ export interface DataGrid {
 }
 
 export const BookingsOrganism = () => {
-  const { setCourier } = useCourier();
   const [gridData, setGridData] = useState<GetBookingsData[]>([]);
   const gridRef = useRef<AgGridReact>(null);
+  const { handleGetBookings, loading } = useGetBookings();
 
   const handleOnCellClicked = (booking_uuid: string) => {
     navigateTo("/booking/detail/" + booking_uuid);
   };
 
   useEffect(() => {
-    handleGetBookings(setCourier, setGridData);
+    handleGetBookings(setGridData);
   }, []);
 
   return (
@@ -40,34 +41,38 @@ export const BookingsOrganism = () => {
         <GridAtom>
           <TitleAtom type="h1">Reservas</TitleAtom>
         </GridAtom>
-        <SideFilterTableMolecule
-          sideNode={
-            <SideFilterData
-              gridRef={gridRef}
-              mainGridData={gridData}
-              setGridData={setGridData}
-            />
-          }
-          tableNode={
-            <TableAtom
-              filter
-              onlyOne
-              length={20}
-              tableStyle="table"
-              rowData={gridData}
-              mainColDefs={colDefs(gridData, () => {
-                handleGetBookings(setCourier, setGridData);
-              })}
-              onCellClicked={(e) => {
-                if (e.colDef.field !== "booking_uuid") {
-                  handleOnCellClicked(e.data.booking_uuid);
-                }
-              }}
-              externalGridRef={gridRef}
-              extraActionNode={<ExtraActionNode />}
-            />
-          }
-        />
+        {loading ? (
+          <CircularProgress />
+        ) : (
+          <SideFilterTableMolecule
+            sideNode={
+              <SideFilterData
+                gridRef={gridRef}
+                mainGridData={gridData}
+                setGridData={setGridData}
+              />
+            }
+            tableNode={
+              <TableAtom
+                filter
+                onlyOne
+                length={20}
+                tableStyle="table"
+                rowData={gridData}
+                mainColDefs={colDefs(gridData, () => {
+                  handleGetBookings(setGridData);
+                })}
+                onCellClicked={(e) => {
+                  if (e.colDef.field !== "booking_uuid") {
+                    handleOnCellClicked(e.data.booking_uuid);
+                  }
+                }}
+                externalGridRef={gridRef}
+                extraActionNode={<ExtraActionNode />}
+              />
+            }
+          />
+        )}
       </GridAtom>
     </ContainerAtom>
   );

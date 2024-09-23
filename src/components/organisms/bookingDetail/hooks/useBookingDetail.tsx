@@ -190,7 +190,7 @@ export const useBookingDetail = (
       {
         option: "Comissão (%)",
         value:
-          formatNumberWithCommas(Number(package_details.commition_percentage)) +
+          formatNumberWithCommas(Number(package_details?.commition_percentage!)) +
           " %",
       },
       {

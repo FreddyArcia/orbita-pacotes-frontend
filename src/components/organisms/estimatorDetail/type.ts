@@ -48,6 +48,7 @@ export interface BarActionProps {
 }
 
 export interface NavBarActionsProps {
+  collectionsData: AvaReq_Collections[]
   state: BudgetStatus;
   variant: CollectionListVariant;
   collection_uuid: string;

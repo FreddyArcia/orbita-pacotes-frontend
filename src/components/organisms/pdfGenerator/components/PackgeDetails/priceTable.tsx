@@ -12,7 +12,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
     return Number(fullPrice);
   }, [data]);
 
-  const commitionPercentage = Number(data.package_details.commition_percentage)
+  const commitionPercentage = Number(data.package_details?.commition_percentage!)
 
   return (
     <View style={styles.section}>

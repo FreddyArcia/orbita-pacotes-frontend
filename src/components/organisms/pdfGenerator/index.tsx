@@ -15,20 +15,21 @@ export type Data =
   | BookingDetailData
   | GetBookingDetailsResponse;
 export type TypeData = "PackgeDetails" | "BookingDetail" | "BookingDetailView";
-
+interface PdfGeneratorProps {
+  data?: Data;
+  dataList?: Data[];
+  btnLabel?: string;
+  salesData?: SalesData;
+  type: TypeData;
+  variant?: "link-style" | "outlined-icon";
+}
 const PdfGenerator = ({
   data,
   btnLabel,
   salesData,
   type,
   variant,
-}: {
-  data: Data;
-  btnLabel?: string;
-  salesData?: SalesData;
-  type: TypeData;
-  variant?: "link-style" | "outlined-icon";
-}) => {
+}: PdfGeneratorProps) => {
   const dateToday = new Date();
   const day = dateToday.getDate().toString().padStart(2, "0");
   const month = (dateToday.getMonth() + 1).toString().padStart(2, "0");
@@ -55,10 +56,12 @@ const PdfGenerator = ({
 
   return (
     <PDFDownloadLink
-      className={`PdfGeneralBtn ${variant ?? ''}`}
+      className={`PdfGeneralBtn ${variant ?? ""}`}
       style={{ padding: 0 }}
-      document={renderBuildDocument(data, type)}
-      fileName={`${formateDate}_${cleanFileName(generateName(data, type))}.pdf`}
+      document={renderBuildDocument(data!, type)}
+      fileName={`${formateDate}_${cleanFileName(
+        generateName(data!, type)
+      )}.pdf`}
     >
       {({ loading }) =>
         loading ? (

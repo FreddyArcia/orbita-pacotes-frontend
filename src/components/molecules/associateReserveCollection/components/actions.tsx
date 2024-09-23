@@ -45,7 +45,7 @@ export const Actions = ({
             Cancelar
           </ButtonAtom>
           <ButtonAtom
-            disabled={!itemSelected}
+            disabled={!itemSelected || loading}
             style={{ flex: "initial", minWidth: 100 }}
             onClick={() => {
               setLoading(true);

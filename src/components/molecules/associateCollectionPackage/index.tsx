@@ -7,6 +7,7 @@ import { ItemColectionDetail } from "./components/itemColectionDetail";
 import { useAssociateCollection } from "./hooks/useAssociateCollection";
 import { ListCollectionsData } from "@/api/packages/collections/type";
 import { AssociateCollectionProps } from "./type";
+import { CircularProgress } from "@mui/material";
 
 export const AssociateCollection = (
   props: Partial<AssociateCollectionProps>
@@ -14,6 +15,7 @@ export const AssociateCollection = (
   const { onlyAdd, data, action } = props;
 
   const {
+    loading,
     gridData,
     dataActualCollection,
     dataToMoveBooking,
@@ -58,21 +60,26 @@ export const AssociateCollection = (
           <p>Selecione coleção para associar a esta reserva.</p>
         </GridAtom>
       )}
-      <GridAtom>
-        <TableAtom
-          rowData={action === "move" ? dataToMoveBooking! : gridData!}
-          mainColDefs={colDefs()}
-          tableStyle="list"
-          onlyOne={true}
-          length={5}
-          filter
-          onCellClicked={(e: { data: ListCollectionsData }) => {
-            console.log("[EstimatorContent TableAtom]", e.data);
-            setItemSelected(e.data);
-          }}
-        />
-      </GridAtom>
+      {(loading && !gridData) ?? (loading && !dataToMoveBooking) ? (
+        <CircularProgress />
+      ) : (
+        <GridAtom>
+          <TableAtom
+            rowData={action === "move" ? dataToMoveBooking! : gridData!}
+            mainColDefs={colDefs()}
+            tableStyle="list"
+            onlyOne={true}
+            length={5}
+            filter
+            onCellClicked={(e: { data: ListCollectionsData }) => {
+              console.log("[EstimatorContent TableAtom]", e.data);
+              setItemSelected(e.data);
+            }}
+          />
+        </GridAtom>
+      )}
       <AssociateCollectionActions
+        loading={loading}
         itemSelected={itemSelected}
         setAddNewColection={setAddNewColection}
         handleCloseDialog={handleActions}

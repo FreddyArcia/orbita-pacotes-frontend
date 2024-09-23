@@ -4,7 +4,7 @@ import { searchFormDataStore } from "@/store/packages/searchFormDataAtom";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { ItemsAction } from "../atoms";
-import { useSearchPackage } from "@/hooks/useSearchPackage";
+import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
 
 type ActionType = "reserve" | "select" | "detail";
 

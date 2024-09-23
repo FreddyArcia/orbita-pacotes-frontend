@@ -16,7 +16,7 @@ export const EstimatorDetailOrganism = () => {
   }
 
   const {
-    collectionData: colData,
+    collectionData: collectData,
     switchView,
     setSwitchView,
     handleCollectionState,
@@ -25,50 +25,59 @@ export const EstimatorDetailOrganism = () => {
     packageData,
   } = useEstimatorDetail(collection_uuid);
 
-  if (!colData) {
+  if (!collectData) {
     return;
   }
+  const { state } = collectData;
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <Header
-          data={colData as ColDetails}
+          data={collectData as ColDetails}
           variant={switchView}
           setVariant={setSwitchView}
           onCallBack={handleCollectionState}
         />
         <>
-          <ClientData collectionData={colData as ColDetails} />
-          {switchView === "collection" && (
-            <CollectionsSection
-              data={colData as ColDetails}
-              onCallBack={({ ids, action }) =>
-                handleCollectionData(ids, action)
-              }
-            />
-          )}
-          {switchView === "notes" && (
-            <NotesSection
-              onCallBack={(value) => {
-                setCollectionData((prev) => {
-                  if (prev) {
-                    return { ...prev, notes: value };
-                  }
-                  return prev;
-                });
-              }}
-              uuid={collection_uuid}
-              notes={colData?.notes ?? ""}
-              fileData={colData.storage_objects!}
-            />
-          )}
-          {switchView === "package-details" && packageData && (
-            <PackageDetailsSection
-              collection_uuid={collection_uuid}
-              data={packageData}
-              setVariant={setSwitchView}
-            />
-          )}
+          <ClientData collectionData={collectData as ColDetails} />
+          <GridAtom
+            style={
+              state === "inactive"
+                ? { opacity: 0.3, pointerEvents: "none" }
+                : {}
+            }
+          >
+            {switchView === "collection" && (
+              <CollectionsSection
+                data={collectData as ColDetails}
+                onCallBack={({ ids, action }) =>
+                  handleCollectionData(ids, action)
+                }
+              />
+            )}
+            {switchView === "notes" && (
+              <NotesSection
+                onCallBack={(value) => {
+                  setCollectionData((prev) => {
+                    if (prev) {
+                      return { ...prev, notes: value };
+                    }
+                    return prev;
+                  });
+                }}
+                uuid={collection_uuid}
+                notes={collectData?.notes ?? ""}
+                fileData={collectData.storage_objects!}
+              />
+            )}
+            {switchView === "package-details" && packageData && (
+              <PackageDetailsSection
+                collection_uuid={collection_uuid}
+                data={packageData}
+                setVariant={setSwitchView}
+              />
+            )}
+          </GridAtom>
         </>
       </GridAtom>
     </ContainerAtom>

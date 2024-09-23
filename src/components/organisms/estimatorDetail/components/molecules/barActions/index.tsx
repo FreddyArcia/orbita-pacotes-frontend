@@ -86,6 +86,7 @@ export const BarActions = ({
           variant={variant}
           collection_uuid={collection_uuid}
           selectedItems={selectedItems}
+          collectionsData={collectionsData}
           handleSelected={handleSelectedSearched}
           setSelectedItems={setSelectedItems}
           onCallBack={onCallBack}

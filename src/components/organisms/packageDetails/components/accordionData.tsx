@@ -68,7 +68,7 @@ export const priceData = (data: FullPackageDetails) => ({
             data.price_pvp && <PVP value={data.price_pvp!} />,
             <Commitionable value={data.commissionable_price!} />,
             <NonCommitionable value={data.noncommissionable_price!} />,
-            <CommitionPercentage value={data.commition_percentage!} />,
+            <CommitionPercentage value={data?.commition_percentage!} />,
             <Commition value={data.commition_value!} />,
             data.committion_taxes && (
               <CommittionTaxes value={data.committion_taxes!} />

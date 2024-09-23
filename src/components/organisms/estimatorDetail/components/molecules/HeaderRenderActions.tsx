@@ -8,6 +8,7 @@ import {
   SelectStateAction,
 } from "../atoms/actions";
 import { HeaderActionsType, HeaderRenderActionsProps } from "../../type";
+import { ActivateAction } from "../atoms/actions/activateAction";
 
 export const HeaderRenderActions = ({
   data,
@@ -34,6 +35,7 @@ export const HeaderRenderActions = ({
         return (
           <GoToNotesAction
             key={index + 1}
+            currentState={state}
             onCallBack={() => onCallBack(action)}
           />
         );
@@ -70,7 +72,15 @@ export const HeaderRenderActions = ({
             />
           );
         }
-        return;
+        return (
+          <ActivateAction
+            key={index + 1}
+            uuid={collection_uuid}
+            onCallBack={() => {
+              navigateTo("/estimator");
+            }}
+          />
+        );
       }
       case "delete": {
         return (

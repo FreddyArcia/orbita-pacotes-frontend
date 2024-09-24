@@ -63,6 +63,18 @@ export const TableAtom = ({
 
   const onGridReady = () => setTimeout(() => setIsGridReady(true), 500);
 
+  const defaultColDef = useMemo(() => {
+    return {
+      editable: false,
+      filter: false,
+      sortable: true,
+      cellClass: "customCell",
+      flex: 1,
+      minWidth: 100,
+    };
+  }, []);
+
+
   return (
     <GridAtom gap={3} className="TableAtom">
       {filter && (
@@ -79,6 +91,7 @@ export const TableAtom = ({
         headerHeight={44}
         rowStyle={rowStyle}
         columnDefs={colDefs}
+        defaultColDef={defaultColDef}
         rowData={rowData ?? []}
         onGridReady={onGridReady}
         paginationAutoPageSize={true}

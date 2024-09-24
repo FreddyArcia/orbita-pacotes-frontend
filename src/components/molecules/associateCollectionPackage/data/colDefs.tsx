@@ -1,8 +1,27 @@
 import { BudgetStatus } from "@/api/packages/collections/type";
+import InputRadioAtom from "@/components/atoms/inputRadio";
 import { ColDefsType } from "@/components/atoms/table/type";
 import { uxDateFormat } from "@/utils";
 
+
+
+const CustomButtonComponent = (e: any) => {
+  console.log('CustomButtonComponent', e.node.selected, e)
+  return (
+    <InputRadioAtom name="" onChangeCallback={()=>{}} defaultValue={e.node.selected ? 'true' : ''} options={[{option: '', value: 'true'}]} />
+  );
+};
+
 export const colDefs = (): ColDefsType[] => [
+  {
+    field: "",
+    sortable: true,
+    headerName: "",
+    cellClass: "customCell",
+    cellRenderer: CustomButtonComponent,
+    minWidth: 40,
+    flex: 1,
+  },
   {
     field: "created_at",
     sortable: true,
@@ -10,7 +29,7 @@ export const colDefs = (): ColDefsType[] => [
     cellClass: "customCell",
     cellRenderer: (e) => uxDateFormat(e.value, true),
     minWidth: 140,
-    flex: 1,
+    flex: 2,
   },
   {
     field: "refCode",
@@ -18,7 +37,7 @@ export const colDefs = (): ColDefsType[] => [
     headerName: "Referência",
     cellClass: "customCell",
     minWidth: 140,
-    flex: 1,
+    flex: 2,
   },
   {
     field: "holder",
@@ -26,7 +45,7 @@ export const colDefs = (): ColDefsType[] => [
     headerName: "Cliente",
     cellClass: "customCell",
     minWidth: 120,
-    flex: 2,
+    flex: 3,
   },
   {
     field: "state",
@@ -35,7 +54,7 @@ export const colDefs = (): ColDefsType[] => [
     headerName: "Estado",         
     cellClass: "customCell",
     minWidth: 120,
-    flex: 1,
+    flex: 2,
     cellStyle: (params: any) => {
       const value: BudgetStatus = params.value
       if (value === 'in-progress') {

@@ -77,7 +77,10 @@ export const useBookingDetail = (
       },
       {
         option: "Quartos",
-        value: renderDistributionsToString(stay.hotels[0]),
+        value:
+          stay.hotels[0].distributions.length > 0
+            ? renderDistributionsToString(stay.hotels[0])
+            : "",
       },
     ]);
     return presetData;
@@ -190,8 +193,9 @@ export const useBookingDetail = (
       {
         option: "Comissão (%)",
         value:
-          formatNumberWithCommas(Number(package_details?.commition_percentage!)) +
-          " %",
+          formatNumberWithCommas(
+            Number(package_details?.commition_percentage!)
+          ) + " %",
       },
       {
         option: "Comissão (€)",
@@ -260,6 +264,17 @@ export const useBookingDetail = (
       },
       { option: "Estado", value: booking.booking_status },
     ];
+    if (bookingData.collections && bookingData.collections.length > 0) {
+      return [
+        ...presetData,
+        {
+          option: "Coleção atual",
+          value: `${bookingData.collections.map((i, inx) => {
+            return inx === 0 ? i.reference_code : ", " + i.reference_code;
+          })}`,
+        },
+      ];
+    }
     return presetData;
   }, [bookingData]);
 

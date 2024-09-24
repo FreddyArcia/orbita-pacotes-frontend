@@ -1,8 +1,4 @@
-import {
-  ContainerAtom,
-  GridAtom,
-  TitleAtom,
-} from "../../atoms";
+import { ContainerAtom, GridAtom, TitleAtom } from "../../atoms";
 import { DataListBox } from "./components/dataListBox";
 import { MultipleDataListBox } from "./components/multipleDataListBox";
 import { HeaderActions } from "./components/headerActions";
@@ -12,6 +8,7 @@ import { useEffect, useState } from "react";
 import { get_booking_details } from "@/api/packages/bookings";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { useBookingDetail } from "./hooks/useBookingDetail";
+import './style.css'
 export interface BookingDetailData {}
 
 export const BookingDetailOrganism = () => {
@@ -19,11 +16,15 @@ export const BookingDetailOrganism = () => {
   const [bookingData, setBookingData] =
     useState<GetBookingDetailsResponse | null>(null);
 
+  const handleGetData = async (booking_uuid: string) => {
+    await get_booking_details({ booking_uuid }).then((response) => {
+      setBookingData(response.data as GetBookingDetailsResponse);
+    });
+  };
+
   useEffect(() => {
     if (booking_uuid) {
-      get_booking_details({ booking_uuid }).then((response) => {
-        setBookingData(response.data as GetBookingDetailsResponse);
-      });
+      handleGetData(booking_uuid)
     }
   }, [booking_uuid]);
 
@@ -41,7 +42,7 @@ export const BookingDetailOrganism = () => {
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
-        <HeaderActions bookingData={bookingData!} />
+        <HeaderActions bookingData={bookingData!} onCallBack={()=>handleGetData(booking_uuid!)} />
 
         {generalInfoData && (
           <DataListBox title="Informações gerais" data={generalInfoData} />
@@ -51,7 +52,7 @@ export const BookingDetailOrganism = () => {
           <DataListBox title="Dados da agência" data={agentInfoData} />
         )}
 
-        {taxInfoData && (
+        {taxInfoData && bookingData?.tax_data[0].tax_information && (
           <DataListBox title="Informações de tax" data={taxInfoData} />
         )}
 
@@ -87,11 +88,7 @@ export const BookingDetailOrganism = () => {
           </GridAtom>
         )}
 
-        {bookingData && (
-          <ExtraInfo
-            data={bookingData}
-          />
-        )}
+        {bookingData && <ExtraInfo data={bookingData} />}
       </GridAtom>
     </ContainerAtom>
   );

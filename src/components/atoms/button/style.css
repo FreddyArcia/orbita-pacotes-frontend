@@ -76,7 +76,22 @@
   text-transform: initial;
   padding: 0;
 }
-
+.MuiButtonBase-root.generalBtn.linkStyle.warning_color {
+  background-color: transparent;
+  border: 0px solid transparent;
+  color: #d82f39;
+}
+.MuiButtonBase-root.generalBtn.linkStyle.warning_color:hover {
+  color: #bb2b34;
+}
+.generalBtn.linkStyle.warning_color svg,
+.generalBtn.linkStyle.warning_color svg * {
+  fill: #bb2b34;
+}
+.generalBtn.linkStyle.Mui-disabled svg,
+.generalBtn.linkStyle.Mui-disabled svg * {
+  fill: #c7c7ca;
+}
 .generalBtn.linkStyle svg {
   transform: translateX(0px);
 }

@@ -1,26 +1,38 @@
 import {
   ButtonAtom,
-  GridAtom,
+  CardAtom,
+  ColumnAtom,
   IconGoBack,
-  SelectAtom,
+  RowAtom,
+  TextAtom,
   TitleAtom,
 } from "@/components/atoms";
 import PdfGenerator from "../../pdfGenerator";
-import { stateOptions } from "../../bookings/lib";
 import { useCourier } from "@/lib/CourierContext";
 import { DialogCancelBooking } from "./dialogCancelBooking";
 // import { FilesList } from "./filesList";
 import { useMemo, useState } from "react";
 import { CancelDetail } from "./cancelDetail";
-import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
+import {
+  GetBookingDetailsResponse,
+  GetBookingsState,
+} from "@/api/packages/bookings/type";
+
+import DoNotDisturbAltOutlinedIcon from "@mui/icons-material/DoNotDisturbAltOutlined";
+import { AssociateAction } from "./actions/AssociateAction";
+import { DeassociateAction } from "./actions/DeassociateAction";
+import { MoveAction } from "./actions/MoveAction";
+import { ArchiveAction } from "./actions/ArchiveAction";
 
 export const HeaderActions = ({
   bookingData,
+  onCallBack,
 }: {
   bookingData?: GetBookingDetailsResponse;
+  onCallBack: () => void;
 }) => {
   const { setCourier } = useCourier();
-  const [loading, setLoading] = useState(false);
+  const [_loading, setLoading] = useState(false);
   const [actualState, setActualState] = useState("active");
   const defautValueState = useMemo(() => actualState, [actualState]);
 
@@ -38,69 +50,116 @@ export const HeaderActions = ({
     });
   };
 
-  const handleStateSelect = (value: string) => {
-    if (value === "canceled") {
-      setLoading(true);
-      handleCancelBooking();
-    } else {
-      setActualState(value);
-    }
-  };
-
   return (
-    <GridAtom gap={8}>
-      <GridAtom gap={2}>
-        <TitleAtom startIcon={<IconGoBack url="/bookings" />} type="h1">
-          Detalhes de Pacote
-        </TitleAtom>
-
-        <GridAtom gap={3}>
-          <GridAtom direction="row" gap={2}>
-            <PdfGenerator
-              data={bookingData!}
-              type='BookingDetailView'
-              btnLabel="Download de Detalhes de Reserva"
-            />
-            <ButtonAtom
-              onClick={handleCancelBooking}
-              adVariant="linkStyle"
-              style={{ color: "#D82F39", display: 'none'}}
-            >
-              Cancelar Reserva
-            </ButtonAtom>
-          </GridAtom>
-        </GridAtom>
-
-        <GridAtom
-          direction="row"
-          gap={2}
-          style={{
-            display: 'none'
-          }}
-        >
-          <TitleAtom type="h2">
-            Estado:{" "}
-            {loading ? (
-              "Loading..."
-            ) : (
-              <strong>
-                <SelectAtom
-                  onChangeCallback={(value) => {
-                    handleStateSelect(value as string);
-                  }}
-                  options={stateOptions}
-                  defaultValue={defautValueState}
-                  variant="linkStyle"
-                />
-              </strong>
-            )}
+    <CardAtom>
+      <RowAtom className="HeaderMlBooking">
+        <ColumnAtom style={{ flex: "none", width: "auto", minWidth: 240 }}>
+          <TitleAtom startIcon={<IconGoBack url="/bookings" />} type="h1">
+            Detalhes de Pacote
           </TitleAtom>
-        </GridAtom>
-      </GridAtom>
+        </ColumnAtom>
+        <ColumnAtom flex={1} style={{ minWidth: 240 }}>
+          <RowAtom className="HeaderRenderActionsBox">
+            <ColumnAtom
+              style={{
+                flex: "none",
+                width: "auto",
+              }}
+              p={1}
+            >
+              <TextAtom>Estado: {bookingData?.booking.booking_status}</TextAtom>
+            </ColumnAtom>
 
-      {/* <FilesList /> */}
+            <ColumnAtom
+              style={{
+                flex: "none",
+                width: "auto",
+              }}
+            >
+              <PdfGenerator
+                data={bookingData!}
+                type="BookingDetailView"
+                btnLabel="Exportar"
+                variant="outlined-icon"
+              />
+            </ColumnAtom>
+            <ColumnAtom
+              style={{
+                flex: "none",
+                width: "auto",
+              }}
+            >
+              <ButtonAtom
+                onClick={handleCancelBooking}
+                startIcon={
+                  <DoNotDisturbAltOutlinedIcon
+                    style={{ color: "var(--mainBtnColor)" }}
+                  />
+                }
+                disabled={true}
+                adVariant="linkStyle"
+                color="warning"
+                style={{ textDecoration: "none", fontWeight: 400 }}
+              >
+                Cancelar reserva
+              </ButtonAtom>
+            </ColumnAtom>
+            <ArchiveAction
+              state={bookingData?.booking.booking_status! as GetBookingsState}
+              onCallBack={onCallBack}
+              booking_uuid={bookingData?.booking.booking_uuid!}
+            />
+            {bookingData?.collections?.length! > 0 ? (
+              <>
+                <ColumnAtom
+                  style={{
+                    flex: "none",
+                    width: "auto",
+                  }}
+                >
+                  <MoveAction
+                    onCallBack={onCallBack}
+                    booking_uuid={bookingData?.booking.booking_uuid!}
+                    collection_uuid={
+                      bookingData?.collections![0].collection_uuid!
+                    }
+                  />
+                </ColumnAtom>
+                <ColumnAtom
+                  style={{
+                    flex: "none",
+                    width: "auto",
+                  }}
+                >
+                  <DeassociateAction
+                    onCallBack={onCallBack}
+                    booking_uuid={bookingData?.booking.booking_uuid!}
+                    collection_uuid={
+                      bookingData?.collections![0].collection_uuid!
+                    }
+                  />
+                </ColumnAtom>
+              </>
+            ) : (
+              <ColumnAtom
+                style={{
+                  flex: "none",
+                  width: "auto",
+                }}
+              >
+                <AssociateAction
+                  onCallBack={onCallBack}
+                  booking_uuid={bookingData?.booking.booking_uuid!}
+                />
+              </ColumnAtom>
+            )}
+          </RowAtom>
+        </ColumnAtom>
 
-      {defautValueState === "canceled" && <CancelDetail />}
-    </GridAtom>
+        {/* <FilesList /> */}
+
+        {defautValueState === "canceled" && <CancelDetail />}
+      </RowAtom>
+    </CardAtom>
   );
 };

@@ -97,9 +97,8 @@ export const FormActions = ({
                 console.log('ButtonAtom handleValidateFields',response)
                 if (!response) {
                   onCallBack();
-                } else {
-                  scrollToTop();
                 }
+                scrollToTop();
               });
             }}
           >

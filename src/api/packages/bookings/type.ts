@@ -62,16 +62,22 @@ export interface GetBookingsResponse {
   data: Array<GetBookingsData>;
 }
 
+export interface CollectionsSamllData {
+  active: boolean;
+  collection_uuid: string | null;
+  reference_code: string;
+  state: string;
+}
+
+export type GetBookingsState = "active" | "canceled" | "arquived";
+
 export interface GetBookingsData {
   id: number;
   booking_uuid: string;
-  collections: Array<{
-    collection_uuid?: string | null;
-    reference_code?: string;
-  }> | [];
+  collections: Array<CollectionsSamllData> | [];
   booking: string;
   refCode: string;
-  state: "active" | "canceled" | "arquived";
+  state: GetBookingsState;
   holder: string;
   checkin: string;
   created_at: string;
@@ -85,6 +91,7 @@ export type GetBookingDetailsResponse = {
   agency_data: Array<AgencyData>;
   person_data: Array<PersonData>;
   selected_data: FullPackageData;
+  collections?: Array<Partial<CollectionsSamllData>> | [];
 } & PreBookingInfo;
 
 interface ProviderData {

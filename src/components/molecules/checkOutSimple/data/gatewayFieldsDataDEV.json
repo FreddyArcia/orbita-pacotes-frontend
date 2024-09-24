@@ -19,8 +19,9 @@
     "default": "",
     "placeholder": "e.g. Sra",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 2,
@@ -33,8 +34,9 @@
     "default": "João",
     "placeholder": "e.g. João",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 3,
@@ -47,8 +49,9 @@
     "default": "Santos",
     "placeholder": "e.g. Santos",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 5,
@@ -70,8 +73,9 @@
     "default": "",
     "placeholder": "e.g. Feminino",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 6,
@@ -332,8 +336,9 @@
     "default": "PT",
     "placeholder": "e.g. Portugal",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 7,
@@ -346,8 +351,9 @@
     "default": "1980-09-21",
     "placeholder": "Ingrese el número de empleados",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   },
   {
     "id": 8,
@@ -360,8 +366,9 @@
     "default": "+351 253 924 243",
     "placeholder": "e.g. +351 253 924 243",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 15
   },
   {
     "id": 9,
@@ -374,7 +381,8 @@
     "default": "orbita@orbitaviagens.com",
     "placeholder": "e.g. orbita@orbitaviagens.com",
     "textError": "",
+    "validate": null,
     "minlength": 0,
-    "maxlength": 1000
+    "maxlength": 60
   }
 ]

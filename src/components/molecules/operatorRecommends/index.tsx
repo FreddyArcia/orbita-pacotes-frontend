@@ -10,7 +10,9 @@ export const OperatorRecommendsMolecule = () => {
         <GridAtom lg={3} md={3} sm={3}>
           <InputTextAtom
             onChangeCallback={() => {}}
-            placeholder="Pesquisar nos resultados"
+            field={{
+              placeholder: "Pesquisar nos resultados"
+            }}
           />
         </GridAtom>
         <GridAtom lg={2} md={2} sm={2} style={{ maxWidth: "140px" }}>

@@ -33,7 +33,9 @@ export const FiltersSidebar = () => {
           </LabelAtom>
           <InputTextAtom
             onChangeCallback={() => {}}
-            placeholder="e.g. 2909924"
+            field={{
+              placeholder: "e.g. 2909924"
+            }}
           />
         </GridAtom>
 

@@ -9,12 +9,12 @@ import { handleDateFormat } from "../hook";
 interface ChildrenInfoFieldsType {
   guestIndex: number;
   room_id: number;
-  room_name: string
+  room_name: string;
 }
 export const ChildrenInfoFields = ({
   guestIndex,
   room_id,
-  room_name
+  room_name,
 }: ChildrenInfoFieldsType) => {
   const propsContext = useContext<FormContextType | undefined>(
     CheckoutMainContext
@@ -24,18 +24,26 @@ export const ChildrenInfoFields = ({
   const handleInputChange = (newValue: any, label: string) => {
     updateGuestList(newValue, label, room_id, room_name, guestIndex, "child");
   };
-  const roomItem = propsContext?.formData?.room_detail?.find(item => {if(item.room_id === room_id) {return item}})
-  const guestDataField = roomItem?.guests[guestIndex]
+  const roomItem = propsContext?.formData?.room_detail?.find((item) => {
+    if (item.room_id === room_id) {
+      return item;
+    }
+  });
+  const guestDataField = roomItem?.guests[guestIndex];
 
   return (
     <GridAtom gap={1}>
       <GridAtom direction="row" gap={4} style={{ maxWidth: 1000 }}>
         <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-          <LabelAtom htmlFor={`ihc_name_${room_id}_${guestIndex}`}>Nome</LabelAtom>
+          <LabelAtom htmlFor={`ihc_name_${room_id}_${guestIndex}`}>
+            Nome
+          </LabelAtom>
           <InputTextAtom
-            id={`ihc_name_${room_id}_${guestIndex}`}
+            field={{
+              id: `ihc_name_${room_id}_${guestIndex}`,
+              placeholder: "e.g. João",
+            }}
             type="text"
-            placeholder="e.g. João"
             defaultValue={guestDataField?.name}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "name");
@@ -44,11 +52,15 @@ export const ChildrenInfoFields = ({
         </GridAtom>
 
         <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-          <LabelAtom htmlFor={`ihc_last_name_${room_id}_${guestIndex}`}>Apellido</LabelAtom>
+          <LabelAtom htmlFor={`ihc_last_name_${room_id}_${guestIndex}`}>
+            Apellido
+          </LabelAtom>
           <InputTextAtom
-            id={`ihc_last_name_${room_id}_${guestIndex}`}
+            field={{
+              id: `ihc_last_name_${room_id}_${guestIndex}`,
+              placeholder: "e.g. Santos",
+            }}
             type="text"
-            placeholder="e.g. Santos"
             defaultValue={guestDataField?.last_name}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "last_name");
@@ -56,12 +68,19 @@ export const ChildrenInfoFields = ({
           />
         </GridAtom>
 
-        <GridAtom className="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
-          <LabelAtom htmlFor={`ihc_birthdate_${room_id}_${guestIndex}`}>Data de Nascimento</LabelAtom>
+        <GridAtom
+          className="contentDatePicker"
+          style={{ flex: "calc(25% - 24px)" }}
+        >
+          <LabelAtom htmlFor={`ihc_birthdate_${room_id}_${guestIndex}`}>
+            Data de Nascimento
+          </LabelAtom>
           <DatePicker
             value={handleDateFormat(guestDataField?.birthdate!)}
             onChange={(value: DayValue) => {
-              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day.toString().padStart(2, '0')}`;
+              let decoder = `${value?.year}-${value?.month
+                .toString()
+                .padStart(2, "0")}-${value?.day.toString().padStart(2, "0")}`;
               handleInputChange(decoder, "birthdate");
             }}
             inputPlaceholder="DD/MM/AA"

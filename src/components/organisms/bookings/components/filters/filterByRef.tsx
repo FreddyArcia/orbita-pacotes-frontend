@@ -24,7 +24,9 @@ export const FilterByReference = ({
       </LabelAtom>
       <InputTextAtom
         onChangeCallback={(value) => onFilterByTextBox(value)}
-        placeholder="e.g. 2909924"
+        field={{
+          placeholder: "e.g. 2909924"
+        }}
       />
     </GridAtom>
   );

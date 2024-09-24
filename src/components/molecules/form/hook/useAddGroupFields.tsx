@@ -20,6 +20,7 @@ const useAddGroupFields = ({
         className: "BlueSubTitle",
         title: index === 0 ? "Passageiros" : "",
         subTitle: `Passageiro ${index + 1}`,
+        
         fields: newData.map((field) => ({
           ...field,
           name: `${field.name}_${index + 1}`,

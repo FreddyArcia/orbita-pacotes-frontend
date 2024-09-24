@@ -20,35 +20,43 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
       <GridAtom
         className="PackageOptions_Sidebar"
         direction="row"
-        style={{ flex: 1.5, minWidth: 260  }}
+        style={{ flex: 1.5, minWidth: 260 }}
         alignItems="stretch"
       >
         <FiltersSidebar />
       </GridAtom>
-      
+
       <GridAtom
         className="PackageOptions_Grid HotelGrid_Card"
         direction="row"
-        style={{ flex: 5, minWidth: 300  }}
+        style={{ flex: 5, minWidth: 300 }}
         gap={2}
       >
         <GridAtom direction="row" gap={2}>
           <GridAtom style={{ flex: 1, maxWidth: 325 }}>
             <InputTextAtom
-              id="filter-text-box"
               type="text"
-              onChangeCallback={(e: any)=> {console.log("filter-text-box", e)}}
-              placeholder="Pesquisar nos resultados"
+              onChangeCallback={(e: any) => {
+                console.log("filter-text-box", e);
+              }}
+              field={{
+                id: "filter-text-box",
+                placeholder: "Pesquisar nos resultados",
+              }}
             />
           </GridAtom>
           <GridAtom style={{ flex: 1, maxWidth: 240 }}>
             <SelectAtom
               defaultValue="1"
-              options={[{ option: "Preço: baixo para alto", value: "1" }, { option: "Preço: alto para baixo", value: "2" }]}
-              onChangeCallback={(value)=> {console.log(value)}}
+              options={[
+                { option: "Preço: baixo para alto", value: "1" },
+                { option: "Preço: alto para baixo", value: "2" },
+              ]}
+              onChangeCallback={(value) => {
+                console.log(value);
+              }}
             />
           </GridAtom>
-
         </GridAtom>
         <TabViewAtom
           header={

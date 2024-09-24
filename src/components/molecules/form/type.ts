@@ -20,15 +20,18 @@ type OptionsTypes = {
 };
 
 export interface FieldsStructure {
-  id: number;
+  id: number | string;
   label: string;
   name: string;
   type: FieldsTypes | string;
   columnSize: FieldsColumn | number;
   options: OptionsTypes[] | null;
   important: boolean;
-  default: string | number;
+  default: any;
   textError: string;
+  validate: {
+    externalValidation: boolean;
+  } | null
   placeholder: string;
   minlength: number;
   maxlength: number;
@@ -41,7 +44,7 @@ export interface GroupFields {
   title?: string;
   subTitle?: string;
   key?: string;
-  fields: FieldsStructure[];
+  fields: Array<Partial<FieldsStructure>>;
 }
 
 export type FieldsValueType =
@@ -60,8 +63,8 @@ export type GroupedDataType = {
 };
 
 export type ErrorStructure = {
-  groupId: number;
-  fieldId: number;
+  groupId: number | string;
+  fieldId: number | string;
   errorMessage: string;
 };
 export type ErrorFrormType = null | ErrorStructure;

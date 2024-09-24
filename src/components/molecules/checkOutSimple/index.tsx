@@ -74,6 +74,7 @@ export const CheckOutSimpleMolecule = () => {
       },
     };
     console.log("[PREV] [booking_flow]", prevData.data);
+    
     booking_flow(prevData)
       .then((response) => {
         if (response.status_code === 422) {
@@ -135,7 +136,7 @@ export const CheckOutSimpleMolecule = () => {
         externalApproval={i_reed}
         additionalFields={
           <InputCheckBoxAtom
-            id={"1000"}
+            id={"1000_i_reed_1"}
             name={"i_reed"}
             options={[
               {

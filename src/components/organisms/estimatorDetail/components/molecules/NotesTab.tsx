@@ -36,6 +36,9 @@ export const NotesTab = ({
   return (
     <GridAtom pt={2} style={{ minHeight: "100%" }}>
       <InputTextAtom
+        field={{
+          placeholder: "Escreva aqui as suas notas sobre esta coleção...",
+        }}
         style={{ minHeight: 312 }}
         variant="ghost"
         multiline
@@ -43,7 +46,6 @@ export const NotesTab = ({
         onChangeCallback={(value) => {
           setNoteData(value as string);
         }}
-        placeholder="Escreva aqui as suas notas sobre esta coleção..."
       />
       <ButtonAtom
         variant="outlined"

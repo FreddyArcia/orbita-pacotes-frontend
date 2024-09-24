@@ -8,9 +8,11 @@ export const MbWayFields = () => {
           Número de Telefone
         </LabelAtom>
         <InputTextAtom
-          id="ip_mbWay_phone_number"
           type="number"
-          placeholder="e.g. 000 000 000"
+          field={{
+            id: "ip_mbWay_phone_number",
+            placeholder: "e.g. 000 000 000",
+          }}
           defaultValue={``}
           onChangeCallback={() => {}}
         />

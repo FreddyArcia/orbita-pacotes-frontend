@@ -4,7 +4,12 @@ import {
   GetBookingsResponse,
   PreBookingResponse,
 } from "./bookings/type";
-import { GetCollectionFileResponse, GetCollectionsDetailsData, ListCollectionsData, UploadCollectionFileResponse } from "./collections/type";
+import {
+  GetCollectionFileResponse,
+  GetCollectionsDetailsData,
+  ListCollectionsData,
+  UploadCollectionFileResponse,
+} from "./collections/type";
 import {
   AvailabilityFlowResponse,
   Continent,
@@ -33,7 +38,8 @@ export type ResponsePackagesData =
   //Global
   | string
   | boolean
-  | Array<any>;
+  | Array<any>
+  | null;
 
 export interface ApiResponsePackages {
   status_code: number;
@@ -44,13 +50,12 @@ export interface ApiResponsePackages {
 export interface PackageDataIt {
   // packData
   uuid_id?: string;
-  
+
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;
   package_services: Array<PackageServices>;
 
   package_details: FullPackageDetails;
-
 }
 
 export type FullPackageData = {

@@ -14,7 +14,7 @@ import {
   ProductDetailsResponse,
   getAvailabilityFlowResponse,
 } from "./type";
-// import localData from "../../../api/testData/testPack.json";
+import localData from "../../../api/testData/testPack.json";
 import {
   appfolder_op,
   base_devdata,
@@ -99,12 +99,22 @@ export const availability_flow = async ({
   const folder = "availability_flow";
   try {
     if (devmode) {
-      return {
-        ...base_devdata,
-        data: {
-          request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
-        },
-      };
+      if (request_uuid) {
+        return {
+          ...base_devdata,
+          data: {
+            request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
+            ...localData,
+          },
+        };
+      } else {
+        return {
+          ...base_devdata,
+          data: {
+            request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
+          },
+        };
+      }
     }
 
     const prev_data = () => {

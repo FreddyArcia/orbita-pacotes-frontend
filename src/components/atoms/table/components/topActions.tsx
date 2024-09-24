@@ -48,10 +48,12 @@ export const TopActions = ({
       >
         <GridAtom style={{ flex: 10, maxWidth: !!extraNode ? 270 : 700, minWidth: 170 }}>
           <InputTextAtom
-            id="filter-text-box"
             type="text"
             onChangeCallback={onFilterTextBoxChanged}
-            placeholder="Pesquisar nos resultados"
+            field={{
+              id: "filter-text-box",
+              placeholder: "Pesquisar nos resultados"
+            }}
           />
         </GridAtom>
         {/* <GridAtom style={{ flex: "initial", width: "auto" }}>

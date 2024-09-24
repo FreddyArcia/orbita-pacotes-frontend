@@ -136,12 +136,14 @@ export const AddCollectionForm = ({
           <GridAtom style={{ flex: 1 }}>
             <LabelAtom htmlFor="name" children={"Nome do cliente"} important />
             <InputTextAtom
-              id="name"
               type="text"
-              name="name"
+              field={{
+                id: "name",
+                name: "name",
+                placeholder: "e.g. João",
+              }}
               erroForm={error && !formData?.name}
               defaultValue={formData?.name}
-              placeholder="e.g. João"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, name: value as string })
               }
@@ -154,12 +156,10 @@ export const AddCollectionForm = ({
               important
             />
             <InputTextAtom
-              id="ast_name"
               type="text"
-              name="name"
+              field={{ id: "ast_name", name: "name", placeholder: "e.g. João" }}
               defaultValue={formData?.last_name}
               erroForm={error && !formData?.last_name}
-              placeholder="e.g. Santos"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, last_name: value as string })
               }
@@ -174,12 +174,14 @@ export const AddCollectionForm = ({
               important
             />
             <InputTextAtom
-              id="email"
               type="email"
-              name="email"
+              field={{
+                id: "email",
+                name: "email",
+                placeholder: "e.g. orbita@orbitaviagens.com",
+              }}
               defaultValue={formData?.email}
               erroForm={error && !formData?.email}
-              placeholder="e.g. orbita@orbitaviagens.com"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, email: value as string })
               }
@@ -192,12 +194,15 @@ export const AddCollectionForm = ({
               important
             />
             <InputTextAtom
-              id="phone"
               type="tel"
-              name="phone"
+              field={{
+                id: "phone",
+                name: "phone",
+                placeholder: "e.g. +351 253 924 243",
+                maxlength: 15,
+              }}
               defaultValue={formData?.phone}
               erroForm={error && !formData?.phone}
-              placeholder="e.g. +351 253 924 243"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, phone: value as string })
               }
@@ -212,12 +217,14 @@ export const AddCollectionForm = ({
               important
             />
             <InputTextAtom
-              id="code"
               type="text"
-              name="code"
+              field={{
+                id: "code",
+                name: "code",
+                placeholder: "e.g. 954876354",
+              }}
               erroForm={error && !formData?.reference_code}
               defaultValue={formData?.reference_code}
-              placeholder="e.g. 954876354"
               onChangeCallback={(value) =>
                 setFormData({ ...formData, reference_code: value as string })
               }

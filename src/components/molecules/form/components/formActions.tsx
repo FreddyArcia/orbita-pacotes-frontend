@@ -1,6 +1,6 @@
 import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { Alert, Grid } from "@mui/material";
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { validateFields } from "../lib/validateFields";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { GroupFields, PreDataType } from "../type";
@@ -25,12 +25,13 @@ export const FormActions = ({
   actionBtnLabel,
   externalApproval,
 }: ActionsFormProps) => {
+  const [cantContinue, setCantContinue] = useState(false);
 
-  const cantContinue = useMemo(() => {
-    const validate = validateFields(groupsFields, formData);
-    const onError = !externalApproval || !!validate
-    
-    return onError;
+  useEffect(() => {
+    validateFields(groupsFields, formData).then((validate) => {
+      const value = !externalApproval || !!validate;
+      setCantContinue(value);
+    });
   }, [formData, groupsFields, externalApproval]);
 
   return (

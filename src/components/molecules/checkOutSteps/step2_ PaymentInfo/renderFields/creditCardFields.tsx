@@ -8,9 +8,11 @@ export const CreditCardFields = () => {
           Nome do Titular
         </LabelAtom>
         <InputTextAtom
-          id="ip_nome"
           type="text"
-          placeholder="e.g. João Santos"
+          field={{
+            id: "ip_nome",
+            placeholder: "e.g. João Santos",
+          }}
           defaultValue={``}
           onChangeCallback={() => {}}
         />
@@ -21,9 +23,11 @@ export const CreditCardFields = () => {
           Número do Cartão
         </LabelAtom>
         <InputTextAtom
-          id="ip_lastNome"
           type="number"
-          placeholder="e.g. 0000 1111 2222 3333"
+          field={{
+            id: "ip_lastNome",
+            placeholder: "e.g. 0000 1111 2222 3333",
+          }}
           defaultValue={""}
           onChangeCallback={() => {}}
         />
@@ -32,9 +36,11 @@ export const CreditCardFields = () => {
       <GridAtom md={5.5}>
         <LabelAtom htmlFor="ip_birthdate">Data de validade</LabelAtom>
         <InputTextAtom
-          id="ip_birthdate"
           type="date"
-          placeholder="DD/MM/AAAA"
+          field={{
+            id: "ip_birthdate",
+            placeholder: "DD/MM/AAAA",
+          }}
           defaultValue={""}
           onChangeCallback={() => {}}
         />
@@ -43,9 +49,11 @@ export const CreditCardFields = () => {
       <GridAtom md={5.5}>
         <LabelAtom htmlFor="ip_email">CVC</LabelAtom>
         <InputTextAtom
-          id="ip_email"
           type="number"
-          placeholder="e.g. 000"
+          field={{
+            id: "ip_email",
+            placeholder: "e.g. 000",
+          }}
           defaultValue={""}
           onChangeCallback={() => {}}
         />

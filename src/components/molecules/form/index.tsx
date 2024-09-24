@@ -44,8 +44,9 @@ export const FormModule = ({
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          const isFormDataValid = validateFields(visibleGroups, preData);
-          setErrorData(isFormDataValid);
+          validateFields(visibleGroups, preData).then((response) => {
+            setErrorData(response);
+          });
         }
       }}
     >

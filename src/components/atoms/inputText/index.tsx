@@ -6,44 +6,38 @@ import {
   useState,
 } from "react";
 import "./style.css";
+import { FieldsStructure } from "@/components/molecules/form/type";
+import { validateField } from "@/components/molecules/form/lib/validateFields";
 
 export type InputAtomProps = {
-  id?: string;
+  field: Partial<FieldsStructure>;
   cleanValue?: boolean;
-  name?: string;
   type?: HTMLInputTypeAttribute;
   disabled?: boolean;
-  placeholder?: string;
-  important?: boolean;
   onChangeCallback: (value: string | number) => void | undefined;
   erroForm?: boolean;
   defaultValue?: any;
   style?: React.CSSProperties | undefined;
-  minlength?: number;
-  maxlength?: number;
   multiline?: boolean;
   rows?: number;
   variant?: "main" | "ghost";
 };
 export const InputTextAtom = ({
-  cleanValue,
-  id,
+  field,
   type,
-  name,
+  cleanValue,
   disabled,
-  placeholder,
-  important,
   onChangeCallback,
   erroForm,
   defaultValue,
   style,
-  minlength,
-  maxlength,
   multiline,
   variant,
 }: InputAtomProps): ReactElement => {
   const [error, setError] = useState(false);
   const [value, setValue] = useState(defaultValue ?? "");
+  const [helperText, setHelperText] = useState("");
+  const { name, placeholder, minlength, maxlength, important, id } = field;
 
   useEffect(() => {
     setValue(defaultValue ?? "");
@@ -58,7 +52,18 @@ export const InputTextAtom = ({
 
   const validationAction = async (value: string | number) => {
     setValue(value);
-    important && value == "" ? setError(true) : setError(false);
+    const validateError = await validateField({
+      field,
+      value,
+    });
+    if (validateError) {
+      setError(true);
+      setHelperText(validateError.errorMessage);
+    } else {
+      setHelperText("");
+      setError(false);
+    }
+    // important && value == "" ? setError(true) : setError(false);
     onChangeCallback(value);
   };
 
@@ -68,39 +73,24 @@ export const InputTextAtom = ({
       className={`customTextField ${multiline ? "TextArea" : ""} ${
         variant ?? "main"
       }`}
-      error={error && value == ""}
-      helperText={
-        important && error && value == "" ? "Este campo é obrigatório." : ""
-      }
+      error={error}
+      helperText={helperText}
       multiline={multiline}
       rows={multiline && variant !== "ghost" ? 4 : undefined}
       type={type ?? "text"}
       inputProps={{ max: maxlength ?? 15, min: minlength ?? 0 }}
-      id={id ?? ""}
+      id={id?.toString() ?? ""}
       name={name ?? ""}
       onChange={(e) => {
         if (e.target.value.length <= (maxlength ?? 15)) {
-          setValue(
-            type === "number" && maxlength && Number(e.target.value) > maxlength
-              ? maxlength
-              : e.target.value
-          );
-          validationAction(
-            type === "number" && maxlength && Number(e.target.value) > maxlength
-              ? maxlength
-              : e.target.value
-          );
+          setValue(e.target.value);
+
+          //validationAction(e.target.value);
         }
       }}
-      // onBlur={(e) => {
-      //   const newValue = e.target.value;
-      //   if (!newValue) {
-      //     setError(true);
-      //   } else {
-      //     setError(false);
-      //   }
-      //   validationAction(newValue);
-      // }}
+      onBlur={(e) => {
+        validationAction(e.target.value);
+      }}
       value={
         type === "number" && maxlength && value > maxlength ? maxlength : value
       }

@@ -165,15 +165,14 @@ export const ChildSelect = ({
         <GridAtom direction="row" gap={1} style={{ flexFlow: "wrap" }}>
           {Array.from({ length: nChildren }, (_, index: number) => (
             <InputText
+              field={{ maxlength: 11, placeholder: "00" }}
               defaultValue={handleSetDefaultValue(index + 1)}
               key={index + 1}
               style={{ flex: 1 }}
-              maxlength={11}
               onChangeCallback={(value) =>
                 handleAgeChange(index, value as number)
               }
               type="number"
-              placeholder="00"
             />
           ))}
         </GridAtom>

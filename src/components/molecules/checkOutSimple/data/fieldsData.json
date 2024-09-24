@@ -15,8 +15,11 @@
         "default": "",
         "placeholder": "e.g. 123456",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": {
+          "externalValidation": true
+        },
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 2,
@@ -29,8 +32,9 @@
         "default": "",
         "placeholder": "e.g. João",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 3,
@@ -43,7 +47,8 @@
         "default": "",
         "placeholder": "e.g. +351 253924243",
         "textError": "",
-        "minlength": 0,
+        "validate": null,
+        "minlength": 9,
         "maxlength": 15
       },
       {
@@ -57,7 +62,8 @@
         "default": "",
         "placeholder": "e.g. +351 253924243",
         "textError": "",
-        "minlength": 0,
+        "validate": null,
+        "minlength": 9,
         "maxlength": 15
       }
     ]
@@ -77,9 +83,10 @@
         "options": null,
         "default": "",
         "textError": "",
+        "validate": null,
         "placeholder": "e.g. João",
-        "minlength": 0,
-        "maxlength": 200
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 2,
@@ -92,8 +99,9 @@
         "default": "",
         "placeholder": "e.g. Santos",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 3,
@@ -106,8 +114,9 @@
         "default": "",
         "placeholder": "e.g. Orbita Viagens",
         "textError": "",
+        "validate": null,
         "minlength": 0,
-        "maxlength": 200
+        "maxlength": 60
       },
       {
         "id": 4,
@@ -115,13 +124,14 @@
         "name": "person_birthday",
         "type": "date",
         "columnSize": 3,
-        "important": true,
+        "important": false,
         "options": null,
         "default": "",
         "placeholder": "",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 5,
@@ -134,8 +144,9 @@
         "default": "",
         "placeholder": "e.g. orbita@orbitaviagens.com",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 6,
@@ -148,6 +159,7 @@
         "default": "",
         "placeholder": "e.g. +351 253924243",
         "textError": "",
+        "validate": null,
         "minlength": 0,
         "maxlength": 15
       },
@@ -162,8 +174,9 @@
         "default": "",
         "placeholder": "e.g. 1600-239",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 20
       },
       {
         "id": 8,
@@ -181,8 +194,9 @@
         "default": "",
         "placeholder": "",
         "textError": "",
+        "validate": null,
         "minlength": 0,
-        "maxlength": 200
+        "maxlength": 60
       }
     ]
   },
@@ -204,8 +218,9 @@
         "default": "",
         "placeholder": "e.g. João",
         "textError": "",
+        "validate": null,
         "minlength": 0,
-        "maxlength": 200
+        "maxlength": 60
       },
       {
         "id": 2,
@@ -218,8 +233,9 @@
         "default": "",
         "placeholder": "e.g. Santos",
         "textError": "",
+        "validate": null,
         "minlength": 0,
-        "maxlength": 200
+        "maxlength": 60
       },
       {
         "id": 3,
@@ -232,8 +248,9 @@
         "default": "",
         "placeholder": "e.g. Orbita",
         "textError": "",
+        "validate": null,
         "minlength": 0,
-        "maxlength": 200
+        "maxlength": 60
       },
       {
         "id": 4,
@@ -246,8 +263,9 @@
         "default": "",
         "placeholder": "e.g. 123456789",
         "textError": "Em NIF, é obrigatório",
-        "minlength": 0,
-        "maxlength": 9999999999
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 5,
@@ -508,8 +526,9 @@
         "default": "PT",
         "placeholder": "e.g. Portugal",
         "textError": "PT",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 1,
+        "maxlength": 1
       },
       {
         "id": 6,
@@ -522,8 +541,9 @@
         "default": "",
         "placeholder": "e.g. Rua. Dr. ...",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 7,
@@ -536,8 +556,9 @@
         "default": "",
         "placeholder": "e.g. Porto",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
       },
       {
         "id": 8,
@@ -550,8 +571,9 @@
         "default": "",
         "placeholder": "e.g. 1600-239",
         "textError": "",
-        "minlength": 0,
-        "maxlength": 200
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 20
       }
     ]
   }

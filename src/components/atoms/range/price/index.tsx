@@ -52,12 +52,12 @@ export const RangePriceAtom = () => {
           style={{ position: "relative" }}
         >
           <InputTextAtom
+            field={{}}
             type="number"
             defaultValue={price[0]}
             onChangeCallback={(e) => {
               handleMinvalueInput(e as number);
             }}
-            placeholder=""
           />
           <span className="icon">
             <EuroRoundedIcon />
@@ -88,7 +88,7 @@ export const RangePriceAtom = () => {
             onChangeCallback={(e) => {
               setPrice([price[0], e as number]);
             }}
-            placeholder=""
+            field={{}}
           />
           <span className="icon">
             <EuroRoundedIcon />

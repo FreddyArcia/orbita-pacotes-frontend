@@ -61,17 +61,23 @@ export interface BookingResponse {
 export interface GetBookingsResponse {
   data: Array<GetBookingsData>;
 }
+
 export interface GetBookingsData {
   id: number;
   booking_uuid: string;
-  collections: Array<{ collection_uuid?: string | null }>;
+  collections: Array<{
+    collection_uuid?: string | null;
+    reference_code?: string;
+  }> | [];
   booking: string;
   refCode: string;
   state: "active" | "canceled" | "arquived";
   holder: string;
   checkin: string;
+  created_at: string;
   checkout: string;
 }
+
 export type GetBookingDetailsResponse = {
   booking: BookingData;
   tax_data: Array<TaxData>;
@@ -98,7 +104,7 @@ export interface BookingData {
   updated_at: string;
   is_external: boolean;
   booking_uuid: string;
-  provider_data: ProviderData
+  provider_data: ProviderData;
   booking_status: string;
   provider_token: string;
 }

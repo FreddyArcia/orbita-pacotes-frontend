@@ -35,7 +35,7 @@
     "placeholder": "e.g. João",
     "textError": "",
     "validate": null,
-    "minlength": 0,
+    "minlength": 3,
     "maxlength": 60
   },
   {
@@ -50,7 +50,7 @@
     "placeholder": "e.g. Santos",
     "textError": "",
     "validate": null,
-    "minlength": 0,
+    "minlength": 3,
     "maxlength": 60
   },
   {
@@ -75,7 +75,7 @@
     "textError": "",
     "validate": null,
     "minlength": 0,
-    "maxlength": 60
+    "maxlength": 1
   },
   {
     "id": 6,
@@ -337,7 +337,7 @@
     "placeholder": "e.g. Portugal",
     "textError": "",
     "validate": null,
-    "minlength": 0,
+    "minlength": 3,
     "maxlength": 60
   },
   {
@@ -352,7 +352,7 @@
     "placeholder": "Ingrese el número de empleados",
     "textError": "",
     "validate": null,
-    "minlength": 0,
+    "minlength": 1,
     "maxlength": 60
   },
   {
@@ -367,7 +367,7 @@
     "placeholder": "e.g. +351 253 924 243",
     "textError": "",
     "validate": null,
-    "minlength": 0,
+    "minlength": 3,
     "maxlength": 15
   },
   {
@@ -376,7 +376,7 @@
     "name": "guest_email",
     "type": "email",
     "columnSize": 3,
-    "important": true,
+    "important": false,
     "options": null,
     "default": "orbita@orbitaviagens.com",
     "placeholder": "e.g. orbita@orbitaviagens.com",

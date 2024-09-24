@@ -16,14 +16,11 @@ import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { distributionsText } from "@/api/utils";
 import { preBookingDataStore } from "@/store/packages/preBooking";
-import { booking_flow } from "@/api/packages/bookings";
-import {
-  BookingRequirements,
-  BookingResponse,
-} from "@/api/packages/bookings/type";
+import { BookingRequirements } from "@/api/packages/bookings/type";
 import { useCourier } from "@/lib/CourierContext";
 import { navigateTo } from "@/utils";
 import { bookingDataStore } from "@/store/packages/booking";
+import { useBookingFlow } from "@/hooks/apiQueri/useBookingFlow";
 
 export const CheckOutSimpleMolecule = () => {
   const { setCourier } = useCourier();
@@ -31,7 +28,7 @@ export const CheckOutSimpleMolecule = () => {
   const [packData] = useAtom(packDataStore);
   const [preBookingData] = useAtom(preBookingDataStore);
   const [testFormMode, setTestFormMode] = useState(false);
-
+  const { handleBookingFlow } = useBookingFlow();
   useEffect(() => {
     if (!packData ?? !preBookingData) {
       navigateTo("/custom-package");
@@ -74,61 +71,15 @@ export const CheckOutSimpleMolecule = () => {
       },
     };
     console.log("[PREV] [booking_flow]", prevData.data);
-    
-    booking_flow(prevData)
-      .then((response) => {
-        if (response.status_code === 422) {
-          console.error("[error] [Booking_flow]", response);
-          setCourier({
-            severity: "error",
-            type: "snackbar",
-            isOpen: true,
-            duration: 9000,
-            title: "Nenhum dado",
-            message:
-              "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
-          });
-        } else if (response.errorData) {
-          console.error("[error] [Booking_flow]", response);
-          setCourier({
-            severity: "error",
-            type: "snackbar",
-            isOpen: true,
-            duration: 9000,
-            title: response.errorData.name,
-            message: response.errorData.body,
-          });
-        } else {
-          console.log("[response] [booking_flow]", response);
-          setCourier({
-            severity: "success",
-            type: "snackbar",
-            isOpen: true,
-            duration: 9000,
-            message: "A Reserva foi efectuada com sucesso!",
-          });
-          setBookingData(response.data as BookingResponse);
-          setTimeout(() => {
-            navigateTo("check_out/sales_receipt");
-          }, 400);
-        }
-      })
-      .catch((error) => {
-        console.error("[error] [booking_flow]", error);
-      })
-      .finally(() => {
-        setTimeout(() => {
-          setCourier({
-            type: "loading",
-            isOpen: false,
-          });
-        }, 100);
-      });
+    handleBookingFlow(prevData, setBookingData);
   };
 
   return (
     <GridAtom gap={6}>
-      <ButtonAtom onClick={() => setTestFormMode(!testFormMode)} variant={testFormMode ? 'contained' : 'outlined'}>
+      <ButtonAtom
+        onClick={() => setTestFormMode(!testFormMode)}
+        variant={testFormMode ? "contained" : "outlined"}
+      >
         {testFormMode ? "Delete" : "Add"} Test Data
       </ButtonAtom>
       <FormModule

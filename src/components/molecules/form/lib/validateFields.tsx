@@ -9,12 +9,13 @@ import {
 
 export const validateFields = async (
   groupFields: GroupFields[],
-  preData: PreDataType
+  preData: PreDataType,
+  externalValidation: boolean
 ): Promise<ErrorFrormType> => {
   for (const group of groupFields) {
     for (const field of group.fields) {
       const value = preData ? preData[field.name!] : undefined;
-      const response = await validateField({ groupId: group.id, field, value });
+      const response = await validateField({ groupId: group.id, field, value, externalValidation: externalValidation });
       return response;
     }
   }
@@ -26,11 +27,14 @@ export const validateField = async ({
   groupId,
   field,
   value,
+  externalValidation
 }: {
   groupId?: number;
   field: Partial<FieldsStructure>;
   value: FieldsValueType;
+  externalValidation: boolean
 }): Promise<ErrorFrormType | null> => {
+
   if (field.important) {
     if (value === undefined || value === null) {
       return {
@@ -54,10 +58,8 @@ export const validateField = async ({
               `Debe tener entre ${field.minlength} y ${field.maxlength} caracteres.`,
           };
         }
-        if (field.validate?.externalValidation) {
-          console.log("field.validate?.externalValidation", field.name);
+        if (field.validate?.externalValidation && externalValidation) {
           if (field.name === "agency_ref") {
-            console.log('field.name === "agency_ref"');
             const reponse = await check_booking_reference(value as string);
             if (!reponse.data) {
               return {

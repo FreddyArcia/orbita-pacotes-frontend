@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { validateFields } from "../lib/validateFields";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { GroupFields, PreDataType } from "../type";
+import { scrollToTop } from "@/utils";
 interface ActionsFormProps {
   error: boolean | null;
   refreshPage?: () => void;
@@ -27,11 +28,22 @@ export const FormActions = ({
 }: ActionsFormProps) => {
   const [cantContinue, setCantContinue] = useState(false);
 
-  useEffect(() => {
-    validateFields(groupsFields, formData).then((validate) => {
+  const handleValidateFields = async (externalValidation: boolean) => {
+    const response = await validateFields(
+      groupsFields,
+      formData,
+      externalValidation
+    ).then((validate) => {
+      console.log("validateFields validate", validate, externalValidation);
       const value = !externalApproval || !!validate;
       setCantContinue(value);
+      return value
     });
+    return response
+  };
+
+  useEffect(() => {
+    handleValidateFields(false);
   }, [formData, groupsFields, externalApproval]);
 
   return (
@@ -81,7 +93,14 @@ export const FormActions = ({
           <ButtonAtom
             disabled={cantContinue}
             onClick={() => {
-              onCallBack();
+              handleValidateFields(true).then((response) => {
+                console.log('ButtonAtom handleValidateFields',response)
+                if (!response) {
+                  onCallBack();
+                } else {
+                  scrollToTop();
+                }
+              });
             }}
           >
             {actionBtnLabel}

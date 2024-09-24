@@ -167,7 +167,7 @@ export const arquive_booking = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: true
+        data: true,
       };
       return newData;
     }
@@ -177,6 +177,8 @@ export const arquive_booking = async ({
       booking_uuid: booking_uuid,
       archive: archive,
     };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/${folder}`,
@@ -222,6 +224,8 @@ export const get_booking_details = async ({
 
     const prev_data = { user: username, booking_uuid: booking_uuid };
 
+    console.log(`[PREV] [${folder}]`, prev_data);
+    
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/${folder}`,
       prev_data

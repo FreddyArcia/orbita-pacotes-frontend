@@ -40,8 +40,9 @@ export const useGetBookings = () => {
             return [];
           } else {
             const data = response.data as GetBookingsData[];
-            setState!(data);
-            return data;
+            const sortResp = data.sort((a, b) => b.created_at.localeCompare(a.created_at));
+            setState!(sortResp);
+            return sortResp;
           }
         }
         setState!([]);
@@ -50,6 +51,7 @@ export const useGetBookings = () => {
       .finally(() => {
         setLoading(false);
       });
+
     return response;
   };
   return { handleGetBookings, loading };

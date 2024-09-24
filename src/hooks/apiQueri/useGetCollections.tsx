@@ -42,8 +42,9 @@ export const useGetCollections = () => {
             return [];
           } else {
             const data = response.data as ListCollectionsData[];
-            setState!(data);
-            return data;
+            const sortResp = data.sort((a, b) => b.created_at.localeCompare(a.created_at));
+            setState!(sortResp);
+            return sortResp;
           }
         }
         setState!([]);

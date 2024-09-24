@@ -55,6 +55,7 @@ export const InputTextAtom = ({
     const validateError = await validateField({
       field,
       value,
+      externalValidation: field.validate?.externalValidation ?? false,
     });
     if (validateError) {
       setError(true);
@@ -85,12 +86,12 @@ export const InputTextAtom = ({
         if (e.target.value.length <= (maxlength ?? 15)) {
           setValue(e.target.value);
 
-          //validationAction(e.target.value);
+          validationAction(e.target.value);
         }
       }}
-      onBlur={(e) => {
-        validationAction(e.target.value);
-      }}
+      // onBlur={(e) => {
+      //    validationAction(e.target.value);
+      // }}
       value={
         type === "number" && maxlength && value > maxlength ? maxlength : value
       }

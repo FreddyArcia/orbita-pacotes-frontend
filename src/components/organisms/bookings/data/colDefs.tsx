@@ -1,6 +1,7 @@
 import { ColDefsType } from "@/components/atoms/table/type";
 import { ActionMenuTable } from "../components/actionMenuTable";
 import { GetBookingsData } from "@/api/packages/bookings/type";
+import { uxDateFormat } from "@/utils";
 
 type OnCallBack = (
   action: "add" | "move" | "deassociate" | "archive" | "dearchive",
@@ -30,7 +31,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       sortable: false,
       headerName: "",
       cellClass: "customCell",
-      minWidth: 40,
+      minWidth: 60,
       cellRenderer: (e) => {
         return handleActionMenu(e, data);
       },
@@ -81,10 +82,20 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       flex: 5,
     },
     {
+      field: "collections",
+      sortable: true,
+      headerName: "Coleção",
+      cellClass: "customCell",
+      cellRenderer: (e) => e.value[0]?.reference_code,
+      minWidth: 140,
+      flex: 5,
+    },
+    {
       field: "checkin",
       sortable: false,
       headerName: "Check-in",
       cellClass: "CellAction",
+      cellRenderer: (e) => uxDateFormat(e.value),
       minWidth: 140,
       flex: 2,
     },
@@ -93,6 +104,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       sortable: false,
       headerName: "Check-out",
       cellClass: "CellAction",
+      cellRenderer: (e) => uxDateFormat(e.value),
       minWidth: 140,
       flex: 2,
     },

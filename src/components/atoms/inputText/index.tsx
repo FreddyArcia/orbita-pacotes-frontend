@@ -53,6 +53,7 @@ export const InputTextAtom = ({
   const validationAction = async (value: string | number) => {
     setValue(value);
     const validateError = await validateField({
+      type,
       field,
       value,
       externalValidation: field.validate?.externalValidation ?? false,
@@ -65,6 +66,7 @@ export const InputTextAtom = ({
       setError(false);
     }
     // important && value == "" ? setError(true) : setError(false);
+    console.log('validationAction', type , value, field.minlength, validateError)
     onChangeCallback(value);
   };
 
@@ -85,7 +87,6 @@ export const InputTextAtom = ({
       onChange={(e) => {
         if (e.target.value.length <= (maxlength ?? 60)) {
           setValue(e.target.value);
-
           validationAction(e.target.value);
         }
       }}

@@ -225,7 +225,7 @@ export const get_booking_details = async ({
     const prev_data = { user: username, booking_uuid: booking_uuid };
 
     console.log(`[PREV] [${folder}]`, prev_data);
-    
+
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/${folder}`,
       prev_data

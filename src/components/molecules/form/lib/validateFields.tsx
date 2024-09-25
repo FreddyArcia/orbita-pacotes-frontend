@@ -6,6 +6,7 @@ import {
   GroupFields,
   PreDataType,
 } from "../type";
+import { HTMLInputTypeAttribute } from "react";
 
 export const validateFields = async (
   groupFields: GroupFields[],
@@ -15,7 +16,12 @@ export const validateFields = async (
   for (const group of groupFields) {
     for (const field of group.fields) {
       const value = preData ? preData[field.name!] : undefined;
-      const response = await validateField({ groupId: group.id, field, value, externalValidation: externalValidation });
+      const response = await validateField({
+        groupId: group.id,
+        field,
+        value,
+        externalValidation: externalValidation,
+      });
       return response;
     }
   }
@@ -24,17 +30,18 @@ export const validateFields = async (
 };
 
 export const validateField = async ({
+  type,
   groupId,
   field,
   value,
-  externalValidation
+  externalValidation,
 }: {
+  type?: HTMLInputTypeAttribute;
   groupId?: number;
   field: Partial<FieldsStructure>;
   value: FieldsValueType;
-  externalValidation: boolean
+  externalValidation: boolean;
 }): Promise<ErrorFrormType | null> => {
-
   if (field.important) {
     if (value === undefined || value === null) {
       return {
@@ -44,7 +51,7 @@ export const validateField = async ({
       };
     }
 
-    switch (field.type) {
+    switch (type) {
       case "text":
         if (
           value.toString().length < field.minlength! ||
@@ -55,7 +62,9 @@ export const validateField = async ({
             fieldId: field.id!,
             errorMessage:
               field.textError ||
-              `Debe tener entre ${field.minlength} y ${field.maxlength} caracteres.`,
+              `Deve ter entre ${field.minlength ?? 1} e ${
+                field.maxlength ?? 60
+              } caracteres.`,
           };
         }
         if (field.validate?.externalValidation && externalValidation) {
@@ -81,21 +90,41 @@ export const validateField = async ({
             groupId: groupId!,
             fieldId: field.id!,
             errorMessage:
-              field.textError || `El formato de ${field.label} no es válido.`,
+              field.textError || `O formato de é inválido.`,
           };
         }
         break;
 
       case "number":
         if (
-          Number(value) < field.minlength! ||
-          Number(value) > field.maxlength!
+          value.toString().length < field.minlength! ||
+          value.toString().length > field.maxlength!
         ) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
             errorMessage:
-              field.textError || `${field.label} debe ser un número.`,
+              field.textError ||
+              `Debe tener entre ${field.minlength ?? 1} y ${
+                field.maxlength ?? 60
+              } caracteres.`,
+          };
+        }
+        break;
+
+      case "tel":
+        if (
+          value.toString().length < field.minlength! ||
+          value.toString().length > field.maxlength!
+        ) {
+          return {
+            groupId: groupId!,
+            fieldId: field.id!,
+            errorMessage:
+              field.textError ||
+              `Debe tener entre ${field.minlength ?? 1} y ${
+                field.maxlength ?? 60
+              } caracteres.`,
           };
         }
         break;

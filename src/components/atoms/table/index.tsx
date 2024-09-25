@@ -45,13 +45,13 @@ export const TableAtom = ({
 
   useEffect(() => {
     gridRef.current?.api?.forEachNode((node: any) => {
-      if (
-        defaultSelectedRowId ||
-        (defaultSelectedRowIds &&
-          (node.data.id === defaultSelectedRowId ||
-            defaultSelectedRowIds?.includes(node.data.id)))
-      ) {
-        node.setSelected(true);
+      if (defaultSelectedRowId || defaultSelectedRowIds) {
+        if (
+          node.data.id === defaultSelectedRowId ||
+          defaultSelectedRowIds?.includes(node.data.id)
+        ) {
+          node.setSelected(true);
+        }
       }
     });
   }, [rowData, isGridReady, defaultSelectedRowId, defaultSelectedRowIds]);

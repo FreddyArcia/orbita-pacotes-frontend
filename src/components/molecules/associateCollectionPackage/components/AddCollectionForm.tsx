@@ -141,6 +141,8 @@ export const AddCollectionForm = ({
                 id: "name",
                 name: "name",
                 placeholder: "e.g. João",
+                important: true,
+                minlength: 3,
               }}
               erroForm={error && !formData?.name}
               defaultValue={formData?.name}
@@ -157,7 +159,13 @@ export const AddCollectionForm = ({
             />
             <InputTextAtom
               type="text"
-              field={{ id: "ast_name", name: "name", placeholder: "e.g. João" }}
+              field={{
+                id: "ast_name",
+                name: "name",
+                placeholder: "e.g. João",
+                important: true,
+                minlength: 3,
+              }}
               defaultValue={formData?.last_name}
               erroForm={error && !formData?.last_name}
               onChangeCallback={(value) =>
@@ -179,6 +187,8 @@ export const AddCollectionForm = ({
                 id: "email",
                 name: "email",
                 placeholder: "e.g. orbita@orbitaviagens.com",
+                important: true,
+                minlength: 3,
               }}
               defaultValue={formData?.email}
               erroForm={error && !formData?.email}
@@ -199,6 +209,8 @@ export const AddCollectionForm = ({
                 id: "phone",
                 name: "phone",
                 placeholder: "e.g. +351 253 924 243",
+                important: true,
+                minlength: 3,
                 maxlength: 15,
               }}
               defaultValue={formData?.phone}
@@ -222,6 +234,9 @@ export const AddCollectionForm = ({
                 id: "code",
                 name: "code",
                 placeholder: "e.g. 954876354",
+                important: true,
+                minlength: 3,
+                maxlength: 20,
               }}
               erroForm={error && !formData?.reference_code}
               defaultValue={formData?.reference_code}

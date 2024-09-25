@@ -38,11 +38,12 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       flex: 1,
     },
     {
-      field: "booking",
+      field: "created_at",
       sortable: true,
-      headerName: "Reserva",
+      headerName: "Criado",
       cellClass: "customCell",
-      minWidth: 140,
+      cellRenderer: (e) => uxDateFormat(e.value, true),
+      minWidth: 120,
       flex: 2,
     },
     {
@@ -51,16 +52,16 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       headerName: "Referência",
       cellClass: "customCell",
       minWidth: 140,
-      flex: 3,
+      flex: 4,
     },
     {
       field: "state",
       sortable: true,
-      filter: "agSetColumnFilter",
+      // filter: "agSetColumnFilter",
       headerName: "Estado",
       cellClass: "customCell",
-      minWidth: 140,
-      flex: 3,
+      minWidth: 100,
+      flex: 2,
       cellStyle: (params: any) => {
         if (params.value === "---") {
           return { color: "#8c3e3e" };
@@ -79,7 +80,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       headerName: "Titular",
       cellClass: "customCell",
       minWidth: 140,
-      flex: 5,
+      flex: 4,
     },
     {
       field: "collections",
@@ -88,15 +89,15 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       cellClass: "customCell",
       cellRenderer: (e) => e.value[0]?.reference_code,
       minWidth: 140,
-      flex: 5,
+      flex: 4,
     },
     {
       field: "checkin",
       sortable: false,
       headerName: "Check-in",
       cellClass: "CellAction",
-      cellRenderer: (e) => uxDateFormat(e.value),
-      minWidth: 140,
+      cellRenderer: (e) => uxDateFormat(e.value, true),
+      minWidth: 120,
       flex: 2,
     },
     {
@@ -104,8 +105,8 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       sortable: false,
       headerName: "Check-out",
       cellClass: "CellAction",
-      cellRenderer: (e) => uxDateFormat(e.value),
-      minWidth: 140,
+      cellRenderer: (e) => uxDateFormat(e.value, true),
+      minWidth: 120,
       flex: 2,
     },
   ];

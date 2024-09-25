@@ -144,6 +144,7 @@ export const AdultsInfoFields = ({
             field={{
               id: `iha_zip_code_${room_id}_${guestIndex}`,
               placeholder: "e.g. 1600-239",
+              maxlength: 15
             }}
             type="text"
             defaultValue={guestDataField?.zip_code}

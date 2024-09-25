@@ -102,3 +102,39 @@ export const check_booking_reference = async (
     return handleAppError(error, `[${folder}]`);
   }
 };
+
+export const check_collection_reference = async (
+  collection_reference: string
+): Promise<ApiResponsePackages> => {
+  const folder = "check_collection_reference";
+  try {
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: true,
+      };
+      return newData;
+    }
+    const prev_data = { collection_reference };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.status_code == 400 || response.error) {
+      const new_data = false;
+      return handleAppResponse(new_data, response.detail);
+    }
+
+    const new_data = true;
+
+    return handleAppResponse(new_data, response.detail);
+  } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};

@@ -46,8 +46,10 @@ export const TableAtom = ({
   useEffect(() => {
     gridRef.current?.api?.forEachNode((node: any) => {
       if (
-        node.data.id === defaultSelectedRowId ||
-        defaultSelectedRowIds?.includes(node.data.id)
+        defaultSelectedRowId ||
+        (defaultSelectedRowIds &&
+          (node.data.id === defaultSelectedRowId ||
+            defaultSelectedRowIds?.includes(node.data.id)))
       ) {
         node.setSelected(true);
       }
@@ -73,7 +75,6 @@ export const TableAtom = ({
       minWidth: 100,
     };
   }, []);
-
 
   return (
     <GridAtom gap={3} className="TableAtom">

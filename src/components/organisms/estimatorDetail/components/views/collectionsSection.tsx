@@ -43,20 +43,24 @@ export const CollectionsSection = ({
 
   return (
     <GridAtom gap={8}>
-      {state !== "in-progress" && renderSelectedByClients(state)}
+      {state !== "in-progress" && (
+        <>
+          {renderSelectedByClients(state)}
+          <CollectionList
+            collection_uuid={data.collection_uuid}
+            data={availability_requests}
+            variant={"selected-by-clients"}
+            onCallBack={(ids, action, variant) =>
+              onCallBack({ ids: ids, action: action, variant: variant })
+            }
+            state={state}
+          />
+        </>
+      )}
       <CollectionList
         collection_uuid={data.collection_uuid}
         data={availability_requests}
-        variant={"selected-by-clients"}
-        onCallBack={(ids, action, variant) =>
-          onCallBack({ ids: ids, action: action, variant: variant })
-        }
-        state={state}
-      />
-      <CollectionList
-        collection_uuid={data.collection_uuid}
-        data={availability_requests}
-        variant={"não-selecionado"}
+        variant={state !== "in-progress" ? "não-selecionado" : 'all'}
         onCallBack={(ids, action, variant) =>
           onCallBack({ ids: ids, action: action, variant: variant })
         }

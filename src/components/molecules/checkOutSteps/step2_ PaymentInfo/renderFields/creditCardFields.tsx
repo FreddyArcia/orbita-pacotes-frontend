@@ -19,14 +19,15 @@ export const CreditCardFields = () => {
       </GridAtom>
 
       <GridAtom md={12}>
-        <LabelAtom htmlFor="ip_lastNome" important={true}>
+        <LabelAtom htmlFor="ip_card" important={true}>
           Número do Cartão
         </LabelAtom>
         <InputTextAtom
           type="number"
           field={{
-            id: "ip_lastNome",
+            id: "ip_card",
             placeholder: "e.g. 0000 1111 2222 3333",
+            maxlength: 20
           }}
           defaultValue={""}
           onChangeCallback={() => {}}
@@ -47,12 +48,13 @@ export const CreditCardFields = () => {
       </GridAtom>
 
       <GridAtom md={5.5}>
-        <LabelAtom htmlFor="ip_email">CVC</LabelAtom>
+        <LabelAtom htmlFor="ip_cvc">CVC</LabelAtom>
         <InputTextAtom
           type="number"
           field={{
-            id: "ip_email",
+            id: "ip_cvc",
             placeholder: "e.g. 000",
+            maxlength:3
           }}
           defaultValue={""}
           onChangeCallback={() => {}}

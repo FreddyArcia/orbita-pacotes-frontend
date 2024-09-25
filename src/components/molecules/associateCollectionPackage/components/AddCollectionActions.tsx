@@ -1,7 +1,9 @@
-import { ButtonAtom, GridAtom } from "@/components/atoms";
+import { ButtonAtom, ColumnAtom, GridAtom, RowAtom } from "@/components/atoms";
 import useWindowSize from "@/hooks/useWindowSize";
 import { FormDataProps } from "./AddCollectionForm";
 import { CollectionActionType } from "../type";
+import { check_collection_reference } from "@/api/tools";
+import { useEffect, useState } from "react";
 
 export const AddCollectionActions = ({
   action,
@@ -13,7 +15,13 @@ export const AddCollectionActions = ({
   onCallBack: (data: string) => void;
 }) => {
   const { width } = useWindowSize();
-  const handleValidateFields = (formData: FormDataProps | null) => {
+  const [error, setError] = useState(false);
+
+  const handleRefValidation = async (refcode: string) => {
+    return await check_collection_reference(refcode);
+  };
+
+  const handleValidateFields = () => {
     if (
       !formData ||
       !formData.name ||
@@ -27,6 +35,12 @@ export const AddCollectionActions = ({
     return false;
   };
 
+  useEffect(() => {
+    if (formData?.reference_code) {
+      setError(false);
+    }
+  }, [formData?.reference_code]);
+
   return (
     <GridAtom gap={4} style={{ width: "100%" }}>
       <hr
@@ -37,32 +51,48 @@ export const AddCollectionActions = ({
           position: "relative",
         }}
       />
-      <GridAtom
-        direction="row"
-        justifyContent="flex-end"
+      <RowAtom
+        justifyContent="space-between"
+        alignItems="center"
         gap={4}
         style={{ flexFlow: "wrap" }}
       >
-        <GridAtom direction="row" gap={4} style={{ flex: 2, maxWidth: 280 }}>
-          <ButtonAtom
-            variant="outlined"
-            className="linkStyle"
-            style={{ flex: "initial", minWidth: 100 }}
-            onClick={() => onCallBack("cancel")}
-          >
-            Cancelar
-          </ButtonAtom>
-          <ButtonAtom
-            disabled={handleValidateFields(formData)}
-            style={{ flex: "initial", minWidth: 100 }}
-            onClick={() => {
-              onCallBack("continue");
-            }}
-          >
-            {action === "create" ? "Criar coleção" : "Guardar"}
-          </ButtonAtom>
-        </GridAtom>
-      </GridAtom>
+        {error && (
+          <ColumnAtom flex={2} style={{ color: "#d82f39" }}>
+            A referência {formData?.reference_code} já está a ser utilizada,
+            escolha outra referência.
+          </ColumnAtom>
+        )}
+        <ColumnAtom flex={2} style={{ minWidth: 220 }}>
+          <RowAtom justifyContent="flex-end" gap={4}>
+            <ButtonAtom
+              variant="outlined"
+              className="linkStyle"
+              style={{ flex: "initial", minWidth: 100 }}
+              onClick={() => onCallBack("cancel")}
+            >
+              Cancelar
+            </ButtonAtom>
+            <ButtonAtom
+              disabled={handleValidateFields()}
+              style={{ flex: "initial", minWidth: 100 }}
+              onClick={() => {
+                handleRefValidation(formData?.reference_code!).then((ress) => {
+                  const value = ress.data as boolean;
+                  if (value) {
+                    onCallBack("continue");
+                    setError(false);
+                  } else {
+                    setError(true);
+                  }
+                });
+              }}
+            >
+              {action === "create" ? "Criar coleção" : "Guardar"}
+            </ButtonAtom>
+          </RowAtom>
+        </ColumnAtom>
+      </RowAtom>
     </GridAtom>
   );
 };

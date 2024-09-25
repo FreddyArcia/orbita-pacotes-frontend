@@ -181,6 +181,7 @@ export const TaxInfoFields = ({
             id: "if_zip_code",
             placeholder: "e.g. 1600-239",
             important: true,
+            maxlength: 15
           }}
           erroForm={false}
           type="text"

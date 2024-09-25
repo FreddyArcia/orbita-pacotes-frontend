@@ -12,6 +12,7 @@ export const MbWayFields = () => {
           field={{
             id: "ip_mbWay_phone_number",
             placeholder: "e.g. 000 000 000",
+            maxlength:15
           }}
           defaultValue={``}
           onChangeCallback={() => {}}

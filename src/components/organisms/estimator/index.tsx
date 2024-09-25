@@ -41,13 +41,14 @@ export const EstimatorOrganism = () => {
                 <TableAtom
                   filter
                   onlyOne
-                  length={10}
+                  length={20}
                   tableStyle="table"
                   rowData={gridData! ?? []}
                   mainColDefs={colDefs()}
                   onCellClicked={(e) => {
                     navigateTo("estimator/detail/" + e.data.collection_uuid);
                   }}
+                  defaultSelectedRowId={undefined}
                   externalGridRef={gridRef}
                   extraActionNode={
                     <ExtraActionNode

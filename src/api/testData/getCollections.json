@@ -41,7 +41,6 @@
           "person_data_id": 12
         }
       ],
-      "collection_id": 1,
       "reference_code": "test",
       "collection_uuid": "84a21c3f-7290-499c-9877-e84b9caa36ac"
     },
@@ -86,9 +85,54 @@
           "person_data_id": 12
         }
       ],
-      "collection_id": 1,
       "reference_code": "test 2",
       "collection_uuid": "84a21c3f-7290-499c-9877-e84b9caa36ac"
+    },
+    {
+      "notes": null,
+      "state": "in-progress",
+      "active": true,
+      "user_id": "automacao",
+      "created_at": "2024-09-24 16:50:44.114364",
+      "deleted_at": null,
+      "updated_at": "2024-09-24 16:50:44.114364",
+      "person_data": [
+        {
+          "name": "Raceland",
+          "email": "hello@evolsign.com",
+          "phone": "910217425",
+          "company": null,
+          "birthday": null,
+          "zip_code": null,
+          "last_name": "Raceland",
+          "person_data_id": 64
+        }
+      ],
+      "reference_code": "Ref-2",
+      "collection_uuid": "6946b3fb-a2a7-4b8f-aef5-9c9cffc2bf6f"
+    },
+    {
+      "notes": null,
+      "state": "in-progress",
+      "active": true,
+      "user_id": "automacao",
+      "created_at": "2024-09-24 17:10:06.271125",
+      "deleted_at": null,
+      "updated_at": "2024-09-24 17:10:06.271125",
+      "person_data": [
+        {
+          "name": "Raceland",
+          "email": "hello@evolsign.com",
+          "phone": "910217425",
+          "company": null,
+          "birthday": null,
+          "zip_code": null,
+          "last_name": "Raceland",
+          "person_data_id": 71
+        }
+      ],
+      "reference_code": "ref-156",
+      "collection_uuid": "c14fa532-089c-4152-8ce2-9ff370bea393"
     }
   ]
 }

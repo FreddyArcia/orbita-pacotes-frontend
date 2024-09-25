@@ -19,7 +19,7 @@ export const NavBarActions = ({
           <ColumnAtom style={{ flex: "none", width: "auto" }}>
             <AddAction onCallBack={(action) => handleSelected(true, action)} />
           </ColumnAtom>
-        ) : (
+        ) : state !== "in-progress" ?(
           <ColumnAtom style={{ flex: "none", width: "auto" }}>
             <DeleteAction
               uuid={collection_uuid}
@@ -28,7 +28,7 @@ export const NavBarActions = ({
               onCallBack={(action) => handleSelected(false, action)}
             />
           </ColumnAtom>
-        )}
+        ): ''}
         <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <SendAction />
         </ColumnAtom>

@@ -16,7 +16,6 @@ export const collectionActions: HeaderActionsType[] = [
 export const notesActions: HeaderActionsType[] = ["deactivate", "delete"];
 export const stateOptions = [
   { option: "Em progresso", value: "in-progress" },
-  { option: "Enviado", value: "sent" },
   { option: "Pendente", value: "pending" },
   { option: "Reservado", value: "reserved" },
 ];

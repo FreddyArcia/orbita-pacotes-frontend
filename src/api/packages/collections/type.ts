@@ -18,6 +18,7 @@ export interface GetCollectionsData {
   updated_at: string;
   person_data: PersonData[];
   collection_id?: number;
+  id?: number;
   reference_code: string;
   collection_uuid: string;
 }

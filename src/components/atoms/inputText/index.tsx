@@ -79,11 +79,11 @@ export const InputTextAtom = ({
       multiline={multiline}
       rows={multiline && variant !== "ghost" ? 4 : undefined}
       type={type ?? "text"}
-      inputProps={{ max: maxlength ?? 15, min: minlength ?? 0 }}
+      inputProps={{ max: maxlength ?? 60, min: minlength ?? 0 }}
       id={id?.toString() ?? ""}
       name={name ?? ""}
       onChange={(e) => {
-        if (e.target.value.length <= (maxlength ?? 15)) {
+        if (e.target.value.length <= (maxlength ?? 60)) {
           setValue(e.target.value);
 
           validationAction(e.target.value);

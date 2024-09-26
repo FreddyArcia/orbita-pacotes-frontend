@@ -46,11 +46,11 @@ const FieldConstructor = ({
         minWidth: 220,
         maxWidth:
           width > 1023
-            ? `calc(${sizeWidth(field.columnSize!)} - 12px)`
+            ? `calc(${sizeWidth(field.columnSize!)} - 0px)`
             : width > 790
-            ? `calc(${sizeWidth(field.columnSize! + 1)} - 12px)`
+            ? `calc(${sizeWidth(field.columnSize! + 1)} - 0px)`
             : width > 490
-            ? `calc(${sizeWidth(field.columnSize! + 3)} - 12px)`
+            ? `calc(${sizeWidth(field.columnSize! + 3)} - 0px)`
             : `100%`,
       }}
     >

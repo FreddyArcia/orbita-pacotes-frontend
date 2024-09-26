@@ -7,7 +7,7 @@ export const GroupConstructor = ({
   groupsFields,
   setPreData,
 }: {
-  errorForm: ErrorFrormType;
+  errorForm?: ErrorFrormType | null;
   groupsFields: GroupFields[];
   setPreData: React.Dispatch<any>;
 }) => {

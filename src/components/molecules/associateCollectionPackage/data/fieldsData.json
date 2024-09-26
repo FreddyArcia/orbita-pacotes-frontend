@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "",
+    "groupName": "create_data",
+    "fields": [
+      {
+        "id": 1,
+        "label": "Nome do cliente",
+        "name": "name",
+        "type": "text",
+        "columnSize": 6,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. João",
+        "textError": "",
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
+      },
+      {
+        "id": 2,
+        "label": "Apelido do cliente",
+        "name": "last_name",
+        "type": "text",
+        "columnSize": 6,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. Santos",
+        "textError": "",
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
+      },
+      {
+        "id": 3,
+        "label": "Email do cliente",
+        "name": "email",
+        "type": "email",
+        "columnSize": 6,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. orbita@orbitaviagens.com",
+        "textError": "",
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 60
+      },
+      {
+        "id": 4,
+        "label": "Número de telemóvel do cliente",
+        "name": "phone",
+        "type": "phone",
+        "columnSize": 6,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. +351 253924243",
+        "textError": "",
+        "validate": null,
+        "minlength": 3,
+        "maxlength": 15
+      },
+      {
+        "id": 5,
+        "label": "Código de referência",
+        "name": "reference_code",
+        "type": "text",
+        "columnSize": 12,
+        "important": true,
+        "options": null,
+        "default": "",
+        "placeholder": "e.g. 954876354",
+        "textError": "",
+        "validate": {
+          "externalValidation": true
+        },
+        "minlength": 3,
+        "maxlength": 60
+      }
+    ]
+  }
+]

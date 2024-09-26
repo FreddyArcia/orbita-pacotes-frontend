@@ -43,12 +43,52 @@ export interface PreBookingInfo {
   }>;
   total?: number;
 }
+interface FormAgencyData {
+  clientPhone: string;
+  name: string;
+  phone: string;
+  ref: string;
+}
+
+interface FormPersonData {
+  birthday: string;
+  company: string;
+  email: string;
+  last_name: string;
+  name: string;
+  phone: string;
+}
+
+type FormGuestData = FormPersonData & {
+  nationality: string;
+  sex: string;
+  title: string;
+};
+interface FormTaxData {
+  company: string;
+  last_name: string;
+  name: string;
+
+  address: string;
+  city: string;
+  country: string;
+  information: string;
+  nif: string;
+  zip_code: string;
+}
+
+export interface FormDataBooking {
+  agency_data: Array<FormAgencyData>;
+  person_data: Array<FormPersonData>;
+  guest_data: Array<FormGuestData>;
+  tax_data: Array<FormTaxData>;
+}
 
 export interface BookingRequirements {
   data: {
     provider: string;
     request_uuid: string;
-    form_data: any;
+    form_data: Partial<FormDataBooking>;
   };
 }
 

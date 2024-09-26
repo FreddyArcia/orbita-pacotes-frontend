@@ -111,7 +111,7 @@ export const check_collection_reference = async (
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: true,
+        data: false,
       };
       return newData;
     }

@@ -1,78 +1,24 @@
 import { ButtonAtom, GridAtom, InputCheckBoxAtom } from "@/components/atoms";
-import useAddGroupFields from "../form/hook/useAddGroupFields";
-import gatewayFieldsData from "./data/gatewayFieldsData.json";
-import gatewayFieldsDataDEV from "./data/gatewayFieldsDataDEV.json";
-import fieldData from "./data/fieldsData.json";
-import fieldDataDEV from "./data/fieldsDataDEV.json";
-import { groupingFormData } from "../form/lib/transformData";
-import { PreDataType } from "../form/type";
 import { ExtraInfo } from "../extraInfo";
-//import { navigateTo } from "@/utils";
 import { FormModule } from "../form";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import "./style.css";
 
 import { useAtom } from "jotai";
-import { packDataStore } from "@/store/packages/packDataAtom";
-import { distributionsText } from "@/api/utils";
 import { preBookingDataStore } from "@/store/packages/preBooking";
-import { BookingRequirements } from "@/api/packages/bookings/type";
-import { useCourier } from "@/lib/CourierContext";
 import { navigateTo } from "@/utils";
-import { bookingDataStore } from "@/store/packages/booking";
-import { useBookingFlow } from "@/hooks/apiQueri/useBookingFlow";
+import { useCheckOutSimple } from "./hooks/useCheckOutSimple";
 
 export const CheckOutSimpleMolecule = () => {
-  const { setCourier } = useCourier();
-  const [, setBookingData] = useAtom(bookingDataStore);
-  const [packData] = useAtom(packDataStore);
   const [preBookingData] = useAtom(preBookingDataStore);
   const [testFormMode, setTestFormMode] = useState(false);
-  const { handleBookingFlow } = useBookingFlow();
-  useEffect(() => {
-    if (!packData ?? !preBookingData) {
-      navigateTo("/custom-package");
-    }
-  }, [packData, preBookingData]);
 
-  const quantity = useMemo(() => {
-    const availability = packData.package_search?.availability_request;
-    if (!availability) {
-      return 0;
-    }
-    return distributionsText(
-      availability.distributions.length,
-      [availability.distributions.reduce((sum, item) => sum + item.adults, 0)],
-      [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
-    ).quantity;
-  }, [packData.package_search?.availability_request]);
+  const { extendedGroupsFields, handleSendData, loading, error } =
+    useCheckOutSimple(testFormMode);
 
   const keys = ["tax_information"];
 
   const [i_reed, setI_reed] = useState<boolean>(false);
-
-  const extendedGroupsFields = useAddGroupFields({
-    groupsFields: testFormMode ? fieldDataDEV : fieldData,
-    quantity,
-    newData: testFormMode ? gatewayFieldsDataDEV : gatewayFieldsData,
-  });
-  const handleSendData = (data: PreDataType) => {
-    setCourier({
-      type: "loading",
-      isOpen: true,
-    });
-    const groupingData = groupingFormData(data);
-
-    const prevData: BookingRequirements = {
-      data: {
-        provider: packData.package_search?.package_details.provider!,
-        form_data: groupingData,
-        request_uuid: preBookingData.request_uuid,
-      },
-    };
-    console.log("[PREV] [booking_flow]", prevData.data);
-    handleBookingFlow(prevData, setBookingData);
-  };
 
   return (
     <GridAtom gap={6}>
@@ -83,6 +29,7 @@ export const CheckOutSimpleMolecule = () => {
         {testFormMode ? "Delete" : "Add"} Test Data
       </ButtonAtom>
       <FormModule
+        error={error}
         actionBtnLabel="Finalizar Reserva"
         externalApproval={i_reed}
         additionalFields={
@@ -96,7 +43,6 @@ export const CheckOutSimpleMolecule = () => {
               },
             ]}
             onChangeCallback={(value) => {
-              // console.log("[CheckOutSimpleMolecule] [value]", value.i_reed);
               setI_reed(Boolean(value.i_reed));
             }}
           />
@@ -105,6 +51,8 @@ export const CheckOutSimpleMolecule = () => {
         keysList={keys}
         info={<ExtraInfo data={preBookingData.prebooking_standard_data} />}
         onCallBack={handleSendData}
+        onGoBackCallBack={() => navigateTo("/package-details")}
+        loading={loading}
       />
     </GridAtom>
   );

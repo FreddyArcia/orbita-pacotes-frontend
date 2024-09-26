@@ -1,12 +1,11 @@
-import { ButtonAtom, GridAtom } from "@/components/atoms";
-import { Alert, Grid } from "@mui/material";
+import { ButtonAtom, ColumnAtom, GridAtom, RowAtom } from "@/components/atoms";
+import { Alert, CircularProgress } from "@mui/material";
 import { useEffect, useState } from "react";
 import { validateFields } from "../lib/validateFields";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
-import { GroupFields, PreDataType } from "../type";
-import { scrollToTop } from "@/utils";
+import { ErrorFrormType, GroupFields, PreDataType } from "../type";
 interface ActionsFormProps {
-  error: boolean | null;
+  error: ErrorFrormType[] | null;
   refreshPage?: () => void;
   goBack?: () => void;
   onCallBack: () => void;
@@ -14,10 +13,13 @@ interface ActionsFormProps {
   groupsFields: GroupFields[];
   externalApproval: boolean;
   actionBtnLabel: string;
+  actionBackBtnLabel?: string;
+  loading: boolean;
 }
 
 export const FormActions = ({
-  error,
+  error: externalError,
+  loading,
   formData,
   refreshPage,
   goBack,
@@ -25,32 +27,42 @@ export const FormActions = ({
   groupsFields,
   actionBtnLabel,
   externalApproval,
+  actionBackBtnLabel,
 }: ActionsFormProps) => {
-  const [cantContinue, setCantContinue] = useState(false);
+  const [canContinue, setCanContinue] = useState(false);
+  const [error, setError] = useState<ErrorFrormType[] | null>(null);
 
-  const handleValidateFields = async (externalValidation: boolean) => {
+  const handleValidateFields = async () => {
     const response = await validateFields(
       groupsFields,
-      formData,
-      externalValidation
+      formData
     ).then((validate) => {
-      console.log("validateFields validate", validate, externalValidation);
-      const value = !externalApproval || !!validate;
-      setCantContinue(value);
-      return value
+      const isError = validate?.length! > 0;
+      const value = externalApproval && !isError;
+      return value;
     });
-    return response
+    setCanContinue(response);
+    if (response) {
+      setError(externalError ?? null);
+    }
+    return response;
   };
 
   useEffect(() => {
-    handleValidateFields(false);
+    handleValidateFields();
   }, [formData, groupsFields, externalApproval]);
+
+  useEffect(() => {
+    if (externalError) {
+      setError(externalError);
+    }
+  }, [externalError]);
 
   return (
     <GridAtom>
-      <GridAtom direction="row" justifyContent="flex-end">
-        <Grid item p={1}>
-          {error && (
+      <RowAtom justifyContent="space-between" alignItems="center" gap={2}>
+        <ColumnAtom flex={2}>
+          {error && externalError && (
             <Alert
               severity="error"
               style={{
@@ -58,54 +70,56 @@ export const FormActions = ({
                 pointerEvents: "none",
               }}
             >
-              ** Os campos marcados com um asterisco vermelho (*) são
-              obrigatórios para continuar.
+              {error.length > 0
+                ? error[0]?.errorMessage
+                : " ** Os campos marcados com um asterisco vermelho (*) são obrigatórios para continuar."}
             </Alert>
           )}
-        </Grid>
-        {goBack && (
-          <Grid item p={1}>
-            <ButtonAtom
-              onClick={() => {
-                goBack();
-              }}
-              variant="outlined"
-              className="linkStyle"
-              startIcon={<ArrowBackIosNewRoundedIcon />}
-            >
-              Voltar
-            </ButtonAtom>
-          </Grid>
-        )}
-        {refreshPage && (
-          <Grid item p={1}>
-            <ButtonAtom
-              onClick={() => {
-                refreshPage();
-              }}
-              variant="outlined"
-            >
-              Limpar Formulário
-            </ButtonAtom>
-          </Grid>
-        )}
-        <Grid p={1}>
-          <ButtonAtom
-            disabled={cantContinue}
-            onClick={() => {
-              handleValidateFields(true).then((response) => {
-                console.log('ButtonAtom handleValidateFields',response)
-                if (!response) {
-                  onCallBack();
+        </ColumnAtom>
+        <ColumnAtom flex={1}>
+          <RowAtom justifyContent="flex-end" gap={2}>
+            {goBack && (
+              <ButtonAtom
+                disabled={loading}
+                onClick={() => {
+                  goBack();
+                }}
+                className="linkStyle"
+                startIcon={
+                  !actionBackBtnLabel ?? <ArrowBackIosNewRoundedIcon />
                 }
-                scrollToTop();
-              });
-            }}
-          >
-            {actionBtnLabel}
-          </ButtonAtom>
-        </Grid>
-      </GridAtom>
+              >
+                {actionBackBtnLabel ?? "Voltar"}
+              </ButtonAtom>
+            )}
+            {refreshPage && (
+              <ButtonAtom
+                disabled={loading}
+                onClick={() => {
+                  refreshPage();
+                }}
+                variant="outlined"
+              >
+                {"Limpar Formulário"}
+              </ButtonAtom>
+            )}
+            <ButtonAtom
+              disabled={!canContinue || loading}
+              onClick={() => {
+                handleValidateFields()
+                  .then((response) => {
+                    if (response) {
+                      onCallBack();
+                    }
+                    // scrollToTop();
+                  })
+              }}
+            >
+              {loading ? <CircularProgress size={24} /> : actionBtnLabel}
+            </ButtonAtom>
+          </RowAtom>
+        </ColumnAtom>
+      </RowAtom>
     </GridAtom>
   );
 };

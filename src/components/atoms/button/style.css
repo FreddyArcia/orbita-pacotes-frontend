@@ -105,6 +105,9 @@
 .generalBtn.linkStyle.Mui-disabled svg * {
   fill: #c7c7ca;
 }
+.MuiButtonBase-root.generalBtn.linkStyle.Mui-disabled {
+  border: 0px
+}
 
 .resetStyles.MuiButtonBase-root {
   background-color: transparent;

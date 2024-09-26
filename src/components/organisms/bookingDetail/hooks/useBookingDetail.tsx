@@ -230,6 +230,17 @@ export const useBookingDetail = (
       { option: "Agente", value: agency_data[0].name },
       { option: "Telefone do cliente", value: agency_data[0].client_phone },
     ];
+    if (bookingData.collections && bookingData.collections.length > 0) {
+      return [
+        ...presetData,
+        {
+          option: "Coleção atual",
+          value: `${bookingData.collections.map((i, inx) => {
+            return inx === 0 ? i.reference_code : `, ${i.reference_code}`;
+          })}`,
+        },
+      ];
+    }
     return presetData;
   }, [bookingData]);
 
@@ -264,17 +275,7 @@ export const useBookingDetail = (
       },
       { option: "Estado", value: booking.booking_status },
     ];
-    if (bookingData.collections && bookingData.collections.length > 0) {
-      return [
-        ...presetData,
-        {
-          option: "Coleção atual",
-          value: `${bookingData.collections.map((i, inx) => {
-            return inx === 0 ? i.reference_code : ", " + i.reference_code;
-          })}`,
-        },
-      ];
-    }
+
     return presetData;
   }, [bookingData]);
 

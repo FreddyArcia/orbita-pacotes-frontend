@@ -1,26 +1,27 @@
-import { GridAtom, SpaceAtom } from "@/components/atoms";
+import { GridAtom } from "@/components/atoms";
 import { Box } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GroupConstructor, FormActions } from "./components";
 import useGroupVisibility from "./hook/useGroupVisibility";
-import { useAtom } from "jotai";
-import { packDataStore } from "@/store/packages/packDataAtom";
 import { validateFields } from "./lib/validateFields";
-import { navigateTo } from "@/utils";
 import { ErrorFrormType, FormModuleProps, PreDataType } from "./type";
 
 export const FormModule = ({
+  actionBackBtnLabel,
   externalApproval,
   additionalFields,
   actionBtnLabel,
   groupsFields,
+  onGoBackCallBack,
   onCallBack,
   keysList,
   info,
+  loading,
+  error: externalError,
 }: FormModuleProps) => {
-  const [_packData] = useAtom(packDataStore);
   const [preData, setPreData] = useState<PreDataType | null>(null);
-  const [errorForm, setErrorData] = useState<ErrorFrormType>(null);
+  const [error, setError] = useState<ErrorFrormType[] | null>(externalError);
+
 
   const visibleGroups = useGroupVisibility({
     groupsFields,
@@ -31,6 +32,12 @@ export const FormModule = ({
   const handleFormActions = () => {
     onCallBack(preData);
   };
+
+  useEffect(() => {
+    if (externalError) {
+      setError(externalError);
+    }
+  }, [externalError]);
 
   return (
     <Box
@@ -44,30 +51,31 @@ export const FormModule = ({
       onKeyDown={(e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          validateFields(visibleGroups, preData, true).then((response) => {
-            setErrorData(response);
+          validateFields(visibleGroups, preData).then((response) => {
+            setError(response);
           });
         }
       }}
     >
       <GridAtom gap={8}>
         <GroupConstructor
-          errorForm={errorForm}
+          errorForm={error ? error[0] : null}
           setPreData={setPreData}
           groupsFields={visibleGroups}
         />
         {info}
         {additionalFields}
         <FormActions
-          error={false}
+          error={error}
           formData={preData}
           groupsFields={visibleGroups}
           onCallBack={handleFormActions}
           actionBtnLabel={actionBtnLabel}
+          actionBackBtnLabel={actionBackBtnLabel}
           externalApproval={externalApproval ?? false}
-          goBack={() => navigateTo("/package-details")}
+          goBack={onGoBackCallBack}
+          loading={loading}
         />
-        <SpaceAtom v={75} />
       </GridAtom>
     </Box>
   );

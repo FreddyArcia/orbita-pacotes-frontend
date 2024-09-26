@@ -1,4 +1,3 @@
-import { check_booking_reference } from "@/api/tools";
 import {
   ErrorFrormType,
   FieldsStructure,
@@ -6,13 +5,13 @@ import {
   GroupFields,
   PreDataType,
 } from "../type";
-import { HTMLInputTypeAttribute } from "react";
 
 export const validateFields = async (
   groupFields: GroupFields[],
-  preData: PreDataType,
-  externalValidation: boolean
-): Promise<ErrorFrormType> => {
+  preData: PreDataType
+): Promise<ErrorFrormType[] | null> => {
+  const errors: ErrorFrormType[] = [];
+
   for (const group of groupFields) {
     for (const field of group.fields) {
       const value = preData ? preData[field.name!] : undefined;
@@ -20,28 +19,26 @@ export const validateFields = async (
         groupId: group.id,
         field,
         value,
-        externalValidation: externalValidation,
       });
-      return response;
+      if (response) {
+        errors.push(response);
+      }
     }
   }
-
-  return null;
+  return errors.length > 0 ? errors : null;
 };
 
 export const validateField = async ({
-  type,
   groupId,
   field,
   value,
-  externalValidation,
 }: {
-  type?: HTMLInputTypeAttribute;
   groupId?: number;
   field: Partial<FieldsStructure>;
   value: FieldsValueType;
-  externalValidation: boolean;
 }): Promise<ErrorFrormType | null> => {
+  const minlength = field.minlength ?? 1;
+  const maxlength = field.maxlength ?? 60;
   if (field.important) {
     if (value === undefined || value === null) {
       return {
@@ -51,37 +48,18 @@ export const validateField = async ({
       };
     }
 
-    switch (type) {
+    switch (field.type) {
       case "text":
-        if (
-          value.toString().length < field.minlength! ||
-          value.toString().length > field.maxlength!
-        ) {
+        if (minlength || maxlength) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
             errorMessage:
               field.textError ||
-              `Deve ter entre ${field.minlength ?? 1} e ${
-                field.maxlength ?? 60
-              } caracteres.`,
+              `Deve ter entre ${minlength} e ${maxlength} caracteres.`,
           };
         }
-        if (field.validate?.externalValidation && externalValidation) {
-          if (field.name === "agency_ref") {
-            const reponse = await check_booking_reference(value as string);
-            if (!reponse.data) {
-              return {
-                groupId: groupId!,
-                fieldId: field.id!,
-                errorMessage:
-                  field.textError ||
-                  `Esta referência já está a ser utilizada!!`,
-              };
-            }
-          }
-        }
-        break;
+        return null;
 
       case "email":
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -89,49 +67,40 @@ export const validateField = async ({
           return {
             groupId: groupId!,
             fieldId: field.id!,
+            fieldName: field.name,
             errorMessage:
-              field.textError || `O formato de é inválido.`,
+              field.textError || `O formato de ${field.label} é inválido.`,
           };
         }
-        break;
+        return null;
 
       case "number":
-        if (
-          value.toString().length < field.minlength! ||
-          value.toString().length > field.maxlength!
-        ) {
+        if (minlength || maxlength) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
             errorMessage:
               field.textError ||
-              `Debe tener entre ${field.minlength ?? 1} y ${
-                field.maxlength ?? 60
-              } caracteres.`,
+              `Debe tener entre ${minlength} y ${maxlength} caracteres.`,
           };
         }
-        break;
+        return null;
 
       case "tel":
-        if (
-          value.toString().length < field.minlength! ||
-          value.toString().length > field.maxlength!
-        ) {
+        if (minlength || maxlength) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
             errorMessage:
               field.textError ||
-              `Debe tener entre ${field.minlength ?? 1} y ${
-                field.maxlength ?? 60
-              } caracteres.`,
+              `Debe tener entre ${minlength} y ${maxlength} caracteres.`,
           };
         }
-        break;
+        return null;
 
       default:
         // Si el tipo de campo no es reconocido, podríamos simplemente continuar o lanzar un error
-        break;
+        return null;
     }
   }
 

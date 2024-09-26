@@ -65,16 +65,21 @@ export type GroupedDataType = {
 export type ErrorStructure = {
   groupId: number | string;
   fieldId: number | string;
+  fieldName?: string;
   errorMessage: string;
 };
 export type ErrorFrormType = null | ErrorStructure;
 
 export interface FormModuleProps {
+  error: ErrorFrormType[] | null
   actionBtnLabel: string;
+  actionBackBtnLabel?: string;
   onCallBack: (data: PreDataType) => void;
+  onGoBackCallBack: () => void;
   groupsFields: GroupFields[];
   info?: React.ReactNode;
   keysList?: string[];
   additionalFields?: React.ReactNode;
   externalApproval?: boolean;
+  loading: boolean
 }

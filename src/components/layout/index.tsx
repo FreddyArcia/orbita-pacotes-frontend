@@ -1,36 +1,69 @@
-import React, { ReactElement } from "react"
-import NavBar from "./navTabs"
-import {GridAtom, SideBarAtom, StepperAtomType} from "../atoms"
-import './style.css'
+import React, { ReactElement, useEffect, useState } from "react";
+import NavBar from "./navTabs";
+import { GridAtom, SideBarAtom, StepperAtomType } from "@/components/atoms";
+import { useCourier, CourierProvider, Courier } from "@/lib/CourierContext";
+import { LoadingModal, DialogModal, SnackBarModal } from "./components";
+
+import "./style.css";
 
 export type LayoutType = {
-    children: React.ReactNode
-    layoutType?: {
-        type: number
-        sideBar: ReactElement | undefined
+  children: React.ReactNode;
+  layoutType?: {
+    type: number;
+    sideBar: ReactElement | undefined;
+  };
+  stepper?: StepperAtomType;
+};
+
+const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
+  const { courier, setCourier } = useCourier();
+
+  const [snackbarData, setSnackbarData] = useState<Courier | null>(null);
+  const [dialogData, setDialogData] = useState<Courier | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (courier.type === "snackbar") {
+      setSnackbarData(courier);
+      if (courier.isOpen && courier.duration) {
+        setTimeout(() => {
+          setCourier({ type: "snackbar", isOpen: false });
+        }, courier.duration);
+      }
     }
-    stepper?: StepperAtomType
-}
+    if (courier.type === "dialog") {
+      setDialogData(courier);
+    }
+    if (courier.type === "loading") {
+      setLoading(courier.isOpen);
+    }
+  }, [courier, setCourier]);
 
-const Layout = ({children, layoutType, stepper}:LayoutType ) => {
-    return (
-        <GridAtom direction="row" alignItems="stretch">
-            <GridAtom nameClass={`${layoutType?.sideBar ? 'withSideBar' : ''}`}> 
-                <NavBar stepper={stepper} layoutType={layoutType?.type} tabs={[
-                        // { label: 'Resultados Globais', path: '/' },
-                        { label: 'Reservas', path: '/bookings' },
-                        { label: 'Comparador', path: '/' },
-                    ]} />
-                
-                {
-                    children
-                }
-            </GridAtom>
-            {
-                layoutType?.sideBar ? <SideBarAtom>{layoutType?.sideBar}</SideBarAtom> : ''
-            }
-        </GridAtom>
-    )
-}
+  return (
+    <GridAtom direction="row" alignItems="stretch">
+      <GridAtom className={`${layoutType?.sideBar ? "withSideBar" : ""}`}>
+        <NavBar
+          stepper={stepper}
+          layoutType={layoutType?.type!}
+          tabs={[
+            { label: "Orçamentador", path: "/estimator" },
+            { label: "Reservas", path: "/bookings" },
+            { label: "Pesquisa", path: "/" },
+          ]}
+        />
+        {children}
+        {snackbarData && <SnackBarModal {...snackbarData} />}
+        {dialogData && <DialogModal {...dialogData} />}
+        {loading && <LoadingModal />}
+      </GridAtom>
+      {layoutType?.sideBar && <SideBarAtom>{layoutType?.sideBar}</SideBarAtom>}
+    </GridAtom>
+  );
+};
 
-export default Layout
+const Layout = (props: LayoutType) => (
+  <CourierProvider>
+    <LayoutContent {...props} />
+  </CourierProvider>
+);
+export default Layout;

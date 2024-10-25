@@ -1,0 +1,82 @@
+[
+  {
+    "actionLabel": "Albânia",
+    "itemsList": [
+      {
+        "itemLabel": "Costas y Castillos de Albania",
+        "itemLabel2": "AlbaniaTours",
+        "value": "costas_y_castillos_de_albania"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Armênia",
+    "itemsList": [
+      {
+        "itemLabel": "Monasterios de Armenia",
+        "itemLabel2": "ArmeniaViajes",
+        "value": "monasterios_de_armenia"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Azerbaijão",
+    "itemsList": [
+      {
+        "itemLabel": "Descubre Bakú",
+        "itemLabel2": "AzeriAdventures",
+        "value": "descubre_baku"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Belarus",
+    "itemsList": [
+      {
+        "itemLabel": "Herencia de Minsk",
+        "itemLabel2": "BelarusExplora",
+        "value": "herencia_de_minsk"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Chipre",
+    "itemsList": [
+      {
+        "itemLabel": "Sol y Mar en Chipre",
+        "itemLabel2": "ChipreDestinos",
+        "value": "sol_y_mar_en_chipre"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Espanha",
+    "itemsList": [
+      {
+        "itemLabel": "Ruta del Flamenco",
+        "itemLabel2": "EspañaCultural",
+        "value": "ruta_del_flamenco"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Mônaco",
+    "itemsList": [
+      {
+        "itemLabel": "Lujo en Mônaco",
+        "itemLabel2": "MonacoExclusivo",
+        "value": "lujo_en_monaco"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Portugal",
+    "itemsList": [
+      {
+        "itemLabel": "Historias de Lisboa",
+        "itemLabel2": "PortugalPaseos",
+        "value": "historias_de_lisboa"
+      }
+    ]
+  }
+]

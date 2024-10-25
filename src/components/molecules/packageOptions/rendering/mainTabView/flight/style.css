@@ -1,0 +1,16 @@
+.FlightGrid .FlightGrid_Card .MuiAccordion-gutters.accordionAtom {
+  border: none;
+  padding: 0;
+}
+.FlightGrid .accordionAtom .MuiButtonBase-root,
+.FlightGrid .accordionAtom .MuiButtonBase-root.Mui-expanded {
+  padding: calc(var(--baceSize) * 4);
+  min-height: initial;
+}
+
+.FlightGrid .MuiAccordion-gutters.accordionAtom::before {
+  display: none;
+}
+.FlightGrid .MuiCollapse-vertical .MuiAccordion-region .MuiAccordionDetails-root {
+  padding: 0 0 calc(var(--baceSize) * 2);
+}

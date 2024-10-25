@@ -1,0 +1,89 @@
+import { GridAtom, TableAtom, TitleAtom } from "@/components/atoms";
+import { colDefs } from "./data/colDefs";
+import { useState } from "react";
+import { AssociateCollectionActions } from "./components/associateCollectionActions";
+import { AddCollectionForm } from "./components/AddCollectionForm";
+import { ItemColectionDetail } from "./components/itemColectionDetail";
+import { useAssociateCollection } from "./hooks/useAssociateCollection";
+import { ListCollectionsData } from "@/api/packages/collections/type";
+import { AssociateCollectionProps } from "./type";
+import { CircularProgress } from "@mui/material";
+
+export const AssociateCollection = (
+  props: Partial<AssociateCollectionProps>
+) => {
+  const { onlyAdd, data, action } = props;
+
+  const {
+    loading,
+    gridData,
+    dataActualCollection,
+    dataToMoveBooking,
+    itemSelected,
+    setItemSelected,
+    handleActions,
+    handleGetCollections,
+  } = useAssociateCollection(props);
+
+  const [addNewColection, setAddNewColection] = useState(onlyAdd ?? false);
+
+  if (addNewColection || onlyAdd) {
+    return (
+      <AddCollectionForm
+        data={data}
+        action={action ?? "create"}
+        onlyAdd={onlyAdd}
+        setAddNewColection={(value) => {
+          handleGetCollections();
+          setAddNewColection(value);
+        }}
+        handleCloseDialog={handleActions}
+      />
+    );
+  }
+
+  return (
+    <GridAtom gap={4} style={{ width: "100%" }}>
+      {action === "move" ? (
+        <GridAtom gap={2}>
+          <GridAtom gap={1}>
+            <TitleAtom type="h2">Mover de coleção</TitleAtom>
+            <p>Selecione coleção para a qual pretende mover esta reserva.</p>
+          </GridAtom>
+          {dataActualCollection && (
+            <ItemColectionDetail data={dataActualCollection} />
+          )}
+        </GridAtom>
+      ) : (
+        <GridAtom>
+          <TitleAtom type="h2">Associar a coleção</TitleAtom>
+          <p>Selecione coleção para associar a esta reserva.</p>
+        </GridAtom>
+      )}
+      {(loading && !gridData) ?? (loading && !dataToMoveBooking) ? (
+        <CircularProgress />
+      ) : (
+        <GridAtom>
+          <TableAtom
+            rowData={action === "move" ? dataToMoveBooking! : gridData!}
+            mainColDefs={colDefs()}
+            tableStyle="list"
+            onlyOne={true}
+            length={5}
+            filter
+            onCellClicked={(e: { data: ListCollectionsData }) => {
+              console.log("[EstimatorContent TableAtom]", e.data);
+              setItemSelected(e.data);
+            }}
+          />
+        </GridAtom>
+      )}
+      <AssociateCollectionActions
+        loading={loading}
+        itemSelected={itemSelected}
+        setAddNewColection={setAddNewColection}
+        handleCloseDialog={handleActions}
+      />
+    </GridAtom>
+  );
+};

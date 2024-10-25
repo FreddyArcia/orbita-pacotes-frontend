@@ -1,0 +1,328 @@
+{
+  "data": {
+    "booking": {
+      "provider": "newblue",
+      "created_at": "2024-08-20 15:08:26.061162",
+      "updated_at": "2024-08-20 15:08:26.061162",
+      "is_external": false,
+      "booking_uuid": "a4cdfcae-fc8c-428c-8fde-578e8f1372b7",
+      "provider_data": {
+        "token": "6000080",
+        "booking_data": {
+          "alerts": [],
+          "status": "OK",
+          "bookingReference": "6000080"
+        }
+      },
+      "booking_status": "active",
+      "provider_token": "6000080"
+    },
+    "tax_data": [
+      {
+        "nif": "123456789",
+        "city": "Porto",
+        "name": "João",
+        "address": "Rua Dr Mario",
+        "company": "Orbita",
+        "country": "PT",
+        "zip_code": "1600-239",
+        "last_name": "Santos",
+        "tax_information": false
+      }
+    ],
+    "guest_data": [
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      },
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      },
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      },
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "title": "",
+        "company": "+351 253 924 243",
+        "birthday": "1980-09-21",
+        "insurance": "",
+        "last_name": "Santos",
+        "nationality": "PT"
+      }
+    ],
+    "agency_data": [
+      {
+        "ref": "Ref123456",
+        "name": "João",
+        "phone": "+351 253 924 243",
+        "client_phone": "+351 253 924 243"
+      }
+    ],
+    "person_data": [
+      {
+        "name": "João",
+        "email": "orbita@orbitaviagens.com",
+        "phone": "+351 253 924 243",
+        "company": "Orbita Viagens",
+        "birthday": "1990-10-02",
+        "zip_code": "1600-239",
+        "last_name": "Santos"
+      }
+    ],
+    "observations": [
+      {
+        "text": "A la llegada al país deben presentarse los formulario de migración, aduana y el de salud pública-COVID19. Se tramitan de forma online en: inm.gob.mx/fmme/publico/solicitud.html y www.vuelaseguro.com"
+      },
+      {
+        "text": "Derecho de Aprovechamiento de Bienes de Dominio Público: El estado de Quintana Roo aplica una nueva tasa obligatoria de 244 pesos (aprox. 11,77 Usd) a los visitantes extranjeros mayores de 15 años. Esta tasa deberá abonarse a la salida del país. Se aconseja tramitar el pago online en: www.visitax.gob.mx antes de la llegada o durante su estancia.   "
+      },
+      {
+        "text": "\t\r\nLa tasa de salida del país está incluida en el precio del viaje"
+      }
+    ],
+    "payment_dates": [],
+    "selected_data": {
+      "package_hotel": {
+        "hotel_stays": [
+          {
+            "id": 7,
+            "hotels": [
+              {
+                "id": 7,
+                "image": "https://cdn-newblue.optigest.net/w2m_esp/202010/HTL_3105.jpg",
+                "stars": 5,
+                "hotel_name": "Dreams Dominicus La Romana",
+                "hotel_state": "OK",
+                "distributions": [
+                  {
+                    "id": 7,
+                    "rooms": [
+                      {
+                        "id": 7,
+                        "price": 1051,
+                        "currency": null,
+                        "room_type": "Preferred Club Deluxe Pool/Tropical View",
+                        "pension_type": "AI"
+                      }
+                    ]
+                  }
+                ],
+                "hotel_address": "Playa Bayahibe, La Altagracia Codigo Postal 23101, Dominican Republic Tel: 1.809.221.0303 Tel: 1.809.833.0220",
+                "hotel_description": "Estancia en Bayahibe y la Romana"
+              }
+            ],
+            "check_in": "2024-10-24",
+            "check_out": "2024-10-31"
+          }
+        ]
+      },
+      "package_flight": [
+        {
+          "id": 3,
+          "price": 0,
+          "currency": "Euro",
+          "option_type": "included",
+          "inbound_flight": {
+            "id": 5,
+            "price": 0,
+            "status": "OK",
+            "currency": "Euro",
+            "flight_time": "13:20:00",
+            "flight_class": "T",
+            "flight_dates": {
+              "landing_data": {
+                "day": "FRI",
+                "time": "11:55:00",
+                "location": "Madrid",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-11-01",
+                "airport_code": "MAD",
+                "flight_number": "3410"
+              },
+              "take_off_data": {
+                "day": "THU",
+                "time": "22:35:00",
+                "location": "Santo Domingo",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-10-31",
+                "airport_code": "SDQ",
+                "flight_number": "3410"
+              }
+            },
+            "baggage_weight": "",
+            "kind_flight_fare": ""
+          },
+          "outbound_flight": {
+            "id": 6,
+            "price": 0,
+            "status": "OK",
+            "currency": "Euro",
+            "flight_time": "2:20:00",
+            "flight_class": "T",
+            "flight_dates": {
+              "landing_data": {
+                "day": "THU",
+                "time": "19:10:00",
+                "location": "Santo Domingo",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-10-24",
+                "airport_code": "SDQ",
+                "flight_number": "3409"
+              },
+              "take_off_data": {
+                "day": "THU",
+                "time": "16:50:00",
+                "location": "Madrid",
+                "airlineName": "World2Fly",
+                "flight_date": "2024-10-24",
+                "airport_code": "MAD",
+                "flight_number": "3409"
+              }
+            },
+            "baggage_weight": "",
+            "kind_flight_fare": ""
+          }
+        }
+      ],
+      "package_details": {
+        "currency": "Euro",
+        "net_price": "700.00",
+        "price_pvp": "0.00",
+        "total_price": "4767.00",
+        "product_code": "W2BAYCNSD2",
+        "commition_value": "4067.00",
+        "committion_taxes": "0.00",
+        "commissionable_price": "4067.00",
+        "commition_percentage": "14.68",
+        "noncommissionable_price": "700.00"
+      },
+      "package_services": [
+        {
+          "id": 19,
+          "type": "transfer",
+          "image": "",
+          "price": 0,
+          "title": "Traslado Directo Aeropuerto Santo Domingo - Hotel en Bayahibe (Aeropuerto / )",
+          "currency": "Euro",
+          "description": "Transfer service from the airport to the lodging",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 20,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Asistencia en destino R. Dominicana W2F (Aeropuerto /  Aeropuerto)",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 21,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Asignación de Asientos",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 22,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Facturación en mostrador y embarque preferente",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 23,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Set Comfort W2Fly a bordo",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 24,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Servicio de bebidas en el vuelo - QUALITY",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 25,
+          "type": "service",
+          "image": "",
+          "price": 0,
+          "title": "Fiesta White Sunset exclusiva Newblue con bebidas incluidas",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 26,
+          "type": "insurance",
+          "image": "",
+          "price": 0,
+          "title": "Seguro Inclusión PLUS",
+          "currency": "Euro",
+          "description": "",
+          "option_type": "included",
+          "selection_type": "single"
+        },
+        {
+          "id": 27,
+          "type": "transfer",
+          "image": "",
+          "price": 0,
+          "title": "Traslado Directo Hotel en Bayahibe - Aeropuerto Santo Domingo (Sunscape Dominicus La Romana / Aeropuerto)",
+          "currency": "Euro",
+          "description": "Transfer service from the lodging to the airport",
+          "option_type": "included",
+          "selection_type": "single"
+        }
+      ]
+    },
+    "emission_conditions": [],
+    "cancellation_conditions": []
+  },
+  "details": "Success Get Booking details for b06db534-04d8-4245-bedb-90a1aab1bb3c",
+  "status_code": "200"
+}

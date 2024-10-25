@@ -1,4 +1,4 @@
-.dividingLineAtom {
+.dividingLineAtom, .vertivalOrientation {
     display: block;
     height: auto;
     transform: scale(.9);

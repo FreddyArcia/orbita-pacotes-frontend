@@ -3,48 +3,82 @@ import TagAtom from "../tag";
 import TitleAtom from "../title";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 
-type HotelOperatorAndStarsAtomType = {
+export type LayoutHotelOperStars = {
+  starsInLineBreak?: boolean;
+}
+
+interface HotelOperatorAndStarsProps {
+  title?: string;
   useTag: boolean;
   tagLabel?: string;
-  starsCuantity: number;
-  title?: string;
+  className?: string;
+  starsCuantity: number | string;
+  style?: React.CSSProperties;
+  layout?: LayoutHotelOperStars;
 };
-
+export function renderStars(starsCuantity: number) {
+  const stars = [];
+  for (let i = 0; i < 5; i++) {
+    stars.push(
+      <StarRoundedIcon
+        key={i}
+        style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }}
+      />
+    );
+  }
+  return stars;
+}
 export const HotelOperatorAndStarsAtom = ({
-  useTag,
-  tagLabel,
-  starsCuantity,
   title,
-}: HotelOperatorAndStarsAtomType) => {
-    function renderStars(starsCuantity:number) {
-        const stars = [];
-        for (let i = 0; i < 5; i++) {
-            stars.push(
-                <StarRoundedIcon key={i} style={{ color: i < starsCuantity ? "#E8C467" : "#cbd5db" }} />
-            );
-        }
-        return stars;
-    }
+  style,
+  useTag,
+  layout,
+  tagLabel,
+  className,
+  starsCuantity,
+}: HotelOperatorAndStarsProps) => {
   return (
-    <GridAtom gap={1}>
-        {useTag &&
-            <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>
-        }
-      <GridAtom direction="row" alignItems="center" gap={1} style={{flexFlow: 'wrap'}}>
-        <GridAtom style={{ flex: "none", width: "initial"}}>
-          <TitleAtom type="h3">{title ?? "Nome do Hotel"}</TitleAtom>
-        </GridAtom>
+    <GridAtom gap={1} className={className}>
+      {useTag && <TagAtom>{tagLabel ?? "Operadora"}</TagAtom>}
+      <GridAtom
+        direction="row"
+        alignItems="center"
+        gap={1}
+        style={{ ...style, flexFlow: "wrap" }}
+      >
         <GridAtom
-        style={{ flex: 'none', minWidth: 175, width: "initial"}}
-          direction="row"
-          justifyContent="flex-start"
-        > 
-        {
-            renderStars(starsCuantity)
-        }
-        {
-            starsCuantity > 5 && <span style={{fontSize: '12px',position: 'relative', top: 2, left: 3}}>(+{starsCuantity - 5})</span>
-        }
+          style={{
+            flex: "initial",
+            width: "auto",
+            maxWidth: "initial",
+            minWidth: "inherit",
+          }}
+        >
+          <TitleAtom type="h3" style={{ lineHeight: 1.3 }}>
+            {title ?? "Nome do Hotel"}
+            {layout?.starsInLineBreak ? <br /> : " "}
+            <span
+              style={{
+                position: "relative",
+                display: "inline-block",
+                top: -1,
+              }}
+            >
+              {renderStars(Number(starsCuantity))}
+              {Number(starsCuantity) > 5 && (
+                <span
+                  style={{
+                    fontSize: "12px",
+                    position: "relative",
+                    top: 2,
+                    left: 3,
+                  }}
+                >
+                  (+{Number(starsCuantity) - 5})
+                </span>
+              )}
+            </span>
+          </TitleAtom>
         </GridAtom>
       </GridAtom>
     </GridAtom>

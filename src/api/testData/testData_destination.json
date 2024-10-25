@@ -1,0 +1,340 @@
+[
+  {
+    "id": 1,
+    "continent": "Africa",
+    "countries": [
+      {
+        "id": 1,
+        "country": "Angola",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Visita a la Fortaleza de São Miguel",
+            "operator": "AngoTours"
+          },
+          {
+            "id": 2,
+            "package": "Excursión a las Cataratas de Kalandula",
+            "operator": "AngoTours"
+          },
+          {
+            "id": 3,
+            "package": "Safari en el Parque Nacional de Kissama",
+            "operator": "AngoTours"
+          },
+          {
+            "id": 4,
+            "package": "Recorrido por la Isla de Mussulo",
+            "operator": "AngoTours"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "country": "Benin",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Tour por el Parque Nacional de Pendjari",
+            "operator": "BeninAventuras"
+          },
+          {
+            "id": 2,
+            "package": "Visita al Palacio Real de Abomey",
+            "operator": "BeninAventuras"
+          },
+          {
+            "id": 3,
+            "package": "Excursión a la Puerta del No Retorno en Ouidah",
+            "operator": "BeninAventuras"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "country": "Chade",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Expedición al Lago Chad y al Desierto del Sahara",
+            "operator": "ChadeExplorers"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "country": "Gana",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Tour por el Fuerte de Cape Coast",
+            "operator": "GhanaTours"
+          },
+          {
+            "id": 2,
+            "package": "Visita a las Cascadas de Boti",
+            "operator": "GhanaTours"
+          },
+          {
+            "id": 3,
+            "package": "Safari en el Parque Nacional Mole",
+            "operator": "GhanaTours"
+          },
+          {
+            "id": 4,
+            "package": "Excursión a la Playa de Kokrobite",
+            "operator": "GhanaTours"
+          },
+          {
+            "id": 5,
+            "package": "Recorrido por el Lago Volta",
+            "operator": "GhanaTours"
+          },
+          {
+            "id": 6,
+            "package": "Visita al Jardín Botánico de Aburi",
+            "operator": "GhanaTours"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "continent": "América",
+    "countries": [
+      {
+        "id": 1,
+        "country": "Argentina",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Aventura en la Patagonia",
+            "operator": "ArgentinaExcursiones"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "country": "Brasil",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Carnaval en Río",
+            "operator": "BrasilFiestaTours"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "country": "Canadá",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Exploración de las Montañas Rocosas",
+            "operator": "CanadaAventura"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "country": "México",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Descubrimiento de Chichen Itzá",
+            "operator": "MexicoHistorico"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "country": "Venezuela",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Explora el Salto Ángel - VenezuelaNatural",
+            "operator": "VenezuelaNatural"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "continent": "Ásia",
+    "countries": [
+      {
+        "id": 1,
+        "country": "Afeganistão",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Visita a los Lagos de Band-e Amir",
+            "operator": "AfghanAdventures"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "country": "Bangladesh",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Exploración del Sundarbans",
+            "operator": "BanglaTours"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "country": "Camboja",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Descubrimiento de Angkor Wat",
+            "operator": "CambojaViajes"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "country": "China",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Aventura en la Gran Muralla",
+            "operator": "ChinaExplorers"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "country": "Egito",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Crucero por el Nilo",
+            "operator": "EgiptoNavega"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "country": "Filipinas",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Inmersión en Palawan",
+            "operator": "FilipinasParaíso"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "country": "Índia",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Viaje al Taj Mahal",
+            "operator": "IndiaDescubre"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "continent": "Europa",
+    "countries": [
+      {
+        "id": 1,
+        "country": "Albânia",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Costas y Castillos de Albania",
+            "operator": "AlbaniaTours"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "country": "Armênia",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Monasterios de Armenia",
+            "operator": "ArmeniaViajes"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "country": "Azerbaijão",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Descubre Bakú",
+            "operator": "AzeriAdventures"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "country": "Belarus",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Herencia de Minsk",
+            "operator": "BelarusExplora"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "country": "Chipre",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Sol y Mar en Chipre",
+            "operator": "ChipreDestinos"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "country": "Espanha",
+        "packages": [
+          {
+            "id": 6,
+            "package": "Ruta del Flamenco",
+            "operator": "EspañaCultural"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "country": "Mônaco",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Lujo en Mônaco",
+            "operator": "MonacoExclusivo"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "country": "Portugal",
+        "packages": [
+          {
+            "id": 1,
+            "package": "Historias de Lisboa",
+            "operator": "PortugalPaseos"
+          }
+        ]
+      }
+    ]
+  }
+]

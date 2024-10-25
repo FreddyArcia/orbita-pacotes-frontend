@@ -1,11 +1,13 @@
 import { createContext, useEffect, useMemo, useState } from "react";
 import { GridAtom, ContainerAtom } from "../../atoms";
-import { StepperAtomType } from "../../atoms/stepper";
-import CheckOutStepsMolecule from "../../molecules/checkOutSteps";
-import ActionButtonsMolecule from "../../molecules/checkOutSteps/actionButtons";
 import CheckOutSideBarMolecule from "../../molecules/checkOutSideBar";
 import { FormContextType, DataFormType } from "./type";
 import { defaultDataForm } from "./testData";
+import { CheckOutSimpleMolecule } from "@/components/molecules";
+import { useAtom } from "jotai";
+import { packDataStore } from "@/store/packages/packDataAtom";
+import { CircularProgress } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 export const CheckoutMainContext = createContext<FormContextType | undefined>(
   undefined
@@ -13,16 +15,20 @@ export const CheckoutMainContext = createContext<FormContextType | undefined>(
 
 export type CheckoutOrganismType = {
   setLayoutType: any;
-  stepper: StepperAtomType;
-  setStepper: any;
 };
 
-export const CheckoutOrganism = ({
-  setLayoutType,
-  setStepper,
-  stepper,
-}: CheckoutOrganismType) => {
+export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
+  const [packData] = useAtom(packDataStore);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!packData) {
+      navigate(-1);
+      // navigateTo("/custom-package");
+    }
+  }, [packData]);
+
   const [formData, setFormData] = useState<DataFormType>(defaultDataForm);
+  const layoutType = 3;
 
   const upDateFormData = (newFormData: DataFormType) => {
     setFormData(newFormData);
@@ -32,49 +38,29 @@ export const CheckoutOrganism = ({
 
   const setLayoutTypeFunc = () => {
     setLayoutType({
-      type: 2,
+      type: layoutType,
       sideBar: <CheckOutSideBarMolecule />,
     });
   };
-
-  const [activeStep, setActiveStep] = useState(0);
-  const [completed, setCompleted] = useState<{
-    [k: number]: boolean;
-  }>({});
 
   useEffect(() => {
     setLayoutTypeFunc();
   }, [1]);
 
-  useEffect(() => {
-    setStepper({
-      stepsLabel: [
-        "Informações Pessoais",
-        "Informações de Pagamento",
-        "Confirmação de Reserva",
-      ],
-      activeStep: activeStep | 0,
-      setActiveStep: setActiveStep,
-      completed: completed,
-    });
-  }, [activeStep, completed]);
+  if (!packData) {
+    return (
+      <GridAtom justifyContent="center" alignItems="center">
+        <CircularProgress />
+      </GridAtom>
+    );
+  }
 
   return (
-    <ContainerAtom>
+    <ContainerAtom layoutType={layoutType}>
       <CheckoutMainContext.Provider value={obj}>
         <GridAtom p={2} gap={4}>
-          <CheckOutStepsMolecule
-            activeStep={activeStep}
-            setActiveStep={setActiveStep}
-          />
+          <CheckOutSimpleMolecule />
         </GridAtom>
-        <ActionButtonsMolecule
-          activeStep={activeStep}
-          setActiveStep={setActiveStep}
-          completed={completed}
-          setCompleted={setCompleted}
-          stepper={stepper}
-        />
       </CheckoutMainContext.Provider>
     </ContainerAtom>
   );

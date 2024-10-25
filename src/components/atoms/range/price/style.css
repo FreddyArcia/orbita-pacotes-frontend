@@ -1,0 +1,32 @@
+div.RangePriceAtom span.icon {
+  position: absolute;
+  background: #e8e9eb;
+  height: 38px;
+  border-radius: 0 7px 7px 0;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+  margin-right: 1px;
+}
+div.RangePriceAtom span.icon svg {
+  font-size: 1em;
+}
+div.RangePriceAtom span.icon svg * {
+  fill: var(--fieldColorText);
+}
+div.RangePriceAtom span.label {
+  color: #2b5769;
+  font-size: 12px;
+}
+div.RangePriceAtom div.Slider {
+  padding: 0 9px;
+}
+div.RangePriceAtom span[class*="-MuiSlider-root"] {
+  color: #5ebbe3;
+  height: 6px;
+}
+div.RangePriceAtom span[class*="-MuiSlider-track"] {
+  color: #4992b1;
+}

@@ -1,46 +1,65 @@
-import './style.css'
+import ColumnAtom from "../column";
+import RowAtom from "../row";
+import { TypeTitle } from "./lib/typesTitle";
+import "./style.css";
 
-export type TitleAtomProps = {
-    children: React.ReactNode;
-    type: string;
-    style?:any
-    className?: string
-}
+export type TitleType = "h1" | "h2" | "h3" | "h4" | "h6" | "h5" | "span";
+export type TitleVariant = "body" | "big" | "small";
+export type TitleWeight = "bold" | "regular" | "ligth";
 
-const TypeTitle = ({
-    type, 
-    children,
-    style,
-    className
-}:TitleAtomProps) => {
-    
-    switch (type) {
-        case 'h1':
-            return <h1 className={`${className} titleAtom styleH1`} style={{...style}}>{children}</h1>
-        case 'h2':
-            return <h2 className={`${className} titleAtom styleH2`} style={{...style}}>{children}</h2>
-        case 'h3':
-            return <h3 className={`${className} titleAtom styleH3`} style={{...style}}>{children}</h3>
-        case 'h4':
-            return <h4 className={`${className} titleAtom styleH4`} style={{...style}}>{children}</h4>
-        case 'h5':
-            return <h5 className={`${className} titleAtom styleH5`} style={{...style}}>{children}</h5>
-        case 'h6':
-            return <h6 className={`${className} titleAtom styleH6`} style={{...style}}>{children}</h6>
-        default:
-            return <span className={`${className} titleAtom span`} style={{...style}}>{children}</span>
-    }
+export interface TitleAtomProps {
+  children: React.ReactNode;
+  type?: TitleType;
+  variant?: TitleVariant;
+  style?: React.CSSProperties;
+  className?: string;
+  startIcon?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  weight?: TitleWeight;
 }
 
 export const TitleAtom = ({
-    children,
-    type,
-    style,
-    className,
-}:TitleAtomProps) => {
+  children,
+  type,
+  style,
+  className,
+  startIcon,
+  variant,
+  weight,
+  endIcon,
+}: TitleAtomProps) => {
+  if (startIcon || endIcon) {
     return (
-        <TypeTitle className={className} type={type} style={style}>{children}</TypeTitle>
-    )
-}
+      <RowAtom gap={1} alignItems='center'>
+        {startIcon && (
+          <ColumnAtom style={{ flex: 'none', width: 'auto' }} className="TitleIcon">{startIcon}</ColumnAtom>
+        )}
+        <ColumnAtom style={{ flex: 'none', width: 'auto' }}>
+          <TypeTitle
+            className={`${className ?? ""} text-gray-100`}
+            type={type ?? "h1"}
+            style={style}
+            variant={variant}
+            weight={weight}
+          >
+            {children}
+          </TypeTitle>
+        </ColumnAtom>
+        {endIcon && <ColumnAtom style={{ flex: 'none', width: 'auto' }} className="TitleIcon">{endIcon}</ColumnAtom>}
+      </RowAtom>
+    );
+  }
+  return (
+    <TypeTitle
+      className={className ?? ""}
+      type={type ?? "h1"}
+      style={style}
+      variant={variant}
+      weight={weight}
+    >
+      {children}
+    </TypeTitle>
+  );
+};
 
-export default TitleAtom
+export default TitleAtom;

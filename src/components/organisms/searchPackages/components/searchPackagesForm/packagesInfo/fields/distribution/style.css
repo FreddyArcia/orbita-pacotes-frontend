@@ -1,0 +1,8 @@
+.CustomSelectBox > .MuiGrid-root {
+    flex: 1;
+    min-width: 120px;
+}
+.MuiButton-root.generalBtn.disabled {
+    pointer-events: none;
+    opacity: .9;
+}

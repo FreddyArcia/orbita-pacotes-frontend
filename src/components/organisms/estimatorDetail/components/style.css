@@ -1,0 +1,35 @@
+.NOTSELECTITEMTABLE .ag-row:before {
+  display: none;
+}
+.MuiGrid-root.HeaderMlEstimator {
+  min-height: 72px;
+  padding: calc(var(--baceSize) * 2) calc(var(--baceSize) * 3);
+  text-align: center;
+  gap: calc(var(--baceSize) * 5);
+}
+.MuiGrid-root.HeaderRenderActionsBox {
+  justify-content: flex-end;
+  gap: calc(var(--baceSize) * 6);
+}
+
+@media screen and (max-width: 1430px) {
+  .MuiGrid-root.HeaderRenderActionsBox {
+    gap: calc(var(--baceSize) * 3);
+  }
+}
+@media screen and (max-width: 824px) {
+  .MuiGrid-root.HeaderMlEstimator {
+    flex-flow: column;
+    gap: calc(var(--baceSize) * 3);
+  }
+  .MuiGrid-root.HeaderRenderActionsBox {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+@media screen and (max-width: 500px) {
+  .MuiGrid-root.HeaderRenderActionsBox {
+    gap: calc(var(--baceSize) * 2);
+    flex-flow: column;
+  }
+}

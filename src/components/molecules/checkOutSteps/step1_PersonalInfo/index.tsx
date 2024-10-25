@@ -3,7 +3,6 @@ import {
   GridAtom,
   TitleAtom,
   AccordionAtom,
-  CheckBoxAtom,
 } from "../../../atoms";
 import {
   GuestsInfoFields,
@@ -20,6 +19,7 @@ import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { FormContextType } from "../../../organisms/checkOut/type";
 import "./style.css";
 import { Distribution } from "../../operatorRecommends/operatorCardResult/type";
+import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 
 const PersonalInfoMolecule = () => {
   const [hotelSelectedData] = useAtom<HotelSelectedType>(hotelSelectedDataAtom);
@@ -56,21 +56,17 @@ const PersonalInfoMolecule = () => {
         const updatedFormData = {
           ...propsContext?.formData,
           room_detail: newGuestList,
-          search_result_id: hotelSelectedData?.search_result_id, 
-          hotel_id: hotelSelectedData?.hotel?.hotel_id, 
+          search_result_id: hotelSelectedData?.search_result_id,
+          hotel_id: hotelSelectedData?.hotel?.hotel_id,
         };
 
         propsContext?.upDateFormData(updatedFormData);
-        console.log("[Distributions]", updatedFormData, newGuestList);
       }
     }
   }, [distributions, hotelSelectedData]);
 
-  const handlePesquisarClick = () => {
-    console.log("handlePesquisarClick", propsContext?.formData);
-  };
   const handleDefaultExpanded = () => {
-    const room_detail = propsContext?.formData?.room_detail!
+    const room_detail = propsContext?.formData?.room_detail!;
     if (room_detail[0]?.guests?.length) {
       return true;
     }
@@ -94,8 +90,7 @@ const PersonalInfoMolecule = () => {
           autoComplete="on"
           onKeyDown={(e) => {
             if (e.key === "Enter") {
-              e.preventDefault(); // Evitar que se envíe el formulario si está dentro de un formulario
-              handlePesquisarClick();
+              e.preventDefault();
             }
           }}
         >
@@ -105,7 +100,8 @@ const PersonalInfoMolecule = () => {
               upDateFormData={propsContext?.upDateFormData!}
             />
 
-            <CheckBoxAtom
+            {/* <InputCheckBoxAtom
+              name="entering_tax_information"
               checked={propsContext?.formData?.have_tax_info}
               onChangeCallback={(e) => {
                 propsContext?.upDateFormData({
@@ -113,8 +109,9 @@ const PersonalInfoMolecule = () => {
                   have_tax_info: e,
                 });
               }}
-              label="Inserir Informações Fiscais"
-            />
+              options={[{option: "Inserir Informações Fiscais", value: "Inserir Informações Fiscais"}]}
+
+            /> */}
 
             {propsContext?.formData?.have_tax_info && (
               <TaxInfoFields
@@ -124,6 +121,7 @@ const PersonalInfoMolecule = () => {
             )}
 
             <AccordionAtom
+              expandIcon={<KeyboardArrowDownRoundedIcon />}
               initialExpanded={handleDefaultExpanded()}
               data={[
                 {

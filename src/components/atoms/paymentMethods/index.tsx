@@ -2,9 +2,8 @@ import GridAtom from "../grid";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import WatchLaterRoundedIcon from '@mui/icons-material/WatchLaterRounded';
-import mbMultibancoLogo from '../../../assets/icons/mbMultibancoLogo.svg'
-import mcWayLogo from '../../../assets/icons/mbWayLogo.svg'
 import "./style.css";
+import { SvgIcon } from "@/assets/icons";
 
 type PaymentMethodsTagsAtomType = {
     radioSelected: string,
@@ -21,12 +20,12 @@ export const PaymentMethodsTagsAtom = ({
   };
   return (
     <GridAtom
-      nameClass="paymentMethodsTagsAtom"
+      className="paymentMethodsTagsAtom"
       direction="row"
       justifyContent="flex-end"
       gap={4}
     >
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -43,7 +42,7 @@ export const PaymentMethodsTagsAtom = ({
           <span>Cartão</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -56,10 +55,10 @@ export const PaymentMethodsTagsAtom = ({
           checked={radioSelected == 'multiBanco'}
         />
         <label className="labelPayment" htmlFor="multiBanco">
-          <img src={mbMultibancoLogo} alt="MB Multibanco Logo" />
+          <img src={SvgIcon.mbMultibancoLogo} alt="MB Multibanco Logo" />
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -76,7 +75,7 @@ export const PaymentMethodsTagsAtom = ({
           <span>Transferência Bancária</span>
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto", display: 'none'}}>
         <input
           className="inputRadio"
           onChange={(e) => {
@@ -89,10 +88,10 @@ export const PaymentMethodsTagsAtom = ({
           checked={radioSelected == 'mbWay'}
         />
         <label className="labelPayment" htmlFor="mbWay">
-          <img src={mcWayLogo} alt="MB Multibanco Logo" />
+          <img src={SvgIcon.mcWayLogo} alt="MB Multibanco Logo" />
         </label>
       </GridAtom>
-      <GridAtom nameClass="itemPayment" style={{ flex: "none", width: "auto" }}>
+      <GridAtom className="itemPayment" style={{ flex: "none", width: "auto" }}>
         <input
           className="inputRadio"
           onChange={(e) => {

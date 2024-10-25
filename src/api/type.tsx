@@ -1,6 +1,12 @@
-export interface DataItem {
-  id: number;
+export interface AppResponse {
+  error?: ErrorWM;
+  status_code: number;
+  detail: string;
+  data: any;
 }
-export interface GetDataById {
-  id: number;
-}
+
+type ErrorWM = {
+  message: string;
+  name: string;
+  stack: string;
+};

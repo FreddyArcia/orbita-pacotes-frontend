@@ -1,55 +1,63 @@
-import { Grid, GridDirection } from "@mui/material"
+import { Grid } from "@mui/material";
+import { GridAtomProps } from "./type";
+import useWindowSize from "@/hooks/useWindowSize";
 
-export type GridAtomProps = {
-    children: React.ReactNode
-    xs?: number
-    sm?: number
-    md?: number
-    lg?: number
-    style?: any
-    direction?: GridDirection 
-    justifyContent?: string
-    alignItems?: string
-    m?: number
-    p?: number
-    gap?: number
-    nameClass?: string
-}
 export const GridAtom = ({
-    children, 
-    xs,
-    sm,
-    md,
-    lg,
-    style,
-    direction, 
-    justifyContent,
-    alignItems,
-    m,
-    p,
-    gap,
-    nameClass
-}:GridAtomProps) => {
-    return (
-        <Grid
-            gap={gap ?? 0}
-            p={p ?? 0}
-            m={m ?? 0}
-            xs={xs ?? 0}
-            sm={sm ?? 0}
-            md={md ?? 0}
-            lg={lg ?? 0}
-            container
-            item
-            direction={direction ?? 'column'}
-            justifyContent={justifyContent ?? 'flex-start'}
-            alignItems={alignItems ?? 'flex-start'}
-            className={nameClass}
-            style={style}
-            >
-                {children}
-        </Grid>
-    )
-}
+  children,
+  xs,
+  sm,
+  md,
+  lg,
+  style,
+  direction,
+  justifyContent,
+  alignItems,
+  m,
+  p,
+  pt,
+  pb,
+  pl,
+  pr,
+  p_lg,
+  p_md,
+  p_sm,
+  p_xs,
+  gap,
+  className,
+}: GridAtomProps) => {
+  const {width} = useWindowSize()
 
-export default GridAtom
+  const determinePadding = () => {
+    if (width >= 1200 && p_lg) return p_lg;
+    if (width >= 992 && p_md) return p_md;
+    if (width >= 768 && p_sm) return p_sm;
+    if (width < 768 && p_xs) return p_xs;
+    return p; 
+  };
+  return (
+    <Grid
+      gap={gap ?? 0}
+      p={determinePadding()}
+      pt={pt}
+      pb={pb}
+      pl={pl}
+      pr={pr}
+      m={m ?? 0}
+      xs={xs ?? 0}
+      sm={sm ?? 0}
+      md={md ?? 0}
+      lg={lg ?? 0}
+      container
+      item
+      direction={direction ?? "column"}
+      justifyContent={justifyContent ?? "flex-start"}
+      alignItems={alignItems ?? "flex-start"}
+      className={className}
+      style={style}
+    >
+      {children}
+    </Grid>
+  );
+};
+
+export default GridAtom;

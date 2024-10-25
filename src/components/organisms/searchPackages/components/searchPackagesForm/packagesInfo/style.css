@@ -1,0 +1,21 @@
+.Calendar__day.PossibleDay:not(.-selectedStart):not(.-selectedBetween):not(
+    .-selectedEnd
+  ):not(.-selected) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  position: relative;
+  color: #171F23;
+}
+.Calendar__day.PossibleDay:not(.-selectedStart):not(.-selectedBetween):not(
+    .-selectedEnd
+  ):not(.-selected)::before {
+  content: "";
+  position: absolute;
+  background: #d0f0fd;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  z-index: -1;
+}

@@ -8,54 +8,56 @@ export const CreditCardFields = () => {
           Nome do Titular
         </LabelAtom>
         <InputTextAtom
-          id="ip_nome"
           type="text"
-          placeholder="e.g. João Santos"
-          defaultValue={``}
-          onChangeCallback={(e) => {
-            console.log("Nome do Titular", e);
+          field={{
+            id: "ip_nome",
+            placeholder: "e.g. João Santos",
           }}
+          defaultValue={``}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
       <GridAtom md={12}>
-        <LabelAtom htmlFor="ip_lastNome" important={true}>
+        <LabelAtom htmlFor="ip_card" important={true}>
           Número do Cartão
         </LabelAtom>
         <InputTextAtom
-          id="ip_lastNome"
           type="number"
-          placeholder="e.g. 0000 1111 2222 3333"
-          defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
+          field={{
+            id: "ip_card",
+            placeholder: "e.g. 0000 1111 2222 3333",
+            maxlength: 20
           }}
+          defaultValue={""}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
       <GridAtom md={5.5}>
         <LabelAtom htmlFor="ip_birthdate">Data de validade</LabelAtom>
         <InputTextAtom
-          id="ip_birthdate"
           type="date"
-          placeholder="DD/MM/AAAA"
-          defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
+          field={{
+            id: "ip_birthdate",
+            placeholder: "DD/MM/AAAA",
           }}
+          defaultValue={""}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
 
       <GridAtom md={5.5}>
-        <LabelAtom htmlFor="ip_email">CVC</LabelAtom>
+        <LabelAtom htmlFor="ip_cvc">CVC</LabelAtom>
         <InputTextAtom
-          id="ip_email"
           type="number"
-          placeholder="e.g. 000"
-          defaultValue={""}
-          onChangeCallback={(e) => {
-            console.log(e);
+          field={{
+            id: "ip_cvc",
+            placeholder: "e.g. 000",
+            maxlength:3
           }}
+          defaultValue={""}
+          onChangeCallback={() => {}}
         />
       </GridAtom>
     </GridAtom>

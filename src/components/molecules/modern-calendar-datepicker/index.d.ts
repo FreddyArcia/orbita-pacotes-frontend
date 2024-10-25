@@ -12,7 +12,7 @@ export type DayRange = { from: DayValue; to: DayValue };
 
 type Value = DayValue | Day[] | DayRange;
 
-type CustomDayClassNameItem = Day & { className: string };
+export type CustomDayClassNameItem = Day & { className: string };
 
 export interface CalendarProps<TValue extends Value> {
   value: TValue;
@@ -47,6 +47,7 @@ export type RenderInputProps = {
 };
 
 export interface DatePickerProps<TValue extends Value> extends CalendarProps<TValue> {
+  disabled?:boolean;
   wrapperClassName?: string;
   inputClassName?: string;
   inputName?: string;

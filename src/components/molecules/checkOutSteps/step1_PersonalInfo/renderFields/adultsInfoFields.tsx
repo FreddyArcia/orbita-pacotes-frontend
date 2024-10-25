@@ -44,9 +44,11 @@ export const AdultsInfoFields = ({
             Nome
           </LabelAtom>
           <InputTextAtom
-            id={`iha_name_${room_id}_${guestIndex}`}
+            field={{
+              id: `iha_name_${room_id}_${guestIndex}`,
+              placeholder: "e.g. João",
+            }}
             type="text"
-            placeholder="e.g. João"
             defaultValue={guestDataField?.name}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "name");
@@ -61,9 +63,11 @@ export const AdultsInfoFields = ({
             Apellido
           </LabelAtom>
           <InputTextAtom
-            id={`iha_last_name_${room_id}_${guestIndex}`}
+            field={{
+              id: `iha_last_name_${room_id}_${guestIndex}`,
+              placeholder: "e.g. Santos",
+            }}
             type="text"
-            placeholder="e.g. Santos"
             defaultValue={guestDataField?.last_name}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "last_name");
@@ -72,7 +76,7 @@ export const AdultsInfoFields = ({
         </GridAtom>
 
         <GridAtom
-          nameClass="contentDatePicker"
+          className="contentDatePicker"
           style={{ flex: "calc(25% - 24px)", maxWidth: "calc(25% - 24px)" }}
         >
           <LabelAtom htmlFor={`iha_birthdate_${room_id}_${guestIndex}`}>
@@ -81,7 +85,9 @@ export const AdultsInfoFields = ({
           <DatePicker
             value={handleDateFormat(guestDataField?.birthdate!)}
             onChange={(value: DayValue) => {
-              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day.toString().padStart(2, '0')}`;
+              let decoder = `${value?.year}-${value?.month
+                .toString()
+                .padStart(2, "0")}-${value?.day.toString().padStart(2, "0")}`;
               handleInputChange(decoder, "birthdate");
             }}
             inputPlaceholder="DD/MM/AA"
@@ -96,9 +102,11 @@ export const AdultsInfoFields = ({
             E-mail
           </LabelAtom>
           <InputTextAtom
-            id={`iha_email_${room_id}_${guestIndex}`}
+            field={{
+              id: `iha_email_${room_id}_${guestIndex}`,
+              placeholder: "e.g. orbita@orbitaviagens.com",
+            }}
             type="mail"
-            placeholder="e.g. orbita@orbitaviagens.com"
             defaultValue={guestDataField?.email}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "email");
@@ -113,9 +121,12 @@ export const AdultsInfoFields = ({
             Telefone
           </LabelAtom>
           <InputTextAtom
-            id={`iha_phone_number_${room_id}_${guestIndex}`}
+            field={{
+              id: `iha_phone_number_${room_id}_${guestIndex}`,
+              placeholder: "e.g. +351 253 924 243",
+              maxlength: 15
+            }}
             type="text"
-            placeholder="e.g. +351 253 924 243"
             defaultValue={guestDataField?.phone_number}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "phone_number");
@@ -130,9 +141,12 @@ export const AdultsInfoFields = ({
             Código-Postal
           </LabelAtom>
           <InputTextAtom
-            id={`iha_zip_code_${room_id}_${guestIndex}`}
+            field={{
+              id: `iha_zip_code_${room_id}_${guestIndex}`,
+              placeholder: "e.g. 1600-239",
+              maxlength: 15
+            }}
             type="text"
-            placeholder="e.g. 1600-239"
             defaultValue={guestDataField?.zip_code}
             onChangeCallback={(e) => {
               handleInputChange(e as string, "zip_code");

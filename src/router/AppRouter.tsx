@@ -1,8 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
-import { BookingResultPage, BookingsPage, CheckOutPage, ComparatorDetailPage, ComparatorResultPage, Home } from "../pages";
+import {
+  BookingDetailPage,
+  BookingsPage,
+  CheckOutPage,
+  CustomPackagePage,
+  EstimatorPage,
+  Home,
+  PackageDetailsPage,
+  PackageSalesReceiptPage,
+} from "../pages";
 import Layout from "../components/layout";
-import { BookingDetailPage } from "../pages/bookingDetail";
+import { EstimatorDetailPage } from "@/pages/estimatorDetail";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -22,7 +31,7 @@ const RouteLists = () => {
     sideBar: undefined,
   });
 
-  const [stepper, setStepper] = useState({
+  const [stepper, _setStepper] = useState({
     stepsLabel: [""],
   });
 
@@ -34,12 +43,34 @@ const RouteLists = () => {
 
   return (
     <Layout stepper={stepper} layoutType={layoutType}>
-    <ScrollToTop />
+      <ScrollToTop />
       <Routes>
         <Route path="" element={<Home />} />
-        <Route path="result" element={<ComparatorResultPage />} />
-        <Route path="result/detail" element={<ComparatorDetailPage />} />
+        <Route path="custom-package/:uuid" element={<CustomPackagePage />} />
+        <Route path="package-details" element={<PackageDetailsPage />} />
         <Route
+          path="check_out"
+          element={<CheckOutPage setLayoutType={setLayoutType} />}
+        ></Route>
+        <Route
+          path="check_out/sales_receipt"
+          element={<PackageSalesReceiptPage />}
+        />
+        <Route
+          path="check_out/sales_receipt"
+          element={<PackageSalesReceiptPage />}
+        />
+        <Route path="bookings" element={<BookingsPage />} />
+        <Route
+          path="booking/detail/:booking_uuid"
+          element={<BookingDetailPage />}
+        />
+        <Route path="estimator" element={<EstimatorPage />} />
+        <Route
+          path="estimator/detail/:uuid"
+          element={<EstimatorDetailPage />}
+        />
+        {/* <Route
           path="check_out"
           element={
             <CheckOutPage
@@ -48,10 +79,8 @@ const RouteLists = () => {
               stepper={stepper}
             />
           }
-        />
-        <Route path="bookings" element={<BookingsPage />} />
-        <Route path="booking/result" element={<BookingResultPage />} />
-        <Route path="booking/detail" element={<BookingDetailPage />} />
+          />
+        */}
       </Routes>
     </Layout>
   );

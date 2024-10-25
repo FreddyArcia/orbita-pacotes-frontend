@@ -12,11 +12,13 @@ export const TaxInfoFields = ({
           Nome
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_nome",
+            placeholder: "e.g. João",
+            important: true,
+          }}
           erroForm={false}
-          id="if_nome"
           type="text"
-          placeholder="e.g. João"
           defaultValue={formData?.tax_info?.name}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -35,11 +37,13 @@ export const TaxInfoFields = ({
           Apellido
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_lastNome",
+            placeholder: "e.g. Santos",
+            important: true,
+          }}
           erroForm={false}
-          id="if_lastNome"
           type="text"
-          placeholder="e.g. Santos"
           defaultValue={formData?.tax_info?.last_name}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -54,13 +58,17 @@ export const TaxInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="if_company" important={true}>Empresa</LabelAtom>
+        <LabelAtom htmlFor="if_company" important={true}>
+          Empresa
+        </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_company",
+            placeholder: "e.g. Orbita Viagens",
+            important: true,
+          }}
           erroForm={false}
-          id="if_company"
           type="text"
-          placeholder="e.g. Orbita Viagens"
           defaultValue={formData?.tax_info?.company}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -72,13 +80,17 @@ export const TaxInfoFields = ({
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
-        <LabelAtom htmlFor="if_nif" important={true}>NIF</LabelAtom>
+        <LabelAtom htmlFor="if_nif" important={true}>
+          NIF
+        </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_nif",
+            placeholder: "e.g. 000000",
+            important: true,
+          }}
           erroForm={false}
-          id="if_nif"
           type="text"
-          placeholder="e.g. 000000"
           defaultValue={formData?.tax_info?.nif}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -94,9 +106,12 @@ export const TaxInfoFields = ({
           País
         </LabelAtom>
         <InputTextAtom
-          id="if_country"
           type="text"
-          placeholder="e.g. Orbita Viagens"
+          field={{
+            id: "if_country",
+            placeholder: "e.g. Orbita Viagens",
+            important: true,
+          }}
           defaultValue={formData?.tax_info?.country}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -114,11 +129,13 @@ export const TaxInfoFields = ({
           Morada
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_address",
+            placeholder: "e.g. modara da rua, nome da companhia",
+            important: true,
+          }}
           erroForm={false}
-          id="if_address"
           type="mail"
-          placeholder="e.g. modara da rua, nome da companhia"
           defaultValue={formData?.tax_info?.address}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -136,11 +153,13 @@ export const TaxInfoFields = ({
           Cidade
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_city",
+            placeholder: "e.g. Porto",
+            important: true,
+          }}
           erroForm={false}
-          id="if_city"
           type="text"
-          placeholder="e.g. Porto"
           defaultValue={formData?.tax_info?.city}
           onChangeCallback={(e) => {
             upDateFormData({
@@ -158,11 +177,14 @@ export const TaxInfoFields = ({
           Código-Postal
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "if_zip_code",
+            placeholder: "e.g. 1600-239",
+            important: true,
+            maxlength: 15
+          }}
           erroForm={false}
-          id="if_zip_code"
           type="text"
-          placeholder="e.g. 1600-239"
           defaultValue={formData?.tax_info?.zip_code}
           onChangeCallback={(e) => {
             upDateFormData({

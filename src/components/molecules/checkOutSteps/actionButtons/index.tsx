@@ -4,7 +4,7 @@ import { StepperAtomType } from "../../../atoms/stepper";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { Alert } from "@mui/material";
-import { scrollToTop } from "../../../../hooks/useScrolling";
+import { scrollToTop } from "@/utils";
 
 type ActionButtonsMoleculeType = {
   activeStep: number;
@@ -72,7 +72,6 @@ const ActionButtonsMolecule = ({
         areAllFieldsPresent(taxInfoFields)
       ) {
         setErrorField(false);
-        console.log("\n[goToStepeTwo]", propsContext?.formData, "\n");
         scrollToTop()
         return true;
       } else {
@@ -99,7 +98,6 @@ const ActionButtonsMolecule = ({
       });
     } else if (activeStep === 1) {
       if (propsContext?.formData?.payment_type) {
-        console.log("\n[goToStepeThree]", propsContext?.formData, "\n");
         scrollToTop()
         handleNext();
       }

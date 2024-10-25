@@ -1,79 +1,98 @@
 import { TextField } from "@mui/material";
-import { HTMLInputTypeAttribute, ReactElement, useEffect, useState } from "react";
-import './style.css'
+import {
+  HTMLInputTypeAttribute,
+  ReactElement,
+  useEffect,
+  useState,
+} from "react";
+import "./style.css";
+import { FieldsStructure } from "@/components/molecules/form/type";
+import { validateField } from "@/components/molecules/form/lib/validateFields";
 
 export type InputAtomProps = {
+  field: Partial<FieldsStructure>;
   cleanValue?: boolean;
-  id?: string;
-  name?: string;
   type?: HTMLInputTypeAttribute;
   disabled?: boolean;
-  placeholder?: string;
-  important?: boolean;
   onChangeCallback: (value: string | number) => void | undefined;
-  erroForm?: boolean,
-  defaultValue?: any,
+  erroForm?: boolean;
+  defaultValue?: any;
+  style?: React.CSSProperties | undefined;
+  multiline?: boolean;
+  rows?: number;
+  variant?: "main" | "ghost";
 };
 export const InputTextAtom = ({
-  cleanValue,
-  id,
+  field,
   type,
-  name,
+  cleanValue,
   disabled,
-  placeholder,
-  important,
   onChangeCallback,
   erroForm,
-  defaultValue
+  defaultValue,
+  style,
+  multiline,
+  variant,
 }: InputAtomProps): ReactElement => {
-
   const [error, setError] = useState(false);
   const [value, setValue] = useState(defaultValue ?? "");
+  const [helperText, setHelperText] = useState("");
+  const { name, placeholder, minlength, maxlength, important, id } = field;
 
-  useEffect(()=> {
-    setValue(defaultValue ?? "")
-  }, [defaultValue])
+  useEffect(() => {
+    setValue(defaultValue ?? "");
+  }, [defaultValue]);
 
-  useEffect(()=>{
-    important && erroForm ? setError(true) : setError(false)
-    if(cleanValue){
-      setValue('')
-    };
-  }, [erroForm, cleanValue])
+  useEffect(() => {
+    important && erroForm ? setError(true) : setError(false);
+    if (cleanValue) {
+      setValue("");
+    }
+  }, [erroForm, cleanValue]);
 
-  const validationAction = async(value:string) => {
-    setValue(value)
-    important && value == "" ? setError(true) : setError(false)
+  const validationAction = async (value: string | number) => {
+    setValue(value);
+    const validateError = await validateField({
+      field,
+      value,
+    });
+    if (validateError) {
+      setError(true);
+      setHelperText(validateError.errorMessage);
+    } else {
+      setHelperText("");
+      setError(false);
+    }
+    // important && value == "" ? setError(true) : setError(false);
     onChangeCallback(value);
-
-    //console.log('[ValidationAction]', value, cleanValue)
-  }
+  };
 
   return (
     <TextField
-      className="customTextField"
-      error={error && value == ""}
-      helperText={
-        important && 
-        error && 
-        value == "" ? "Este campo é obrigatório." : ''}
-      type={type ?? 'text'}
-      id={id ?? ""}
+      style={style}
+      className={`customTextField ${multiline ? "TextArea" : ""} ${
+        variant ?? "main"
+      }`}
+      error={error}
+      helperText={helperText}
+      multiline={multiline}
+      rows={multiline && variant !== "ghost" ? 4 : undefined}
+      type={type ?? "text"}
+      inputProps={{ max: maxlength ?? 60, min: minlength ?? 0 }}
+      id={id?.toString() ?? ""}
       name={name ?? ""}
       onChange={(e) => {
-        setValue(e.target.value);
-        validationAction(e.target.value)
-      }}
-      onBlur={(e) => {
-        const newValue = e.target.value;
-        if (!newValue) {
-          setError(true);
-        } else {
-          setError(false);
+        if (e.target.value.length <= (maxlength ?? 60)) {
+          setValue(e.target.value);
+          validationAction(e.target.value);
         }
-        validationAction(newValue);
       }}
-      value={value}
+      // onBlur={(e) => {
+      //    validationAction(e.target.value);
+      // }}
+      value={
+        type === "number" && maxlength && value > maxlength ? maxlength : value
+      }
       disabled={disabled ?? false}
       placeholder={placeholder ?? ""}
     />

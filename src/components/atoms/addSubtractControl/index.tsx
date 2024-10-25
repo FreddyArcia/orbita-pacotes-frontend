@@ -16,6 +16,7 @@ type AddSubtractControlAtomType = {
   value: string;
   resetValue?: number;
   cleanValue?: boolean;
+  disabled?:boolean;
 };
 export const AddSubtractControlAtom = ({
   defaultStart,
@@ -27,6 +28,7 @@ export const AddSubtractControlAtom = ({
   position,
   resetValue,
   cleanValue,
+  disabled,
 }: AddSubtractControlAtomType) => {
   const [higherValue, setHigherValue] = useState(false);
 
@@ -36,7 +38,6 @@ export const AddSubtractControlAtom = ({
 
   const handleCallback = (n: number) => {
     if (n === 1 && quantity < (max ?? 100)) {
-      console.log(quantity);
       setQuantity((prevQuantity) => prevQuantity + 1);
       setFunction({
         position: position,
@@ -46,7 +47,6 @@ export const AddSubtractControlAtom = ({
         isAdding: true,
       });
     } else if (n === 0 && quantity > (min ?? 0)) {
-      console.log(quantity);
       setQuantity((prevQuantity) => prevQuantity - 1);
       setFunction({
         position: position,
@@ -69,10 +69,6 @@ export const AddSubtractControlAtom = ({
     fontSize: "16px",
     display: "flex",
     justContent: "center",
-  };
-
-  const btnActive = {
-    background: "#ededed",
   };
 
   useEffect(() => {
@@ -99,11 +95,11 @@ export const AddSubtractControlAtom = ({
       p={0}
       alignItems="center"
       justifyContent="center"
-      nameClass="addSubtractControlAtom"
+      className={`addSubtractControlAtom ${disabled ? 'disabled': ''}`}
     >
       <LabelAtom className="mainLabel">{label}</LabelAtom>
       <ButtonAtom
-        style={{ ...btnStyle, btnActive }}
+        style={{ ...btnStyle }}
         onClick={() => handleCallback(0)}
         disabled={lessValue}
       >

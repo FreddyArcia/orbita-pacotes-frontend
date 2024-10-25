@@ -1,0 +1,52 @@
+[
+  {
+    "actionLabel": "Argentina",
+    "itemsList": [
+      {
+        "itemLabel": "Aventura en la Patagonia",
+        "itemLabel2": "ArgentinaExcursiones",
+        "value": "aventura_en_la_patagonia"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Brasil",
+    "itemsList": [
+      {
+        "itemLabel": "Carnaval en Río",
+        "itemLabel2": "BrasilFiestaTours",
+        "value": "carnaval_en_rio"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Canadá",
+    "itemsList": [
+      {
+        "itemLabel": "Exploración de las Montañas Rocosas",
+        "itemLabel2": "CanadaAventura",
+        "value": "exploracion_de_las_montanas_rocosas"
+      }
+    ]
+  },
+  {
+    "actionLabel": "México",
+    "itemsList": [
+      {
+        "itemLabel": "Descubrimiento de Chichen Itzá",
+        "itemLabel2": "MexicoHistorico",
+        "value": "descubrimiento_de_chichen_itza"
+      }
+    ]
+  },
+  {
+    "actionLabel": "Venezuela",
+    "itemsList": [
+      {
+        "itemLabel": "Explora el Salto Ángel - VenezuelaNatural",
+        "itemLabel2": "VenezuelaNatural",
+        "value": "explora_el_salto_angel"
+      }
+    ]
+  }
+]

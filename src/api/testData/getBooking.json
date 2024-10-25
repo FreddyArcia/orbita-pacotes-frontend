@@ -1,0 +1,53 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c",
+      "booking": "2024-08-02",
+      "collections": [],
+      "refCode": "2909924",
+      "state": "active",
+      "holder": "Pedro Pecas",
+      "checkin": "2024-02-18",
+      "checkout": "2024-02-18",
+      "created_at": "2024-08-02"
+    },
+    {
+      "id": 2,
+      "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c2",
+
+      "booking": "2024-05-10",
+      "collections": [{ "collection_uuid": "aretasery45", "reference_code": "Hola" }],
+      "refCode": "2909925",
+      "state": "canceled",
+      "holder": "Ana Gomez",
+      "checkin": "2024-03-01",
+      "checkout": "2024-03-02",
+      "created_at": "2024-05-10"
+    },
+    {
+      "id": 3,
+      "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c3",
+      "booking": "2024-09-11",
+      "collections": [{ "collection_uuid": null, "reference_code": "Hola 2" }],
+      "refCode": "2909926",
+      "state": "archived",
+      "holder": "Carlos Garcia",
+      "checkin": "2024-03-05",
+      "checkout": "2024-03-06",
+      "created_at": "2024-09-11"
+    },
+    {
+      "id": 4,
+      "booking_uuid": "b06db534-04d8-4245-bedb-90a1aab1bb3c4",
+      "booking": "2024-02-18",
+      "collections": [],
+      "refCode": "2909927",
+      "state": "active",
+      "holder": "Maria Fernandez",
+      "checkin": "2024-03-10",
+      "checkout": "2024-03-11",
+      "created_at": "2024-02-18"
+    }
+  ]
+}

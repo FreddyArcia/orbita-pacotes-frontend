@@ -1,0 +1,17 @@
+.SidebarStructureAtom {
+    flex-flow: wrap;
+}
+.SidebarStructureAtom .StickyMode{
+    position: sticky;
+}
+.SideBar {
+    width: 100%;
+    max-width: 300px;
+    min-width: 280px;
+    flex: 1 0 0%;
+}
+.SideGrid {
+    width: 100%;
+    min-width: 280px;
+    flex: 1 0 0%;
+}

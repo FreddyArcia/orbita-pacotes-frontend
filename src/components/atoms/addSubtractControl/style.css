@@ -1,6 +1,9 @@
 .addSubtractControlAtom {
     max-width: 175px !important;
 }
+.addSubtractControlAtom.disabled {
+    opacity: .7;
+}
 
 .addSubtractControlAtom label {
     flex: 1;

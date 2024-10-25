@@ -1,0 +1,55 @@
+div.CardAtom {
+  width: 100%;
+  border-radius: calc(var(--baceSize) * 1.5);
+  background: #ffffff;
+  position: relative;
+}
+div.CardAtom > div.MuiCardContent-root {
+  padding: 0;
+}
+div.Card_outlined {
+  background: transparent;
+  border: 1px solid #A3ABB0;
+}
+div.CardHeade {
+  background: #fefefe;
+}
+div.Card_box.CardAtom {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+div.FullAction.CardActions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+}
+div.FullAction div.MuiCardActions-root {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+div.FullAction div.MuiCardActions-root button {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  transform: rotate(0);
+  padding: 0;
+}
+div.FullAction div.MuiCardActions-root button svg {
+    transition: .3s;
+}
+div.FullAction div.MuiCardActions-root button[aria-expanded="false"] svg {
+    transform: rotate(0deg);
+}
+div.FullAction div.MuiCardActions-root button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}

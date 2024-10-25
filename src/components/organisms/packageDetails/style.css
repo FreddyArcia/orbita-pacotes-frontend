@@ -1,0 +1,32 @@
+.PdfPage {
+  flex-direction: row;
+  background-color: #e4e4e4;
+}
+.PftSection {
+  margin: 10;
+  padding: 10;
+  flex-grow: 1;
+}
+.PdfGeneralBtn {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  min-height: 36px;
+  border-radius: 4px;
+  font-weight: 400;
+  box-shadow: none;
+  padding: 4px 16px;
+  color: var(--hoverBtnColor);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.outlined-icon {
+  text-decoration: none;
+}
+
+.PdfGeneralBtn:hover {
+  color: var(--hoverBtnColor);
+}

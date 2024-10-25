@@ -1,10 +1,10 @@
-import { CheckBoxAtom, GridAtom, TitleAtom } from "../../../atoms";
+import { GridAtom, TitleAtom } from "../../../atoms";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
 import "./style.css";
 import { useContext } from "react";
 import { CheckoutMainContext } from "../../../organisms/checkOut";
 import { guestListInfo, holderInfo, taxInfo } from "./renderData";
-import { decoderPaymentType } from "../../comparatorGridResult/hooks";
+import { decoderPaymentType } from "../../../../api/utils";
 
 interface ConfirmationType {
   setActiveStep: any;
@@ -13,7 +13,7 @@ interface ConfirmationType {
 const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
   const propsContext = useContext(CheckoutMainContext);
   return (
-    <GridAtom gap={4} nameClass="confirmationModule">
+    <GridAtom gap={4} className="confirmationModule">
       <GridAtom>
         <TitleAtom type="h1">Confirmação de Reserva</TitleAtom>
       </GridAtom>
@@ -45,7 +45,7 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
         </GridAtom>
       )}
       <GridAtom gap={1}>
-        <CheckBoxAtom
+        {/* <InputCheckBoxAtom
           checked={propsContext?.formData?.save_information}
           onChangeCallback={(e) => {
             propsContext?.upDateFormData({
@@ -54,7 +54,7 @@ const ConfirmationMolecule = ({ setActiveStep }: ConfirmationType) => {
             });
           }}
           label="Guardar informações"
-        />
+        /> */}
         <span style={{fontSize: 12}}>E-mail de confirmação de consentimento será enviada para cliente</span>
       </GridAtom>
     </GridAtom>

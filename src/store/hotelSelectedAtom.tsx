@@ -50,25 +50,8 @@ export type HotelSelectedType = {
   checkinCheckout: string,
   cancellationDate: string,
 };
-export const defaultHotelSelectedData: HotelSelectedType = {
-  operator: "",
-  search_result_id: 0,
-  hotel: {
-    hotel_id: 0,
-    hotel_name: '',
-    image: '',
-    localization: '',
-    description: '',
-    distributions: [],
-    fullDistributions: [],
-    stars: 0,
-    price: 0,
-  },
-  pensao: "",
-  checkinCheckout: "",
-  cancellationDate: "",
-};
 
-const initialValue = JSON.parse(localStorage.getItem('hotelSelectedData') ?? JSON.stringify(defaultHotelSelectedData));
+
+const initialValue = JSON.parse(localStorage.getItem('hotelSelectedData') ?? JSON.stringify(null));
 
 export const hotelSelectedDataAtom = atom(initialValue);

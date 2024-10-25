@@ -1,10 +1,9 @@
+import { uxDateFormat } from "@/utils";
+import { decoderGuestType } from "../../../../../api/utils";
 import { GridAtom, TitleAtom } from "../../../../atoms";
 import { GuestListType, GuestsType } from "../../../../organisms/checkOut/type";
 import ModeEditOutlineRoundedIcon from "@mui/icons-material/ModeEditOutlineRounded";
-import {
-  convertDateFormat,
-  decoderGuestType,
-} from "../../../comparatorGridResult/hooks";
+
 
 export const guestListInfo = (
   guestList: GuestListType[],
@@ -35,7 +34,7 @@ export const guestListInfo = (
         {guestInfo.birthdate && (
           <TitleAtom type="h4">
             <strong>Data de Nascimento:</strong>{" "}
-            {convertDateFormat(guestInfo.birthdate ?? "")}
+            {uxDateFormat(guestInfo.birthdate ?? "")}
           </TitleAtom>
         )}
 

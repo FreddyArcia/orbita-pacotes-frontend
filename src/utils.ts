@@ -82,18 +82,21 @@ export async function getResult(uuid: string): Promise<any> {
 }
 
 export async function whoami() {
-  const res = await UserService.whoami({workspace:WORKSPACE});
+  const res = await UserService.whoami({ workspace: WORKSPACE });
   return res;
 }
 
 export const camelize = (string: string): string => {
   return string
-    .split(' ')
-    .map((word, index) => (index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1)))
-    .join('');
+    .split(" ")
+    .map((word, index) =>
+      index === 0 ? word.toLowerCase() : word[0].toUpperCase() + word.slice(1)
+    )
+    .join("");
 };
 
-export const capitalize = (word: string): string => `${word[0].toUpperCase()}${word.slice(1)}`;
+export const capitalize = (word: string): string =>
+  `${word[0].toUpperCase()}${word.slice(1)}`;
 
 export const hexToRGB = (hex: string): string => {
   const r = parseInt(hex.slice(1, 3), 16),
@@ -103,12 +106,20 @@ export const hexToRGB = (hex: string): string => {
   return `${r}, ${g}, ${b}`;
 };
 
-export const getDifference = (value: number, prevValue: number): string | null =>
-  prevValue !== 0 ? `${((Math.abs(value - prevValue) / prevValue) * 100).toFixed(0)}%` : '100%';
+export const getDifference = (
+  value: number,
+  prevValue: number
+): string | null =>
+  prevValue !== 0
+    ? `${((Math.abs(value - prevValue) / prevValue) * 100).toFixed(0)}%`
+    : "100%";
 
-export const normalizeProp = (prop: string | number | [number, number]): string =>
-  typeof prop === 'number' ? `${prop}px` : (Array.isArray(prop) && `${prop[0]}px ${prop[1]}px`) || prop.toString();
-
+export const normalizeProp = (
+  prop: string | number | [number, number]
+): string =>
+  typeof prop === "number"
+    ? `${prop}px`
+    : (Array.isArray(prop) && `${prop[0]}px ${prop[1]}px`) || prop.toString();
 
 export const getSmoothRandom = (factor: number, start: number): number => {
   const halfEnvelope = 1 / factor / 2;
@@ -131,11 +142,11 @@ export const shadeColor = (color: string, percent: number): string => {
   G = G < 255 ? G : 255;
   B = B < 255 ? B : 255;
 
-  const RR = R.toString(16).length == 1 ? '0' + R.toString(16) : R.toString(16);
-  const GG = G.toString(16).length == 1 ? '0' + G.toString(16) : G.toString(16);
-  const BB = B.toString(16).length == 1 ? '0' + B.toString(16) : B.toString(16);
+  const RR = R.toString(16).length == 1 ? "0" + R.toString(16) : R.toString(16);
+  const GG = G.toString(16).length == 1 ? "0" + G.toString(16) : G.toString(16);
+  const BB = B.toString(16).length == 1 ? "0" + B.toString(16) : B.toString(16);
 
-  return '#' + RR + GG + BB;
+  return "#" + RR + GG + BB;
 };
 
 export const hexToHSL = (hex: string): { h: number; s: number; l: number } => {
@@ -176,29 +187,150 @@ export const hexToHSL = (hex: string): { h: number; s: number; l: number } => {
       l,
     };
   } else {
-    throw new Error('Non valid HEX color');
+    throw new Error("Non valid HEX color");
   }
 };
 
 export const formatNumberWithCommas = (value: number): string => {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const prevValue = Number(value.toFixed(2));
+  return prevValue.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 export const msToH = (ms: number): number => Math.floor(ms / 3600000);
 
 export const hToMS = (h: number): number => h * 3600000;
 
-export  const navigateTo = (path: string) => {
-    // const app_name = 'achievable_app'
-    // const currentPath = window.location.pathname;
-    // const startIndex = currentPath.indexOf(app_name);
-    // console.log("currentPath", currentPath)
-    // let basePath = '/'; // Default if not found
-    // if (startIndex !== -1) {
-    // const endIndex = currentPath.indexOf('/', startIndex + app_name.length);
-    // basePath = endIndex !== -1 ? currentPath.substring(0, endIndex) : currentPath;
-    // }
-    // console.log("basePath", basePath)
+export const navigateTo = (path: string) => {
+  window.location.hash = `#${path}`;
+};
 
-    window.location.hash = `#${path}`;
+export function clearStrings(input: string): string {
+  const lowerCaseString = input.toLowerCase();
+
+  const slug = lowerCaseString
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 -]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+
+  return slug;
+}
+
+export const downloadFile = async (url: string, fileName: string) => {
+  const cleanedFileName = clearStrings(fileName);
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch: ${response.status} ${response.statusText}`
+      );
+    }
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = window.URL.createObjectURL(blob);
+    link.download = cleanedFileName;
+    link.target = "_blanck";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    console.error("Error downloading the file:", error);
+  }
+};
+
+export const fetchAndDownloadFile = async (
+  apiUrl: string,
+  fileName: string
+) => {
+  try {
+    const response = await fetch(apiUrl);
+
+    if (!response.ok) {
+      throw new Error(
+        `Error fetching the file: ${response.status} ${response.statusText}`
+      );
+    }
+
+    const contentType = response.headers.get("Content-Type");
+
+    const blob = await response.blob();
+
+    let fileExtension = "";
+    if (contentType) {
+      const mimeTypeMap: { [key: string]: string } = {
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+        'image/svg+xml': '.svg', 
+        "application/pdf": ".pdf",
+        'text/csv': '.csv',
+        "text/plain": ".txt",
+        // Tipos de archivos de Microsoft Office
+        "application/msword": ".doc",
+        "application/vnd.ms-excel": ".xls",
+        "application/vnd.ms-powerpoint": ".ppt",
+      };
+      fileExtension = mimeTypeMap[contentType] || "";
+    }
+
+    const finalFileName = fileName.includes(".")
+      ? fileName
+      : `${fileName}${fileExtension}`;
+
+    const link = document.createElement("a");
+    link.href = window.URL.createObjectURL(blob);
+    link.download = finalFileName;
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    console.error("Error downloading the file:", error);
+  }
+};
+
+export const scrollToTop = (): void => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
+
+export const scrollToTopSive = (size: number) => {
+  window.scrollTo({
+    top: size,
+    behavior: "smooth",
+  });
+};
+
+export const uxDateFormat = (dateStr: string, smallYear?: boolean): string => {
+  //dateStr YYYY-MM-DD || 2024-08-27 13:51:56.429414 || 2024-08-23T10:27:19.840703
+  const date = dateStr?.split("T")[0]?.split(" ")[0];
+  const dateParts = date?.split("-");
+
+  if (!dateParts || dateParts.length !== 3) {
+    return dateStr;
+  }
+
+  const [year, month, day] = dateParts;
+
+  if (smallYear) {
+    return `${day}/${month}/${year.slice(-2)}`;
+  }
+
+  return `${day}/${month}/${year}`;
+};
+
+export const ToDay = (): { date: string; time: string } => {
+  const now = new Date();
+  // YYYY-MM-DD
+  const date = now.toISOString().split("T")[0];
+  // HH:MM:SS
+  const time = now.toTimeString().split(" ")[0];
+
+  return {
+    date,
+    time,
   };
-
+};

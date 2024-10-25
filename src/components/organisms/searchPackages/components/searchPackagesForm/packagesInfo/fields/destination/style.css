@@ -1,0 +1,18 @@
+.PopperAtom {
+    z-index: 9;
+}
+.PopperAtom .PopperBox .BodyList {
+    overflow: auto;
+    max-height: calc(100vh - 410px);
+    min-height: 220px;
+}
+.BodyList .MuiBox-root {
+    padding: 0;
+}
+.ellipsisText {
+    text-overflow: ellipsis;
+    text-align: left;
+    text-wrap: nowrap;
+    width: 93%;
+    overflow: hidden;
+}

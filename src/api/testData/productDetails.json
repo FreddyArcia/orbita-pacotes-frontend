@@ -1,0 +1,1018 @@
+{
+    "distributions": [
+        {
+            "adults": 1,
+            "uuid_id": "dcaec301-b1c8-4d17-aa7f-c02778939e7e",
+            "children": 0,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 3,
+            "uuid_id": "31a18950-ec9a-4076-bc5f-4bed9383fe25",
+            "children": 0,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 4,
+            "uuid_id": "a0423a3b-21a3-4dc9-accd-f2affd1260b9",
+            "children": 0,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 5,
+            "uuid_id": "de6d2637-493a-4afe-8903-e449ffcf5a8a",
+            "children": 0,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 6,
+            "uuid_id": "29a92aec-2ac8-4c12-8f65-c103ce61db8a",
+            "children": 0,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 2,
+            "uuid_id": "44f928bd-264e-4502-afeb-02e4c33f56d7",
+            "children": 2,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 2,
+            "uuid_id": "a79cf315-a44b-41a7-a548-6d48b044ea1b",
+            "children": 3,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 3,
+            "uuid_id": "69c8589d-223e-4692-816f-b3395a9b35f2",
+            "children": 1,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 3,
+            "uuid_id": "26d2f404-605c-498f-bb81-22e69a83a1b1",
+            "children": 3,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 3,
+            "uuid_id": "3500f77d-2e82-4c17-95c3-35511dd2d5fd",
+            "children": 2,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 4,
+            "uuid_id": "c21b3be2-e30a-4f85-8fb8-a698da2359d4",
+            "children": 1,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 4,
+            "uuid_id": "ae50c7a4-89d0-4ae6-b44d-41ee76510d54",
+            "children": 2,
+            "children_max_age": 11,
+            "children_min_age": 0
+        },
+        {
+            "adults": 5,
+            "uuid_id": "ef9dd0dc-06ff-4a44-b551-5b5941db7003",
+            "children": 1,
+            "children_max_age": 11,
+            "children_min_age": 0
+        }
+    ],
+    "check_in_dates": [
+        {
+            "date": "2024-07-03",
+            "origin": "MAD",
+            "uuid_id": "3a1cf078-0c90-4a15-b079-af137fd8ccd8",
+            "serial_id": 135310,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-05",
+            "origin": "MAD",
+            "uuid_id": "70058e08-dcf7-4ba4-8d44-ba039e166663",
+            "serial_id": 135311,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-07",
+            "origin": "MAD",
+            "uuid_id": "a8a2f2c0-0070-4f6c-9be1-090d3896ec7c",
+            "serial_id": 135312,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-08",
+            "origin": "MAD",
+            "uuid_id": "4ba6e1eb-806b-4903-8cd2-ba0cfabecae1",
+            "serial_id": 135313,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-10",
+            "origin": "MAD",
+            "uuid_id": "d73c4c8c-916c-4cb2-b978-a22cec6e2ae0",
+            "serial_id": 135314,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-12",
+            "origin": "MAD",
+            "uuid_id": "2f5c524a-ef6b-4183-8dee-8f0522e76197",
+            "serial_id": 135315,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-14",
+            "origin": "MAD",
+            "uuid_id": "2388c098-ea35-461c-ace5-85ce76fb720c",
+            "serial_id": 135316,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-15",
+            "origin": "MAD",
+            "uuid_id": "e71a9ed7-96ee-446f-8c3d-54cd95b7d3ca",
+            "serial_id": 135317,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-17",
+            "origin": "MAD",
+            "uuid_id": "c828e76e-4bb9-4ccd-bd71-37dc5ab7d6b6",
+            "serial_id": 135318,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-19",
+            "origin": "MAD",
+            "uuid_id": "db28c062-95d4-44c7-9595-11b98850ea0c",
+            "serial_id": 135319,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-21",
+            "origin": "MAD",
+            "uuid_id": "49518a67-1bf9-4b7e-b73e-9118ab2d9298",
+            "serial_id": 135320,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-22",
+            "origin": "MAD",
+            "uuid_id": "ecbda2ab-8e99-4a06-8359-fdae2b7c7f11",
+            "serial_id": 135321,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-24",
+            "origin": "MAD",
+            "uuid_id": "6879258d-44af-4971-83cf-9b068c9cb874",
+            "serial_id": 135322,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-26",
+            "origin": "MAD",
+            "uuid_id": "8bea391d-9719-489e-be07-cdc98df6b10a",
+            "serial_id": 135323,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-28",
+            "origin": "MAD",
+            "uuid_id": "f7168f14-8264-42e8-8963-00b073d00dbd",
+            "serial_id": 135324,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-29",
+            "origin": "MAD",
+            "uuid_id": "1a5f311b-cd17-4557-a753-a9907c4f2a16",
+            "serial_id": 135325,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-07-31",
+            "origin": "MAD",
+            "uuid_id": "00087047-75d8-4eaa-897a-3c1349cc4c8a",
+            "serial_id": 135326,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-02",
+            "origin": "MAD",
+            "uuid_id": "56dfc1b4-3715-4b9d-bc93-7d31e1603412",
+            "serial_id": 135327,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-04",
+            "origin": "MAD",
+            "uuid_id": "a3945aa1-7807-4f82-9bbe-ac56da31049b",
+            "serial_id": 135328,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-05",
+            "origin": "MAD",
+            "uuid_id": "0bc092ea-ec2f-46b4-ab91-5f44ac276cd6",
+            "serial_id": 135329,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-07",
+            "origin": "MAD",
+            "uuid_id": "280f6e0e-435d-4b67-9353-b4062985502b",
+            "serial_id": 135330,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-09",
+            "origin": "MAD",
+            "uuid_id": "4e27aebc-5c86-4157-8aa8-db0b204aaa53",
+            "serial_id": 135331,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-11",
+            "origin": "MAD",
+            "uuid_id": "26f8b4f0-f49a-423f-ae86-d0cbe54d65d9",
+            "serial_id": 135332,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-12",
+            "origin": "MAD",
+            "uuid_id": "868b0c0a-a098-4960-b5ee-e0c0a10a64a2",
+            "serial_id": 135333,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-14",
+            "origin": "MAD",
+            "uuid_id": "7009a317-0ff2-491c-910e-710b8c028b02",
+            "serial_id": 135334,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-16",
+            "origin": "MAD",
+            "uuid_id": "f83ec3c6-4860-41dc-a3cd-207241e59a94",
+            "serial_id": 135335,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-18",
+            "origin": "MAD",
+            "uuid_id": "acb76800-1219-48b1-aabf-a696ed5a16f5",
+            "serial_id": 135336,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-19",
+            "origin": "MAD",
+            "uuid_id": "bc3c97d2-c110-4e97-836f-e37f9a0c4d4d",
+            "serial_id": 135337,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-21",
+            "origin": "MAD",
+            "uuid_id": "5558fe3f-9b1b-423e-a626-2534bde67f10",
+            "serial_id": 135338,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-23",
+            "origin": "MAD",
+            "uuid_id": "2bafa025-2c75-4d5f-9b74-db9dc1248a1a",
+            "serial_id": 135339,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-25",
+            "origin": "MAD",
+            "uuid_id": "ab64b784-84e0-4542-8e07-fba0a1b61714",
+            "serial_id": 135340,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-26",
+            "origin": "MAD",
+            "uuid_id": "41d6ce17-6b58-455c-85c0-fe426d3aff0a",
+            "serial_id": 135341,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-28",
+            "origin": "MAD",
+            "uuid_id": "82531c9c-a649-43e5-b9e1-911188d3d8ba",
+            "serial_id": 135342,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-08-30",
+            "origin": "MAD",
+            "uuid_id": "51c9fdd0-5a6b-47bd-a016-0103e1c4b78d",
+            "serial_id": 135343,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-01",
+            "origin": "MAD",
+            "uuid_id": "9cb040e1-32e8-47b6-a3ba-783246f4e71e",
+            "serial_id": 135344,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-02",
+            "origin": "MAD",
+            "uuid_id": "2088b79d-24aa-4a48-8885-c61160f424f7",
+            "serial_id": 135345,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-04",
+            "origin": "MAD",
+            "uuid_id": "f5df0600-105a-4148-b967-9629da375b7f",
+            "serial_id": 135346,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-06",
+            "origin": "MAD",
+            "uuid_id": "dcd2c58e-7490-41ec-b277-7a87aa5c5b72",
+            "serial_id": 135347,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-08",
+            "origin": "MAD",
+            "uuid_id": "0f49e753-aa00-4cf3-b17a-594ea66af94f",
+            "serial_id": 135348,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-09",
+            "origin": "MAD",
+            "uuid_id": "57ecb0ca-8541-4dab-a932-44a3c3ba155c",
+            "serial_id": 135349,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-11",
+            "origin": "MAD",
+            "uuid_id": "6627f4e9-04e4-48c1-920f-bbcb6dd45a21",
+            "serial_id": 135350,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-13",
+            "origin": "MAD",
+            "uuid_id": "598e1a7d-d919-4b92-af13-d482f00042e4",
+            "serial_id": 135351,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-15",
+            "origin": "MAD",
+            "uuid_id": "ceebb534-140f-43f3-8c01-a7cd22e466a4",
+            "serial_id": 135352,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-16",
+            "origin": "MAD",
+            "uuid_id": "07cd79c9-893b-445a-8134-da9425ab0fcd",
+            "serial_id": 135353,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-18",
+            "origin": "MAD",
+            "uuid_id": "430ca021-54c0-4c38-9584-9eb13cdabdfa",
+            "serial_id": 135354,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-20",
+            "origin": "MAD",
+            "uuid_id": "12baf81f-63be-4385-8903-c19aa0c2a624",
+            "serial_id": 135355,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-22",
+            "origin": "MAD",
+            "uuid_id": "e946b047-0497-4836-9e6f-4a41afb34136",
+            "serial_id": 135356,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-24",
+            "origin": "MAD",
+            "uuid_id": "51a7afbb-d51b-49da-bcda-de576ea6b793",
+            "serial_id": 135357,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-25",
+            "origin": "MAD",
+            "uuid_id": "0645c7a2-ce47-4382-b60b-67b7ad32fbfd",
+            "serial_id": 135358,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-27",
+            "origin": "MAD",
+            "uuid_id": "9bbf2565-5745-4ad6-b381-fae2a28ace32",
+            "serial_id": 135359,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-09-29",
+            "origin": "MAD",
+            "uuid_id": "13671ce0-d9bd-4486-9596-fe849f251851",
+            "serial_id": 135360,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-01",
+            "origin": "MAD",
+            "uuid_id": "97136356-1017-4b68-82f3-5f6c5c545bfb",
+            "serial_id": 135361,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-02",
+            "origin": "MAD",
+            "uuid_id": "801ed085-e389-470c-ab46-21c6af492b6e",
+            "serial_id": 135362,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-04",
+            "origin": "MAD",
+            "uuid_id": "6ebbd69d-e586-4982-80eb-d66cee3d0bfb",
+            "serial_id": 135363,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-06",
+            "origin": "MAD",
+            "uuid_id": "6cebf204-c1f7-45f7-ac77-030ab2bbccd8",
+            "serial_id": 135364,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-08",
+            "origin": "MAD",
+            "uuid_id": "f36e2709-bb2b-4ec4-892f-de0873f70e65",
+            "serial_id": 135365,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-09",
+            "origin": "MAD",
+            "uuid_id": "dc713fa1-2345-4665-858f-4e5f8325fbaf",
+            "serial_id": 135366,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-11",
+            "origin": "MAD",
+            "uuid_id": "edc3213a-5f8d-437b-8918-b02e01c43f05",
+            "serial_id": 135367,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-13",
+            "origin": "MAD",
+            "uuid_id": "8e845cf2-75fc-4108-b4d1-b4c43c497456",
+            "serial_id": 135368,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-15",
+            "origin": "MAD",
+            "uuid_id": "eeec3784-ec3f-40fc-87ed-b1d50dc3a701",
+            "serial_id": 135369,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-16",
+            "origin": "MAD",
+            "uuid_id": "81e50cd9-12c4-4ed5-89fb-3aed66ec2a48",
+            "serial_id": 135370,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-18",
+            "origin": "MAD",
+            "uuid_id": "5aaee59a-7515-43f4-b2fa-779d3c912ca9",
+            "serial_id": 135371,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-20",
+            "origin": "MAD",
+            "uuid_id": "9de3867f-15d6-4cde-bce4-028941c20400",
+            "serial_id": 135372,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-22",
+            "origin": "MAD",
+            "uuid_id": "981c0a61-ec0a-48f7-8917-565a937a4114",
+            "serial_id": 135373,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-23",
+            "origin": "MAD",
+            "uuid_id": "7c69e337-9593-43ad-89f5-16a4a0fd9b79",
+            "serial_id": 135374,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-25",
+            "origin": "MAD",
+            "uuid_id": "d7e617d7-43b1-404b-9232-700c9422777f",
+            "serial_id": 135375,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-27",
+            "origin": "MAD",
+            "uuid_id": "82c6cdac-f63b-4f37-89ef-552343f1672d",
+            "serial_id": 135376,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-10-30",
+            "origin": "MAD",
+            "uuid_id": "8a90ebbe-79b9-4301-8b60-8517e025a2a9",
+            "serial_id": 135377,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-01",
+            "origin": "MAD",
+            "uuid_id": "aa33d300-096d-4565-a1c5-18c8ae3d9c9f",
+            "serial_id": 135378,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-03",
+            "origin": "MAD",
+            "uuid_id": "9958e1d3-3f62-48c7-8ae0-66bc935ab2b0",
+            "serial_id": 135379,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-05",
+            "origin": "MAD",
+            "uuid_id": "e00aceea-af54-425f-b445-84474ac05c7f",
+            "serial_id": 135380,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-06",
+            "origin": "MAD",
+            "uuid_id": "cfa72619-8302-4b14-99e2-fd1dd52117a6",
+            "serial_id": 135381,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-08",
+            "origin": "MAD",
+            "uuid_id": "e9cb65e1-cce2-428a-8e62-9d7214e6d4fb",
+            "serial_id": 135382,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-10",
+            "origin": "MAD",
+            "uuid_id": "4bf5c64e-7d75-40c8-9352-b8e5068b4918",
+            "serial_id": 135383,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-12",
+            "origin": "MAD",
+            "uuid_id": "b45b78a6-287f-4461-a2fe-a80e964a199d",
+            "serial_id": 135384,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-13",
+            "origin": "MAD",
+            "uuid_id": "5fbb5348-a9b6-4484-822a-711d05d03957",
+            "serial_id": 135385,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-15",
+            "origin": "MAD",
+            "uuid_id": "8e8d4ed5-eca8-45a0-9594-8670a03497ac",
+            "serial_id": 135386,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-17",
+            "origin": "MAD",
+            "uuid_id": "ba372fc6-f0df-4001-93ab-e7e81ac1bfe3",
+            "serial_id": 135387,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-19",
+            "origin": "MAD",
+            "uuid_id": "3d099185-2fa8-4e24-9a46-9f1fde1cd741",
+            "serial_id": 135388,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-20",
+            "origin": "MAD",
+            "uuid_id": "3690d94f-df8c-4543-ba0f-0357d7a6b093",
+            "serial_id": 135389,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-22",
+            "origin": "MAD",
+            "uuid_id": "79904a31-4cc7-4d44-9756-2439250b7117",
+            "serial_id": 135390,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-24",
+            "origin": "MAD",
+            "uuid_id": "9502f561-ce5c-41b2-ad67-f65f08d1d548",
+            "serial_id": 135391,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-26",
+            "origin": "MAD",
+            "uuid_id": "a45f0bf7-5ea7-41ce-885c-74d6352d2437",
+            "serial_id": 135392,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-27",
+            "origin": "MAD",
+            "uuid_id": "ff5ee403-53f5-4494-b79f-89cc8f125527",
+            "serial_id": 135393,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-11-29",
+            "origin": "MAD",
+            "uuid_id": "754e95ba-25e1-4075-817b-5f89f60f2788",
+            "serial_id": 135394,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-01",
+            "origin": "MAD",
+            "uuid_id": "2c453c56-c8ed-4eec-adde-8403994fbade",
+            "serial_id": 135395,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-03",
+            "origin": "MAD",
+            "uuid_id": "13bf3001-607d-4dc9-996e-30354eb54030",
+            "serial_id": 135396,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-04",
+            "origin": "MAD",
+            "uuid_id": "8e2ff262-b2b1-4f43-b6bd-70de4db0bc28",
+            "serial_id": 135397,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-06",
+            "origin": "MAD",
+            "uuid_id": "24b74606-faab-4719-94be-ca99da4bf868",
+            "serial_id": 135398,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-08",
+            "origin": "MAD",
+            "uuid_id": "cba1d227-01c4-494e-a9fb-a0978b591065",
+            "serial_id": 135399,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-10",
+            "origin": "MAD",
+            "uuid_id": "adb3318b-225a-46a6-9252-f441b373be26",
+            "serial_id": 135400,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-11",
+            "origin": "MAD",
+            "uuid_id": "5caf5e26-b449-42b1-b56e-44861a7410d5",
+            "serial_id": 135401,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-13",
+            "origin": "MAD",
+            "uuid_id": "28770eb9-4baf-4ae0-a272-766773285826",
+            "serial_id": 135402,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-15",
+            "origin": "MAD",
+            "uuid_id": "ead2224a-b5d0-49d0-bb33-0f3191beda39",
+            "serial_id": 135403,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-17",
+            "origin": "MAD",
+            "uuid_id": "5d4e6107-3de3-43ff-bb19-def31ff71862",
+            "serial_id": 135404,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-18",
+            "origin": "MAD",
+            "uuid_id": "28925b25-9881-4a8c-9577-286101cdd5e5",
+            "serial_id": 135405,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-20",
+            "origin": "MAD",
+            "uuid_id": "42cfdec6-32d1-428f-af02-62e06f6ce62f",
+            "serial_id": 135406,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-22",
+            "origin": "MAD",
+            "uuid_id": "b5c8d75e-b1ce-46e9-a7e0-b908457ca3d2",
+            "serial_id": 135407,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-23",
+            "origin": "MAD",
+            "uuid_id": "3951d9ed-013e-4d6e-95bf-07271ca71750",
+            "serial_id": 135408,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-25",
+            "origin": "MAD",
+            "uuid_id": "75fe155f-dbdc-421b-b96a-98a2d0a1c4ac",
+            "serial_id": 135409,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-27",
+            "origin": "MAD",
+            "uuid_id": "4328f074-40b9-449e-a818-0263b99b1455",
+            "serial_id": 135410,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-29",
+            "origin": "MAD",
+            "uuid_id": "12b2179c-cd0c-48f1-ae48-329d4f8bd73c",
+            "serial_id": 135411,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2024-12-30",
+            "origin": "MAD",
+            "uuid_id": "7c4c42d4-a78c-4e32-bb92-b61be4e2611f",
+            "serial_id": 135412,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-01",
+            "origin": "MAD",
+            "uuid_id": "a432f361-c861-4b6b-91ce-15fb272ec844",
+            "serial_id": 135413,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-03",
+            "origin": "MAD",
+            "uuid_id": "48cc3220-a7ca-4459-8c9e-af3543eb8ed7",
+            "serial_id": 135414,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-05",
+            "origin": "MAD",
+            "uuid_id": "c01a0b5b-4bd3-4ee3-972d-6c7269622ad3",
+            "serial_id": 135415,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-07",
+            "origin": "MAD",
+            "uuid_id": "7c9714b5-eeaf-4399-8924-1bf708ea3bc8",
+            "serial_id": 135416,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-08",
+            "origin": "MAD",
+            "uuid_id": "6f2229b8-e39b-4bf7-9d11-1db167667158",
+            "serial_id": 135417,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-10",
+            "origin": "MAD",
+            "uuid_id": "3b92f975-4452-46d8-b941-10ff976a64ed",
+            "serial_id": 135418,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-12",
+            "origin": "MAD",
+            "uuid_id": "76e7af22-f053-49c1-a595-e1c7246307f3",
+            "serial_id": 135419,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-14",
+            "origin": "MAD",
+            "uuid_id": "8d5049a3-079f-4d44-8060-e155e20cb6bf",
+            "serial_id": 135420,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-15",
+            "origin": "MAD",
+            "uuid_id": "88630a94-c478-4cc9-a3b1-6aa1357e3c84",
+            "serial_id": 135421,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        },
+        {
+            "date": "2025-01-17",
+            "origin": "MAD",
+            "uuid_id": "ebae5300-cded-4fc6-b7c9-b246ae0f73a6",
+            "serial_id": 135422,
+            "request_time": "2024-07-02 16:43:49.794971+00:00",
+            "product_serial_id": 421
+        }
+    ],
+    "package_details": {
+        "zone": "Varadero",
+        "nights": [
+            7,
+            28
+        ],
+        "user_id": "default",
+        "uuid_id": "b3c4945c-f9a3-4b8f-a7f0-35038bb68766",
+        "operator": "NewBlue",
+        "provider": "NewBlue",
+        "serial_id": 421,
+        "product_id": "59",
+        "product_name": "Varadero - Quality",
+        "request_time": "2024-07-02 16:43:49.334596+00:00",
+        "destination_id": "WLCZ400",
+        "destination_serial_id": 83
+    }
+}

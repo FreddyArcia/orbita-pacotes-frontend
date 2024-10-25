@@ -1,46 +1,47 @@
 import { Button } from "@mui/material";
-import { ButtonHTMLAttributes, MouseEventHandler, ReactElement } from "react";
-import './style.css'
+import { ReactElement } from "react";
+import "./style.css";
+import { ButtonAtomProps } from "./type";
 
-export type ButtonAtomProps = {
-  children?: React.ReactNode;
-  onClick: MouseEventHandler<HTMLButtonElement>;
-  type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
-  disabled?: boolean;
-  variant?: "text" | "contained" | "outlined";
-  style?: any
-  ariaDescribedby?: string,
-  startIcon?: any,
-  endIcon?: any,
-  className?: string,
-};
+// https://storage.googleapis.com/evolui-446c3/Image/Escadas_38a2175e89/Escadas_38a2175e89.png
+
 export const ButtonAtom = ({
   type,
-  children,
+  size,
+  color,
+  focus,
   style,
   onClick,
-  disabled,
   variant,
-  ariaDescribedby,
-  startIcon,
-  className,
   endIcon,
+  disabled,
+  children,
+  adVariant,
+  className,
+  startIcon,
+  ariaDescribedby,
 }: ButtonAtomProps): ReactElement => {
   return (
     <Button
-      startIcon={startIcon ?? startIcon}
-      endIcon={endIcon ?? endIcon}
-      aria-describedby={ariaDescribedby ?? ariaDescribedby}
+      color={color}
+      size={size}
+      startIcon={startIcon!}
+      endIcon={endIcon!}
+      aria-describedby={ariaDescribedby!}
       type={type ?? "button"}
       onClick={onClick}
       disabled={disabled ?? false}
       className={`
         generalBtn 
-        ${variant == "outlined" ? "outlined" : ''} 
-        ${className ?? className}
+        ${color ? color + "_color" : ""} 
+        ${variant ?? ""} 
+        ${adVariant ?? ""} 
+        ${size ? "btn_" + size : ""}
+        ${className ?? ""}
+        ${focus ? "focus" : ''}
         `}
       variant={variant ?? "contained"}
-      style={{...style}}
+      style={{ ...style }}
     >
       {children}
     </Button>

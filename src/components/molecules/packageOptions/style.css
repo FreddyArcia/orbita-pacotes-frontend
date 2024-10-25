@@ -1,0 +1,38 @@
+.GeneralTableContainer
+  .ag-header-row
+  .ag-header-cell:nth-last-child(1)
+  .ag-header-cell-text {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.GeneralTableContainer .ag-body-vertical-scroll {
+  overflow: hidden;
+  display: none;
+}
+.ag-row-selected .generalBtn,
+.ag-row-selected .generalBtn:hover {
+  border: none;
+  background: transparent;
+  color: var(--mainBtnColor);
+}
+.ag-row-selected .generalBtn span.noSelected,
+.generalBtn span.Selected {
+  display: none;
+}
+.ag-row-selected .generalBtn span.Selected,
+.ag-row-selected .generalBtn .MuiButton-startIcon {
+  display: block;
+}
+.BodyTabView_Hotel {
+  width: 100%;
+  padding: calc(var(--baceSize) * 2) 0;
+  gap: calc(var(--baceSize) * 4);
+}
+.PackageOptions_Grid.isOnlyList {
+  margin-top: 16px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  gap: 32px
+}

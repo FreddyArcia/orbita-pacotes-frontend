@@ -4,8 +4,6 @@ import {
   hotelSelectedDataAtom,
 } from "../../../../../store/hotelSelectedAtom";
 import { navigateTo } from "../../../../../utils";
-import { comparatorDataAtom } from "../../../../../store";
-import { decoderPensionType } from "../../../comparatorGridResult/hooks";
 import {
   ButtonAtom,
   GridAtom,
@@ -23,6 +21,7 @@ import {
   useSecureUrl,
   useTotalPrice,
 } from "../../hooks";
+import { decoderPensionType } from "../../../../../api/utils";
 
 export const RenderCards = (dataToRender: OperatorDataItemType) => {
   const [, setHotelSelectedData] = useAtom(hotelSelectedDataAtom);
@@ -38,8 +37,6 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     }
   };
 
-  const [comparatorData] = useAtom(comparatorDataAtom);
-
   const filteredRooms: Distribution[] = useFilteredRooms(dataToRender?.hotel);
 
   const futureCancellationDates = useNearestCancellationDate(filteredRooms);
@@ -51,25 +48,21 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
     operator: dataToRender.operator,
     search_result_id: dataToRender.id,
     hotel: {
+      ...dataToRender.hotel,
       hotel_id: dataToRender.hotel.id,
-      hotel_name: dataToRender.hotel.hotel_name,
       image: useSecureUrl(dataToRender.hotel.image),
-      localization: dataToRender.hotel.localization,
-      description: dataToRender.hotel.description,
       distributions: filteredRooms,
       fullDistributions: dataToRender?.hotel?.distributions,
-      stars: dataToRender.hotel.stars,
       price: totalPrice,
     },
-    pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type)
-      .pensionTypeDecoded,
-    checkinCheckout: comparatorData.checkinCheckout,
+    pensao: decoderPensionType(filteredRooms[0].rooms[0].pension_type),
+    checkinCheckout: '1999-02-02',
     cancellationDate: futureCancellationDates!,
   };
 
   return (
-    <GridAtom direction="row" nameClass="opetarorCardResultMolecule">
-      <GridAtom lg={2.8} md={2.7} sm={12} nameClass="referenceImage">
+    <GridAtom direction="row" className="opetarorCardResultMolecule">
+      <GridAtom lg={2.8} md={2.7} sm={12} className="referenceImage">
         <img
             src={
               dataToRender.hotel.image.length > 0
@@ -79,7 +72,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
             alt="IMG operator result"
           />
       </GridAtom>
-      <GridAtom lg={6} md={5} sm={7} nameClass="dataContainer">
+      <GridAtom lg={6} md={5} sm={7} className="dataContainer">
         <HotelOperatorAndStarsAtom
           useTag={true}
           tagLabel={dataToRender?.operator ?? "Operadora"}
@@ -93,7 +86,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
         md={3.7}
         sm={4}
         xs={12}
-        nameClass="priceAndActionContainer"
+        className="priceAndActionContainer"
       >
         <GridAtom direction="column" alignItems="flex-end" gap={1}>
           <GridAtom alignItems="flex-end" gap={0.4}>
@@ -110,7 +103,7 @@ export const RenderCards = (dataToRender: OperatorDataItemType) => {
               : "Não reembolsável"}
           </TitleAtom>
         </GridAtom>
-        <GridAtom direction="column" nameClass="customContaiderCTA">
+        <GridAtom direction="column" className="customContaiderCTA">
           <ButtonAtom
             style={{
               padding: "4px 32px 4px 16px",

@@ -7,7 +7,6 @@ export const PersonalInfoFields = ({
   formData,
   upDateFormData,
 }: FormContextType) => {
-
   const handleChangeCallback = (newValue: any, label: string) => {
     upDateFormData({
       ...formData,
@@ -22,11 +21,13 @@ export const PersonalInfoFields = ({
           Nome
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "ip_name",
+            important: true,
+            placeholder: "e.g. João",
+          }}
           erroForm={false}
-          id="ip_name"
           type="text"
-          placeholder="e.g. João"
           defaultValue={formData?.holder?.name}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "name");
@@ -39,11 +40,13 @@ export const PersonalInfoFields = ({
           Apellido
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "ip_last_name",
+            placeholder: "e.g. Santos",
+            important: true,
+          }}
           erroForm={false}
-          id="ip_last_name"
           type="text"
-          placeholder="e.g. Santos"
           defaultValue={formData?.holder?.last_name}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "last_name");
@@ -54,9 +57,11 @@ export const PersonalInfoFields = ({
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
         <LabelAtom htmlFor="ip_company">Empresa</LabelAtom>
         <InputTextAtom
-          id="ip_company"
+          field={{
+            id: "ip_company",
+            placeholder: "e.g. Orbita Viagens",
+          }}
           type="text"
-          placeholder="e.g. Orbita Viagens"
           defaultValue={formData?.holder?.company}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "company");
@@ -64,19 +69,24 @@ export const PersonalInfoFields = ({
         />
       </GridAtom>
 
-      <GridAtom nameClass="contentDatePicker" style={{ flex: "calc(25% - 24px)" }}>
+      <GridAtom
+        className="contentDatePicker"
+        style={{ flex: "calc(25% - 24px)" }}
+      >
         <LabelAtom htmlFor="ip_birthdate" important={true}>
           Data de Nascimento
         </LabelAtom>
         <DatePicker
-            value={handleDateFormat(formData?.holder?.birthdate!)}
-            onChange={(value: DayValue) => {
-              let decoder = `${value?.year}-${value?.month.toString().padStart(2, '0')}-${value?.day.toString().padStart(2, '0')}`;
-              handleChangeCallback(decoder, "birthdate");
-            }}
-            inputPlaceholder="DD/MM/AA"
-            shouldHighlightWeekends
-          />
+          value={handleDateFormat(formData?.holder?.birthdate!)}
+          onChange={(value: DayValue) => {
+            let decoder = `${value?.year}-${value?.month
+              .toString()
+              .padStart(2, "0")}-${value?.day.toString().padStart(2, "0")}`;
+            handleChangeCallback(decoder, "birthdate");
+          }}
+          inputPlaceholder="DD/MM/AA"
+          shouldHighlightWeekends
+        />
       </GridAtom>
 
       <GridAtom style={{ flex: "calc(25% - 24px)" }}>
@@ -84,11 +94,13 @@ export const PersonalInfoFields = ({
           E-mail
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "ip_email",
+            placeholder: "e.g. orbita@orbitaviagens.com",
+            important: true,
+          }}
           erroForm={false}
-          id="ip_email"
           type="mail"
-          placeholder="e.g. orbita@orbitaviagens.com"
           defaultValue={formData?.holder?.email}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "email");
@@ -101,11 +113,13 @@ export const PersonalInfoFields = ({
           Telefone
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "ip_phone_number",
+            placeholder: "e.g. +351 253 924 243",
+            important: true,
+          }}
           erroForm={false}
-          id="ip_phone_number"
           type="text"
-          placeholder="e.g. +351 253 924 243"
           defaultValue={formData?.holder?.phone_number}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "phone_number");
@@ -118,11 +132,13 @@ export const PersonalInfoFields = ({
           Código-Postal
         </LabelAtom>
         <InputTextAtom
-          important={true}
+          field={{
+            id: "ip_zip_code",
+            placeholder: "e.g. 1600-239",
+            important: true,
+          }}
           erroForm={false}
-          id="ip_zip_code"
           type="text"
-          placeholder="e.g. 1600-239"
           defaultValue={formData?.holder?.zip_code}
           onChangeCallback={(e) => {
             handleChangeCallback(e as string, "zip_code");

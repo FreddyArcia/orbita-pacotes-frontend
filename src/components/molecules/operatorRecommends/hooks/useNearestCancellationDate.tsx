@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Distribution } from "../operatorCardResult/type";
-import { convertDateFormat } from "../../comparatorGridResult/hooks";
+import { uxDateFormat } from "@/utils";
 
 function useNearestCancellationDate(filteredRooms: Distribution[]) {
   return useMemo(() => {
@@ -23,7 +23,7 @@ function useNearestCancellationDate(filteredRooms: Distribution[]) {
       .toISOString()
       .split("T")[0];
 
-    return convertDateFormat(nearestCancellationDate);
+    return uxDateFormat(nearestCancellationDate);
   }, [filteredRooms]);
 }
 

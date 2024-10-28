@@ -6,7 +6,7 @@ import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 import { AssociateCollection } from "@/components/molecules";
 import { useCourier } from "@/lib/CourierContext";
 
-type ActionType =
+export type ActionType =
   | "add"
   | "move"
   | "deassociate"

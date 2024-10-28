@@ -3,9 +3,9 @@ import { useMemo, useState } from "react";
 import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import { Menu, MenuItem } from "@mui/material";
 import { GetBookingsData } from "@/api/packages/bookings/type";
-import { useActionMenuTable } from "../hook/useActionMenuTable";
+import { ActionType, useActionMenuTable } from "../hook/useActionMenuTable";
 
-type ActionType = "add" | "move" | "deassociate" | "archive" | "dearchive";
+
 
 export const ActionMenuTable = ({
   data,
@@ -34,8 +34,8 @@ export const ActionMenuTable = ({
     handleRemoveToCollection,
   } = useActionMenuTable({
     booking_uuid: id!,
-    setAnchorEl,
     onCallBack: onCallBack,
+    setAnchorEl,
   });
 
   const itemSelected = useMemo(() => {

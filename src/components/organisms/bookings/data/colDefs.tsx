@@ -2,9 +2,10 @@ import { ColDefsType } from "@/components/atoms/table/type";
 import { ActionMenuTable } from "../components/actionMenuTable";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 import { uxDateFormat } from "@/utils";
+import { ActionType } from "../hook/useActionMenuTable";
 
 type OnCallBack = (
-  action: "add" | "move" | "deassociate" | "archive" | "dearchive",
+  action: ActionType,
   booking_uuid: string
 ) => void;
 

@@ -17,7 +17,7 @@ export const HeaderActions = ({
   bookingData?: GetBookingDetailsResponse;
   onCallBack: () => void;
 }) => {
-  const { menu, dropdownMenu, anchorMenu, openMenu, closeMenu } =
+  const { menu, dropdownMenu, anchorMenu, openMenu, closeMenu, width } =
     useHeaderActions({
       bookingData,
       onCallBack,
@@ -31,7 +31,7 @@ export const HeaderActions = ({
             Detalhes de Pacote
           </TitleAtom>
         </ColumnAtom>
-        <ColumnAtom flex={1} style={{ minWidth: 10 }}>
+        {width >= 600 && <ColumnAtom flex={1} style={{ minWidth: 0 }}>
           <RowAtom className="HeaderRenderActionsBox">
             {menu.map((itemMenu, index) => {
               if (!itemMenu) return;
@@ -49,7 +49,7 @@ export const HeaderActions = ({
               );
             })}
           </RowAtom>
-        </ColumnAtom>
+        </ColumnAtom>}
         <ColumnAtom style={{ flex: "none", width: 35 }}>
           <Tooltip title="Ver mais opções">
             <IconButton onClick={openMenu} style={{ padding: 6 }}>

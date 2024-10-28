@@ -30,7 +30,7 @@ export const useHeaderActions = ({
     setAnchorMenu(null);
   };
   const dropdownMenu = [
-    width <= 550 && (
+    width <= 600 && (
       <TextAtom
         style={{
           borderBottom: "1px solid #e4e4e4",
@@ -99,7 +99,7 @@ export const useHeaderActions = ({
     ),
   ];
   const menu = [
-    width > 550 ? (
+    width > 600 ? (
       <TextAtom>Estado: {bookingData?.booking.booking_status}</TextAtom>
     ) : null,
     width > 730 ? (
@@ -122,5 +122,5 @@ export const useHeaderActions = ({
       />
     ) : null,
   ];
-  return { menu, dropdownMenu, anchorMenu, openMenu, closeMenu };
+  return { menu, dropdownMenu, anchorMenu, openMenu, closeMenu, width };
 };

@@ -6,7 +6,7 @@ import {
   styled,
 } from "@mui/material";
 import { useEffect, useState } from "react";
-
+import './style.css'
 export type InputRadioAtomType = {
   id?: string;
   name: string;
@@ -16,6 +16,7 @@ export type InputRadioAtomType = {
   important?: boolean;
   cleanValue?: boolean;
   defaultValue?: string;
+  orientation?: 'row' | 'column';
   onChangeCallback: (value: string) => void | undefined;
 };
 
@@ -28,6 +29,7 @@ const InputRadioAtom = ({
   important,
   cleanValue,
   defaultValue,
+  orientation = 'column',
   onChangeCallback,
 }: InputRadioAtomType) => {
   const [defaultSelection, setDefaultSelection] = useState(
@@ -90,12 +92,14 @@ const InputRadioAtom = ({
       border: "1px solid #67CEF9",
     },
   });
+
   return (
     <RadioGroup
       value={defaultSelection}
       name={name}
       id={id ?? ""}
       onChange={handleChange}
+      className={`InputRadioAtom ${orientation}`}
     >
       {options.map((item) => (
         <CustomFormControlLabel

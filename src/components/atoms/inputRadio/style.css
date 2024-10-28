@@ -1,0 +1,5 @@
+.InputRadioAtom.row {
+    width: 100%;
+    gap: 24px;
+    flex-flow: wrap;
+}

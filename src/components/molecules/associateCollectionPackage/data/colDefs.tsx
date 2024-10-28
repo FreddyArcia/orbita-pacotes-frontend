@@ -3,11 +3,14 @@ import InputRadioAtom from "@/components/atoms/inputRadio";
 import { ColDefsType } from "@/components/atoms/table/type";
 import { uxDateFormat } from "@/utils";
 
-
-
 const CustomButtonComponent = (e: any) => {
   return (
-    <InputRadioAtom name="" onChangeCallback={()=>{}} defaultValue={e.node.selected ? 'true' : ''} options={[{option: '', value: 'true'}]} />
+    <InputRadioAtom
+      name=""
+      onChangeCallback={() => {}}
+      defaultValue={e.node.selected ? "true" : ""}
+      options={[{ option: "", value: "true" }]}
+    />
   );
 };
 
@@ -50,21 +53,21 @@ export const colDefs = (): ColDefsType[] => [
     field: "state",
     sortable: true,
     filter: "agSetColumnFilter",
-    headerName: "Estado",         
+    headerName: "Estado",
     cellClass: "customCell",
     minWidth: 120,
     flex: 2,
     cellStyle: (params: any) => {
-      const value: BudgetStatus = params.value
-      if (value === 'in-progress') {
+      const value: BudgetStatus = params.value;
+      if (value === "in-progress") {
         return { color: "#414b52" };
-      } else if (value === 'pending') {
+      } else if (value === "pending") {
         return { color: "#4992B1" };
-      } else if (value === 'sent') {
+      } else if (value === "sent") {
         return { color: "#397189" };
       } else {
         return { color: "#7f93a0" };
       }
     },
-  }
+  },
 ];

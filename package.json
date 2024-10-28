@@ -5,6 +5,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start-branch": "node scripts/create-branch.js",
+    "end-branch": "node scripts/merge-delete-branch.js",
+    "update-branch": "node scripts/update-branch-from-dev.js",
     "dev": "vite --host",
     "build": "tsc && vite build && cp dist/app.iife.js . && python3 update_app.py",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",

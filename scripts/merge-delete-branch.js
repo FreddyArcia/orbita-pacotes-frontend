@@ -1,5 +1,5 @@
-const { execSync } = require('child_process')
-const readline = require('readline')
+import { execSync } from 'child_process'
+import { createInterface } from 'readline'
 
 // Función para verificar si una rama existe
 function branchExists(branchName) {
@@ -12,7 +12,7 @@ function branchExists(branchName) {
 }
 
 // Configurar la interfaz de lectura
-const rl = readline.createInterface({
+const rl = createInterface({
   input: process.stdin,
   output: process.stdout,
 })

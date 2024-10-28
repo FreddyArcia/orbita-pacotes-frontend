@@ -3,30 +3,11 @@
   padding: calc(var(--baceSize) * 2) calc(var(--baceSize) * 3);
   text-align: center;
   gap: calc(var(--baceSize) * 1);
+  align-items: center;
 }
 .MuiGrid-root.HeaderRenderActionsBox {
   justify-content: flex-end;
-  gap: calc(var(--baceSize) * 6);
+  align-items: center;
+  gap: calc(var(--baceSize) * 1);
 }
 
-@media screen and (max-width: 1430px) {
-  .MuiGrid-root.HeaderRenderActionsBox {
-    gap: calc(var(--baceSize) * 3);
-  }
-}
-@media screen and (max-width: 824px) {
-  .MuiGrid-root.HeaderMlBooking {
-    flex-flow: column;
-    gap: calc(var(--baceSize) * 3);
-  }
-  .MuiGrid-root.HeaderRenderActionsBox {
-    align-items: flex-start;
-    justify-content: flex-start;
-  }
-}
-@media screen and (max-width: 500px) {
-  .MuiGrid-root.HeaderRenderActionsBox {
-    gap: calc(var(--baceSize) * 2);
-    flex-flow: column;
-  }
-}

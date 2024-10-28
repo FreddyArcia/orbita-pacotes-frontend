@@ -6,7 +6,6 @@ import { uxDateFormat } from "@/utils";
 
 
 const CustomButtonComponent = (e: any) => {
-  console.log('CustomButtonComponent', e.node.selected, e)
   return (
     <InputRadioAtom name="" onChangeCallback={()=>{}} defaultValue={e.node.selected ? 'true' : ''} options={[{option: '', value: 'true'}]} />
   );

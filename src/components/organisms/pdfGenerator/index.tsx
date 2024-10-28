@@ -21,6 +21,7 @@ interface PdfGeneratorProps {
   btnLabel?: string;
   salesData?: SalesData;
   type: TypeData;
+  color?: string;
   variant?: "link-style" | "outlined-icon";
 }
 const PdfGenerator = ({
@@ -29,6 +30,7 @@ const PdfGenerator = ({
   salesData,
   type,
   variant,
+  color,
 }: PdfGeneratorProps) => {
   const dateToday = new Date();
   const day = dateToday.getDate().toString().padStart(2, "0");
@@ -57,7 +59,10 @@ const PdfGenerator = ({
   return (
     <PDFDownloadLink
       className={`PdfGeneralBtn ${variant ?? ""}`}
-      style={{ padding: 0 }}
+      style={{
+        padding: "8px 16px",
+        width: "100%",
+      }}
       document={renderBuildDocument(data!, type)}
       fileName={`${formateDate}_${cleanFileName(
         generateName(data!, type)
@@ -68,7 +73,7 @@ const PdfGenerator = ({
           "Loading document..."
         ) : (
           <RowAtom gap={1}>
-            <TextAtom>
+            <TextAtom color={color}>
               {variant === "outlined-icon" && (
                 <SaveAltRoundedIcon
                   style={{

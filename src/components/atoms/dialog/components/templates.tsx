@@ -16,6 +16,7 @@ export const DialogTemplate = ({
   title,
   textBtn,
   description,
+  nodeDescription,
   onCallBack,
   onCancelBack,
 }: {
@@ -23,7 +24,8 @@ export const DialogTemplate = ({
   actionBtnColor?: BtnColor;
   title: string;
   textBtn: string;
-  description: string;
+  description?: string;
+  nodeDescription?: React.ReactNode;
   onCallBack: () => void;
   onCancelBack?: () => void;
 }) => {
@@ -33,7 +35,7 @@ export const DialogTemplate = ({
     <GridAtom gap={4} style={{ width: "100%" }}>
       <GridAtom gap={1}>
         <TitleAtom type="h2">{title}</TitleAtom>
-        {description && <TextAtom>{description}</TextAtom>}
+        {nodeDescription ?? <TextAtom>{description}</TextAtom>}
       </GridAtom>
       <RowAtom justifyContent="space-between" gap={2}>
         <ButtonAtom

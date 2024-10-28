@@ -32,3 +32,6 @@ span {
   padding: 1px 0;
   margin: 0;
 }
+.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPopover-paper.MuiMenu-paper.MuiMenu-paper {
+  border-radius: 7px;
+}

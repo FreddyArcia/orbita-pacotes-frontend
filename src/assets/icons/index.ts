@@ -29,3 +29,8 @@ export const SvgIcon = {
   AirPlaneIconAnimation,
   PlanetIconAnimation,
 };
+
+export * from "./bedIcon";
+export * from "./customerPayment";
+export * from "./operatorPayment";
+export * from "./pingIcon";

@@ -1,11 +1,18 @@
 import { arquive_booking } from "@/api/packages/bookings";
 import { GetBookingsState } from "@/api/packages/bookings/type";
 import { remove_booking_collection } from "@/api/packages/collections";
+import { TitleAtom } from "@/components/atoms";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 import { AssociateCollection } from "@/components/molecules";
 import { useCourier } from "@/lib/CourierContext";
 
-type ActionType = "add" | "move" | "deassociate" | "archive" | "dearchive";
+type ActionType =
+  | "add"
+  | "move"
+  | "deassociate"
+  | "archive"
+  | "dearchive"
+  | "cancel-booking";
 
 export const useActionMenuTable = ({
   booking_uuid,
@@ -17,6 +24,39 @@ export const useActionMenuTable = ({
   onCallBack: (action: ActionType, booking_uuid: string) => void;
 }) => {
   const { courier, setCourier } = useCourier();
+
+  const showSnackbar = (message: string) => {
+    setTimeout(() => {
+      setCourier({
+        ...courier,
+        isOpen: true,
+        duration: 3000,
+        type: "snackbar",
+        severity: "success",
+        message,
+      });
+    }, 100);
+  };
+
+  const onArquiveBooking = async (state: GetBookingsState) => {
+    await arquive_booking({
+      booking_uuid: booking_uuid,
+      archive: state !== "arquived",
+    }).then((responce) => {
+      if (responce) {
+        showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);
+        setCourier({
+          isOpen: false,
+          type: "dialog",
+          contentNode: undefined,
+        });
+        onCallBack(
+          state !== "arquived" ? "archive" : "dearchive",
+          booking_uuid
+        );
+      }
+    });
+  };
 
   const handleArchive = (state: GetBookingsState) => {
     setCourier({
@@ -37,43 +77,10 @@ export const useActionMenuTable = ({
               contentNode: undefined,
             })
           }
-          onCallBack={() =>
-            arquive_booking({
-              booking_uuid: booking_uuid,
-              archive: state !== "arquived",
-            }).then((responce) => {
-              if (responce) {
-                showSnackbar(
-                  `A reserva foi desassociada com sucesso à coleção.`
-                );
-                setCourier({
-                  isOpen: false,
-                  type: "dialog",
-                  contentNode: undefined,
-                });
-                onCallBack(
-                  state !== "arquived" ? "archive" : "dearchive",
-                  booking_uuid
-                );
-              }
-            })
-          }
+          onCallBack={() => onArquiveBooking(state)}
         />
       ),
     });
-  };
-
-  const showSnackbar = (message: string) => {
-    setTimeout(() => {
-      setCourier({
-        ...courier,
-        isOpen: true,
-        duration: 3000,
-        type: "snackbar",
-        severity: "success",
-        message,
-      });
-    }, 100);
   };
 
   const handleAddToCollection = (booking_uuid: string) => {
@@ -112,7 +119,7 @@ export const useActionMenuTable = ({
     });
   };
 
-  const handleDeassociate = async (
+  const onRemoveBookingCollection = async (
     booking_uuid: string,
     collection_uuid: string
   ) => {
@@ -126,6 +133,7 @@ export const useActionMenuTable = ({
     if (response.data === true) {
       showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);
       setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+      onCallBack("deassociate", booking_uuid!);
     }
   };
 
@@ -151,10 +159,57 @@ export const useActionMenuTable = ({
             })
           }
           onCallBack={() =>
-            handleDeassociate(booking_uuid, collection_uuid).then(() =>
-              onCallBack("deassociate", booking_uuid!)
-            )
+            onRemoveBookingCollection(booking_uuid, collection_uuid)
           }
+        />
+      ),
+    });
+  };
+
+  const onCancelBooking = async (booking_uuid: string) => {
+    // const response = await remove_booking_collection({
+    //   data: {
+    //     booking_uuid: booking_uuid!,
+    //   },
+    // });
+    const response = { data: true, booking_uuid };
+    if (response.data === true) {
+      showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);
+      setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+      onCallBack("cancel-booking", booking_uuid!);
+    }
+  };
+
+  const handleCancelBooking = () => {
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      contentNode: (
+        <DialogTemplate
+          title="Deseja cancelar esta reserva?"
+          nodeDescription={
+            <>
+              <TitleAtom
+                type="h2"
+                style={{ marginBottom: 0, marginTop: 8, fontWeight: 400 }}
+              >
+                O cancelamento desta reserva tem uma taxa associada de 1000.00€
+              </TitleAtom>
+              <TitleAtom type="span" style={{ margin: 0 }}>
+                Esta ação será permanente.
+              </TitleAtom>
+            </>
+          }
+          textBtn="Cancelar Reserva"
+          actionBtnColor="warning"
+          onCancelBack={() =>
+            setCourier({
+              isOpen: false,
+              type: "dialog",
+              contentNode: undefined,
+            })
+          }
+          onCallBack={() => onCancelBooking(booking_uuid)}
         />
       ),
     });
@@ -165,5 +220,6 @@ export const useActionMenuTable = ({
     handleAddToCollection,
     handleMove,
     handleRemoveToCollection,
+    handleCancelBooking,
   };
 };

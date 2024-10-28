@@ -48,7 +48,7 @@ export interface BarActionProps {
 }
 
 export interface NavBarActionsProps {
-  collectionsData: AvaReq_Collections[]
+  collectionsData: AvaReq_Collections[];
   state: BudgetStatus;
   variant: CollectionListVariant;
   collection_uuid: string;
@@ -58,7 +58,11 @@ export interface NavBarActionsProps {
   onCallBack: (ids: string[], action: BarActionsType) => void;
 }
 
-export type HeaderVariant = "collection" | "notes" | "package-details";
+export type HeaderVariant =
+  | "collection"
+  | "notes"
+  | "package-details"
+  | "mobile";
 export type HeaderActionsType =
   | "select-state"
   | "go-to-notes"
@@ -78,6 +82,7 @@ export interface HeaderRenderActionsProps {
   actionsList: Array<HeaderActionsType>;
   variant: HeaderVariant;
   onCallBack: (actionName: HeaderActionsType, value?: BudgetStatus) => void;
+  closeMenu?: () => void
 }
 
 export interface CollectionsSectionProps {

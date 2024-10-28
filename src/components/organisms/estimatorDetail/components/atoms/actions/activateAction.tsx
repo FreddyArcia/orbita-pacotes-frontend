@@ -7,9 +7,11 @@ import DoDisturbOnOutlinedIcon from "@mui/icons-material/DoDisturbOnOutlined";
 export const ActivateAction = ({
   uuid,
   onCallBack,
+  color,
 }: {
   uuid?: string;
   onCallBack: () => void;
+  color?: string;
 }) => {
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (action: string) => {
@@ -65,11 +67,20 @@ export const ActivateAction = ({
   return (
     <ButtonAtom
       startIcon={
-        <DoDisturbOnOutlinedIcon style={{ color: "var(--mainBtnColor)" }} />
+        <DoDisturbOnOutlinedIcon
+          style={{ color: color ?? "var(--mainBtnColor)" }}
+        />
       }
       onClick={handleAction}
       adVariant="linkStyle"
-      style={{ textDecoration: "none", fontWeight: 400 }}
+      style={{
+        textDecoration: "none",
+        fontWeight: 400,
+        color: color,
+        width: "100%",
+        justifyContent: "flex-start",
+        padding: "8px 16px",
+      }}
     >
       Ativar coleção
     </ButtonAtom>

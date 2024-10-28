@@ -7,9 +7,11 @@ import DoNotDisturbAltOutlinedIcon from "@mui/icons-material/DoNotDisturbAltOutl
 export const DeactivateAction = ({
   uuid,
   onCallBack,
+  color,
 }: {
   uuid?: string;
   onCallBack: () => void;
+  color?: string;
 }) => {
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (action: string) => {
@@ -66,11 +68,20 @@ export const DeactivateAction = ({
   return (
     <ButtonAtom
       startIcon={
-        <DoNotDisturbAltOutlinedIcon style={{ color: "var(--mainBtnColor)" }} />
+        <DoNotDisturbAltOutlinedIcon
+          style={{ color: color ?? "var(--mainBtnColor)" }}
+        />
       }
       onClick={handleAction}
       adVariant="linkStyle"
-      style={{ textDecoration: "none", fontWeight: 400 }}
+      style={{
+        textDecoration: "none",
+        fontWeight: 400,
+        color: color,
+        width: "100%",
+        justifyContent: "flex-start",
+        padding: "8px 16px",
+      }}
     >
       Inativar coleção
     </ButtonAtom>

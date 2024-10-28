@@ -7,6 +7,9 @@ import { collectionActions, notesActions } from "../../lib";
 import { BudgetStatus } from "@/api/packages/collections/type";
 import { HeaderActionsType, HeaderProps } from "../../type";
 import "../style.css";
+import { IconButton, Menu, Tooltip } from "@mui/material";
+import { useHeader } from "../../hooks/useHeader";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 export const Header = ({
   data,
@@ -14,6 +17,7 @@ export const Header = ({
   variant,
   setVariant,
 }: HeaderProps) => {
+  const { openMenu, closeMenu, anchorMenu, width } = useHeader();
   const [_currentState, setCurrentState] = useState<BudgetStatus>(
     data?.state as BudgetStatus
   );
@@ -63,7 +67,7 @@ export const Header = ({
             </TitleAtom>
           </ColumnAtom>
         )}
-        <ColumnAtom flex={1} style={ {minWidth: 240}}>
+        <ColumnAtom flex={1} style={{ minWidth: 20 }}>
           <RowAtom className="HeaderRenderActionsBox">
             <HeaderRenderActions
               data={data}
@@ -78,6 +82,44 @@ export const Header = ({
             />
           </RowAtom>
         </ColumnAtom>
+        {width <= 1350 && (
+          <ColumnAtom style={{ flex: "none", width: 35 }}>
+            <Tooltip title="Ver mais opções">
+              <IconButton onClick={openMenu} style={{ padding: 6 }}>
+                <MoreVertIcon />
+              </IconButton>
+            </Tooltip>
+            <Menu
+              sx={{ mt: "60px" }}
+              id="menu-appbar"
+              anchorEl={anchorMenu}
+              anchorOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              open={Boolean(anchorMenu)}
+              onClose={closeMenu}
+            >
+              <HeaderRenderActions
+                data={data}
+                actionsList={actionsList}
+                variant={"mobile"}
+                closeMenu={closeMenu}
+                onCallBack={(actionName, value) => {
+                  actionName === "edit" && onCallBack(data.state!, actionName);
+                  actionName === "go-to-notes" && setVariant("notes");
+                  actionName === "select-state" &&
+                    handleStateSelect(value!, actionName);
+                }}
+              />
+            </Menu>
+          </ColumnAtom>
+        )}
       </RowAtom>
     </CardAtom>
   );

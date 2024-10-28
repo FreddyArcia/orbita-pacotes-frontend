@@ -15,11 +15,13 @@ export const DeleteAction = ({
   onCallBack,
   action,
   ids,
+  color,
 }: {
   uuid: string;
   ids?: Array<string>;
   onCallBack: (action: BarActionsType) => void;
   action: BarActionsType;
+  color?: string;
 }) => {
   const { courier, setCourier } = useCourier();
   const handleCloseDialog = (_action: BarActionsType) => {
@@ -120,14 +122,23 @@ export const DeleteAction = ({
     <ButtonAtom
       startIcon={
         action !== "delete-client-list" ? (
-          <DeleteOutlinedIcon style={{ color: "var(--mainBtnColor)" }} />
+          <DeleteOutlinedIcon
+            style={{ color: color ?? "var(--mainBtnColor)" }}
+          />
         ) : (
-          <StarRoundedIcon style={{ color: "var(--mainBtnColor)" }} />
+          <StarRoundedIcon style={{ color: color ?? "var(--mainBtnColor)" }} />
         )
       }
       onClick={handleAction}
       adVariant="linkStyle"
-      style={{ textDecoration: "none", fontWeight: 400 }}
+      style={{
+        textDecoration: "none",
+        fontWeight: 400,
+        color: color,
+        width: "100%",
+        justifyContent: "flex-start",
+        padding: "8px 16px",
+      }}
     >
       {action !== "delete-client-list" ? "Eliminar" : "Retirar destaque "}
     </ButtonAtom>

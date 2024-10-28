@@ -50,14 +50,6 @@ export const SelectAtom = ({
   );
 
   useEffect(() => {
-    console.log(
-      "[name]",
-      name,
-      "\n [otionList]",
-      otionList,
-      "\n [defaultValue]",
-      defaultValue
-    );
     setOtionList(!defaultValue || defaultValue === "" ? "NA" : defaultValue);
   }, [defaultValue]);
 

@@ -6,6 +6,7 @@
   padding: calc(var(--baceSize) * 2) calc(var(--baceSize) * 3);
   text-align: center;
   gap: calc(var(--baceSize) * 1);
+  align-items: center;
 }
 .MuiGrid-root.HeaderRenderActionsBox {
   justify-content: flex-end;

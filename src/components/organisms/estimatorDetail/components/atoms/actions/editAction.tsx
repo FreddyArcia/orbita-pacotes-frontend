@@ -7,9 +7,11 @@ import CreateIcon from "@mui/icons-material/Create";
 export const EditAction = ({
   data,
   onCallBack,
+  color,
 }: {
   data: Partial<GetCollectionsData>;
   onCallBack: () => void;
+  color?: string;
 }) => {
   const { setCourier } = useCourier();
 
@@ -32,10 +34,19 @@ export const EditAction = ({
 
   return (
     <ButtonAtom
-      startIcon={<CreateIcon style={{ color: "var(--mainBtnColor)" }} />}
+      startIcon={
+        <CreateIcon style={{ color: color ?? "var(--mainBtnColor)" }} />
+      }
       onClick={handleAction}
       adVariant="linkStyle"
-      style={{ textDecoration: "none", fontWeight: 400 }}
+      style={{
+        textDecoration: "none",
+        fontWeight: 400,
+        color: color,
+        width: "100%",
+        justifyContent: "flex-start",
+        padding: "8px 16px",
+      }}
     >
       Editar
     </ButtonAtom>

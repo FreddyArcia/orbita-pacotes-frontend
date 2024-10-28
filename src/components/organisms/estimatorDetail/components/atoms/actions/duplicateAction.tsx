@@ -7,9 +7,11 @@ import LibraryAddIcon from "@mui/icons-material/LibraryAdd";
 export const DuplicateAction = ({
   data,
   onCallBack,
+  color,
 }: {
   data: Partial<GetCollectionsData>;
   onCallBack: () => void;
+  color?: string;
 }) => {
   const { setCourier } = useCourier();
 
@@ -32,10 +34,19 @@ export const DuplicateAction = ({
 
   return (
     <ButtonAtom
-      startIcon={<LibraryAddIcon style={{ color: "var(--mainBtnColor)" }} />}
+      startIcon={
+        <LibraryAddIcon style={{ color: color ?? "var(--mainBtnColor)" }} />
+      }
       onClick={handleAction}
       adVariant="linkStyle"
-      style={{ textDecoration: "none", fontWeight: 400 }}
+      style={{
+        textDecoration: "none",
+        fontWeight: 400,
+        color: color,
+        width: "100%",
+        justifyContent: "flex-start",
+        padding: "8px 16px",
+      }}
     >
       Duplicar
     </ButtonAtom>

@@ -5,8 +5,8 @@ import {
   BookingsPage,
   CheckOutPage,
   CustomPackagePage,
-  DigitalizadorDetailPage,
-  DigitalizadorPage,
+  DigitizerDetailPage,
+  DigitizerPage,
   EstimatorPage,
   Home,
   PackageDetailsPage,
@@ -72,10 +72,10 @@ const RouteLists = () => {
           path="estimator/detail/:uuid"
           element={<EstimatorDetailPage />}
         />
-        <Route path="digitalizador" element={<DigitalizadorPage />} />
+        <Route path="digitizer" element={<DigitizerPage />} />
         <Route
-          path="digitalizador/detail/:uuid"
-          element={<DigitalizadorDetailPage />}
+          path="digitizer/detail/:uuid"
+          element={<DigitizerDetailPage />}
         />
         {/* <Route
           path="check_out"

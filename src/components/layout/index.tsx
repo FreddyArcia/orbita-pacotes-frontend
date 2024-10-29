@@ -49,6 +49,7 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
             { label: "Orçamentador", path: "/estimator" },
             { label: "Reservas", path: "/bookings" },
             { label: "Pesquisa", path: "/" },
+            { label: "Digitalizador", path: "/digitizer" },
           ]}
         />
         {children}

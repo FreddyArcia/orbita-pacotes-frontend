@@ -8,7 +8,7 @@ import { PackageDetailsSection } from "./components/views/packageDetailsSection"
 import { GetCollectionsDetailsData as ColDetails } from "@/api/packages/collections/type";
 import { useEstimatorDetail } from "./hooks/useEstimatorDetail";
 
-export const DigitalizadorDetailOrganism = () => {
+export const DigitizerDetailOrganism = () => {
   const { uuid: collection_uuid } = useParams();
 
   if (!collection_uuid) {
@@ -84,4 +84,4 @@ export const DigitalizadorDetailOrganism = () => {
   );
 };
 
-export default DigitalizadorDetailOrganism;
+export default DigitizerDetailOrganism;

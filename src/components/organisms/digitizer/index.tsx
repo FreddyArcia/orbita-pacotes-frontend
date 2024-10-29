@@ -10,7 +10,7 @@ import { ListCollectionsData } from "@/api/packages/collections/type";
 import { useGetCollections } from "@/hooks/apiQueri/useGetCollections";
 import { CircularProgress } from "@mui/material";
 
-export const DigitalizadorOrganism = () => {
+export const DigitizerOrganism = () => {
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
   const { handleGetCollections, loading } = useGetCollections();
@@ -65,4 +65,4 @@ export const DigitalizadorOrganism = () => {
   );
 };
 
-export default DigitalizadorOrganism;
+export default DigitizerOrganism;

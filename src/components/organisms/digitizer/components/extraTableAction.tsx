@@ -1,8 +1,8 @@
-import { ButtonAtom } from "@/components/atoms";
-import { AssociateCollection } from "@/components/molecules";
+import { ButtonAtom, GridAtom } from "@/components/atoms";
 import { CloseDialogType } from "@/components/molecules/associateCollectionPackage/type";
 import { useCourier } from "@/lib/CourierContext";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
+import { FileUploader } from "./fileUploader";
 
 export const ExtraActionNode = ({
   onCallBack,
@@ -11,12 +11,20 @@ export const ExtraActionNode = ({
 }) => {
   const { setCourier } = useCourier();
 
+  const onAction = (action: CloseDialogType) => {
+    if (action === "cancel")
+      setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+    onCallBack(action);
+  };
+
   const handleEstimator = () => {
     setCourier({
       isOpen: true,
       type: "dialog",
       contentNode: (
-        <AssociateCollection onlyAdd={true} onCallBack={onCallBack} />
+        <GridAtom gap={4} style={{ width: "100%" }}>
+          <FileUploader onCallBack={onAction} />
+        </GridAtom>
       ),
     });
   };
@@ -27,7 +35,7 @@ export const ExtraActionNode = ({
       }}
       startIcon={<AddRoundedIcon />}
     >
-      Adicionar documento
+      Adicionar documento 2
     </ButtonAtom>
   );
 };

@@ -1,0 +1,119 @@
+{
+  "data": [
+    {
+      "state": "processed",
+      "active": true,
+      "user_id": "automacao",
+      "created_at": "2024-09-06 14:15:36.778085",
+      "updated_at": "2024-09-06 14:15:36.778085",
+      "collection_uuid": "ba686df7-4c0f-470b-a786-746798fdb45a",
+      "digitizer_uuid": "abcdefgh-ijkl-mnop-qrst-uvwxyz123456",
+      "storage_objects": [
+        {
+          "name": "automacao/ba686df7-4c0f-470b-a786-746798fdb45a/12195736-a5c7-4628-96d4-6baf8abe320d/Gato.pdf",
+          "uuid": "0552986d-d06d-4cea-ac00-225efe4d0e9",
+          "bucket": "pacotes",
+          "metadata": {
+            "eTag": "976b2cd2d7d2c5b24a3ef68b8a5f24d6",
+            "size": 28068,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2024-09-13T16:05:43.178Z",
+            "contentLength": 28068,
+            "httpStatusCode": 200
+          },
+          "created_at": "2024-09-13 16:05:43.194150+00:00",
+          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+        },
+        {
+          "name": "automacao/ba686df7-4c0f-470b-a786-746798fdb45a/12195736-a5c7-4628-96d4-6baf8abe320d/Toro.pdf",
+          "uuid": "0552986d-d06d-4cea-ac00-225efe4d0e9",
+          "bucket": "pacotes",
+          "metadata": {
+            "eTag": "976b2cd2d7d2c5b24a3ef68b8a5f24d6",
+            "size": 28068,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2024-09-13T16:05:43.178Z",
+            "contentLength": 28068,
+            "httpStatusCode": 200
+          },
+          "created_at": "2024-09-13 16:05:43.194150+00:00",
+          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+        }
+      ]
+    },
+    {
+      "state": "in-process",
+      "active": true,
+      "user_id": "automacao",
+      "created_at": "2024-09-06 14:15:36.778085",
+      "updated_at": "2024-09-06 14:15:36.778085",
+      "reference_code": "951623847",
+      "collection_uuid": "ba686df7-4c0f-470b-a786-746798fdb45a",
+      "digitizer_uuid": "abcdefgh-ijkl-mnop-qrst-uvwxyz234567",
+      "storage_objects": [
+        {
+          "name": "automacao/ba686df7-4c0f-470b-a786-746798fdb45a/12195736-a5c7-4628-96d4-6baf8abe320d/Perro.png",
+          "uuid": "0552986d-d06d-4cea-ac00-225efe4d0e9",
+          "bucket": "pacotes",
+          "metadata": {
+            "eTag": "976b2cd2d7d2c5b24a3ef68b8a5f24d6",
+            "size": 28068,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2024-09-13T16:05:43.178Z",
+            "contentLength": 28068,
+            "httpStatusCode": 200
+          },
+          "created_at": "2024-09-13 16:05:43.194150+00:00",
+          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+        }
+      ]
+    },
+    {
+      "state": "in-process",
+      "active": true,
+      "user_id": "automacao",
+      "created_at": "2024-09-06 14:15:36.778085",
+      "updated_at": "2024-09-06 14:15:36.778085",
+      "reference_code": "951623847",
+      "collection_uuid": "ba686df7-4c0f-470b-a786-746798fdb45a",
+      "digitizer_uuid": "abcdefgh-ijkl-mnop-qrst-uvwxyz234567",
+      "storage_objects": [
+        {
+          "name": "automacao/ba686df7-4c0f-470b-a786-746798fdb45a/12195736-a5c7-4628-96d4-6baf8abe320d/Pato.pdf",
+          "uuid": "0552986d-d06d-4cea-ac00-225efe4d0e9",
+          "bucket": "pacotes",
+          "metadata": {
+            "eTag": "976b2cd2d7d2c5b24a3ef68b8a5f24d6",
+            "size": 28068,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2024-09-13T16:05:43.178Z",
+            "contentLength": 28068,
+            "httpStatusCode": 200
+          },
+          "created_at": "2024-09-13 16:05:43.194150+00:00",
+          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+        },
+        {
+          "name": "automacao/ba686df7-4c0f-470b-a786-746798fdb45a/12195736-a5c7-4628-96d4-6baf8abe320d/Pato.docx",
+          "uuid": "0552986d-d06d-4cea-ac00-225efe4d0e9",
+          "bucket": "pacotes",
+          "metadata": {
+            "eTag": "976b2cd2d7d2c5b24a3ef68b8a5f24d6",
+            "size": 28068,
+            "mimetype": "text/plain",
+            "cacheControl": "no-cache",
+            "lastModified": "2024-09-13T16:05:43.178Z",
+            "contentLength": 28068,
+            "httpStatusCode": 200
+          },
+          "created_at": "2024-09-13 16:05:43.194150+00:00",
+          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+        }
+      ]
+    }
+  ]
+}

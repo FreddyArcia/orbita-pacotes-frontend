@@ -53,6 +53,7 @@ export const useGetCollections = () => {
       .finally(() => {
         setLoading(false);
       });
+      
     return response;
   };
   return { handleGetCollections, loading };

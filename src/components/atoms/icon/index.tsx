@@ -4,8 +4,16 @@ import {
   operatorPayment,
   pingIcon,
 } from "@/assets/icons";
+import { manyFiles } from "@/assets/icons/manyFiles";
+import { oneFile } from "@/assets/icons/oneFile";
 
-type Icon = "bed" | "ping" | "customer-payment" | "operator-payment";
+type Icon =
+  | "bed"
+  | "ping"
+  | "customer-payment"
+  | "operator-payment"
+  | "one-file"
+  | "many-files";
 
 interface IconAtomProps {
   icon: Icon;
@@ -27,6 +35,12 @@ export const IconAtom = ({ icon, color }: IconAtomProps) => {
     }
     case "operator-payment": {
       return operatorPayment(fillColor);
+    }
+    case "one-file": {
+      return oneFile(fillColor);
+    }
+    case "many-files": {
+      return manyFiles(fillColor);
     }
   }
 };

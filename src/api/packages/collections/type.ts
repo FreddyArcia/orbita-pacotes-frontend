@@ -70,16 +70,16 @@ export interface FileData {
   uuid: string;
   created_at: string;
   bucket: string;
-  // metadata?: {
-  //   eTag: string;
-  //   size: number;
-  //   mimetype: string;
-  //   cacheControl: string;
-  //   lastModified: string;
-  //   contentLength: number;
-  //   httpStatusCode: number;
-  // };
-  // updated_at?: string;
+  metadata?: {
+    eTag: string;
+    size: number;
+    mimetype: string;
+    cacheControl: string;
+    lastModified: string;
+    contentLength: number;
+    httpStatusCode: number;
+  };
+  updated_at?: string;
 }
 
 export type GetCollectionsDetailsData = GetCollectionsData & {

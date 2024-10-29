@@ -18,7 +18,18 @@ export const handleDataToSearsh = (
   switch (field) {
     case "PACK":
       const packData = data as OptionAuto;
+      const { uuid_id } = packData;
       onCallBack((prev: FormDataToSeach | null) => {
+        if (uuid_id.length === 0)
+          return {
+            ...prev!,
+            check_in_dates: undefined,
+            distributions: undefined,
+            provider: undefined,
+            package_details: {
+              nights: undefined,
+            },
+          };
         return {
           ...prev!,
           check_in_dates: undefined,
@@ -33,7 +44,22 @@ export const handleDataToSearsh = (
       break;
     case "EXPO":
       const expoData = data as DayData;
+      const { uuid: expoUuid } = expoData;
+
       onCallBack((prev: FormDataToSeach | null) => {
+        if (!expoUuid || expoUuid.length === 0)
+          return {
+            ...prev!,
+            provider: expoData.provider,
+            check_in_dates: {
+              ...prev!.check_in_dates,
+              date: expoData.day
+                ? `${expoData.year}-${padWithZero(
+                    expoData.month
+                  )}-${padWithZero(expoData.day)}`
+                : "",
+            },
+          };
         return {
           ...prev!,
           provider: expoData.provider,
@@ -44,16 +70,27 @@ export const handleDataToSearsh = (
                   expoData.day
                 )}`
               : "",
-            uuid_id: expoData?.uuid ?? "",
+            uuid_id: expoUuid,
           },
         };
       });
       break;
     case "STDA":
       const stdaData = data as DayData;
+      const { uuid: stdaUuid } = stdaData;
       if (stdaData) {
         onCallBack((prev: FormDataToSeach | null) => {
           // console.log('[case "STDA": stdaData]', stdaData);
+          if (!stdaUuid || stdaUuid.length === 0)
+            return {
+              ...prev!,
+              check_in_dates: {
+                ...prev!.check_in_dates,
+                date: `${stdaData.year}-${padWithZero(
+                  stdaData.month
+                )}-${padWithZero(stdaData.day)}`,
+              },
+            };
           return {
             ...prev!,
             check_in_dates: {
@@ -61,7 +98,7 @@ export const handleDataToSearsh = (
               date: `${stdaData.year}-${padWithZero(
                 stdaData.month
               )}-${padWithZero(stdaData.day)}`,
-              uuid_id: stdaData?.uuid ?? '',
+              uuid_id: stdaUuid,
             },
           };
         });

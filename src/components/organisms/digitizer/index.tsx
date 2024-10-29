@@ -6,17 +6,17 @@ import { AgGridReact } from "ag-grid-react";
 import { colDefs } from "./data/colDefs";
 import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
-import { ListCollectionsData } from "@/api/packages/collections/type";
-import { useGetCollections } from "@/hooks/apiQueri/useGetCollections";
 import { CircularProgress } from "@mui/material";
+import { useGetDigitizers } from "@/hooks/apiQueri/useGetDigitizers";
+import { ListDigitizersData } from "@/api/packages/digitizers/type";
 
 export const DigitizerOrganism = () => {
-  const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
+  const [gridData, setGridData] = useState<ListDigitizersData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
-  const { handleGetCollections, loading } = useGetCollections();
+  const { handleGetDigitizers, loading } = useGetDigitizers();
 
   useEffect(() => {
-    handleGetCollections(setGridData);
+    handleGetDigitizers(setGridData);
   }, []);
 
   return (
@@ -25,7 +25,7 @@ export const DigitizerOrganism = () => {
         <GridAtom>
           <TitleAtom type="h1">Digitalizador (Em construção)</TitleAtom>
         </GridAtom>
-        {(loading || !gridRef) ? (
+        {loading || !gridRef ? (
           <CircularProgress />
         ) : (
           <GridAtom>
@@ -44,15 +44,19 @@ export const DigitizerOrganism = () => {
                   length={20}
                   tableStyle="table"
                   rowData={gridData! ?? []}
-                  mainColDefs={colDefs()}
+                  mainColDefs={colDefs(gridData!, () =>
+                    handleGetDigitizers(setGridData)
+                  )}
                   onCellClicked={(e) => {
-                    navigateTo("estimator/detail/" + e.data.collection_uuid);
+                    if (e.colDef.field !== "digitizer_uuid") {
+                      navigateTo("/digitizer/detail/" + e.data.collection_uuid);
+                    }
                   }}
                   defaultSelectedRowId={undefined}
                   externalGridRef={gridRef}
                   extraActionNode={
                     <ExtraActionNode
-                      onCallBack={() => handleGetCollections(setGridData)}
+                      onCallBack={() => handleGetDigitizers(setGridData)}
                     />
                   }
                 />

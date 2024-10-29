@@ -7,16 +7,18 @@ import {
   FilterByReference,
   FilterByState,
 } from "./filters";
-import { ListCollectionsData } from "@/api/packages/collections/type";
+import { ListDigitizersData } from "@/api/packages/digitizers/type";
 
 export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
 }: {
-  setGridData: React.Dispatch<React.SetStateAction<ListCollectionsData[] | null>>;
+  setGridData: React.Dispatch<
+    React.SetStateAction<ListDigitizersData[] | null>
+  >;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: ListCollectionsData[];
+  mainGridData: ListDigitizersData[];
 }) => {
   const { width, clearFilters } = useSideFilterData(
     setGridData,
@@ -51,17 +53,17 @@ export const SideFilterData = ({
           gridRef={gridRef}
         />
 
-          <FilterByCheckInCheckOut
-            setGridData={setGridData}
-            mainGridData={mainGridData}
-            gridRef={gridRef}
-          />
-          <FilterByDate
-            setGridData={setGridData}
-            mainGridData={mainGridData}
-            gridRef={gridRef}
-          />
-        </GridAtom>
+        <FilterByCheckInCheckOut
+          setGridData={setGridData}
+          mainGridData={mainGridData}
+          gridRef={gridRef}
+        />
+        <FilterByDate
+          setGridData={setGridData}
+          mainGridData={mainGridData}
+          gridRef={gridRef}
+        />
+      </GridAtom>
     </CardAtom>
   );
 };

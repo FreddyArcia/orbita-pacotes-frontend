@@ -27,7 +27,7 @@ export const ExtraActionNode = ({
       }}
       startIcon={<AddRoundedIcon />}
     >
-      Nova coleção
+      Adicionar documento
     </ButtonAtom>
   );
 };

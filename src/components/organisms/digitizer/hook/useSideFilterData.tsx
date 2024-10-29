@@ -2,12 +2,12 @@ import { useCallback } from "react";
 
 import { AgGridReact } from "ag-grid-react";
 import useWindowSize from "@/hooks/useWindowSize";
-import { ListCollectionsData } from "@/api/packages/collections/type";
+import { ListDigitizersData } from "@/api/packages/digitizers/type";
 
 const useSideFilterData = (
-  setGridData: React.Dispatch<React.SetStateAction<ListCollectionsData[] | null>>,
+  setGridData: React.Dispatch<React.SetStateAction<ListDigitizersData[] | null>>,
   gridRef: React.RefObject<AgGridReact<any>>,
-  mainGridData: ListCollectionsData[]
+  mainGridData: ListDigitizersData[]
 ) => {
   const { width } = useWindowSize();
 

@@ -28,7 +28,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
         ...base_devdata,
         data: cleanDataGetCollections(
           getCollectionsData.data as GetCollectionsData[]
-        ),
+        ) as ListCollectionsData[],
       };
       return newData;
     }
@@ -56,7 +56,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
 
     const new_data: ListCollectionsData[] = cleanDataGetCollections(
       response.data as GetCollectionsData[]
-    );
+    ) as ListCollectionsData[];
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {

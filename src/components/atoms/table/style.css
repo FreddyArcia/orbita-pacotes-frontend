@@ -17,6 +17,9 @@ div.customGridStyles .ag-root-wrapper {
     font-size: 16px;
     text-transform: capitalize;
 }
+.customGridStyles .ag-cell.ag-cell-value.uppercase {
+    text-transform: uppercase;
+}
 .comparatorGridResultMolecule.MuiGrid-item {
     margin-bottom: calc(8px * 12);
 }

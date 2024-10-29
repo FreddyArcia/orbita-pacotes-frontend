@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "label": "Descrição",
+    "name": "service_decription",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Quantidade",
+    "name": "service_quantity",
+    "type": "number",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Data",
+    "name": "service_date",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Situação",
+    "name": "service_status",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  }
+]

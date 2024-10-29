@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "label": "Nome",
+    "name": "hotel_name",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Local",
+    "name": "hotel_address",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Data",
+    "name": "hotel_date",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Número de noites",
+    "name": "hotel_nights",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 5,
+    "label": "Pensão 1",
+    "name": "hotel_pension_type_1",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 6,
+    "label": "Pensão 2",
+    "name": "hotel_pension_type_2",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 7,
+    "label": "Pensão 3",
+    "name": "hotel_pension_type_3",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 8,
+    "label": "Hóspedes",
+    "name": "hotel_guests",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 9,
+    "label": "Quarto 1",
+    "name": "hotel_room_type_1",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 10,
+    "label": "Quarto 2",
+    "name": "hotel_room_type_2",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 11,
+    "label": "Quarto 3",
+    "name": "hotel_room_type_3",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  }
+]

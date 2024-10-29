@@ -1,8 +1,8 @@
-export const customerPayment = (fillColor: string) => {
+export const customerPayment = (fillColor: string, size?: number) => {
   return (
     <svg
-      width="16"
-      height="11"
+      width={size ?? "16"}
+      height={size ?? "11"}
       viewBox="0 0 16 11"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

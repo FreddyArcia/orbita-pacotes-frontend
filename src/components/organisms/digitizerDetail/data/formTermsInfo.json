@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "label": "Descrição",
+    "name": "terms_decription",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Quantidade",
+    "name": "terms_quantity",
+    "type": "number",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Desde",
+    "name": "terms_date_from",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Até",
+    "name": "terms_date__to",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 5,
+    "label": "Penalização (%)",
+    "name": "terms_penalty",
+    "type": "number",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 6,
+    "label": "Montante",
+    "name": "terms_value",
+    "type": "number",
+    "columnSize": 3,
+    "default": ""
+  }
+]

@@ -18,29 +18,30 @@ type Icon =
 interface IconAtomProps {
   icon: Icon;
   color?: string;
+  size?: number;
 }
 
-export const IconAtom = ({ icon, color }: IconAtomProps) => {
+export const IconAtom = ({ icon, color, size }: IconAtomProps) => {
   const fillColor = color ?? "#26343C";
 
   switch (icon) {
     case "bed": {
-      return bedIcon(fillColor);
+      return bedIcon(fillColor, size);
     }
     case "ping": {
-      return pingIcon(fillColor);
+      return pingIcon(fillColor, size);
     }
     case "customer-payment": {
-      return customerPayment(fillColor);
+      return customerPayment(fillColor, size);
     }
     case "operator-payment": {
-      return operatorPayment(fillColor);
+      return operatorPayment(fillColor, size);
     }
     case "one-file": {
-      return oneFile(fillColor);
+      return oneFile(fillColor, size);
     }
     case "many-files": {
-      return manyFiles(fillColor);
+      return manyFiles(fillColor, size);
     }
   }
 };

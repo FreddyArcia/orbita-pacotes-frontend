@@ -1,8 +1,8 @@
-export const pingIcon = (fillColor: string) => {
+export const pingIcon = (fillColor: string, size?: number) => {
   return (
     <svg
-      width="13"
-      height="17"
+      width={size ?? "13"}
+      height={size ?? "17"}
       viewBox="0 0 13 17"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

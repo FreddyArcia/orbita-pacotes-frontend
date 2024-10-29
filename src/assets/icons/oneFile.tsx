@@ -1,8 +1,8 @@
-export const oneFile = (fillColor: string) => {
+export const oneFile = (fillColor: string, size?: number) => {
   return (
     <svg
-      width="14"
-      height="18"
+      width={size ?? "14"}
+      height={size ?? "18"}
       viewBox="0 0 14 18"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

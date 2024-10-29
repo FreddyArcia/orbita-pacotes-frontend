@@ -41,16 +41,16 @@ const FieldConstructor = ({
       style={{
         flex: `${field.columnSize} 0 calc(${sizeWidth(
           field.columnSize!
-        )} - 16px)`,
+        )} - 0px)`,
         width: `auto`,
         minWidth: 220,
         maxWidth:
           width > 1023
-            ? `calc(${sizeWidth(field.columnSize!)} - 0px)`
+            ? `calc(${sizeWidth(field.columnSize!)} - 16px)`
             : width > 790
-            ? `calc(${sizeWidth(field.columnSize! + 1)} - 0px)`
+            ? `calc(${sizeWidth(field.columnSize! + 1)} - 10.5px)`
             : width > 490
-            ? `calc(${sizeWidth(field.columnSize! + 3)} - 0px)`
+            ? `calc(${sizeWidth(field.columnSize! + 3)} - 8px)`
             : `100%`,
       }}
     >

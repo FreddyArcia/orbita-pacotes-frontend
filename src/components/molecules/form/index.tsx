@@ -12,6 +12,7 @@ export const FormModule = ({
   additionalFields,
   actionBtnLabel,
   groupsFields,
+  onChangeSmartGroup,
   onGoBackCallBack,
   onCallBack,
   keysList,
@@ -62,6 +63,7 @@ export const FormModule = ({
           errorForm={error ? error[0] : null}
           setPreData={setPreData}
           groupsFields={visibleGroups}
+          onChangeSmartGroup={onChangeSmartGroup}
         />
         {info}
         {additionalFields}

@@ -1,15 +1,27 @@
-import { DividingLineAtom, GridAtom, TitleAtom } from "@/components/atoms";
+import {
+  ButtonAtom,
+  DividingLineAtom,
+  GridAtom,
+  TitleAtom,
+} from "@/components/atoms";
 import { FieldsConstructor } from ".";
 import { ErrorFrormType, GroupFields } from "../type";
+import { Add } from "@mui/icons-material";
 
 export const GroupConstructor = ({
   errorForm,
   groupsFields,
   setPreData,
+  onChangeSmartGroup,
 }: {
   errorForm?: ErrorFrormType | null;
   groupsFields: GroupFields[];
   setPreData: React.Dispatch<any>;
+  onChangeSmartGroup?: (
+    groupName: string,
+    action: string,
+    indexItem: number
+  ) => void;
 }) => {
   return (
     <GridAtom gap={6}>
@@ -41,6 +53,18 @@ export const GroupConstructor = ({
                 fields={groupFields.fields}
                 setPreData={setPreData}
               />
+              {onChangeSmartGroup && groupFields.isSmartGroup && (
+                <ButtonAtom
+                  adVariant="linkStyle"
+                  startIcon={<Add style={{ color: "var(--mainBtnColor)" }} />}
+                  onClick={() =>
+                    onChangeSmartGroup(groupFields.groupName, "add", 0)
+                  }
+                  style={{textDecoration: 'none', color: "var(--mainBtnColor)"}}
+                >
+                  Adicionar termo
+                </ButtonAtom>
+              )}
             </GridAtom>
           </GridAtom>
         );

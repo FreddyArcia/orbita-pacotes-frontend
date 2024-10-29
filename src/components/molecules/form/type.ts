@@ -25,16 +25,16 @@ export interface FieldsStructure {
   name: string;
   type: FieldsTypes | string;
   columnSize: FieldsColumn | number;
-  options: OptionsTypes[] | null;
-  important: boolean;
-  default: any;
-  textError: string;
-  validate: {
+  options?: OptionsTypes[] | null;
+  important?: boolean;
+  default?: any;
+  textError?: string;
+  validate?: {
     externalValidation: boolean;
-  } | null
-  placeholder: string;
-  minlength: number;
-  maxlength: number;
+  } | null;
+  placeholder?: string;
+  minlength?: number;
+  maxlength?: number;
 }
 
 export interface GroupFields {
@@ -45,6 +45,7 @@ export interface GroupFields {
   subTitle?: string;
   key?: string;
   fields: Array<Partial<FieldsStructure>>;
+  isSmartGroup?: boolean;
 }
 
 export type FieldsValueType =
@@ -71,15 +72,20 @@ export type ErrorStructure = {
 export type ErrorFrormType = null | ErrorStructure;
 
 export interface FormModuleProps {
-  error: ErrorFrormType[] | null
+  error: ErrorFrormType[] | null;
   actionBtnLabel: string;
   actionBackBtnLabel?: string;
   onCallBack: (data: PreDataType) => void;
   onGoBackCallBack: () => void;
+  onChangeSmartGroup?: (
+    groupName: string,
+    action: string,
+    indexItem: number
+  ) => void;
   groupsFields: GroupFields[];
   info?: React.ReactNode;
   keysList?: string[];
   additionalFields?: React.ReactNode;
   externalApproval?: boolean;
-  loading: boolean
+  loading: boolean;
 }

@@ -23,7 +23,7 @@ export const EstimatorOrganism = () => {
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <GridAtom>
-          <TitleAtom type="h1">Orçamentador (Em construção)</TitleAtom>
+          <TitleAtom type="h1">Orçamentador</TitleAtom>
         </GridAtom>
         {(loading || !gridRef) ? (
           <CircularProgress />

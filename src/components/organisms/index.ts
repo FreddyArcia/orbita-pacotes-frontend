@@ -1,5 +1,7 @@
 export * from './bookings'
 export * from './customPackage'
+export * from './digitalizador'
+export * from './digitalizadorDetail'
 export * from './estimator'
 export * from './packageDetails'
 export * from './packageSalesReceipt'

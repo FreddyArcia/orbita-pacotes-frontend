@@ -1,0 +1,14 @@
+.NOTSELECTITEMTABLE .ag-row:before {
+  display: none;
+}
+.MuiGrid-root.HeaderMlEstimator {
+  min-height: 72px;
+  padding: calc(var(--baceSize) * 2) calc(var(--baceSize) * 3);
+  text-align: center;
+  gap: calc(var(--baceSize) * 1);
+  align-items: center;
+}
+.MuiGrid-root.HeaderRenderActionsBox {
+  justify-content: flex-end;
+  gap: calc(var(--baceSize) * 1);
+}

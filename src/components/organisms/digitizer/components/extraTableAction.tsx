@@ -35,7 +35,7 @@ export const ExtraActionNode = ({
       }}
       startIcon={<AddRoundedIcon />}
     >
-      Adicionar documento 2
+      Adicionar documento
     </ButtonAtom>
   );
 };

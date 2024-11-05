@@ -26,7 +26,7 @@
   {
     "id": 4,
     "label": "Até",
-    "name": "terms_date__to",
+    "name": "terms_date_to",
     "type": "date",
     "columnSize": 3,
     "default": ""

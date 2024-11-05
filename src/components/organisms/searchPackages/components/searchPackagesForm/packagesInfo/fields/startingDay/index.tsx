@@ -26,7 +26,7 @@ export const StartingDayFieldMolecule = ({
       uuid: "",
     };
     const newData = !startingDay
-      ? baseData as StartingDayData
+      ? (baseData as StartingDayData)
       : startingDay?.find((item) => {
           if (
             item.year === data?.year &&
@@ -45,6 +45,7 @@ export const StartingDayFieldMolecule = ({
     return [
       {
         className: "PossibleDay",
+        origin: "",
         provider: "",
         uuid: "",
         year: today.getFullYear(),

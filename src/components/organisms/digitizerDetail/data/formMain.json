@@ -7,7 +7,7 @@
       {
         "id": 1,
         "label": "Código de Referência DataSync",
-        "name": "gi_datasync_ref",
+        "name": "general_datasync_ref",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -15,7 +15,7 @@
       {
         "id": 2,
         "label": "Código de reserva",
-        "name": "gi_ref",
+        "name": "general_booking_ref",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -23,7 +23,7 @@
       {
         "id": 3,
         "label": "Operadora",
-        "name": "gi_operator",
+        "name": "general_operator",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -31,7 +31,7 @@
       {
         "id": 4,
         "label": "Data de criação de reserva",
-        "name": "gi_created_at",
+        "name": "general_created_at",
         "type": "date",
         "columnSize": 3,
         "default": ""
@@ -39,7 +39,7 @@
       {
         "id": 5,
         "label": "Data de criação de reserva",
-        "name": "gi_state",
+        "name": "general_state",
         "type": "select",
         "columnSize": 3,
         "options": [
@@ -483,7 +483,7 @@
       {
         "id": 2,
         "label": "Tipo de Pagamento",
-        "name": "payment_pending_value",
+        "name": "payment_type",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -491,7 +491,7 @@
       {
         "id": 3,
         "label": "Preço (PVP)",
-        "name": "payment_pending_value",
+        "name": "payment_pvp",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -499,7 +499,7 @@
       {
         "id": 4,
         "label": "Comissionável",
-        "name": "payment_pending_value",
+        "name": "payment_commissionable",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -507,7 +507,7 @@
       {
         "id": 5,
         "label": "Não comissionável",
-        "name": "payment_pending_value",
+        "name": "payment_not_commissionable",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -515,7 +515,7 @@
       {
         "id": 6,
         "label": "Comissão (%)",
-        "name": "payment_pending_value",
+        "name": "payment_commission",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -523,7 +523,7 @@
       {
         "id": 7,
         "label": "Comissão (€)",
-        "name": "payment_pending_value",
+        "name": "payment_commission_value",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -531,7 +531,7 @@
       {
         "id": 8,
         "label": "Imposto de comissão",
-        "name": "payment_pending_value",
+        "name": "payment_commission_tax",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -539,7 +539,7 @@
       {
         "id": 9,
         "label": "Preço líquido",
-        "name": "payment_pending_value",
+        "name": "payment_net_price",
         "type": "number",
         "columnSize": 3,
         "default": ""

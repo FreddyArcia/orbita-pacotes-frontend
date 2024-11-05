@@ -8,7 +8,6 @@ import { OptionsSelectAtomIt } from "@/components/atoms";
 import { OptionAuto } from "./fields/destination/components/autocomplete/AutocompleteAtom";
 import { CustomDayClassNameItem } from "@/components/molecules";
 
-
 type DataSelected = {
   check_in_dates?: { uuid_id: string };
   distributions?: Array<{
@@ -31,7 +30,11 @@ export interface DataTofieldsIt {
   dataSelected?: DataSelected;
 }
 
-export type StartingDayData = CustomDayClassNameItem & { uuid: string, provider: string};
+export type StartingDayData = CustomDayClassNameItem & {
+  uuid: string;
+  origin: string;
+  provider: string;
+};
 
 export type DistributionsData = DistributionsPDR & {
   children_ages?: Array<number>;

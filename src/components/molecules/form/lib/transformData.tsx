@@ -19,7 +19,7 @@ export const groupingFormData = (formData: PreDataType): GroupedDataType => {
         field = parts.slice(1).join('_');
         index = 0;
       } else {
-        field = parts.slice(1, parts.length - 1).join('_');
+        field = parts.slice(1, parts.length - 1).join('_'); // Middle Part
         index = parseInt(lastPart) - 1;
       }
   
@@ -33,6 +33,11 @@ export const groupingFormData = (formData: PreDataType): GroupedDataType => {
   
       groupedData[`${group}_data`][index][field] = value;
     });
-  
+
+    // Remove possible empty elements from the arrays of each group
+    Object.keys(groupedData).forEach((groupKey) => {
+        groupedData[groupKey] = groupedData[groupKey].filter(item => item !== undefined);
+    });
+
     return groupedData;
 };

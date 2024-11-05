@@ -53,6 +53,7 @@ export const handleDataToSearsh = (
             provider: expoData.provider,
             check_in_dates: {
               ...prev!.check_in_dates,
+              origin: expoData.origin,
               date: expoData.day
                 ? `${expoData.year}-${padWithZero(
                     expoData.month
@@ -65,6 +66,7 @@ export const handleDataToSearsh = (
           provider: expoData.provider,
           check_in_dates: {
             ...prev!.check_in_dates,
+            origin: expoData.origin,
             date: expoData.day
               ? `${expoData.year}-${padWithZero(expoData.month)}-${padWithZero(
                   expoData.day
@@ -86,6 +88,7 @@ export const handleDataToSearsh = (
               ...prev!,
               check_in_dates: {
                 ...prev!.check_in_dates,
+                origin: stdaData.origin,
                 date: `${stdaData.year}-${padWithZero(
                   stdaData.month
                 )}-${padWithZero(stdaData.day)}`,
@@ -98,6 +101,7 @@ export const handleDataToSearsh = (
               date: `${stdaData.year}-${padWithZero(
                 stdaData.month
               )}-${padWithZero(stdaData.day)}`,
+              origin: stdaData.origin,
               uuid_id: stdaUuid,
             },
           };

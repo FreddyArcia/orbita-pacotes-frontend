@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { FieldsStructure, GroupFields } from "../type";
+import {v4} from 'uuid'
+
 
 interface UseAddGroupFieldsProps {
   groupsFields: GroupFields[];
@@ -24,12 +26,20 @@ const useAddGroupFields = ({
     const newGroups = Array.from({ length: quantity }, (_, index) => {
       const newGroup: GroupFields = {
         id: Math.max(...groupsFields.map((group) => group.id)) + index + 1,
-        isSmartGroup: isSmartGroup,
+        smartGroup: {
+          uuid: v4(),
+          ref_id: `smart-item-${index + 1}`,
+          ref_name: groupName ?? "",
+          isLastItem: index + 1 === quantity,
+          isFirstItem: index === 0,
+          isSmartGroup: isSmartGroup ?? false,
+          isEmpty: false
+        },
         groupName: groupName
           ? `${groupName}_${index + 1}`
           : `gateway_info_${index + 1}`,
         className: "BlueSubTitle",
-        title: index === 0 ? title ?? "Passageiros" : "",
+        title: title ?? "Passageiros",
         subTitle: subTitle
           ? `${subTitle} ${index + 1}`
           : `Passageiro ${index + 1}`,

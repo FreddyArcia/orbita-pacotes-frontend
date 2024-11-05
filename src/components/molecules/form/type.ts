@@ -45,7 +45,17 @@ export interface GroupFields {
   subTitle?: string;
   key?: string;
   fields: Array<Partial<FieldsStructure>>;
-  isSmartGroup?: boolean;
+  smartGroup?: GroupFieldsSmartGroup;
+}
+
+export interface GroupFieldsSmartGroup {
+  uuid: string;
+  ref_id: string;
+  ref_name: string;
+  isLastItem: boolean;
+  isFirstItem: boolean;
+  isSmartGroup: boolean;
+  isEmpty: boolean;
 }
 
 export type FieldsValueType =
@@ -71,17 +81,30 @@ export type ErrorStructure = {
 };
 export type ErrorFrormType = null | ErrorStructure;
 
+export type SmartFieldAction = "init" | "add" | "remove";
+
+export type SmartGroupFieldInfo = GroupFieldsSmartGroup & {
+  title: string;
+  subTitle: string;
+  groupName: string;
+  index: number;
+  id: number;
+};
+
+export interface OnChangeSmartGroupValue {
+  action: SmartFieldAction;
+  fieldInfo?: SmartGroupFieldInfo;
+}
+
+export type OnChangeSmartGroup = (value: OnChangeSmartGroupValue) => void;
+
 export interface FormModuleProps {
   error: ErrorFrormType[] | null;
   actionBtnLabel: string;
   actionBackBtnLabel?: string;
   onCallBack: (data: PreDataType) => void;
   onGoBackCallBack: () => void;
-  onChangeSmartGroup?: (
-    groupName: string,
-    action: string,
-    indexItem: number
-  ) => void;
+  onChangeSmartGroup?: OnChangeSmartGroup;
   groupsFields: GroupFields[];
   info?: React.ReactNode;
   keysList?: string[];

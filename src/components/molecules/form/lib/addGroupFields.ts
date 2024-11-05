@@ -1,15 +1,5 @@
-import { FieldsStructure, GroupFields } from "../type";
-import {v4} from 'uuid'
-
-interface AddGroupFieldsProps {
-  groupsFields: GroupFields[];
-  quantity: number;
-  newData: FieldsStructure[];
-  groupName?: string;
-  subTitle?: string;
-  title?: string;
-  isSmartGroup?: boolean;
-}
+import { AddGroupFieldsProps, GroupFields } from "../type";
+import { v4 } from "uuid";
 
 const addGroupFields = ({
   groupsFields,
@@ -30,7 +20,7 @@ const addGroupFields = ({
         isLastItem: index + 1 === quantity,
         isFirstItem: index === 0,
         isSmartGroup: isSmartGroup ?? false,
-        isEmpty: false
+        isEmpty: false,
       },
       groupName: groupName
         ? `${groupName}_${index + 1}`

@@ -84,7 +84,7 @@
   {
     "id": 3,
     "title": "Informações pessoais de titular",
-    "groupName": "person_info",
+    "groupName": "owner_info",
     "fields": [
       {
         "id": 1,
@@ -146,7 +146,6 @@
   },
   {
     "id": 4,
-    "key": "entering_tax_information",
     "groupName": "tax_info",
     "title": "Informações fiscais de titular",
     "fields": [

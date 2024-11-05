@@ -103,7 +103,7 @@ export interface FormModuleProps {
   actionBtnLabel: string;
   actionBackBtnLabel?: string;
   onCallBack: (data: PreDataType) => void;
-  onGoBackCallBack: () => void;
+  onGoBackCallBack?: () => void;
   onChangeSmartGroup?: OnChangeSmartGroup;
   groupsFields: GroupFields[];
   info?: React.ReactNode;
@@ -111,4 +111,35 @@ export interface FormModuleProps {
   additionalFields?: React.ReactNode;
   externalApproval?: boolean;
   loading: boolean;
+  externalAction?: React.ReactNode;
+}
+
+export interface RenderGroupProps {
+  indexGroup: number;
+  groupFields: GroupFields;
+  setPreData: React.Dispatch<React.SetStateAction<PreDataType>>;
+  onChangeSmartGroup?: OnChangeSmartGroup;
+  errorForm?: ErrorFrormType | null;
+}
+
+export interface AddGroupFieldsProps {
+  groupsFields: GroupFields[];
+  quantity: number;
+  newData: FieldsStructure[];
+  groupName?: string;
+  subTitle?: string;
+  title?: string;
+  isSmartGroup?: boolean;
+}
+
+export interface AddOneGroupFieldsProps {
+  groupsFields: GroupFields[];
+  previousId: number;
+  ref_id: string;
+  newData: FieldsStructure[];
+  groupName?: string;
+  subTitle?: string;
+  title?: string;
+  isSmartGroup?: boolean;
+  isEmpty?: boolean;
 }

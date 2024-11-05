@@ -1,17 +1,5 @@
-import { FieldsStructure, GroupFields } from "../type";
-import {v4} from 'uuid'
-
-interface AddOneGroupFieldsProps {
-  groupsFields: GroupFields[];
-  previousId: number;
-  ref_id: string;
-  newData: FieldsStructure[];
-  groupName?: string;
-  subTitle?: string;
-  title?: string;
-  isSmartGroup?: boolean;
-  isEmpty?: boolean;
-}
+import { AddOneGroupFieldsProps, GroupFields } from "../type";
+import { v4 } from "uuid";
 
 const addOneGroupField = ({
   groupsFields,

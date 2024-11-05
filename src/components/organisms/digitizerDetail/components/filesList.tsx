@@ -20,7 +20,7 @@ export const FilesList = () => {
               <KeyboardArrowDownRoundedIcon />
             </ColumnAtom>
           }
-          initialExpanded={true}
+          initialExpanded={false}
           data={[
             {
               id: "outbound_flight",
@@ -49,7 +49,49 @@ export const FilesList = () => {
                     </ColumnAtom>
                     <ColumnAtom flex={11}>
                       <TitleAtom type="h3">Ficheiro 1</TitleAtom>
-                      <TextAtom color="#A3ABB0">1MB</TextAtom>
+                      <TextAtom color="#A3ABB0">61 MB</TextAtom>
+                    </ColumnAtom>
+                  </RowAtom>
+                  <RowAtom
+                    gap={2}
+                    alignItems="center"
+                    style={{
+                      padding: "8px 16px",
+                      border: "1px solid #C1C7CA",
+                      borderRadius: 8,
+                    }}
+                  >
+                    <ColumnAtom
+                      style={{ width: 24, flex: "none" }}
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <IconAtom icon="one-file" color="#78858C" size={24} />
+                    </ColumnAtom>
+                    <ColumnAtom flex={11}>
+                      <TitleAtom type="h3">Ficheiro 2</TitleAtom>
+                      <TextAtom color="#A3ABB0">25 MB</TextAtom>
+                    </ColumnAtom>
+                  </RowAtom>
+                  <RowAtom
+                    gap={2}
+                    alignItems="center"
+                    style={{
+                      padding: "8px 16px",
+                      border: "1px solid #C1C7CA",
+                      borderRadius: 8,
+                    }}
+                  >
+                    <ColumnAtom
+                      style={{ width: 24, flex: "none" }}
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <IconAtom icon="one-file" color="#78858C" size={24} />
+                    </ColumnAtom>
+                    <ColumnAtom flex={11}>
+                      <TitleAtom type="h3">Ficheiro 3</TitleAtom>
+                      <TextAtom color="#A3ABB0">31 MB</TextAtom>
                     </ColumnAtom>
                   </RowAtom>
                 </ColumnAtom>

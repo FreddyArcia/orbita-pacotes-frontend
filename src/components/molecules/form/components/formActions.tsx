@@ -15,6 +15,7 @@ interface ActionsFormProps {
   actionBtnLabel: string;
   actionBackBtnLabel?: string;
   loading: boolean;
+  externalAction?: React.ReactNode;
 }
 
 export const FormActions = ({
@@ -28,19 +29,19 @@ export const FormActions = ({
   actionBtnLabel,
   externalApproval,
   actionBackBtnLabel,
+  externalAction,
 }: ActionsFormProps) => {
   const [canContinue, setCanContinue] = useState(false);
   const [error, setError] = useState<ErrorFrormType[] | null>(null);
 
   const handleValidateFields = async () => {
-    const response = await validateFields(
-      groupsFields,
-      formData
-    ).then((validate) => {
-      const isError = validate?.length! > 0;
-      const value = externalApproval && !isError;
-      return value;
-    });
+    const response = await validateFields(groupsFields, formData).then(
+      (validate) => {
+        const isError = validate?.length! > 0;
+        const value = externalApproval && !isError;
+        return value;
+      }
+    );
     setCanContinue(response);
     if (response) {
       setError(externalError ?? null);
@@ -61,6 +62,7 @@ export const FormActions = ({
   return (
     <GridAtom>
       <RowAtom justifyContent="space-between" alignItems="center" gap={2}>
+        {externalAction && <ColumnAtom flex={1}>{externalAction}</ColumnAtom>}
         <ColumnAtom flex={2}>
           {error && externalError && (
             <Alert
@@ -106,13 +108,12 @@ export const FormActions = ({
             <ButtonAtom
               disabled={!canContinue || loading}
               onClick={() => {
-                handleValidateFields()
-                  .then((response) => {
-                    if (response) {
-                      onCallBack();
-                    }
-                    // scrollToTop();
-                  })
+                handleValidateFields().then((response) => {
+                  if (response) {
+                    onCallBack();
+                  }
+                  // scrollToTop();
+                });
               }}
             >
               {loading ? <CircularProgress size={24} /> : actionBtnLabel}

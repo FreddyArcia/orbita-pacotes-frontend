@@ -18,6 +18,7 @@ export const FormModule = ({
   keysList,
   info,
   loading,
+  externalAction,
   error: externalError,
 }: FormModuleProps) => {
   const [preData, setPreData] = useState<PreDataType | null>(null);
@@ -77,6 +78,7 @@ export const FormModule = ({
           externalApproval={externalApproval ?? false}
           goBack={onGoBackCallBack}
           loading={loading}
+          externalAction={externalAction}
         />
       </GridAtom>
     </Box>

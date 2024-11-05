@@ -19,51 +19,31 @@ export const AdultSelect = ({
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   onCallBack: (data: Array<DistributionsToSeach>, nAdults: number) => void;
 }) => {
-  const adultList = useMemo(() => {
-    const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
+  const handleSelected = (nSelected: string) => {
+    const adultValue = Number(nSelected.split("_")[0]);
 
-    if (apiData?.length > 0) {
-      const uniqueAdults = Array.from(
-        new Set(apiData.map((item) => item.adults))
-      ).sort((a, b) => a - b);
-
-      return uniqueAdults.map((value) => ({
-        value: value,
-        option: formatOption(value),
-      }));
-    }
-
-    return Array.from({ length: 6 }, (_, item) => ({
-      value: item + 1,
-      option: formatOption(item + 1),
-    }));
-  }, [apiData]);
-
-  const handleSelected = (nSelected: number | string) => {
-    const value: number =
-      nSelected === "" ? 0 : nSelected === "NA" ? 0 : (nSelected as number);
     if (apiData.length === 0) {
       const newData =
-        value === 0
-          ? [{ ...noDistribution, adults: value, children: 0 }]
-          : [{ ...noDistribution, adults: value }];
-      onCallBack(newData, value);
+        adultValue === 0
+          ? [{ ...noDistribution, adults: adultValue, children: 0 }]
+          : [{ ...noDistribution, adults: adultValue }];
+      onCallBack(newData, adultValue);
     } else {
       const filteredData = apiData.filter(
-        (distribution) => distribution?.adults! === value
+        (distribution) => distribution?.adults! === adultValue
       );
-      onCallBack(filteredData, value);
+      onCallBack(filteredData, adultValue);
     }
 
     setAdults((prev) => {
       if (!prev) {
         let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = value;
+        newArr[nRoom - 1] = adultValue;
         return newArr;
       }
 
       const updatedAdults = prev.slice(0, nRoom - 1);
-      updatedAdults.push(value);
+      updatedAdults.push(adultValue);
 
       if (updatedAdults.length === 1 && updatedAdults[0] === 0) {
         return [];
@@ -71,6 +51,36 @@ export const AdultSelect = ({
 
       return updatedAdults;
     });
+  };
+  const adultList = useMemo(() => {
+    const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
+    console.log("[adultList]", {
+      apiData,
+      nRoom,
+      adults,
+    });
+    if (apiData?.length > 0) {
+      const uniqueAdults = Array.from(
+        new Set(apiData.map((item) => item.adults))
+      ).sort((a, b) => a - b);
+      return uniqueAdults.map((value) => ({
+        value: `${value}_value`,
+        option: formatOption(value),
+      }));
+    }
+
+    return Array.from({ length: 6 }, (_, item) => ({
+      value: `${item + 1}_value`,
+      option: formatOption(item + 1),
+    }));
+  }, [apiData]);
+
+  const defaultAdultSelect = (adults: number[] | null) => {
+    console.log("[defaultAdultSelect]", {adults, nRoom});
+    if (!adults) return "";
+    if (adults.length === 0) return "";
+    if (!adults[nRoom - 1]) return "";
+    return `${adults![nRoom - 1]}_value`;
   };
 
   if (!adultList) {
@@ -81,9 +91,9 @@ export const AdultSelect = ({
     <SelectAtom
       variant="listStyle"
       name="adults"
-      defaultValue={!!adults ? adults![nRoom - 1]?.toString() : ""}
+      defaultValue={defaultAdultSelect(adults)}
       options={adultList}
-      placeholder={!adults ? "Selecionar" : undefined}
+      placeholder={"Selecionar"}
       onChangeCallback={handleSelected}
     />
   );

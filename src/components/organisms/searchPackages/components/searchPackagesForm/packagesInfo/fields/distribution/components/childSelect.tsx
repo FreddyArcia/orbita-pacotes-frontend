@@ -29,16 +29,6 @@ export const ChildSelect = ({
     return children ? children[nRoom - 1] : 0;
   }, [children]);
 
-  const formatingSelectValue = (value: number | string): number | string => {
-    if (typeof value === "number") {
-      return `${value}_value`;
-    } else if (typeof value === "string" && value !== "NA") {
-      const numberValue = Number(value?.split("_")[0]);
-      return numberValue;
-    } else {
-      return value;
-    }
-  };
   const [childAges, setChildAges] = useState<Array<number>>([]);
 
   const childList = useMemo(() => {
@@ -58,7 +48,7 @@ export const ChildSelect = ({
     }
 
     return Array.from({ length: 6 }, (_, i) => ({
-      value: i + 1,
+      value: `${i + 1}_value`,
       option: formatOption(i + 1),
     }));
   }, [apiData]);
@@ -75,27 +65,23 @@ export const ChildSelect = ({
     });
   };
 
-  const handleSelected = (nSelected: number | string) => {
-    const cleanValue = formatingSelectValue(
-      nSelected === "NA" ? `${0}_value` : nSelected
-    );
+  const handleSelected = (nSelected: string) => {
+    const childValue = Number(nSelected.split("_")[0]);
 
-    const value: number = cleanValue as number;
+    setChildAges(new Array(childValue).fill(0));
 
-    setChildAges(new Array(value).fill(0));
-
-    const arrayChildAges = new Array(value).fill(0);
-    pushData(value, arrayChildAges);
+    const arrayChildAges = new Array(childValue).fill(0);
+    pushData(childValue, arrayChildAges);
 
     setChildren((prev) => {
       if (!prev) {
         let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = value;
+        newArr[nRoom - 1] = childValue;
         return newArr;
       }
 
       const updatedChildren = prev.slice(0, nRoom - 1);
-      updatedChildren.push(value);
+      updatedChildren.push(childValue);
 
       if (updatedChildren.length === 1 && updatedChildren[0] === 0) {
         return [];
@@ -125,9 +111,10 @@ export const ChildSelect = ({
       }
     }
   };
+
   useEffect(() => {
     if (!adults || !adults[nRoom - 1]) {
-      handleSelected(0);
+      handleSelected("0_value");
     }
   }, [nChildren, adults]);
 
@@ -141,18 +128,7 @@ export const ChildSelect = ({
         variant="listStyle"
         name="children"
         placeholder={!nChildren ? "0 crianças" : undefined}
-        defaultValue={
-          formatingSelectValue(nChildren)
-          // !!children
-          //   ? !nChildren
-          //     ? "NA"
-          //     : nChildren === 0
-          //     ? "NA"
-          //     : nChildren?.toString()
-          //   : childList[0].value === 0
-          //   ? "NA"
-          //   : childList[0].value?.toString()
-        }
+        defaultValue={nChildren ? nChildren !== 0 ? `${nChildren}_value` : "NA" : "NA"}
         options={childList}
         onChangeCallback={handleSelected}
       />

@@ -4,8 +4,8 @@
       "state": "processed",
       "active": true,
       "user_id": "automacao",
-      "created_at": "2024-09-06 14:15:36.778085",
-      "updated_at": "2024-09-06 14:15:36.778085",
+      "created_at": "2024-09-10 14:15:36.778085",
+      "updated_at": "2024-09-10 14:15:36.778085",
       "collection_uuid": "ba686df7-4c0f-470b-a786-746798fdb45a",
       "digitizer_uuid": "abcdefgh-ijkl-mnop-qrst-uvwxyz123456",
       "storage_objects": [
@@ -38,8 +38,8 @@
             "contentLength": 28068,
             "httpStatusCode": 200
           },
-          "created_at": "2024-09-13 16:05:43.194150+00:00",
-          "updated_at": "2024-09-13 16:05:43.194150+00:00"
+          "created_at": "2024-09-15 16:05:43.194150+00:00",
+          "updated_at": "2024-09-15 16:05:43.194150+00:00"
         }
       ]
     },

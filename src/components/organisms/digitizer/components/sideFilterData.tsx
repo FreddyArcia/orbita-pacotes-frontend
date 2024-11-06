@@ -1,13 +1,10 @@
 import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
 import { AgGridReact } from "ag-grid-react";
-import useSideFilterData from "../hook/useSideFilterData";
-import {
-  FilterByCheckInCheckOut,
-  FilterByDate,
-  FilterByReference,
-  FilterByState,
-} from "./filters";
 import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { FilterByReference } from "@/components/atoms/table/filters/filterByRef";
+import { FilterByCheckBoxs } from "@/components/atoms/table/filters";
+import useSideFilterData from "@/components/atoms/table/hooks/useSideFilterData";
+import { formatOptions, stateOptions } from "../lib";
 
 export const SideFilterData = ({
   setGridData,
@@ -20,11 +17,8 @@ export const SideFilterData = ({
   gridRef: React.RefObject<AgGridReact<any>>;
   mainGridData: ListDigitizersData[];
 }) => {
-  const { width, clearFilters } = useSideFilterData(
-    setGridData,
-    gridRef,
-    mainGridData
-  );
+  const { width, clearFilters, onFilterByTextBox, onFilterByCheckBox } =
+    useSideFilterData(setGridData, gridRef, mainGridData);
 
   if (width <= 768) {
     return null;
@@ -41,28 +35,23 @@ export const SideFilterData = ({
           />
         </GridAtom>
 
-        <FilterByReference
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
+        <FilterByReference onFilterByTextBox={onFilterByTextBox} />
+
+        <FilterByCheckBoxs
+          onChangeCallback={onFilterByCheckBox}
+          name="Estado"
+          options={stateOptions}
+          columnName={"state"}
+        />
+        
+        <FilterByCheckBoxs
+          onChangeCallback={onFilterByCheckBox}
+          name="Tipo de ficheiro"
+          options={formatOptions}
+          columnName={"format"}
         />
 
-        <FilterByState
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
-        />
 
-        <FilterByCheckInCheckOut
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
-        />
-        <FilterByDate
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
-        />
       </GridAtom>
     </CardAtom>
   );

@@ -7,7 +7,7 @@ export type CheckBoxAtomType = {
     important?: boolean;
     erroForm?: boolean;
     defaultValue?: string;
-    checked?: boolean;
+    checkedAll?: boolean;
     className?: any;
     options: Array<{ option: string; value: string }>;
     style?: CSSProperties;

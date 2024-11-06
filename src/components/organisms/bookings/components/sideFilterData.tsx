@@ -1,32 +1,44 @@
-import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
-import { AgGridReact } from "ag-grid-react";
-import useSideFilterData from "../hook/useSideFilterData";
 import {
-  FilterByCheckInCheckOut,
-  FilterByDate,
+  CardAtom,
+  DateInputsAtom,
+  GridAtom,
+  LabelAtom,
+  TitleAndActionBtnAtom,
+} from "@/components/atoms";
+import useSideFilterData from "@/components/atoms/table/hooks/useSideFilterData";
+import { FilterType } from "@/components/atoms/table/type";
+import { stateOptions } from "../lib";
+import { uxDateFormat } from "@/utils";
+import { useMemo } from "react";
+import {
+  FilterByCheckBoxs,
+  FilterBySelect,
   FilterByReference,
-  FilterByState,
-} from "./filters";
-import { GetBookingsData } from "@/api/packages/bookings/type";
+} from "@/components/atoms/table/filters";
 
-export const SideFilterData = ({
+export const SideFilterData = <T extends { state?: string; booking?: string }>({
   setGridData,
   mainGridData,
   gridRef,
-}: {
-  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>;
-  gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: GetBookingsData[];
-}) => {
-  const { width, clearFilters } = useSideFilterData(
-    setGridData,
-    gridRef,
-    mainGridData
-  );
+}: FilterType<T>) => {
+  const {
+    width,
+    originalData,
+    clearFilters,
+    onFilterBySelect,
+    onFilterByTextBox,
+    onFilterByCheckBox,
+  } = useSideFilterData(setGridData, gridRef, mainGridData);
 
   if (width <= 768) {
     return null;
   }
+  const dateOptions = useMemo(() => {
+    return originalData.map((item) => ({
+      option: uxDateFormat(String(item.booking)),
+      value: String(item.booking),
+    }));
+  }, [originalData]);
 
   return (
     <CardAtom style={{ position: "sticky", top: 20 }}>
@@ -39,30 +51,41 @@ export const SideFilterData = ({
           />
         </GridAtom>
 
-        <FilterByReference
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
-        />
+        <FilterByReference onFilterByTextBox={onFilterByTextBox} />
 
-        <FilterByState
-          setGridData={setGridData}
-          mainGridData={mainGridData}
-          gridRef={gridRef}
+        <FilterByCheckBoxs
+          onChangeCallback={onFilterByCheckBox}
+          name="Estado"
+          options={stateOptions}
+          columnName={"state"}
         />
 
         <GridAtom gap={1}>
-          <FilterByDate
-            setGridData={setGridData}
-            mainGridData={mainGridData}
-            gridRef={gridRef}
+          <FilterBySelect
+            onChangeCallback={onFilterBySelect}
+            name="Data de"
+            options={dateOptions}
+            columnName={"booking"}
           />
 
-          <FilterByCheckInCheckOut
-            setGridData={setGridData}
-            mainGridData={mainGridData}
-            gridRef={gridRef}
-          />
+          <GridAtom direction="row" gap={2}>
+            <GridAtom style={{ flex: 1 }}>
+              <LabelAtom htmlFor="">Desde</LabelAtom>
+              <DateInputsAtom
+                onChangeCallback={(value) => {
+                  console.log(value);
+                }}
+              />
+            </GridAtom>
+            <GridAtom style={{ flex: 1 }}>
+              <LabelAtom htmlFor="">Até</LabelAtom>
+              <DateInputsAtom
+                onChangeCallback={(value) => {
+                  console.log(value);
+                }}
+              />
+            </GridAtom>
+          </GridAtom>
         </GridAtom>
       </GridAtom>
     </CardAtom>

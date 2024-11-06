@@ -11,11 +11,12 @@ export const InputCheckBoxAtom = ({
   defaultValue,
   style,
   options,
+  checkedAll,
   onChangeCallback,
 }: CheckBoxAtomType) => {
   const initialCheckedState = useMemo(() => {
     return options.reduce((acc, item) => {
-      acc[item.value] = defaultValue === item.value;
+      acc[item.value] = checkedAll ?? defaultValue === item.value;
       return acc;
     }, {} as { [key: string]: boolean });
   }, [defaultValue]);

@@ -33,3 +33,9 @@ export interface TableAtomProps {
   defaultSelectedRowIds?: number[];
   externalGridRef?: React.RefObject<AgGridReact<any>>
 }
+
+export interface FilterType <T,>{
+  setGridData: React.Dispatch<React.SetStateAction<T[] | null>>;
+  gridRef: React.RefObject<AgGridReact<any>>;
+  mainGridData: T[];
+}

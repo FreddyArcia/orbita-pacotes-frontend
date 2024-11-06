@@ -19,9 +19,7 @@ export const TopActions = ({
   // OJO const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   const onFilterTextBoxChanged = useCallback((e: any) => {
-    if (e) {
-      gridRef.current?.api.setQuickFilter(e);
-    }
+      gridRef.current?.api.setQuickFilter(e ?? null);
   }, []);
   const handleChangeColumns = (e: Array<any>) => {
     const newColDefs = mainColDefs.filter((item: any) =>

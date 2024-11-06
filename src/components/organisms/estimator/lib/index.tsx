@@ -3,7 +3,9 @@ export const optimizerOptions = [
   { option: "OFF", value: "off" },
 ];
 export const stateOptions = [
-  { option: "Ativo", value: "active" },
-  { option: "Cancelado", value: "canceled" },
-  { option: "Arquivado", value: "archived" },
+  { option: "Em progresso", value: "in-progress" },
+  { option: "Reserva pendente", value: "pending" },
+  { option: "Enviado", value: "sent" },
+  { option: "Reservado", value: "reserved" },
+  { option: "Inativo", value: "inactive" },
 ];

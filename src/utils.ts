@@ -203,6 +203,20 @@ export const navigateTo = (path: string) => {
   window.location.hash = `#${path}`;
 };
 
+export const scrollToTop = (): void => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
+
+export const scrollToTopSive = (size: number) => {
+  window.scrollTo({
+    top: size,
+    behavior: "smooth",
+  });
+};
+
 export function clearStrings(input: string): string {
   const lowerCaseString = input.toLowerCase();
 
@@ -290,19 +304,6 @@ export const fetchAndDownloadFile = async (
   }
 };
 
-export const scrollToTop = (): void => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-};
-
-export const scrollToTopSive = (size: number) => {
-  window.scrollTo({
-    top: size,
-    behavior: "smooth",
-  });
-};
 
 export const uxDateFormat = (dateStr: string, smallYear?: boolean): string => {
   //dateStr YYYY-MM-DD || 2024-08-27 13:51:56.429414 || 2024-08-23T10:27:19.840703

@@ -3,7 +3,11 @@ export const optimizerOptions = [
   { option: "OFF", value: "off" },
 ];
 export const stateOptions = [
-  { option: "Ativo", value: "active" },
-  { option: "Cancelado", value: "canceled" },
-  { option: "Arquivado", value: "archived" },
+  { option: "Processado", value: "processed" },
+  { option: "Em processamento", value: "in-process" },
+];
+export const formatOptions = [
+  { option: "PDF", value: "pdf" },
+  { option: "PNG", value: "png" },
+  { option: "DOCX", value: "docx" },
 ];

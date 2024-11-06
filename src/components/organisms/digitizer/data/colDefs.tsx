@@ -58,7 +58,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
     {
       field: "state",
       sortable: true,
-      filter: "agSetColumnFilter",
+      filter: 'agSetColumnFilter',
       headerName: "Estado",
       cellClass: "customCell",
       minWidth: 120,

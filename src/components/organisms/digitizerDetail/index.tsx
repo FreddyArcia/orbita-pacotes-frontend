@@ -12,8 +12,14 @@ import { FormModule } from "@/components/molecules";
 import { useDigitizerDetail } from "./hooks/useDigitizerDetail";
 
 export const DigitizerDetailOrganism = () => {
-  const { digitizer_uuid, groupsFields, handleOnCallBack, handleGroupsFields } =
-    useDigitizerDetail();
+  const {
+    loading,
+    digitizer_uuid,
+    groupsFields,
+    deleteDialog,
+    handleGroupsFields,
+    validateFieldsDialog,
+  } = useDigitizerDetail();
 
   if (!digitizer_uuid || !groupsFields) {
     return;
@@ -29,10 +35,10 @@ export const DigitizerDetailOrganism = () => {
         <FormModule
           error={null}
           actionBtnLabel="Validar"
-          onCallBack={handleOnCallBack}
+          onCallBack={validateFieldsDialog}
           externalAction={
             <ButtonAtom
-              onClick={() => {}}
+              onClick={() => deleteDialog()}
               className="linkStyle"
               style={{ color: "#D82F39" }}
             >
@@ -41,6 +47,7 @@ export const DigitizerDetailOrganism = () => {
           }
           onChangeSmartGroup={handleGroupsFields}
           groupsFields={groupsFields}
+          externalApproval={true}
           info={
             <GridAtom gap={4}>
               <TitleAtom type="h1">Observações</TitleAtom>
@@ -51,9 +58,7 @@ export const DigitizerDetailOrganism = () => {
               </CardAtom>
             </GridAtom>
           }
-          additionalFields={<></>}
-          externalApproval={true}
-          loading={false}
+          loading={loading}
         />
       </GridAtom>
     </ContainerAtom>

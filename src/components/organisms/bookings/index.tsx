@@ -23,7 +23,7 @@ export interface DataGrid {
 }
 
 export const BookingsOrganism = () => {
-  const [gridData, setGridData] = useState<GetBookingsData[]>([]);
+  const [gridData, setGridData] = useState<GetBookingsData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
   const { handleGetBookings, loading } = useGetBookings();
 
@@ -48,7 +48,7 @@ export const BookingsOrganism = () => {
             sideNode={
               <SideFilterData
                 gridRef={gridRef}
-                mainGridData={gridData}
+                mainGridData={gridData!}
                 setGridData={setGridData}
               />
             }
@@ -59,7 +59,7 @@ export const BookingsOrganism = () => {
                 length={20}
                 tableStyle="table"
                 rowData={gridData}
-                mainColDefs={colDefs(gridData, () => {
+                mainColDefs={colDefs(gridData!, () => {
                   handleGetBookings(setGridData);
                 })}
                 onCellClicked={(e) => {

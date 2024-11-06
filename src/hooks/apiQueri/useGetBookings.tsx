@@ -8,7 +8,7 @@ export const useGetBookings = () => {
   const [loading, setLoading] = useState(false);
 
   const handleGetBookings = async (
-    setState?: (value: React.SetStateAction<GetBookingsData[]>) => void
+    setState?: (value: React.SetStateAction<GetBookingsData[] | null>) => void
   ): Promise<GetBookingsData[] | []> => {
     setLoading(true);
 

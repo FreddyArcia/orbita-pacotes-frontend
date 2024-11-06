@@ -28,7 +28,7 @@ export const AssociateReserve = ({
   onCallBack?: () => void;
 }) => {
   const [itemSelected, setItemSelected] = useState<TableDataProps | null>(null);
-  const [gridData, setGridData] = useState<GetBookingsData[]>([]);
+  const [gridData, setGridData] = useState<GetBookingsData[] | null>(null);
   const { handleGetBookings } = useGetBookings();
   const [loading, setLoading] = useState(false);
 
@@ -101,7 +101,7 @@ export const AssociateReserve = ({
       <GridAtom>
         <TableAtom
           defaultSelectedRowId={itemSelected?.id}
-          rowData={handleFilter(gridData)}
+          rowData={handleFilter(gridData!)}
           mainColDefs={colDefs()}
           tableStyle="list"
           length={5}

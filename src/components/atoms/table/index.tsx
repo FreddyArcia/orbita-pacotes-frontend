@@ -58,7 +58,7 @@ export const TableAtom = ({
 
   const handlePagination = () => {
     if (tableStyle === "table") {
-      return rowData.length > length;
+      return rowData?.length! > length;
     }
     return false;
   };

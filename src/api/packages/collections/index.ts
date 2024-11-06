@@ -662,6 +662,8 @@ export const delete_collection = async ({
   }
 };
 
+// FILE
+
 export const upload_collection_file = async ({
   data,
 }: {

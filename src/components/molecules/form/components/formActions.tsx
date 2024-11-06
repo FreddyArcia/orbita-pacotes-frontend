@@ -62,8 +62,8 @@ export const FormActions = ({
   return (
     <GridAtom>
       <RowAtom justifyContent="space-between" alignItems="center" gap={2}>
-        {externalAction && <ColumnAtom flex={1}>{externalAction}</ColumnAtom>}
-        <ColumnAtom flex={2}>
+        {externalAction && <ColumnAtom flex={1} style={{minWidth: 220}}>{externalAction}</ColumnAtom>}
+        <ColumnAtom flex={2} style={{minWidth: 220}}>
           {error && externalError && (
             <Alert
               severity="error"
@@ -78,7 +78,7 @@ export const FormActions = ({
             </Alert>
           )}
         </ColumnAtom>
-        <ColumnAtom flex={1}>
+        <ColumnAtom flex={1} style={{minWidth: 220}}>
           <RowAtom justifyContent="flex-end" gap={2}>
             {goBack && (
               <ButtonAtom

@@ -1,6 +1,10 @@
 import { AppResponse } from "@/api/type";
 import { ApiResponsePackages } from "../type";
-import { ListDigitizersData, GetDigitizersData } from "./type";
+import {
+  ListDigitizersData,
+  GetDigitizersData,
+  DocsToJsonRequest,
+} from "./type";
 import {
   appfolder_op,
   base_devdata,
@@ -54,5 +58,32 @@ export const get_digitizers = async (): Promise<ApiResponsePackages> => {
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
     return handleAppError(error, `[${folder}]`);
+  }
+};
+export const docs_to_json = async (
+  props: DocsToJsonRequest
+): Promise<boolean> => {
+  const folder = "docs_to_json";
+  try {
+    if (devmode) return true;
+
+    const prev_data = { user: username, ...props };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
+    const response: AppResponse = await executeWorkspaceScript(
+      `f/${appfolder_op}/${folder}`,
+      prev_data
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.status_code === 400 || response.error || !response.data) {
+      return false;
+    }
+
+    return true;
+  } catch (error: any) {
+    return false;
   }
 };

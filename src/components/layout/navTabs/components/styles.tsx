@@ -38,7 +38,8 @@ export const TabContainer = styled.div`
   padding: 8px 16px;
   gap: 8px;
   width: auto;
-  height: 48px;
+  min-height: 48px;
+  flex-flow: wrap;
 `;
 
 export const ButtonContainer = styled.div`
@@ -46,6 +47,5 @@ export const ButtonContainer = styled.div`
   align-items: center;
   justify-content: center;
   height: 100%;
-  width: 100%;
   padding: 0px;
 `;

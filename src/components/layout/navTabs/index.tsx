@@ -6,6 +6,7 @@ import { GridAtom } from "../../atoms";
 import StepperAtom, { StepperAtomType } from "../../atoms/stepper";
 import "./style.css";
 import { ButtonContainer, Tab, TabContainer } from "./components/styles";
+import useWindowSize from "@/hooks/useWindowSize";
 
 interface TabData {
   label: string;
@@ -19,6 +20,7 @@ interface NavBarProps {
 }
 
 const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
+  const { width } = useWindowSize();
   const location = useLocation();
 
   const isActive = (path: string) => {
@@ -56,13 +58,13 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
   return (
     <GridAtom
       direction="row"
-      justifyContent="space-between"
+      justifyContent="center"
       p={5}
       p_xs={3}
-      gap={1}
+      gap={3}
       className={`navBarMolecule ${
         layoutType === 2 ? "sibarActive stepperActive" : ""
-      } ${layoutType === 3 ? 'layoutTypeT3' : ''}`}
+      } ${layoutType === 3 ? "layoutTypeT3" : ""}`}
     >
       <button
         onClick={() => {
@@ -77,6 +79,9 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
           alt="Windmill logo"
         />
       </button>
+      {width >= 835 && (
+        <GridAtom style={{ flex: 1 }} alignItems="flex-end" />
+      )}
       {navBarType()}
     </GridAtom>
   );

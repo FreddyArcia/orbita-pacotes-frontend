@@ -11,7 +11,7 @@ const useSideFilterData = <T extends { state?: string; booking?: string }>(
   const [originalData, setOriginalData] = useState<T[]>([]);
 
   useEffect(() => {
-    if (originalData.length === 0 && mainGridData.length > 0) {
+    if (originalData.length === 0 && mainGridData?.length! > 0) {
       setOriginalData(mainGridData);
       setGridData(mainGridData);
     }

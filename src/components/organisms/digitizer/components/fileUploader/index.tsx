@@ -18,6 +18,8 @@ import {
 } from "@/lib/fileFieldUtils";
 import { CloseDialogType } from "@/components/molecules/associateReserveCollection";
 import InputRadioAtom from "@/components/atoms/inputRadio";
+import { docs_to_json } from "@/api/packages/digitizers";
+import { v4 } from "uuid";
 
 export const FileUploader = ({
   onCallBack,
@@ -28,6 +30,7 @@ export const FileUploader = ({
   ) => void;
 }) => {
   const [files, setFiles] = useState<File[]>([]);
+  const [allByOne, setAllByOne] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleRemoveFile = (fileToRemove: File) => {
@@ -38,15 +41,19 @@ export const FileUploader = ({
     setLoading(true);
     for (const file of files) {
       const fileData = await convertFile(file, "base64");
-      // const preData = {
-      //   file_data: fileData as string,
-      //   file_name: file.name,
-      // };
-      // await upload_collection_file({ data: preData }).then((response) => {
-      //   const newItemFile = response.data as UploadCollectionFileResponse;
-      //   onCallBack("Go", newItemFile);
-      // });
-      console.log("[fileData]", { fileData });
+      const preData = {
+        request_uuid: v4(),
+        file_data: fileData as string,
+        file_name: file.name,
+        file_size: file.size,
+        file_type: file.type,
+        number_of_files: allByOne ? files.length : 1,
+      };
+      await docs_to_json(preData).then((response) => {
+        const newItemFile = response as any;
+        onCallBack("save", newItemFile);
+      });
+      console.log({ file, fileData, preData });
     }
     setFiles([]);
     setLoading(false);
@@ -69,18 +76,25 @@ export const FileUploader = ({
         <InputRadioAtom
           id="booking-type"
           name="booking-type"
-          defaultValue="one-by-booking"
+          defaultValue="oneByOne"
           options={[
             {
               option: "Cada documento é uma reserva diferente",
-              value: "one-by-booking",
+              value: "oneByOne",
             },
             {
               option: "Todos os documentos são da mesma reserva",
-              value: "all-by-one-booking",
+              value: "allByOne",
             },
           ]}
-          onChangeCallback={()=>{}}
+          onChangeCallback={(value) => {
+            console.log(value);
+            if ((value = "allByOne")) {
+              setAllByOne(true);
+            } else {
+              setAllByOne(false);
+            }
+          }}
         />
       </GridAtom>
       <input

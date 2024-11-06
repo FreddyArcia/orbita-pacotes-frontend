@@ -91,3 +91,12 @@ export interface UploadCollectionFileResponse {
 export interface GetCollectionFileResponse {
   signed_url: string;
 }
+
+export interface DocsToJsonRequest {
+  request_uuid: string;
+  number_of_files: number;
+  file_data: string;
+  file_name: string;
+  file_size: number;
+  file_type: string;
+}

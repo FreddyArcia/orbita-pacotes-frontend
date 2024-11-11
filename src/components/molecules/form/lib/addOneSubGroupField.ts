@@ -23,7 +23,6 @@ const addOneSubGroupField = ({
   const currentFields = groupsFields[groupIndex].fields;
 
   let smartInitId = 1;
-  let existSubGroupKeyId = false;
 
   currentFields.forEach((item) => {
     if (item.subGroupKeyId) {
@@ -33,7 +32,6 @@ const addOneSubGroupField = ({
       const baseKey = splitKey.join("_");
 
       if (smartField?.subGroup?.name === baseKey) {
-        existSubGroupKeyId = true;
         smartInitId = Number(keyId) + 1;
       }
     }

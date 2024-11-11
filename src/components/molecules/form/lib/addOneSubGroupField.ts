@@ -31,7 +31,7 @@ const addOneSubGroupField = ({
       const keyId = splitKey[splitKey.length - 1];
       splitKey.pop();
       const baseKey = splitKey.join("_");
-      
+
       if (smartField?.subGroup?.name === baseKey) {
         existSubGroupKeyId = true;
         smartInitId = Number(keyId) + 1;
@@ -39,23 +39,45 @@ const addOneSubGroupField = ({
     }
   });
 
-  const newCurrentIndexField = existSubGroupKeyId
-    ? fieldIndex + (smartField?.subGroup?.fieldQuantity! * (smartInitId - 1)) + 1
-    : fieldIndex + 1;
+  const buildData = [...newData];
+  const currentFieldsName = currentFields[fieldIndex].name!;
+  const splitCurrentFieldsName = currentFieldsName.split("_");
+  const groupSecuentialId = Number(
+    splitCurrentFieldsName[splitCurrentFieldsName.length - 1]
+  );
 
-  for (let i = 0; i < newData.length; i++) {
-    console.log(newData[i]?.name)
-    newData[i] = {
-      ...newData[i],
+  for (let i = 0; i < buildData.length; i++) {
+    const splitName = newData[i]?.name.split("_");
+    const baseNameParts = splitName.slice(
+      0,
+      smartField?.subGroup?.name?.split("_").length
+    );
+
+    const joinName = [
+      ...baseNameParts,
+      String(smartInitId),
+      ...splitName.slice(baseNameParts.length),
+    ].join("_");
+
+    buildData[i] = {
+      ...buildData[i],
+      subGroup: !!buildData[i].subGroup
+        ? {
+            ...buildData[i].subGroup,
+            label: `${
+              newData[i].subGroup?.label?.split(" ")[0]
+            } ${smartInitId}`,
+          }
+        : undefined,
       subGroupKeyId: `${smartField?.subGroup?.name}_${smartInitId}`,
-      name: `${newData[i]?.name}_${groupIndex}_${smartInitId}`
+      name: `${joinName}_${groupSecuentialId}`,
     };
   }
 
   const updatedFields = [
-    ...currentFields.slice(0, newCurrentIndexField),
-    ...newData,
-    ...currentFields.slice(newCurrentIndexField),
+    ...currentFields.slice(0, fieldIndex),
+    ...buildData,
+    ...currentFields.slice(fieldIndex),
   ];
 
   for (let i = 0; i < updatedFields.length; i++) {
@@ -74,6 +96,5 @@ const addOneSubGroupField = ({
   ];
   return updatedGroups;
 };
-
 
 export default addOneSubGroupField;

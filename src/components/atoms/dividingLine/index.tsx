@@ -2,7 +2,7 @@ import "./style.css";
 
 type DividingLineAtomType = {
   orientation?: 'h' | 'v';
-  style?: any;
+  style?: React.CSSProperties;
   className?: string;
   show?: boolean;
 };

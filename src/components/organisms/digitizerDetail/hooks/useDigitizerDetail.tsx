@@ -80,7 +80,6 @@ export const useDigitizerDetail = () => {
   };
 
   const handleGroupsFields = async (value: OnChangeSmartGroupValue) => {
-    console.log("[handleGroupsFields]", value);
     if (!value.isSubGroup) {
       try {
         setLoading(true);
@@ -146,7 +145,6 @@ export const useDigitizerDetail = () => {
                 value: value,
                 groupsFields: groupsFields,
               });
-              //console.log("[newGroupFields]", newGroupFields);
               setGroupsFields(newGroupFields);
             }
             break;

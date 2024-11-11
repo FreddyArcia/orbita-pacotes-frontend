@@ -23,6 +23,8 @@ interface FieldsSubGroup {
   label: string;
   name: string;
   isSmartGroup: boolean;
+  isPossibleDelete: boolean;
+  isPossibleAdd: boolean;
   fieldQuantity: number;
 }
 export interface FieldsStructure {
@@ -165,4 +167,21 @@ export interface AddOneSubGroupFieldsProps {
   smartField: Partial<FieldsStructure> | null;
   groupId: number;
   newData: FieldsStructure[];
+}
+
+export type OnChangeSmartSubGroup = (
+  action: SmartFieldAction,
+  field: Partial<FieldsStructure>
+) => void;
+
+export interface FieldsConstructorProps {
+  groupId: string;
+  errorForm: ErrorFrormType;
+  fields: Array<Partial<FieldsStructure>>;
+  onChangeSmartSubGroup: OnChangeSmartSubGroup;
+  setPreData: React.Dispatch<
+    React.SetStateAction<{
+      [key: string]: FieldsValueType;
+    } | null>
+  >;
 }

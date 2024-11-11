@@ -1,6 +1,12 @@
 [
   {
     "id": 1,
+    "subGroup": {
+      "label": "Escala",
+      "name": "flight_inbound_scale",
+      "isPossibleDelete": true,
+      "fieldQuantity": 4
+    },
     "label": "Escala - Classe de Voo",
     "name": "flight_inbound_scale_flight_class",
     "type": "text",

@@ -93,12 +93,22 @@
   {
     "id": 12,
     "subGroup": {
-      "label": "Escalas (Ida)",
-      "name": "flight_outbound_scale",
-      "isSmartGroup": true,
-      "fieldQuantity": 4
+      "label": "Escalas (Ida)"
     },
     "label": "",
+    "name": "",
+    "type": "key",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 13,
+    "subGroup": {
+      "name": "flight_outbound_scale",
+      "isPossibleAdd": true,
+      "fieldQuantity": 4
+    },
+    "label": "escala (Ida)",
     "name": "flight_outbound_scale",
     "type": "key",
     "columnSize": 3,
@@ -106,7 +116,7 @@
   },
 
   {
-    "id": 13,
+    "id": 14,
     "subGroup": { "label": "Data de Chegada" },
     "label": "Data do Voo (Volta)",
     "name": "flight_inbound_flight_date",
@@ -115,7 +125,7 @@
     "default": ""
   },
   {
-    "id": 14,
+    "id": 15,
     "label": "Hora de Chegada",
     "name": "flight_inbound_landing_time",
     "type": "text",
@@ -123,7 +133,7 @@
     "default": ""
   },
   {
-    "id": 15,
+    "id": 16,
     "label": "Código do Aeroporto de Chegada",
     "name": "flight_arrival_airport_code",
     "type": "text",
@@ -131,7 +141,7 @@
     "default": ""
   },
   {
-    "id": 16,
+    "id": 17,
     "label": "Classe de Voo (Volta)",
     "name": "flight_inbound_flight_class",
     "type": "text",
@@ -139,7 +149,7 @@
     "default": ""
   },
   {
-    "id": 17,
+    "id": 18,
     "label": "Bagagem (Volta)",
     "name": "flight_inbound_baggage_weight",
     "type": "text",
@@ -147,7 +157,7 @@
     "default": ""
   },
   {
-    "id": 18,
+    "id": 19,
     "label": "Tarifa (Volta)",
     "name": "flight_inbound_kind_flight_fare",
     "type": "text",
@@ -155,7 +165,7 @@
     "default": ""
   },
   {
-    "id": 19,
+    "id": 20,
     "label": "Preço (Volta)",
     "name": "flight_inbound_price",
     "type": "text",
@@ -163,14 +173,24 @@
     "default": ""
   },
   {
-    "id": 20,
+    "id": 21,
     "subGroup": {
-      "label": "Escalas (Volta)",
-      "name": "flight_inbound_scale",
-      "isSmartGroup": true,
-      "fieldQuantity": 4
+      "label": "Escalas (Volta)"
     },
     "label": "",
+    "name": "",
+    "type": "key",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 22,
+    "subGroup": {
+      "name": "flight_inbound_scale",
+      "isPossibleAdd": true,
+      "fieldQuantity": 4
+    },
+    "label": "escala (Volta)",
     "name": "flight_inbound_scale",
     "type": "key",
     "columnSize": 3,

@@ -1,136 +1,18 @@
 import {
   DateInputsAtom,
-  DividingLineAtom,
   GridAtom,
   InputCheckBoxAtom,
   InputTextAtom,
-  LabelAtom,
-  RowAtom,
   SelectAtom,
-  TitleAtom,
 } from "@/components/atoms";
-import {
-  ErrorFrormType,
-  FieldsStructure,
-  FieldsTypes,
-  FieldsValueType,
-  SmartFieldAction,
-} from "../type";
+import { FieldsConstructorProps, FieldsStructure, FieldsTypes } from "../type";
 import InputRadioAtom from "@/components/atoms/inputRadio";
 import {
   parseDateToDayValue,
   parseDayValueToApi,
 } from "@/components/atoms/inputDate/hook";
-import useWindowSize from "@/hooks/useWindowSize";
 import { useEffect } from "react";
-import { DeleteSection } from "./atoms/deleteSection";
-import { AddSection } from "./atoms/addSection";
-
-const sizeWidth = (columnSize: number): string => {
-  const percentage = (columnSize / 12) * 100;
-  return `${percentage}%`;
-};
-
-interface FieldConstructorProps {
-  onChangeSmartSubGroup: OnChangeSmartSubGroup;
-  index: number;
-  children?: React.ReactNode;
-  field: Partial<FieldsStructure>;
-  groupId: string;
-}
-
-const FieldConstructor = ({
-  groupId,
-  field,
-  children,
-  index,
-  onChangeSmartSubGroup,
-}: FieldConstructorProps) => {
-  const { width } = useWindowSize();
-  return (
-    <>
-      {field.subGroup && (
-        <RowAtom
-          pt={1}
-          pb={1}
-          gap={2}
-          alignItems="center"
-          style={{ flex: 1, minWidth: "100%" }}
-        >
-          <TitleAtom type="h3">{field.subGroup.label}</TitleAtom>
-          <DividingLineAtom style={{ flex: 12 }} orientation="h" />
-          {field.subGroup.isSmartGroup && (
-            <GridAtom style={{ flex: 1, minWidth: 110 }}>
-              <AddSection
-                onClick={() => {
-                  onChangeSmartSubGroup("add", field);
-                }}
-              />
-            </GridAtom>
-          )}
-
-          {field.subGroup.isSmartGroup && (
-            <GridAtom
-              style={{
-                flex: field.subGroup.isSmartGroup ? 1 : 0,
-                minWidth: field.subGroup.isSmartGroup ? 90 : 0,
-              }}
-            >
-              <DeleteSection
-                onClick={() => onChangeSmartSubGroup("remove", field)}
-              />
-            </GridAtom>
-          )}
-        </RowAtom>
-      )}
-      {children && (
-        <GridAtom
-          gap={1}
-          style={{
-            flex: `${field.columnSize} 0 calc(${sizeWidth(
-              field.columnSize!
-            )} - 0px)`,
-            width: `auto`,
-            minWidth: 220,
-            maxWidth:
-              width > 1023
-                ? `calc(${sizeWidth(field.columnSize!)} - 12px)`
-                : width > 790
-                ? `calc(${sizeWidth(field.columnSize! + 1)} - 10.5px)`
-                : width > 490
-                ? `calc(${sizeWidth(field.columnSize! + 3)} - 8px)`
-                : `100%`,
-          }}
-        >
-          <LabelAtom
-            htmlFor={`${groupId}${field.id}_${field.name}_${index + 1}`}
-            important={field.important}
-          >
-            {field.label}
-          </LabelAtom>
-          {children}
-        </GridAtom>
-      )}
-    </>
-  );
-};
-
-type OnChangeSmartSubGroup = (
-  action: SmartFieldAction,
-  field: Partial<FieldsStructure>
-) => void;
-
-interface FieldsConstructorProps {
-  groupId: string;
-  errorForm: ErrorFrormType;
-  fields: Array<Partial<FieldsStructure>>;
-  onChangeSmartSubGroup: OnChangeSmartSubGroup;
-  setPreData: React.Dispatch<
-    React.SetStateAction<{
-      [key: string]: FieldsValueType;
-    } | null>
-  >;
-}
+import { FieldStructure } from "./FieldStructure";
 
 export const FieldsConstructor = ({
   groupId,
@@ -154,260 +36,156 @@ export const FieldsConstructor = ({
   }, [fields, setPreData]);
 
   return (
-    <GridAtom gap={2} direction="row" style={{ flexFlow: "wrap" }}>
+    <GridAtom
+      gap={2}
+      direction="row"
+      style={{
+        flexFlow: "wrap",
+      }}
+    >
       {fields.map((field: Partial<FieldsStructure>, index: number) => {
         const type = field.type as FieldsTypes;
-        const defaultTextValue = field.default as string;
-        const defaultNumberValue = field.default as number;
+        const structureData = {
+          onChangeSmartSubGroup,
+          groupId,
+          key: `${groupId}${field.id}_${field.name}_${index + 1}`,
+          field,
+          index,
+        };
+        const fieldGeneralDate = {
+          id: `${groupId}${field.id}_${field.name}_${index + 1}`,
+          placeholder: field.placeholder,
+          name: field.name!,
+          type: type,
+          disabled: false,
+          defaultValue: field.default,
+          erroForm: field.important && errorForm?.fieldId === field.id,
+          important: field.important,
+          onChangeCallback: (value: string | number) => {
+            handleFieldChange(field.name!, value);
+          },
+        };
 
         switch (type) {
           case "text":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
-                  type={field.type}
-                  disabled={false}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) => {
-                    handleFieldChange(field.name!, value);
-                  }}
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "number":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
-                  type={field.type}
-                  disabled={false}
-                  defaultValue={defaultNumberValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "radio":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputRadioAtom
-                  id={`${groupId}${field.id}_${field.name}_${index + 1}`}
-                  name={field.name!}
-                  disabled={false}
-                  important={field.important}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
+                  {...fieldGeneralDate}
                   options={field.options!}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "check":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputCheckBoxAtom
-                  id={`${groupId}${field.id}_${field.name}_${index + 1}`}
-                  name={field.name!}
-                  disabled={false}
-                  important={field.important}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
+                  {...fieldGeneralDate}
                   options={field.options!}
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name!, value)
                   }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "date":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <DateInputsAtom
-                  id={`${groupId}${field.id}_${field.name}_${index + 1}`}
-                  disabled={false}
+                  {...fieldGeneralDate}
                   defaultValue={
-                    defaultTextValue.length! === 0
+                    field.default.length! === 0
                       ? null
-                      : parseDateToDayValue(defaultTextValue)
+                      : parseDateToDayValue(field.default)
                   }
                   onChangeCallback={(value) =>
                     handleFieldChange(field.name!, parseDayValueToApi(value))
                   }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "select":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
-                <SelectAtom
-                  id={`${groupId}${field.id}_${field.name}_${index + 1}`}
-                  name={field.name}
-                  disabled={false}
-                  important={field.important}
-                  defaultValue={field.default}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  options={field.options!}
-                  placeholder={field.placeholder}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
-                />
-              </FieldConstructor>
+              <FieldStructure {...structureData}>
+                <SelectAtom {...fieldGeneralDate} options={field.options!} />
+              </FieldStructure>
             );
           case "textarea":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
                   type={"text"}
-                  disabled={false}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "email":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
-                  type={field.type}
-                  disabled={false}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "phone":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
                   type={"tel"}
-                  disabled={false}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           case "password":
             return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              >
+              <FieldStructure {...structureData}>
                 <InputTextAtom
+                  {...fieldGeneralDate}
                   field={{
                     ...field,
                     id: `${groupId}${field.id}_${field.name}_${index + 1}`,
                   }}
-                  type={field.type}
-                  disabled={false}
-                  defaultValue={defaultTextValue}
-                  erroForm={field.important && errorForm?.fieldId === field.id}
-                  onChangeCallback={(value) =>
-                    handleFieldChange(field.name!, value)
-                  }
                 />
-              </FieldConstructor>
+              </FieldStructure>
             );
           default:
-            return (
-              <FieldConstructor
-                onChangeSmartSubGroup={onChangeSmartSubGroup}
-                groupId={groupId}
-                key={`${field.id}_${index + 1}`}
-                field={field}
-                index={index}
-              />
-            );
+            return <FieldStructure {...structureData} />;
         }
       })}
     </GridAtom>

@@ -11,11 +11,14 @@ import { handleRemoveGroupFields } from "../lib/handleRemoveGroupFields";
 import { groupingFormData } from "@/components/molecules/form/lib/transformData";
 import { useCourier } from "@/lib/CourierContext";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
+import { handleAddSubGroupFields } from "../lib/handleAddSubGroupFields";
+import { get_digitizer_detail } from "@/api/packages/digitizers";
+import { handleRemoveSubGroupFields } from "../lib/handleRemoveSubGroupFields";
 
 export const useDigitizerDetail = () => {
   const { setCourier } = useCourier();
 
-  const { uuid: digitizer_uuid } = useParams();
+  const { uuid: request_uuid } = useParams();
   const [groupsFields, setGroupsFields] = useState<GroupFields[] | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -23,7 +26,7 @@ export const useDigitizerDetail = () => {
     console.log("[FORM DATA]", {
       fromData: data,
       groupingFormData: groupingFormData(data),
-      digitizer_uuid,
+      request_uuid,
     });
     setLoading(true);
     setCourier({
@@ -77,46 +80,103 @@ export const useDigitizerDetail = () => {
   };
 
   const handleGroupsFields = async (value: OnChangeSmartGroupValue) => {
+    console.log("[handleGroupsFields]", value);
+    if (!value.isSubGroup) {
+      try {
+        setLoading(true);
+        switch (value.action) {
+          case "init": {
+            const quantity = {
+              housing: 2,
+              flight: 1,
+              gateway: 3,
+              service: 4,
+              terms: 2,
+            };
+            const newGroupFields = await buildGroupsFields(quantity);
+            if (newGroupFields) {
+              setGroupsFields(newGroupFields);
+            }
+            break;
+          }
+          case "add": {
+            if (value.fieldInfo && groupsFields) {
+              const newGroupFields = await handleAddGroupFields({
+                value: value,
+                groupsFields: groupsFields,
+              });
+              setGroupsFields(newGroupFields);
+            }
+            break;
+          }
+          case "remove": {
+            if (value.fieldInfo && groupsFields) {
+              const newGroupFields = await handleRemoveGroupFields({
+                value: value,
+                groupsFields: groupsFields,
+              });
+              setGroupsFields(newGroupFields);
+            }
+            break;
+          }
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      try {
+        switch (value.action) {
+          case "add": {
+            console.log("[add]");
+            if (value.fieldInfo && groupsFields) {
+              const newGroupFields = await handleAddSubGroupFields({
+                value: value,
+                groupsFields: groupsFields,
+              });
+              setGroupsFields(newGroupFields);
+            }
+            break;
+          }
+          case "remove": {
+            console.log("[remove]");
+            if (value.fieldInfo && groupsFields) {
+              const newGroupFields = await handleRemoveSubGroupFields({
+                value: value,
+                groupsFields: groupsFields,
+              });
+              //console.log("[newGroupFields]", newGroupFields);
+              setGroupsFields(newGroupFields);
+            }
+            break;
+          }
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+  const fetchData = async () => {
     try {
-      setLoading(true);
-      switch (value.action) {
-        case "init": {
-          const quantity = { housing: 2, gateway: 3, service: 4, terms: 2 };
-          const newGroupFields = await buildGroupsFields(quantity);
-          if (newGroupFields) {
-            setGroupsFields(newGroupFields);
-          }
-          break;
-        }
-        case "add": {
-          if (value.fieldInfo && groupsFields) {
-            const newGroupFields = await handleAddGroupFields({
-              value: value,
-              groupsFields: groupsFields,
-            });
-            setGroupsFields(newGroupFields);
-          }
-          break;
-        }
-        case "remove": {
-          if (value.fieldInfo && groupsFields) {
-            const newGroupFields = await handleRemoveGroupFields({
-              value: value,
-              groupsFields: groupsFields,
-            });
-            setGroupsFields(newGroupFields);
-          }
-          break;
-        }
+      if (request_uuid) {
+        const result = get_digitizer_detail({ request_uuid: request_uuid });
+        console.log("[fetchData]", result);
       }
     } catch (error) {
       console.error(error);
     } finally {
-      setLoading(false);
     }
   };
 
   //INIT
+  useEffect(() => {
+    fetchData();
+  }, [request_uuid]);
+
   useEffect(() => {
     if (!groupsFields) {
       const actionValue = { action: "init" };
@@ -126,7 +186,7 @@ export const useDigitizerDetail = () => {
 
   return {
     loading,
-    digitizer_uuid,
+    request_uuid,
     groupsFields,
     deleteDialog,
     handleGroupsFields,

@@ -28,8 +28,8 @@
   },
   {
     "id": 3,
-    "label": "Apelido",
-    "name": "guest_last_name",
+    "label": "Seguro",
+    "name": "guest_insurance",
     "type": "text",
     "columnSize": 3,
     "default": ""

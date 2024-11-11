@@ -4,19 +4,19 @@ export interface GetDigitizersResponse {
   data: Array<GetDigitizersData>;
 }
 
-export type BudgetStatus = "processed" | "in-process";
+export type BudgetStatus = "processed" | "in-progress";
 
 export interface GetDigitizersData {
+  id: number;
   state: BudgetStatus;
-  active: boolean;
-  user_id: string;
+  request_uuid: string;
   created_at: string;
   updated_at: string;
-  collection_id?: number;
-  id?: number;
-  collection_uuid: string;
-  digitizer_uuid: string;
-  storage_objects: Array<FileData>;
+  validated_at: string;
+  number_of_files: number;
+  file_name: string;
+  file_type: string;
+  bucket_name: string;
 }
 
 export interface ListDigitizersData {

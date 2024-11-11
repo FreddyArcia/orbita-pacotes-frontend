@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "label": "Escala - Classe de Voo",
+    "name": "flight_outbound_scale_flight_class",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Escala - Bagagem",
+    "name": "flight_outbound_scale_baggage_weight",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Escala - Duração do Voo",
+    "name": "flight_outbound_scale_flight_time",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Escala - Tarifa",
+    "name": "flight_outbound_scale_kind_flight_fare",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  }
+]

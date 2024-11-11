@@ -1,16 +1,20 @@
 import {
   DateInputsAtom,
+  DividingLineAtom,
   GridAtom,
   InputCheckBoxAtom,
   InputTextAtom,
   LabelAtom,
+  RowAtom,
   SelectAtom,
+  TitleAtom,
 } from "@/components/atoms";
 import {
   ErrorFrormType,
   FieldsStructure,
   FieldsTypes,
   FieldsValueType,
+  SmartFieldAction,
 } from "../type";
 import InputRadioAtom from "@/components/atoms/inputRadio";
 import {
@@ -19,69 +23,122 @@ import {
 } from "@/components/atoms/inputDate/hook";
 import useWindowSize from "@/hooks/useWindowSize";
 import { useEffect } from "react";
+import { DeleteSection } from "./atoms/deleteSection";
+import { AddSection } from "./atoms/addSection";
 
 const sizeWidth = (columnSize: number): string => {
   const percentage = (columnSize / 12) * 100;
   return `${percentage}%`;
 };
 
+interface FieldConstructorProps {
+  onChangeSmartSubGroup: OnChangeSmartSubGroup;
+  index: number;
+  children?: React.ReactNode;
+  field: Partial<FieldsStructure>;
+  groupId: string;
+}
+
 const FieldConstructor = ({
   groupId,
   field,
   children,
   index,
-}: {
-  groupId: string;
-  field: Partial<FieldsStructure>;
-  children: React.ReactNode;
-  index: number;
-}) => {
+  onChangeSmartSubGroup,
+}: FieldConstructorProps) => {
   const { width } = useWindowSize();
   return (
-    <GridAtom
-      gap={1}
-      style={{
-        flex: `${field.columnSize} 0 calc(${sizeWidth(
-          field.columnSize!
-        )} - 0px)`,
-        width: `auto`,
-        minWidth: 220,
-        maxWidth:
-          width > 1023
-            ? `calc(${sizeWidth(field.columnSize!)} - 16px)`
-            : width > 790
-            ? `calc(${sizeWidth(field.columnSize! + 1)} - 10.5px)`
-            : width > 490
-            ? `calc(${sizeWidth(field.columnSize! + 3)} - 8px)`
-            : `100%`,
-      }}
-    >
-      <LabelAtom
-        htmlFor={`${groupId}${field.id}_${field.name}_${index + 1}`}
-        important={field.important}
-      >
-        {field.label}
-      </LabelAtom>
-      {children}
-    </GridAtom>
+    <>
+      {field.subGroup && (
+        <RowAtom
+          pt={1}
+          pb={1}
+          gap={2}
+          alignItems="center"
+          style={{ flex: 1, minWidth: "100%" }}
+        >
+          <TitleAtom type="h3">{field.subGroup.label}</TitleAtom>
+          <DividingLineAtom style={{ flex: 12 }} orientation="h" />
+          {field.subGroup.isSmartGroup && (
+            <GridAtom style={{ flex: 1, minWidth: 110 }}>
+              <AddSection
+                onClick={() => {
+                  onChangeSmartSubGroup("add", field);
+                }}
+              />
+            </GridAtom>
+          )}
+
+          {field.subGroup.isSmartGroup && (
+            <GridAtom
+              style={{
+                flex: field.subGroup.isSmartGroup ? 1 : 0,
+                minWidth: field.subGroup.isSmartGroup ? 90 : 0,
+              }}
+            >
+              <DeleteSection
+                onClick={() => onChangeSmartSubGroup("remove", field)}
+              />
+            </GridAtom>
+          )}
+        </RowAtom>
+      )}
+      {children && (
+        <GridAtom
+          gap={1}
+          style={{
+            flex: `${field.columnSize} 0 calc(${sizeWidth(
+              field.columnSize!
+            )} - 0px)`,
+            width: `auto`,
+            minWidth: 220,
+            maxWidth:
+              width > 1023
+                ? `calc(${sizeWidth(field.columnSize!)} - 12px)`
+                : width > 790
+                ? `calc(${sizeWidth(field.columnSize! + 1)} - 10.5px)`
+                : width > 490
+                ? `calc(${sizeWidth(field.columnSize! + 3)} - 8px)`
+                : `100%`,
+          }}
+        >
+          <LabelAtom
+            htmlFor={`${groupId}${field.id}_${field.name}_${index + 1}`}
+            important={field.important}
+          >
+            {field.label}
+          </LabelAtom>
+          {children}
+        </GridAtom>
+      )}
+    </>
   );
 };
+
+type OnChangeSmartSubGroup = (
+  action: SmartFieldAction,
+  field: Partial<FieldsStructure>
+) => void;
+
+interface FieldsConstructorProps {
+  groupId: string;
+  errorForm: ErrorFrormType;
+  fields: Array<Partial<FieldsStructure>>;
+  onChangeSmartSubGroup: OnChangeSmartSubGroup;
+  setPreData: React.Dispatch<
+    React.SetStateAction<{
+      [key: string]: FieldsValueType;
+    } | null>
+  >;
+}
 
 export const FieldsConstructor = ({
   groupId,
   errorForm,
   fields,
   setPreData,
-}: {
-  groupId: string;
-  errorForm: ErrorFrormType;
-  fields: Array<Partial<FieldsStructure>>;
-  setPreData: React.Dispatch<
-    React.SetStateAction<{
-      [key: string]: FieldsValueType;
-    } | null>
-  >;
-}) => {
+  onChangeSmartSubGroup,
+}: FieldsConstructorProps) => {
   const handleFieldChange = (fieldName: string, value: any) => {
     setPreData((prev: any) => ({
       ...prev,
@@ -107,6 +164,7 @@ export const FieldsConstructor = ({
           case "text":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -130,6 +188,7 @@ export const FieldsConstructor = ({
           case "number":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -153,6 +212,7 @@ export const FieldsConstructor = ({
           case "radio":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -175,6 +235,7 @@ export const FieldsConstructor = ({
           case "check":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -197,6 +258,7 @@ export const FieldsConstructor = ({
           case "date":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -219,6 +281,7 @@ export const FieldsConstructor = ({
           case "select":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -242,6 +305,7 @@ export const FieldsConstructor = ({
           case "textarea":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -265,6 +329,7 @@ export const FieldsConstructor = ({
           case "email":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -288,6 +353,7 @@ export const FieldsConstructor = ({
           case "phone":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -311,6 +377,7 @@ export const FieldsConstructor = ({
           case "password":
             return (
               <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
                 groupId={groupId}
                 key={`${field.id}_${index + 1}`}
                 field={field}
@@ -332,7 +399,15 @@ export const FieldsConstructor = ({
               </FieldConstructor>
             );
           default:
-            return <></>;
+            return (
+              <FieldConstructor
+                onChangeSmartSubGroup={onChangeSmartSubGroup}
+                groupId={groupId}
+                key={`${field.id}_${index + 1}`}
+                field={field}
+                index={index}
+              />
+            );
         }
       })}
     </GridAtom>

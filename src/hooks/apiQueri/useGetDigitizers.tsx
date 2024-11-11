@@ -1,5 +1,5 @@
 import { get_digitizers } from "@/api/packages/digitizers";
-import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { GetDigitizersData } from "@/api/packages/digitizers/type";
 import { useCourier } from "@/lib/CourierContext";
 import { useState } from "react";
 
@@ -8,8 +8,8 @@ export const useGetDigitizers = () => {
   const [loading, setLoading] = useState(false);
 
   const handleGetDigitizers = async (
-    setState?: React.Dispatch<React.SetStateAction<ListDigitizersData[] | null>>
-  ): Promise<ListDigitizersData[] | []> => {
+    setState?: React.Dispatch<React.SetStateAction<GetDigitizersData[] | null>>
+  ): Promise<GetDigitizersData[] | []> => {
     setLoading(true);
 
     const response = await get_digitizers()
@@ -39,7 +39,7 @@ export const useGetDigitizers = () => {
             setState!([]);
             return [];
           } else {
-            const data = response.data as ListDigitizersData[];
+            const data = response.data as GetDigitizersData[];
             const sortResp = data.sort((a, b) =>
               b.created_at.localeCompare(a.created_at)
             );

@@ -20,7 +20,7 @@ const addGroupFields = ({
         isLastItem: index + 1 === quantity,
         isFirstItem: index === 0,
         isSmartGroup: isSmartGroup ?? false,
-        isEmpty: false,
+        isEmpty: quantity === 0,
       },
       groupName: groupName
         ? `${groupName}_${index + 1}`

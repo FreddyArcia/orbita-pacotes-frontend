@@ -8,10 +8,10 @@ import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "@/utils";
 import { CircularProgress } from "@mui/material";
 import { useGetDigitizers } from "@/hooks/apiQueri/useGetDigitizers";
-import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { GetDigitizersData } from "@/api/packages/digitizers/type";
 
 export const DigitizerOrganism = () => {
-  const [gridData, setGridData] = useState<ListDigitizersData[] | null>(null);
+  const [gridData, setGridData] = useState<GetDigitizersData[] | null>(null);
   const gridRef = useRef<AgGridReact>(null);
   const { handleGetDigitizers, loading } = useGetDigitizers();
 
@@ -48,8 +48,12 @@ export const DigitizerOrganism = () => {
                     handleGetDigitizers(setGridData)
                   )}
                   onCellClicked={(e) => {
-                    if (e.colDef.field !== "digitizer_uuid") {
-                      navigateTo("/digitizer/detail/" + e.data.collection_uuid);
+                    console.log(e.data.state);
+                    if (
+                      e.colDef.field !== "request_uuid" &&
+                      e.data.state !== "in-progress"
+                    ) {
+                      navigateTo("/digitizer/detail/" + e.data.request_uuid);
                     }
                   }}
                   defaultSelectedRowId={undefined}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CircularProgress } from "@mui/material";
 import {
   ButtonAtom,
@@ -20,6 +20,7 @@ import { CloseDialogType } from "@/components/molecules/associateReserveCollecti
 import InputRadioAtom from "@/components/atoms/inputRadio";
 import { docs_to_json } from "@/api/packages/digitizers";
 import { v4 } from "uuid";
+import { clearStrings } from "@/utils";
 
 export const FileUploader = ({
   onCallBack,
@@ -32,19 +33,24 @@ export const FileUploader = ({
   const [files, setFiles] = useState<File[]>([]);
   const [allByOne, setAllByOne] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [sameRequestUuid, setSameRequestUuid] = useState<string | null>(null);
 
   const handleRemoveFile = (fileToRemove: File) => {
     setFiles((prevFiles) => prevFiles.filter((file) => file !== fileToRemove));
   };
+
+  useEffect(() => {
+    allByOne ? setSameRequestUuid(v4()) : setSameRequestUuid(null);
+  }, [allByOne]);
 
   const handleUploadAllFiles = async () => {
     setLoading(true);
     for (const file of files) {
       const fileData = await convertFile(file, "base64");
       const preData = {
-        request_uuid: v4(),
+        request_uuid: allByOne ? sameRequestUuid ?? v4() : v4(),
         file_data: fileData as string,
-        file_name: file.name,
+        file_name: clearStrings(file.name),
         file_size: file.size,
         file_type: file.type,
         number_of_files: allByOne ? files.length : 1,
@@ -53,7 +59,6 @@ export const FileUploader = ({
         const newItemFile = response as any;
         onCallBack("save", newItemFile);
       });
-      console.log({ file, fileData, preData });
     }
     setFiles([]);
     setLoading(false);

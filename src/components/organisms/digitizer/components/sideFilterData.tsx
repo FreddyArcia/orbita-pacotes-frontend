@@ -1,6 +1,6 @@
 import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
 import { AgGridReact } from "ag-grid-react";
-import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { GetDigitizersData } from "@/api/packages/digitizers/type";
 import { FilterByReference } from "@/components/atoms/table/filters/filterByRef";
 import { FilterByCheckBoxs } from "@/components/atoms/table/filters";
 import useSideFilterData from "@/components/atoms/table/hooks/useSideFilterData";
@@ -12,10 +12,10 @@ export const SideFilterData = ({
   gridRef,
 }: {
   setGridData: React.Dispatch<
-    React.SetStateAction<ListDigitizersData[] | null>
+    React.SetStateAction<GetDigitizersData[] | null>
   >;
   gridRef: React.RefObject<AgGridReact<any>>;
-  mainGridData: ListDigitizersData[];
+  mainGridData: GetDigitizersData[];
 }) => {
   const { width, clearFilters, onFilterByTextBox, onFilterByCheckBox } =
     useSideFilterData(setGridData, gridRef, mainGridData);
@@ -48,7 +48,7 @@ export const SideFilterData = ({
           onChangeCallback={onFilterByCheckBox}
           name="Tipo de ficheiro"
           options={formatOptions}
-          columnName={"format"}
+          columnName={"file_type"}
         />
 
 

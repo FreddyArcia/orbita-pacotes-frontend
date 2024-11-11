@@ -1,19 +1,15 @@
 import addGroupFields from "@/components/molecules/form/lib/addGroupFields";
 import formMain from "../data/formMain.json";
-import formHousingInfo from "../data/formHousingInfo.json";
-import formGatewayInfo from "../data/formGatewayInfo.json";
-import formServiceInfo from "../data/formServiceInfo.json";
-import formTermsInfo from "../data/formTermsInfo.json";
+import { GroupName, handleNewData } from "./handleAddGroupFields";
 
-type QuantityKeys = "housing" | "gateway" | "service" | "terms";
-type Quantity = Record<QuantityKeys, number>;
+type Quantity = Record<GroupName, number>;
 
 export const buildGroupsFields = async (quantity: Quantity) => {
   try {
     const hotelsInfo = addGroupFields({
       groupsFields: formMain,
       quantity: quantity.housing,
-      newData: formHousingInfo,
+      newData: handleNewData("housing"),
       title: "Informações de alojamento",
       subTitle: "Estadia",
       groupName: "hotel_info",
@@ -23,17 +19,27 @@ export const buildGroupsFields = async (quantity: Quantity) => {
     const guestsInfo = addGroupFields({
       groupsFields: hotelsInfo,
       quantity: quantity.gateway,
-      newData: formGatewayInfo,
+      newData: handleNewData("gateway"),
       title: "Passageiros",
       subTitle: "Passageiro",
       groupName: "gateway_info",
       isSmartGroup: true,
     });
 
-    const servicesInfo = addGroupFields({
+    const flightInfo = addGroupFields({
       groupsFields: guestsInfo,
+      quantity: quantity.flight,
+      newData: handleNewData("flight"),
+      title: "Voos",
+      subTitle: "Voo",
+      groupName: "flight_info",
+      isSmartGroup: true,
+    });
+
+    const servicesInfo = addGroupFields({
+      groupsFields: flightInfo,
       quantity: quantity.service,
-      newData: formServiceInfo,
+      newData: handleNewData("service"),
       title: "Serviços",
       subTitle: "Serviço",
       groupName: "service_info",
@@ -43,7 +49,7 @@ export const buildGroupsFields = async (quantity: Quantity) => {
     const cancellationTermsInfo = addGroupFields({
       groupsFields: servicesInfo,
       quantity: quantity.terms,
-      newData: formTermsInfo,
+      newData: handleNewData("terms"),
       title: "Termos de cancelamento",
       subTitle: "Termo",
       groupName: "terms_Info",

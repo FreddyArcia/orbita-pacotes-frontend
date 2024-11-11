@@ -74,7 +74,7 @@
       {
         "id": 3,
         "label": "Telefone do cliente",
-        "name": "client_phone",
+        "name": "agent_client_phone",
         "type": "phone",
         "columnSize": 3,
         "default": ""

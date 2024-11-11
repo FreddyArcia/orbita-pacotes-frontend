@@ -1,5 +1,5 @@
 // import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
-import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { GetDigitizersData } from "@/api/packages/digitizers/type";
 import { useCourier } from "@/lib/CourierContext";
 
 export type ActionType = "download" | "off";
@@ -28,13 +28,13 @@ export const useActionMenuTable = ({
     }, 100);
   };
 
-  const handleDownload = async (calData: ListDigitizersData) => {
+  const handleDownload = async (calData: GetDigitizersData) => {
     if (setAnchorEl) {
       setAnchorEl!(null);
     }
     const preData = {
       digitizer_uuid,
-      object_id: calData.storage_uuid,
+      object_id: calData.request_uuid,
       bucket_name: calData.bucket_name,
     };
     console.log("download", preData);

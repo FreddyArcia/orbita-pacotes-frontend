@@ -3,6 +3,7 @@ import { GroupFields, OnChangeSmartGroup, PreDataType } from "../type";
 export const useRenderGroup = (groupFields: GroupFields, index: number) => {
   const { title, subTitle, smartGroup, groupName, id } = groupFields;
 
+
   const splitGroupName = groupName?.split("_");
   splitGroupName?.pop();
 
@@ -12,6 +13,7 @@ export const useRenderGroup = (groupFields: GroupFields, index: number) => {
     subTitle: subTitle!,
     groupName: splitGroupName.join("_"),
     index: index,
+    subGroup: null,
     id: id,
   };
 

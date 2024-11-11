@@ -1,5 +1,6 @@
 import addOneGroupField from "@/components/molecules/form/lib/addOneGroupField";
 import formHousingInfo from "../data/formHousingInfo.json";
+import formFlightInfo from "../data/formFlightInfo.json";
 import formGatewayInfo from "../data/formGatewayInfo.json";
 import formServiceInfo from "../data/formServiceInfo.json";
 import formTermsInfo from "../data/formTermsInfo.json";
@@ -8,15 +9,18 @@ import {
   OnChangeSmartGroupValue,
 } from "@/components/molecules/form/type";
 
-type GroupName = "hotel" | "gateway" | "service" | "terms";
+export type GroupName = "housing" | "gateway"| "flight" | "service" | "terms";
 
-const handleNewData = (groupName: GroupName) => {
+export const handleNewData = (groupName: GroupName) => {
   switch (groupName) {
-    case "hotel": {
+    case "housing": {
       return formHousingInfo;
     }
     case "gateway": {
       return formGatewayInfo;
+    }
+    case "flight": {
+      return formFlightInfo;
     }
     case "service": {
       return formServiceInfo;
@@ -34,6 +38,7 @@ export const handleAddGroupFields = async ({
   value: OnChangeSmartGroupValue;
   groupsFields: GroupFields[];
 }) => {
+  console.log("[handleAddGroupFields]", { value, groupsFields });
   try {
     if (!value.fieldInfo) return groupsFields;
 

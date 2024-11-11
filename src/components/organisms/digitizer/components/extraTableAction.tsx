@@ -12,8 +12,11 @@ export const ExtraActionNode = ({
   const { setCourier } = useCourier();
 
   const onAction = (action: CloseDialogType) => {
-    if (action === "cancel")
+    if (action === "cancel") {
       setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+    } else if (action === "save") {
+      setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+    }
     onCallBack(action);
   };
 

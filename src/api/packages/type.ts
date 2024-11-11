@@ -10,6 +10,7 @@ import {
   ListCollectionsData,
   UploadCollectionFileResponse,
 } from "./collections/type";
+import { GetDigitizersResponse } from "./digitizers/type";
 import {
   AvailabilityFlowResponse,
   Continent,
@@ -19,23 +20,25 @@ import {
 } from "./filterAndSearch/type";
 
 export type ResponsePackagesData =
-  //Search
+  // Search
   | Array<Continent>
   | ProductDetailsResponse
   | FullPackageData
   | getAvailabilityFlowResponse
   | AvailabilityFlowResponse
-  //Booking
+  // Booking
   | PreBookingResponse
   | BookingResponse
   | GetBookingsResponse
   | GetBookingDetailsResponse
-  //Collections
+  // Collections
   | ListCollectionsData[]
   | GetCollectionsDetailsData
   | GetCollectionFileResponse
   | UploadCollectionFileResponse
-  //Global
+  // Digitizers
+  | GetDigitizersResponse 
+  // Global
   | string
   | boolean
   | Array<any>

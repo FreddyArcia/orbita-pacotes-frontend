@@ -10,6 +10,7 @@ export type FieldsTypes =
   | "date"
   | "email"
   | "phone"
+  | "key"
   | "password";
 
 type FieldsColumn = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
@@ -18,13 +19,20 @@ type OptionsTypes = {
   value: string;
   option: string;
 };
-
+interface FieldsSubGroup {
+  label: string;
+  name: string;
+  isSmartGroup: boolean;
+  fieldQuantity: number;
+}
 export interface FieldsStructure {
   id: number | string;
-  label: string;
+  label?: string;
   name: string;
   type: FieldsTypes | string;
   columnSize: FieldsColumn | number;
+  subGroup?: Partial<FieldsSubGroup>;
+  subGroupKeyId?: string
   options?: OptionsTypes[] | null;
   important?: boolean;
   default?: any;
@@ -84,6 +92,7 @@ export type ErrorFrormType = null | ErrorStructure;
 export type SmartFieldAction = "init" | "add" | "remove";
 
 export type SmartGroupFieldInfo = GroupFieldsSmartGroup & {
+  subGroup: Partial<FieldsStructure> | null;
   title: string;
   subTitle: string;
   groupName: string;
@@ -94,6 +103,7 @@ export type SmartGroupFieldInfo = GroupFieldsSmartGroup & {
 export interface OnChangeSmartGroupValue {
   action: SmartFieldAction;
   fieldInfo?: SmartGroupFieldInfo;
+  isSubGroup?: boolean;
 }
 
 export type OnChangeSmartGroup = (value: OnChangeSmartGroupValue) => void;
@@ -142,4 +152,17 @@ export interface AddOneGroupFieldsProps {
   title?: string;
   isSmartGroup?: boolean;
   isEmpty?: boolean;
+}
+export interface AddSubGroupFieldsProps {
+  quantity: number;
+  groupsFields: GroupFields[];
+  smartField: Partial<FieldsStructure> | null;
+  groupId: number;
+  newData: FieldsStructure[];
+}
+export interface AddOneSubGroupFieldsProps {
+  groupsFields: GroupFields[];
+  smartField: Partial<FieldsStructure> | null;
+  groupId: number;
+  newData: FieldsStructure[];
 }

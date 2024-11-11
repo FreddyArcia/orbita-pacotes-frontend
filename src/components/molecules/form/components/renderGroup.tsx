@@ -37,6 +37,7 @@ export const RenderGroup = ({
             <TitleAtom type="h2">{subTitle}</TitleAtom>
             {onChangeSmartGroup && !!smartGroup && (
               <DeleteSection
+                subTitle="secção"
                 onClick={() => {
                   handleRemoveSmartGroup(setPreData, onChangeSmartGroup);
                 }}
@@ -50,8 +51,18 @@ export const RenderGroup = ({
           fields={groupFields.fields}
           setPreData={setPreData}
           groupId={groupFields.smartGroup?.uuid ?? String(groupFields.id)}
+          onChangeSmartSubGroup={(action, field) => {
+            console.log({ action, field });
+            if (onChangeSmartGroup) {
+              onChangeSmartGroup({
+                fieldInfo: {...fieldInfo, subGroup: field},
+                action: action,
+                isSubGroup: true,
+              });
+            }
+          }}
         />
-        
+
         {onChangeSmartGroup && !!smartGroup && smartGroup?.isLastItem && (
           <AddSection
             subTitle={groupFields.subTitle?.split(" ")[0]!}

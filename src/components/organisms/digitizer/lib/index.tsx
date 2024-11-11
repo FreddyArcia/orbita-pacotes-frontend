@@ -7,7 +7,7 @@ export const stateOptions = [
   { option: "Em processamento", value: "in-process" },
 ];
 export const formatOptions = [
-  { option: "PDF", value: "pdf" },
-  { option: "PNG", value: "png" },
-  { option: "DOCX", value: "docx" },
+  { option: "PDF", value: "PDF" },
+  { option: "PNG", value: "PNG" },
+  { option: "DOCX", value: "DOCX" },
 ];

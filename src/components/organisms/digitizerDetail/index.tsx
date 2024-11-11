@@ -14,14 +14,14 @@ import { useDigitizerDetail } from "./hooks/useDigitizerDetail";
 export const DigitizerDetailOrganism = () => {
   const {
     loading,
-    digitizer_uuid,
+    request_uuid,
     groupsFields,
     deleteDialog,
     handleGroupsFields,
     validateFieldsDialog,
   } = useDigitizerDetail();
 
-  if (!digitizer_uuid || !groupsFields) {
+  if (!request_uuid || !groupsFields) {
     return;
   }
 

@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "label": "Companhia Aérea",
+    "name": "flight_airline_name",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Número do Voo",
+    "name": "flight_flight_number",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Localização",
+    "name": "flight_location",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Dia da Semana",
+    "name": "flight_day",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+
+  {
+    "id": 5,
+    "subGroup": { "label": "Data de Partida" },
+    "label": "Data do Voo (Ida)",
+    "name": "flight_outbound_flight_date",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 6,
+    "label": "Hora de Partida",
+    "name": "flight_outbound_takeoff_time",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 7,
+    "label": "Código do Aeroporto de Partida",
+    "name": "flight_departure_airport_code",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 8,
+    "label": "Classe de Voo (Ida)",
+    "name": "flight_outbound_flight_class",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 9,
+    "label": "Bagagem (Ida)",
+    "name": "flight_outbound_baggage_weight",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 10,
+    "label": "Tarifa (Ida)",
+    "name": "flight_outbound_kind_flight_fare",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 11,
+    "label": "Preço (Ida)",
+    "name": "flight_outbound_price",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+
+  {
+    "id": 12,
+    "subGroup": {
+      "label": "Escalas (Ida)",
+      "name": "flight_outbound_scale",
+      "isSmartGroup": true,
+      "fieldQuantity": 4
+    },
+    "label": "",
+    "name": "flight_outbound_scale",
+    "type": "key",
+    "columnSize": 3,
+    "default": ""
+  },
+
+  {
+    "id": 13,
+    "subGroup": { "label": "Data de Chegada" },
+    "label": "Data do Voo (Volta)",
+    "name": "flight_inbound_flight_date",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 14,
+    "label": "Hora de Chegada",
+    "name": "flight_inbound_landing_time",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 15,
+    "label": "Código do Aeroporto de Chegada",
+    "name": "flight_arrival_airport_code",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 16,
+    "label": "Classe de Voo (Volta)",
+    "name": "flight_inbound_flight_class",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 17,
+    "label": "Bagagem (Volta)",
+    "name": "flight_inbound_baggage_weight",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 18,
+    "label": "Tarifa (Volta)",
+    "name": "flight_inbound_kind_flight_fare",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 19,
+    "label": "Preço (Volta)",
+    "name": "flight_inbound_price",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 20,
+    "subGroup": {
+      "label": "Escalas (Volta)",
+      "name": "flight_inbound_scale",
+      "isSmartGroup": true,
+      "fieldQuantity": 4
+    },
+    "label": "",
+    "name": "flight_inbound_scale",
+    "type": "key",
+    "columnSize": 3,
+    "default": ""
+  }
+]

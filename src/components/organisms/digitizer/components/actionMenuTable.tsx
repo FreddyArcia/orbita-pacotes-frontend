@@ -4,7 +4,7 @@ import MoreVertRoundedIcon from "@mui/icons-material/MoreVertRounded";
 import { Menu, MenuItem } from "@mui/material";
 import { GetBookingsData } from "@/api/packages/bookings/type";
 import { ActionType, useActionMenuTable } from "../hook/useActionMenuTable";
-import { ListDigitizersData } from "@/api/packages/digitizers/type";
+import { GetDigitizersData } from "@/api/packages/digitizers/type";
 
 export const ActionMenuTable = ({
   data,
@@ -13,7 +13,7 @@ export const ActionMenuTable = ({
   fullItemData,
 }: {
   id?: string;
-  data?: ListDigitizersData[];
+  data?: GetDigitizersData[];
   fullItemData: GetBookingsData;
   onCallBack: (action: ActionType, digitizer_uuid: string) => void;
 }) => {
@@ -33,7 +33,7 @@ export const ActionMenuTable = ({
   });
 
   const itemSelected = useMemo(() => {
-    return data?.find((item: ListDigitizersData) => item.digitizer_uuid === id);
+    return data?.find((item: GetDigitizersData) => item.request_uuid === id);
   }, [data, id]);
 
   return (
@@ -53,7 +53,7 @@ export const ActionMenuTable = ({
         onClose={handleClose}
         MenuListProps={{
           "aria-labelledby": "basic-button",
-        }}
+        }} 
       >
         <MenuItem onClick={() => handleDownload(itemSelected!)}>
           Download de ficheiros

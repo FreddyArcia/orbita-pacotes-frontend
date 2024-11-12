@@ -9,8 +9,53 @@ const addGroupFields = ({
   subTitle,
   title,
   isSmartGroup,
+  addSubGroup,
 }: AddGroupFieldsProps): GroupFields[] => {
   const newGroups = Array.from({ length: quantity }, (_, index) => {
+    const newFields = newData.map((field) => ({
+      ...field,
+      name: `${field.name}_${index + 1}`,
+    }));
+
+    if (addSubGroup && addSubGroup.length > 0) {
+      addSubGroup.forEach(({ groupIndex, subGroupsStructure }) => {
+        const targetGroup = newFields[groupIndex];
+        if (targetGroup) {
+          subGroupsStructure.forEach(
+            ({ subGroupName, quantity, structureData }) => {
+              const fieldKeyIndex = newFields.findIndex((field) =>
+                field.name.startsWith(subGroupName)
+              );
+
+              if (fieldKeyIndex !== -1) {
+                const newSubGroupFields: any[] = [];
+                for (let i = 0; i < quantity; i++) {
+                  structureData.forEach((structure) => {
+                    const splitName = structure.name.split("_");
+                    const baseNameParts = splitName.slice(
+                      0,
+                      subGroupName.split("_").length
+                    );
+                    const joinName = [
+                      ...baseNameParts,
+                      String(i + 1),
+                      ...splitName.slice(baseNameParts.length),
+                    ].join("_");
+
+                    newSubGroupFields.push({
+                      ...structure,
+                      name: `${joinName}_${index + 1}`,
+                    });
+                  });
+                }
+                newFields.splice(fieldKeyIndex, 0, ...newSubGroupFields);
+              }
+            }
+          );
+        }
+      });
+    }
+
     const newGroup: GroupFields = {
       id: Math.max(...groupsFields.map((group) => group.id)) + index + 1,
       smartGroup: {
@@ -31,10 +76,7 @@ const addGroupFields = ({
         ? `${subTitle} ${index + 1}`
         : `Passageiro ${index + 1}`,
 
-      fields: newData.map((field) => ({
-        ...field,
-        name: `${field.name}_${index + 1}`,
-      })),
+      fields: newFields,
     };
     return newGroup;
   });

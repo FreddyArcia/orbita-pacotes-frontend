@@ -5,13 +5,16 @@ import {
 } from "@/components/molecules/form/type";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { buildGroupsFields } from "../lib/buildGroupsFields";
+import { GroupQuantity, buildGroupsFields } from "../lib/buildGroupsFields";
 import { handleAddGroupFields } from "../lib/handleAddGroupFields";
 import { handleRemoveGroupFields } from "../lib/handleRemoveGroupFields";
 import { groupingFormData } from "@/components/molecules/form/lib/transformData";
 import { useCourier } from "@/lib/CourierContext";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
-import { handleAddSubGroupFields } from "../lib/handleAddSubGroupFields";
+import {
+  handleAddSubGroupFields,
+  handleNewSubData,
+} from "../lib/handleAddSubGroupFields";
 import { get_digitizer_detail } from "@/api/packages/digitizers";
 import { handleRemoveSubGroupFields } from "../lib/handleRemoveSubGroupFields";
 
@@ -85,14 +88,35 @@ export const useDigitizerDetail = () => {
         setLoading(true);
         switch (value.action) {
           case "init": {
-            const quantity = {
+            const quantity: GroupQuantity = {
               housing: 2,
               flight: 1,
               gateway: 3,
               service: 4,
               terms: 2,
             };
-            const newGroupFields = await buildGroupsFields(quantity);
+            const addSubGroupData = [
+              {
+                groupName: "flight",
+                groupIndex: 0,
+                subGroupsStructure: [
+                  {
+                    subGroupName: "flight_outbound_scale",
+                    quantity: 1,
+                    structureData: handleNewSubData("flight_outbound_scale"),
+                  },
+                  {
+                    subGroupName: "flight_inbound_scale",
+                    quantity: 2,
+                    structureData: handleNewSubData("flight_inbound_scale"),
+                  },
+                ],
+              },
+            ];
+            const newGroupFields = await buildGroupsFields({
+              quantity,
+              addSubGroupData,
+            });
             if (newGroupFields) {
               setGroupsFields(newGroupFields);
             }
@@ -128,7 +152,6 @@ export const useDigitizerDetail = () => {
       try {
         switch (value.action) {
           case "add": {
-            console.log("[add]");
             if (value.fieldInfo && groupsFields) {
               const newGroupFields = await handleAddSubGroupFields({
                 value: value,
@@ -139,7 +162,6 @@ export const useDigitizerDetail = () => {
             break;
           }
           case "remove": {
-            console.log("[remove]");
             if (value.fieldInfo && groupsFields) {
               const newGroupFields = await handleRemoveSubGroupFields({
                 value: value,

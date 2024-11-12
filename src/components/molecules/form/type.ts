@@ -34,7 +34,7 @@ export interface FieldsStructure {
   type: FieldsTypes | string;
   columnSize: FieldsColumn | number;
   subGroup?: Partial<FieldsSubGroup>;
-  subGroupKeyId?: string
+  subGroupKeyId?: string;
   options?: OptionsTypes[] | null;
   important?: boolean;
   default?: any;
@@ -134,6 +134,18 @@ export interface RenderGroupProps {
   errorForm?: ErrorFrormType | null;
 }
 
+export interface AddSubGroupDataStructure {
+  subGroupName: string;
+  quantity: number;
+  structureData: Array<FieldsStructure>;
+}
+
+export interface AddSubGroupData {
+  groupName: string;
+  groupIndex: number;
+  subGroupsStructure: Array<AddSubGroupDataStructure>;
+}
+
 export interface AddGroupFieldsProps {
   groupsFields: GroupFields[];
   quantity: number;
@@ -142,6 +154,7 @@ export interface AddGroupFieldsProps {
   subTitle?: string;
   title?: string;
   isSmartGroup?: boolean;
+  addSubGroup?: AddSubGroupData[];
 }
 
 export interface AddOneGroupFieldsProps {

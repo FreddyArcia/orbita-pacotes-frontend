@@ -1,10 +1,19 @@
 import addGroupFields from "@/components/molecules/form/lib/addGroupFields";
 import formMain from "../data/formMain.json";
 import { GroupName, handleNewData } from "./handleAddGroupFields";
+import { SubGroupName } from "./handleAddSubGroupFields";
+import { AddSubGroupData } from "@/components/molecules/form/type";
 
-type Quantity = Record<GroupName, number>;
+export type GroupQuantity = Record<GroupName, number>;
+export type SubGroupQuantity = Record<SubGroupName, number>;
 
-export const buildGroupsFields = async (quantity: Quantity) => {
+export const buildGroupsFields = async ({
+  quantity,
+  addSubGroupData,
+}: {
+  quantity: GroupQuantity;
+  addSubGroupData?: Array<AddSubGroupData>;
+}) => {
   try {
     const hotelsInfo = addGroupFields({
       groupsFields: formMain,
@@ -26,6 +35,7 @@ export const buildGroupsFields = async (quantity: Quantity) => {
       isSmartGroup: true,
     });
 
+    const filterFlightSubData = addSubGroupData?.filter((i) => i.groupName === "flight");
     const flightInfo = addGroupFields({
       groupsFields: guestsInfo,
       quantity: quantity.flight,
@@ -34,6 +44,7 @@ export const buildGroupsFields = async (quantity: Quantity) => {
       subTitle: "Voo",
       groupName: "flight_info",
       isSmartGroup: true,
+      addSubGroup: filterFlightSubData!
     });
 
     const servicesInfo = addGroupFields({

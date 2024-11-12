@@ -2,13 +2,16 @@ import addOneSubGroupField from "@/components/molecules/form/lib/addOneSubGroupF
 import formFlightScaleInInfo from "../data/formFlightScaleInInfo.json";
 import formFlightScaleOutInfo from "../data/formFlightScaleOutInfo.json";
 import {
+  FieldsStructure,
   GroupFields,
   OnChangeSmartGroupValue,
 } from "@/components/molecules/form/type";
 
 export type SubGroupName = "flight_inbound_scale" | "flight_outbound_scale";
 
-export const handleNewSubData = (groupName: SubGroupName) => {
+export const handleNewSubData = (
+  groupName: SubGroupName
+): FieldsStructure[] => {
   switch (groupName) {
     case "flight_inbound_scale": {
       return formFlightScaleInInfo;

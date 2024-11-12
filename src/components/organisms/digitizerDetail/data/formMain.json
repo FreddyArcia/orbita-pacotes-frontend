@@ -7,7 +7,7 @@
       {
         "id": 1,
         "label": "Código de Referência DataSync",
-        "name": "general_datasync_ref",
+        "name": "general_datasync_ref_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -15,7 +15,7 @@
       {
         "id": 2,
         "label": "Código de reserva",
-        "name": "general_booking_ref",
+        "name": "general_booking_ref_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -23,7 +23,7 @@
       {
         "id": 3,
         "label": "Operadora",
-        "name": "general_operator",
+        "name": "general_operator_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -31,7 +31,7 @@
       {
         "id": 4,
         "label": "Data de criação de reserva",
-        "name": "general_created_at",
+        "name": "general_created_at_1",
         "type": "date",
         "columnSize": 3,
         "default": ""
@@ -39,7 +39,7 @@
       {
         "id": 5,
         "label": "Data de criação de reserva",
-        "name": "general_state",
+        "name": "general_state_1",
         "type": "select",
         "columnSize": 3,
         "options": [
@@ -58,7 +58,7 @@
       {
         "id": 1,
         "label": "Referência da agência",
-        "name": "agent_ref",
+        "name": "agent_ref_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -66,7 +66,7 @@
       {
         "id": 2,
         "label": "Agente",
-        "name": "agent_name",
+        "name": "agent_name_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -74,7 +74,7 @@
       {
         "id": 3,
         "label": "Telefone do cliente",
-        "name": "agent_client_phone",
+        "name": "agent_client_phone_1",
         "type": "phone",
         "columnSize": 3,
         "default": ""
@@ -89,7 +89,7 @@
       {
         "id": 1,
         "label": "Nome",
-        "name": "owner_name",
+        "name": "owner_name_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -97,7 +97,7 @@
       {
         "id": 2,
         "label": "Apelido",
-        "name": "owner_last_name",
+        "name": "owner_last_name_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -105,7 +105,7 @@
       {
         "id": 3,
         "label": "Empresa",
-        "name": "owner_company",
+        "name": "owner_company_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -113,7 +113,7 @@
       {
         "id": 4,
         "label": "Data de Nascimento",
-        "name": "owner_birthday",
+        "name": "owner_birthday_1",
         "type": "date",
         "columnSize": 3,
         "default": ""
@@ -121,7 +121,7 @@
       {
         "id": 5,
         "label": "E-mail",
-        "name": "owner_email",
+        "name": "owner_email_1",
         "type": "email",
         "columnSize": 3,
         "default": ""
@@ -129,7 +129,7 @@
       {
         "id": 6,
         "label": "Telefone",
-        "name": "owner_phone",
+        "name": "owner_phone_1",
         "type": "phone",
         "columnSize": 3,
         "default": ""
@@ -137,7 +137,7 @@
       {
         "id": 7,
         "label": "Código-Postal",
-        "name": "owner_zip_code",
+        "name": "owner_zip_code_1",
         "type": "text",
         "columnSize": 2,
         "default": ""
@@ -152,7 +152,7 @@
       {
         "id": 1,
         "label": "Nome",
-        "name": "tax_name",
+        "name": "tax_name_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -160,7 +160,7 @@
       {
         "id": 2,
         "label": "Apelido",
-        "name": "tax_last_name",
+        "name": "tax_last_name_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -168,7 +168,7 @@
       {
         "id": 3,
         "label": "Empresa",
-        "name": "tax_company",
+        "name": "tax_company_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -176,7 +176,7 @@
       {
         "id": 4,
         "label": "NIF",
-        "name": "tax_nif",
+        "name": "tax_nif_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -184,7 +184,7 @@
       {
         "id": 5,
         "label": "País",
-        "name": "tax_country",
+        "name": "tax_country_1",
         "type": "select",
         "columnSize": 3,
         "options": [
@@ -441,7 +441,7 @@
       {
         "id": 6,
         "label": "Morada",
-        "name": "tax_address",
+        "name": "tax_address_1",
         "type": "text",
         "columnSize": 3,
         "important": false,
@@ -451,7 +451,7 @@
       {
         "id": 7,
         "label": "Cidade",
-        "name": "tax_city",
+        "name": "tax_city_1",
         "type": "text",
         "columnSize": 3,
         "default": ""
@@ -459,7 +459,7 @@
       {
         "id": 8,
         "label": "Código-Postal",
-        "name": "tax_zip_code",
+        "name": "tax_zip_code_1",
         "type": "text",
         "columnSize": 2,
         "default": ""
@@ -474,7 +474,7 @@
       {
         "id": 1,
         "label": "Valor Pendente",
-        "name": "payment_pending_value",
+        "name": "payment_pending_value_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -482,15 +482,15 @@
       {
         "id": 2,
         "label": "Tipo de Pagamento",
-        "name": "payment_type",
-        "type": "number",
+        "name": "payment_type_1",
+        "type": "text",
         "columnSize": 3,
         "default": ""
       },
       {
         "id": 3,
         "label": "Preço (PVP)",
-        "name": "payment_pvp",
+        "name": "payment_pvp_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -498,7 +498,7 @@
       {
         "id": 4,
         "label": "Comissionável",
-        "name": "payment_commissionable",
+        "name": "payment_commissionable_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -506,7 +506,7 @@
       {
         "id": 5,
         "label": "Não comissionável",
-        "name": "payment_not_commissionable",
+        "name": "payment_not_commissionable_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -514,7 +514,7 @@
       {
         "id": 6,
         "label": "Comissão (%)",
-        "name": "payment_commission",
+        "name": "payment_commission_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -522,7 +522,7 @@
       {
         "id": 7,
         "label": "Comissão (€)",
-        "name": "payment_commission_value",
+        "name": "payment_commission_value_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -530,7 +530,7 @@
       {
         "id": 8,
         "label": "Imposto de comissão",
-        "name": "payment_commission_tax",
+        "name": "payment_commission_tax_1",
         "type": "number",
         "columnSize": 3,
         "default": ""
@@ -538,7 +538,7 @@
       {
         "id": 9,
         "label": "Preço líquido",
-        "name": "payment_net_price",
+        "name": "payment_net_price_1",
         "type": "number",
         "columnSize": 3,
         "default": ""

@@ -9,14 +9,14 @@ import {
   OnChangeSmartGroupValue,
 } from "@/components/molecules/form/type";
 
-export type GroupName = "housing" | "gateway"| "flight" | "service" | "terms";
+export type GroupName = "hotel" | "guest"| "flight" | "service" | "terms";
 
 export const handleNewData = (groupName: GroupName) => {
   switch (groupName) {
-    case "housing": {
+    case "hotel": {
       return formHousingInfo;
     }
-    case "gateway": {
+    case "guest": {
       return formGatewayInfo;
     }
     case "flight": {

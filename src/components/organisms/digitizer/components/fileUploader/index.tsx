@@ -50,7 +50,7 @@ export const FileUploader = ({
       const preData = {
         request_uuid: allByOne ? sameRequestUuid ?? v4() : v4(),
         file_data: fileData as string,
-        file_name: clearStrings(file.name),
+        file_name: clearStrings(file.name.split(".")[0]),
         file_size: file.size,
         file_type: file.type,
         number_of_files: allByOne ? files.length : 1,

@@ -7,7 +7,6 @@ import { uxDateFormat } from "@/utils";
 import { ActionType } from "../hook/useActionMenuTable";
 import { ActionMenuTable } from "../components/actionMenuTable";
 import { IconAtom, RowAtom, TextAtom } from "@/components/atoms";
-import { Tooltip } from "@mui/material";
 
 type OnCallBack = (action: ActionType, digitizer_uuid: string) => void;
 
@@ -45,24 +44,22 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       headerName: "Nome",
       cellClass: "customCell",
       cellRenderer: (e) => (
-        <Tooltip title={e.value} >
-          <RowAtom alignItems="center" gap={1}>
-            <IconAtom
-              icon={e.data.number_of_files > 1 ? "many-files" : "one-file"}
-              color="#78858C"
-            />
-            <TextAtom
-              style={{
-                width: "calc(100% - 24px)",
-                textOverflow: "ellipsis",
-                overflow: "hidden",
-                cursor: 'pointer'
-              }}
-            >
-              {e.value}
-            </TextAtom>
-          </RowAtom>
-        </Tooltip>
+        <RowAtom alignItems="center" gap={1}>
+          <IconAtom
+            icon={e.data.number_of_files > 1 ? "many-files" : "one-file"}
+            color="#78858C"
+          />
+          <TextAtom
+            style={{
+              width: "calc(100% - 24px)",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              cursor: "pointer",
+            }}
+          >
+            {e.value}
+          </TextAtom>
+        </RowAtom>
       ),
       minWidth: 160,
       flex: 8,

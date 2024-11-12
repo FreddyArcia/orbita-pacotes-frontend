@@ -17,8 +17,8 @@ export const buildGroupsFields = async ({
   try {
     const hotelsInfo = addGroupFields({
       groupsFields: formMain,
-      quantity: quantity.housing,
-      newData: handleNewData("housing"),
+      quantity: quantity.hotel,
+      newData: handleNewData("hotel"),
       title: "Informações de alojamento",
       subTitle: "Estadia",
       groupName: "hotel_info",
@@ -27,15 +27,16 @@ export const buildGroupsFields = async ({
 
     const guestsInfo = addGroupFields({
       groupsFields: hotelsInfo,
-      quantity: quantity.gateway,
-      newData: handleNewData("gateway"),
+      quantity: quantity.guest,
+      newData: handleNewData("guest"),
       title: "Passageiros",
       subTitle: "Passageiro",
-      groupName: "gateway_info",
+      groupName: "guest_info",
       isSmartGroup: true,
     });
 
     const filterFlightSubData = addSubGroupData?.filter((i) => i.groupName === "flight");
+    
     const flightInfo = addGroupFields({
       groupsFields: guestsInfo,
       quantity: quantity.flight,

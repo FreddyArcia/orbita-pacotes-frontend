@@ -10,7 +10,7 @@ import {
   ListCollectionsData,
   UploadCollectionFileResponse,
 } from "./collections/type";
-import { GetDigitizersResponse } from "./digitizers/type";
+import { GetDigitizerDetailData, GetDigitizersResponse } from "./digitizers/type";
 import {
   AvailabilityFlowResponse,
   Continent,
@@ -38,6 +38,7 @@ export type ResponsePackagesData =
   | UploadCollectionFileResponse
   // Digitizers
   | GetDigitizersResponse 
+  | GetDigitizerDetailData
   // Global
   | string
   | boolean

@@ -29,14 +29,6 @@ export const preBooking_flow = async ({
 }: PreBookingRequirements): Promise<ApiResponsePackages> => {
   const folder = "prebooking_flow";
   try {
-    if (devmode) {
-      const newData = {
-        ...base_devdata,
-        data: preBookingTestData as any,
-      };
-      return newData;
-    }
-
     const prev_data = {
       selected_data: data,
       user: username,
@@ -45,6 +37,15 @@ export const preBooking_flow = async ({
     };
 
     console.log(`[PREV] [${folder}]`, prev_data);
+    if (devmode) {
+      const newData = {
+        ...base_devdata,
+        data: preBookingTestData as any,
+      };
+      return newData;
+    }
+
+    
 
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/${folder}`,

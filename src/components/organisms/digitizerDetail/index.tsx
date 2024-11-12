@@ -13,15 +13,16 @@ import { useDigitizerDetail } from "./hooks/useDigitizerDetail";
 
 export const DigitizerDetailOrganism = () => {
   const {
+    filesData,
     loading,
     request_uuid,
-    groupsFields,
+    defaultFormData,
     deleteDialog,
     handleGroupsFields,
     validateFieldsDialog,
   } = useDigitizerDetail();
 
-  if (!request_uuid || !groupsFields) {
+  if (!request_uuid || !defaultFormData) {
     return;
   }
 
@@ -31,7 +32,7 @@ export const DigitizerDetailOrganism = () => {
         <TitleAtom startIcon={<IconGoBack url="/digitizer" />} type="h1">
           Nova reserva
         </TitleAtom>
-        <FilesList />
+        {filesData && <FilesList {...filesData} />}
         <FormModule
           error={null}
           actionBtnLabel="Validar"
@@ -46,7 +47,7 @@ export const DigitizerDetailOrganism = () => {
             </ButtonAtom>
           }
           onChangeSmartGroup={handleGroupsFields}
-          groupsFields={groupsFields}
+          groupsFields={defaultFormData}
           externalApproval={true}
           info={
             <GridAtom gap={4}>

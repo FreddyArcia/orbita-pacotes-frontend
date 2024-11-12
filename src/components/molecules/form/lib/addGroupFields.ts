@@ -45,6 +45,11 @@ const addGroupFields = ({
                     newSubGroupFields.push({
                       ...structure,
                       name: `${joinName}_${index + 1}`,
+                      subGroupKeyId: `${structure.subGroup?.name}_${index + 1}`,
+                      subGroup: structure.subGroup ? {
+                        ...structure.subGroup,
+                        label: `${structure.subGroup?.label} ${index + 1}`,
+                      }: undefined,
                     });
                   });
                 }

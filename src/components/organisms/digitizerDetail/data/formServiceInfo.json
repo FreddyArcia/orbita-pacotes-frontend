@@ -35,7 +35,7 @@
     "id": 5,
     "label": "Tipo",
     "name": "service_type",
-    "type": "number",
+    "type": "text",
     "columnSize": 3,
     "default": ""
   },

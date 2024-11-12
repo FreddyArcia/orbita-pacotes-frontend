@@ -1,3 +1,4 @@
+import { GroupedDataType } from "@/components/molecules/form/type";
 import { FullPackageData } from "../type";
 
 export interface GetDigitizersResponse {
@@ -99,4 +100,145 @@ export interface DocsToJsonRequest {
   file_name: string;
   file_size: number;
   file_type: string;
+}
+
+export interface GetDigitizerDetailData {
+  files: DigitizerDetailFiles;
+  parser_result: DigitizerDetailParser;
+}
+
+export interface DigitizerDetailFiles {
+  bucket_name: string;
+  folder_name: string;
+  files_data: Array<DigitizerFilesData>;
+}
+
+export interface DigitizerFilesData {
+  file_name: string;
+  file_size: number;
+  file_type: string;
+  object_id: string;
+}
+
+export type DigitizerDetailParser = {
+  uuid: string;
+  created_at: string;
+  parser_entries_request_uuid: string;
+  processed_json: GroupedDataType;
+};
+
+export interface DigitizerProcessedJson {
+  agent_data: Array<DigitizerAgentData>;
+  flight_data: Array<DigitizerFlightData>;
+  general_data: Array<DigitizerGeneralData>;
+  guest_data: Array<DigitizerGuestData>;
+  hotel_data: Array<DigitizerHotelData>;
+  owner_data: Array<DigitizerOwnerData>;
+  payment_data: Array<DigitizerPaymentData>;
+  service_data: Array<DigitizerServiceData>;
+  tax_data: Array<DigitizerTaxData>;
+  terms_data: Array<DigitizerTermsData>;
+}
+
+export interface DigitizerAgentData {
+  client_phone: string;
+  name: string;
+  ref: string;
+}
+export interface DigitizerFlightData {
+  airline_name: string;
+  arrival_airport_code: string;
+  day: string;
+  departure_airport_code: string;
+  flight_number: string;
+  inbound_baggage_weight: string;
+  inbound_flight_class: string;
+  inbound_flight_date: string;
+  inbound_kind_flight_fare: string;
+  inbound_landing_time: string;
+  inbound_price: string;
+  inbound_scale: string;
+  location: string;
+  outbound_baggage_weight: string;
+  outbound_flight_class: string;
+  outbound_flight_date: string;
+  outbound_kind_flight_fare: string;
+  outbound_price: string;
+  outbound_takeoff_time: string;
+}
+export interface DigitizerGeneralData {
+  booking_ref: string;
+  created_at: string;
+  datasync_ref: string;
+  operator: string;
+  state: string;
+}
+export interface DigitizerGuestData {
+  birthday: string;
+  company: string;
+  email: string;
+  insurance: string;
+  name: string;
+  nationality: string;
+  sex: string;
+  title: string;
+}
+export interface DigitizerHotelData {
+  address: string;
+  date: string;
+  guests: string;
+  name: string;
+  nights: string;
+  pension_type_1: string;
+  pension_type_2: string;
+  pension_type_3: string;
+  room_type_1: string;
+  room_type_2: string;
+  room_type_3: string;
+}
+export interface DigitizerOwnerData {
+  birthday: string;
+  company: string;
+  email: string;
+  last_name: string;
+  name: string;
+  phone: string;
+  zip_code: string;
+}
+export interface DigitizerPaymentData {
+  commission: string;
+  commission_tax: string;
+  commission_value: string;
+  commissionable: string;
+  net_price: string;
+  not_commissionable: string;
+  pending_value: string;
+  pvp: string;
+  type: string;
+}
+export interface DigitizerServiceData {
+  date: string;
+  decription: string;
+  price: string;
+  quantity: string;
+  status: string;
+  title: string;
+  type: string;
+}
+export interface DigitizerTaxData {
+  address: string;
+  city: string;
+  company: string;
+  country: string;
+  last_name: string;
+  name: string;
+  nif: string;
+  zip_code: string;
+}
+export interface DigitizerTermsData {
+  date_from: string;
+  date_to: string;
+  decription: string;
+  penalty: string;
+  value: string;
 }

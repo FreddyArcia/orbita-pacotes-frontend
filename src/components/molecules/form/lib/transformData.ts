@@ -41,3 +41,23 @@ export const groupingFormData = (formData: PreDataType): GroupedDataType => {
 
     return groupedData;
 };
+
+export const ungroupingFormData = (groupedData: GroupedDataType): PreDataType => {
+  if (!groupedData) return null;
+
+  const preData: PreDataType = {};
+
+  Object.keys(groupedData).forEach(groupKey => {
+    const groupName = groupKey.replace('_data', '');
+    const groupArray = groupedData[groupKey];
+    
+    groupArray.forEach((item, index) => {
+      Object.keys(item).forEach(fieldKey => {
+        const newKey = `${groupName}_${fieldKey}_${index + 1}`;
+        preData[newKey] = item[fieldKey];
+      });
+    });
+  });
+
+  return preData;
+};

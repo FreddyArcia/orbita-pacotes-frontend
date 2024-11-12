@@ -1,6 +1,6 @@
 import { AppResponse } from "@/api/type";
 import { ApiResponsePackages } from "../type";
-import { GetDigitizersData, DocsToJsonRequest } from "./type";
+import { GetDigitizersData, DocsToJsonRequest, GetDigitizerDetailData } from "./type";
 import {
   appfolder_op,
   base_devdata,
@@ -10,6 +10,7 @@ import {
 } from "@/api/lib";
 import { executeWorkspaceScript, username } from "@/utils";
 import getDigitizersData from "@/api/testData/getDigitizers.json";
+import getDigitizerDetails from "@/api/testData/getDigitizerDetails.json";
 
 export const get_digitizers = async (): Promise<ApiResponsePackages> => {
   const folder = "get_parser_entries";
@@ -56,11 +57,11 @@ export const docs_to_json = async (
 ): Promise<boolean> => {
   const folder = "docs_to_json";
   try {
+    const prev_data = { user: username, ...props };
+    console.log(`[PREV] [${folder}]`, prev_data);
     if (devmode) return true;
 
-    const prev_data = { user: username, ...props };
 
-    console.log(`[PREV] [${folder}]`, prev_data);
 
     const response: AppResponse = await executeWorkspaceScript(
       `f/${appfolder_op}/${folder}`,
@@ -87,7 +88,7 @@ export const get_digitizer_detail = async (props: {
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getDigitizersData.data as GetDigitizersData[],
+        data: getDigitizerDetails.data as GetDigitizerDetailData,
       };
       console.log(`[devmode] [RESPONSE] [${folder}]`, newData);
       return newData;
@@ -116,7 +117,7 @@ export const get_digitizer_detail = async (props: {
       return handleAppError({ ...response, status_code: 422 }, response.detail);
     }
 
-    const new_data = response.data as GetDigitizersData[];
+    const new_data = response.data as GetDigitizerDetailData;
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {

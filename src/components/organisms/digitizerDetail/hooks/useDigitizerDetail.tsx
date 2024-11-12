@@ -1,14 +1,18 @@
 import {
   GroupFields,
+  GroupedDataType,
   OnChangeSmartGroupValue,
   PreDataType,
 } from "@/components/molecules/form/type";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { GroupQuantity, buildGroupsFields } from "../lib/buildGroupsFields";
 import { handleAddGroupFields } from "../lib/handleAddGroupFields";
 import { handleRemoveGroupFields } from "../lib/handleRemoveGroupFields";
-import { groupingFormData } from "@/components/molecules/form/lib/transformData";
+import {
+  groupingFormData,
+  ungroupingFormData,
+} from "@/components/molecules/form/lib/transformData";
 import { useCourier } from "@/lib/CourierContext";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 import {
@@ -17,9 +21,18 @@ import {
 } from "../lib/handleAddSubGroupFields";
 import { get_digitizer_detail } from "@/api/packages/digitizers";
 import { handleRemoveSubGroupFields } from "../lib/handleRemoveSubGroupFields";
+import {
+  DigitizerDetailFiles,
+  DigitizerDetailParser,
+  GetDigitizerDetailData,
+} from "@/api/packages/digitizers/type";
+import { updateFormWithDefaults } from "@/components/molecules/form/lib/updateFormWithDefaults";
 
 export const useDigitizerDetail = () => {
   const { setCourier } = useCourier();
+  const [filesData, setFilesData] = useState<DigitizerDetailFiles | null>(null);
+  const [parserResultData, setParserResultData] =
+    useState<DigitizerDetailParser | null>(null);
 
   const { uuid: request_uuid } = useParams();
   const [groupsFields, setGroupsFields] = useState<GroupFields[] | null>(null);
@@ -88,13 +101,28 @@ export const useDigitizerDetail = () => {
         setLoading(true);
         switch (value.action) {
           case "init": {
-            const quantity: GroupQuantity = {
-              housing: 2,
-              flight: 1,
-              gateway: 3,
-              service: 4,
-              terms: 2,
+            let quantity: GroupQuantity = {
+              hotel: 0,
+              flight: 0,
+              guest: 0,
+              service: 0,
+              terms: 0,
             };
+            if (parserResultData) {
+              const { processed_json } = parserResultData;
+              Object.keys(processed_json).forEach((groupKey) => {
+                const groupName = groupKey.replace(
+                  "_data",
+                  ""
+                ) as keyof GroupQuantity;
+
+                if (groupName in quantity) {
+                  const intQuantity =
+                    processed_json[`${groupName}_data`]?.length!;
+                  quantity = { ...quantity, [groupName]: intQuantity };
+                }
+              });
+            }
             const addSubGroupData = [
               {
                 groupName: "flight",
@@ -181,33 +209,57 @@ export const useDigitizerDetail = () => {
   };
 
   const fetchData = async () => {
+    setLoading(true);
     try {
       if (request_uuid) {
-        const result = get_digitizer_detail({ request_uuid: request_uuid });
-        console.log("[fetchData]", result);
+        const result = await get_digitizer_detail({
+          request_uuid: request_uuid,
+        });
+        const data = result.data as GetDigitizerDetailData;
+        if (data) {
+          setFilesData(data.files ?? null);
+          setParserResultData(data.parser_result ?? null);
+        }
       }
     } catch (error) {
       console.error(error);
     } finally {
+      setLoading(false);
     }
   };
 
+  const defaultFormData = useMemo(() => {
+    if (!parserResultData || !groupsFields) return groupsFields;
+    const transformDefaultDataData = ungroupingFormData(
+      parserResultData.processed_json as GroupedDataType
+    );
+    const defaultGroupsFieldsData = updateFormWithDefaults(groupsFields, [
+      transformDefaultDataData,
+    ]);
+    return defaultGroupsFieldsData;
+  }, [parserResultData, groupsFields]);
+
   //INIT
   useEffect(() => {
-    fetchData();
+    if (!loading) {
+      setLoading(true);
+      fetchData();
+    }
   }, [request_uuid]);
 
   useEffect(() => {
-    if (!groupsFields) {
+    if (!groupsFields && parserResultData && !loading) {
       const actionValue = { action: "init" };
       handleGroupsFields(actionValue as OnChangeSmartGroupValue);
     }
-  }, [groupsFields]);
+  }, [parserResultData]);
 
   return {
+    defaultFormData,
+    filesData,
+    parserResultData,
     loading,
     request_uuid,
-    groupsFields,
     deleteDialog,
     handleGroupsFields,
     validateFieldsDialog,

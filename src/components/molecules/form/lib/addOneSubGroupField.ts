@@ -59,6 +59,8 @@ const addOneSubGroupField = ({
 
     buildData[i] = {
       ...buildData[i],
+      name: `${joinName}_${groupSecuentialId}`,
+      subGroupKeyId: `${smartField?.subGroup?.name}_${smartInitId}`,
       subGroup: !!buildData[i].subGroup
         ? {
             ...buildData[i].subGroup,
@@ -67,8 +69,6 @@ const addOneSubGroupField = ({
             } ${smartInitId}`,
           }
         : undefined,
-      subGroupKeyId: `${smartField?.subGroup?.name}_${smartInitId}`,
-      name: `${joinName}_${groupSecuentialId}`,
     };
   }
 

@@ -230,6 +230,18 @@ export function clearStrings(input: string): string {
   return slug;
 }
 
+export function formatBytes(bytes: number): string {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let index = 0;
+
+  while (bytes >= 1024 && index < units.length - 1) {
+    bytes /= 1024;
+    index++;
+  }
+
+  return `${bytes.toFixed(2)} ${units[index]}`;
+}
+
 export const downloadFile = async (url: string, fileName: string) => {
   const cleanedFileName = clearStrings(fileName);
 

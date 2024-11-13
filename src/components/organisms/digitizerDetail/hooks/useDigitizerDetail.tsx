@@ -6,27 +6,48 @@ import {
 } from "@/components/molecules/form/type";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { GroupQuantity, buildGroupsFields } from "../lib/buildGroupsFields";
-import { handleAddGroupFields } from "../lib/handleAddGroupFields";
-import { handleRemoveGroupFields } from "../lib/handleRemoveGroupFields";
 import {
   groupingFormData,
   ungroupingFormData,
 } from "@/components/molecules/form/lib/transformData";
-import { useCourier } from "@/lib/CourierContext";
+import { Courier, useCourier } from "@/lib/CourierContext";
 import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
-import {
-  handleAddSubGroupFields,
-  handleNewSubData,
-} from "../lib/handleAddSubGroupFields";
 import { get_digitizer_detail } from "@/api/packages/digitizers";
-import { handleRemoveSubGroupFields } from "../lib/handleRemoveSubGroupFields";
 import {
   DigitizerDetailFiles,
   DigitizerDetailParser,
   GetDigitizerDetailData,
 } from "@/api/packages/digitizers/type";
 import { updateFormWithDefaults } from "@/components/molecules/form/lib/updateFormWithDefaults";
+import { handleSubGroupsFields } from "../lib/handleSubGroupsFields";
+import { handleGroupsFields } from "../lib/handleGroupsFields";
+
+export const fieldsDialog = (
+  setCourier: (courier: Courier) => void,
+  setLoading: (value: React.SetStateAction<boolean>) => void
+) => {
+  setCourier({
+    isOpen: true,
+    type: "dialog",
+    size: "small",
+    contentNode: (
+      <DialogTemplate
+        title="Validar formulário de reserva"
+        description="Reserva será adicionada ao sistema. Informações não serão editáveis."
+        textBtn="Validar"
+        isLoading={false}
+        onCancelBack={() => {
+          setLoading(false);
+          setCourier({ isOpen: false, type: "dialog" });
+        }}
+        onCallBack={() => {
+          setLoading(false);
+          setCourier({ isOpen: false, type: "dialog" });
+        }}
+      />
+    ),
+  });
+};
 
 export const useDigitizerDetail = () => {
   const { setCourier } = useCourier();
@@ -95,116 +116,22 @@ export const useDigitizerDetail = () => {
     });
   };
 
-  const handleGroupsFields = async (value: OnChangeSmartGroupValue) => {
+  const handleFormGroups = async (value: OnChangeSmartGroupValue) => {
     if (!value.isSubGroup) {
-      try {
-        setLoading(true);
-        switch (value.action) {
-          case "init": {
-            let quantity: GroupQuantity = {
-              hotel: 0,
-              flight: 0,
-              guest: 0,
-              service: 0,
-              terms: 0,
-            };
-            if (parserResultData) {
-              const { processed_json } = parserResultData;
-              Object.keys(processed_json).forEach((groupKey) => {
-                const groupName = groupKey.replace(
-                  "_data",
-                  ""
-                ) as keyof GroupQuantity;
-
-                if (groupName in quantity) {
-                  const intQuantity =
-                    processed_json[`${groupName}_data`]?.length!;
-                  quantity = { ...quantity, [groupName]: intQuantity };
-                }
-              });
-            }
-            const addSubGroupData = [
-              {
-                groupName: "flight",
-                groupIndex: 0,
-                subGroupsStructure: [
-                  {
-                    subGroupName: "flight_outbound_scale",
-                    quantity: 1,
-                    structureData: handleNewSubData("flight_outbound_scale"),
-                  },
-                  {
-                    subGroupName: "flight_inbound_scale",
-                    quantity: 2,
-                    structureData: handleNewSubData("flight_inbound_scale"),
-                  },
-                ],
-              },
-            ];
-            const newGroupFields = await buildGroupsFields({
-              quantity,
-              addSubGroupData,
-            });
-            if (newGroupFields) {
-              setGroupsFields(newGroupFields);
-            }
-            break;
-          }
-          case "add": {
-            if (value.fieldInfo && groupsFields) {
-              const newGroupFields = await handleAddGroupFields({
-                value: value,
-                groupsFields: groupsFields,
-              });
-              setGroupsFields(newGroupFields);
-            }
-            break;
-          }
-          case "remove": {
-            if (value.fieldInfo && groupsFields) {
-              const newGroupFields = await handleRemoveGroupFields({
-                value: value,
-                groupsFields: groupsFields,
-              });
-              setGroupsFields(newGroupFields);
-            }
-            break;
-          }
-        }
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
+      handleGroupsFields({
+        value,
+        groupsFields,
+        parserResultData,
+        setGroupsFields,
+        setLoading,
+      });
     } else {
-      try {
-        switch (value.action) {
-          case "add": {
-            if (value.fieldInfo && groupsFields) {
-              const newGroupFields = await handleAddSubGroupFields({
-                value: value,
-                groupsFields: groupsFields,
-              });
-              setGroupsFields(newGroupFields);
-            }
-            break;
-          }
-          case "remove": {
-            if (value.fieldInfo && groupsFields) {
-              const newGroupFields = await handleRemoveSubGroupFields({
-                value: value,
-                groupsFields: groupsFields,
-              });
-              setGroupsFields(newGroupFields);
-            }
-            break;
-          }
-        }
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
+      handleSubGroupsFields({
+        value,
+        groupsFields,
+        setGroupsFields,
+        setLoading,
+      });
     }
   };
 
@@ -250,7 +177,7 @@ export const useDigitizerDetail = () => {
   useEffect(() => {
     if (!groupsFields && parserResultData && !loading) {
       const actionValue = { action: "init" };
-      handleGroupsFields(actionValue as OnChangeSmartGroupValue);
+      handleFormGroups(actionValue as OnChangeSmartGroupValue);
     }
   }, [parserResultData]);
 
@@ -261,7 +188,7 @@ export const useDigitizerDetail = () => {
     loading,
     request_uuid,
     deleteDialog,
-    handleGroupsFields,
+    handleFormGroups,
     validateFieldsDialog,
   };
 };

@@ -53,10 +53,14 @@ export const handleDrop = (
   event: React.DragEvent<HTMLDivElement>,
   setFiles: (value: React.SetStateAction<File[]>) => void
 ) => {
-  console.log('[handleDrop]', event)
   event.preventDefault();
-  const draggedFiles = Array.from(event.dataTransfer.files);
-  setFiles((prevFiles) => [...prevFiles, ...draggedFiles]);
+  const droppedFiles = Array.from(event.dataTransfer.files);
+  setFiles((prevFiles) => [
+    ...prevFiles,
+    ...droppedFiles.map((file) => {
+      return new File([file], file.name, { type: file.type });
+    }),
+  ]);
 };
 
 export const formatFileSize = (size: number): string => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircularProgress } from "@mui/material";
 import {
   ButtonAtom,
@@ -22,6 +22,17 @@ import { docs_to_json } from "@/api/packages/digitizers";
 import { v4 } from "uuid";
 import { clearStrings } from "@/utils";
 
+const inputRadioData = [
+  {
+    option: "Cada documento é uma reserva diferente",
+    value: "oneByOne",
+  },
+  {
+    option: "Todos os documentos são da mesma reserva",
+    value: "allByOne",
+  },
+];
+
 export const FileUploader = ({
   onCallBack,
 }: {
@@ -34,9 +45,15 @@ export const FileUploader = ({
   const [allByOne, setAllByOne] = useState(false);
   const [loading, setLoading] = useState(false);
   const [sameRequestUuid, setSameRequestUuid] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleRemoveFile = (fileToRemove: File) => {
-    setFiles((prevFiles) => prevFiles.filter((file) => file !== fileToRemove));
+    setFiles((prevFiles) =>
+      prevFiles.filter((file) => file.name !== fileToRemove.name)
+    );
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   useEffect(() => {
@@ -82,19 +99,9 @@ export const FileUploader = ({
           id="booking-type"
           name="booking-type"
           defaultValue="oneByOne"
-          options={[
-            {
-              option: "Cada documento é uma reserva diferente",
-              value: "oneByOne",
-            },
-            {
-              option: "Todos os documentos são da mesma reserva",
-              value: "allByOne",
-            },
-          ]}
+          options={inputRadioData}
           onChangeCallback={(value) => {
-            console.log(value);
-            if ((value = "allByOne")) {
+            if (value === "allByOne") {
               setAllByOne(true);
             } else {
               setAllByOne(false);
@@ -108,6 +115,7 @@ export const FileUploader = ({
         multiple
         disabled={loading}
         className="hiddenImputFile"
+        ref={fileInputRef}
         id="upFile"
       />
 

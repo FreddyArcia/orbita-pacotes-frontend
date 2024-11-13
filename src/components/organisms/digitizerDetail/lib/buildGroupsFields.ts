@@ -25,8 +25,23 @@ export const buildGroupsFields = async ({
       isSmartGroup: true,
     });
 
-    const guestsInfo = addGroupFields({
+    const filterFlightSubData = addSubGroupData?.filter(
+      (i) => i.groupName === "flight"
+    );
+
+    const flightInfo = addGroupFields({
       groupsFields: hotelsInfo,
+      quantity: quantity.flight,
+      newData: handleNewData("flight"),
+      title: "Voos",
+      subTitle: "Voo",
+      groupName: "flight_info",
+      isSmartGroup: true,
+      addSubGroup: filterFlightSubData!,
+    });
+
+    const guestsInfo = addGroupFields({
+      groupsFields: flightInfo,
       quantity: quantity.guest,
       newData: handleNewData("guest"),
       title: "Passageiros",
@@ -35,21 +50,8 @@ export const buildGroupsFields = async ({
       isSmartGroup: true,
     });
 
-    const filterFlightSubData = addSubGroupData?.filter((i) => i.groupName === "flight");
-    
-    const flightInfo = addGroupFields({
-      groupsFields: guestsInfo,
-      quantity: quantity.flight,
-      newData: handleNewData("flight"),
-      title: "Voos",
-      subTitle: "Voo",
-      groupName: "flight_info",
-      isSmartGroup: true,
-      addSubGroup: filterFlightSubData!
-    });
-
     const servicesInfo = addGroupFields({
-      groupsFields: flightInfo,
+      groupsFields: guestsInfo,
       quantity: quantity.service,
       newData: handleNewData("service"),
       title: "Serviços",

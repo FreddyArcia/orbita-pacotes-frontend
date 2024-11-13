@@ -44,7 +44,25 @@
             "outbound_flight_date": "2024-11-20T12:00:00Z",
             "outbound_kind_flight_fare": "Standard",
             "outbound_price": 350,
-            "outbound_takeoff_time": "2024-11-20T16:00:00Z"
+            "outbound_takeoff_time": "2024-11-20T16:00:00Z",
+
+            "outbound_scale_1_baggage_weight": "1 mala de mão",
+            "outbound_scale_1_flight_class": "Económica",
+            "outbound_scale_1_flight_time": "2h",
+            "outbound_scale_1_kind_flight_fare": "1000",
+
+            "inbound_scale_1_baggage_weight": "1 mala de mão",
+            "inbound_scale_1_flight_class": "Económica",
+            "inbound_scale_1_flight_time": "2h",
+            "inbound_scale_1_kind_flight_fare": "1000",
+            "inbound_scale_2_baggage_weight": "1 mala de mão ",
+            "inbound_scale_2_flight_class": "Económica",
+            "inbound_scale_2_flight_time": "1h",
+            "inbound_scale_2_kind_flight_fare": "500",
+            "inbound_scale_3_baggage_weight": "2 mala de mão ",
+            "inbound_scale_3_flight_class": "Económica",
+            "inbound_scale_3_flight_time": "4h",
+            "inbound_scale_3_kind_flight_fare": "2000"
           }
         ],
         "general_data": [

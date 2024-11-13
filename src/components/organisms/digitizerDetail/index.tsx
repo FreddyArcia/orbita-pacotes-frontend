@@ -18,7 +18,7 @@ export const DigitizerDetailOrganism = () => {
     request_uuid,
     defaultFormData,
     deleteDialog,
-    handleGroupsFields,
+    handleFormGroups,
     validateFieldsDialog,
   } = useDigitizerDetail();
 
@@ -46,7 +46,7 @@ export const DigitizerDetailOrganism = () => {
               Apagar nova reserva
             </ButtonAtom>
           }
-          onChangeSmartGroup={handleGroupsFields}
+          onChangeSmartGroup={handleFormGroups}
           groupsFields={defaultFormData}
           externalApproval={true}
           info={

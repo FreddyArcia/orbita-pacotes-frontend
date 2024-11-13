@@ -37,7 +37,7 @@ export const useActionMenuTable = ({
       object_id: calData.request_uuid,
       bucket_name: calData.bucket_name,
     };
-    console.log("download", preData);
+    console.log("[handleDownload] [preData]", preData);
     onCallBack("download", digitizer_uuid);
     setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
     showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);

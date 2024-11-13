@@ -46,7 +46,6 @@ export const DistributionFieldMolecule = ({
       children_ages: selectData.children_ages ?? [],
       uuid_id: selectData.uuid_id,
     };
-    console.log("[handleExtraRoom]", { selectData, cliendData, id });
     if (id == 1) {
       setDataDistRoom2(
         dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
@@ -75,7 +74,6 @@ export const DistributionFieldMolecule = ({
         { id: 2, data: dataDistRoom2 },
         { id: 3, data: dataDistRoom3 },
       ]);
-      console.log('[dataDistRoom3]', dataDistRoom3)
     }
   }, [dataToDistri, dataDistRoom2, dataDistRoom3]);
 

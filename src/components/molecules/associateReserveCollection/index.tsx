@@ -35,13 +35,6 @@ export const AssociateReserve = ({
   const { courier, setCourier } = useCourier();
 
   const handleFilter = (gridData: GetBookingsData[]): GetBookingsData[] => {
-    console.log(
-      "[handleFilter]",
-      "\n[gridData]",
-      gridData,
-      "\n[bookings]",
-      bookings
-    );
     const dataFiltred = gridData.filter(
       (i) => !bookings?.some((b) => b.booking.booking_uuid === i.booking_uuid)
     );
@@ -108,7 +101,6 @@ export const AssociateReserve = ({
           onlyOne
           filter
           onCellClicked={(e: { data: TableDataProps }) => {
-            console.log("[TableAtom]", e.data);
             setItemSelected(e.data);
           }}
         />

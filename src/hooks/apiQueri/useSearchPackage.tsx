@@ -19,7 +19,6 @@ export const useSearchPackage = () => {
   const handleSearchPackage = async (
     props: HandleSearchPackageProps
   ): Promise<AvailabilityFlowResponse | FullPackageData | null> => {
-    console.log('handleSearchPackage', props)
     setCourier({
       type: "loading",
       isOpen: true,

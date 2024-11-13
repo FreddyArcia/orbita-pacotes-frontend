@@ -60,7 +60,7 @@ export const ActionMenuTable = ({
         </MenuItem>
         <MenuItem
           style={{ width: "100%" }}
-          onClick={() => console.log({ itemSelected, fullItemData })}
+          onClick={() => console.info({ itemSelected, fullItemData })}
         >
           Apagar
         </MenuItem>

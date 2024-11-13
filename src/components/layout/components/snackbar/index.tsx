@@ -8,7 +8,7 @@ export const SnackBarModal = (snackbarData: Courier) => {
       isOpen={snackbarData.isOpen}
       message={snackbarData.message!}
       onCallBack={(e) => {
-        console.log("[SnackbarAtom onCallBack]", e);
+        console.info("[SnackbarAtom onCallBack]", e);
       }}
       duration={snackbarData.duration}
     />

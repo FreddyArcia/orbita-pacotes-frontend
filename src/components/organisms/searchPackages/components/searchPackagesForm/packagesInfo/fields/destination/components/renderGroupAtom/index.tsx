@@ -24,7 +24,6 @@ export const RenderGroupAtom = (params: AutocompleteRenderGroupParams) => {
               adVariant="ghostStyle"
               style={{ border: 0, minWidth: 30, width: 30 }}
               onClick={() => {
-                // console.log("[RenderGroupAtom]", clearStrings(params.group));
                 document
                   .querySelector(`.${clearStrings(params.group)}`)
                   ?.classList.toggle("brotherElementInactive");

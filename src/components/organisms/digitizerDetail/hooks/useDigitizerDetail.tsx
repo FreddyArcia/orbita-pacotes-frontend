@@ -60,7 +60,7 @@ export const useDigitizerDetail = () => {
   const [loading, setLoading] = useState(false);
 
   const validateFieldsDialog = (data: PreDataType) => {
-    console.log("[FORM DATA]", {
+    console.info("[FORM DATA]", {
       fromData: data,
       groupingFormData: groupingFormData(data),
       request_uuid,

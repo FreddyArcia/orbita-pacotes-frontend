@@ -26,7 +26,7 @@ export const RenderBookingItem = ({
         break;
       }
       default: {
-        console.log("[handleActions]: Action not mash!");
+        console.info("[handleActions]: Action not mash!");
         break;
       }
     }

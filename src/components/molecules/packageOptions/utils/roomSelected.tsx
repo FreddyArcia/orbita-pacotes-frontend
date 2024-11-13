@@ -26,7 +26,6 @@ export const newRoomSelected = (
   
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-  console.log('[newRoomSelected]', updatedPackageData)
   return updatedPackageData;
 };
 
@@ -57,7 +56,6 @@ export const newHotelSelected = (
   hotelStays_ST[staysIndex].hotels = hotels_ST;
   updatedPackageData.package_hotel.hotel_stays = hotelStays_ST;
 
-  // console.log('[newHotelSelected]', updatedPackageData)
   return updatedPackageData;
 };
 

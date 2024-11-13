@@ -35,8 +35,7 @@ export const FilesTab = (props: {
         }
         suppressSelection={true}
         rowData={tableData}
-        mainColDefs={colDefs((action, key, calData) => {
-          console.log("[TableAtom]", action, key, calData);
+        mainColDefs={colDefs((action, _key, calData) => {
           if (action === "download") {
             handleLoading(true);
             handleDownload({

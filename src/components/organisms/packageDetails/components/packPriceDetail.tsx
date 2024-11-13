@@ -14,7 +14,6 @@ export const PackPriceDetail = () => {
 
   const packDetails = useMemo(() => {
     if (packData) {
-      console.log('[packDetails]', packData?.package_details)
       return packData?.package_details;
     }
   }, [packData]);

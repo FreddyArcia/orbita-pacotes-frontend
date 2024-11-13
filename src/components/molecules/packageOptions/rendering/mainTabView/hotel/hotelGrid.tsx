@@ -37,7 +37,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
             <InputTextAtom
               type="text"
               onChangeCallback={(e: any) => {
-                console.log("filter-text-box", e);
+                console.info("filter-text-box", e);
               }}
               field={{
                 id: "filter-text-box",
@@ -53,7 +53,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
                 { option: "Preço: alto para baixo", value: "2" },
               ]}
               onChangeCallback={(value) => {
-                console.log(value);
+                console.info(value);
               }}
             />
           </GridAtom>

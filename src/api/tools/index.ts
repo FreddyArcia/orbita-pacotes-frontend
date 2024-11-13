@@ -49,8 +49,6 @@ export const airport_data = async (data: {
       ...base_devdata,
       data: test_airports_data as AirportDataResponse,
     };
-
-    console.log("[data.iata_code]", data.iata_code, "\n[newData]", newData);
     return newData;
   }
   const response_result = await executeWorkspaceScript(

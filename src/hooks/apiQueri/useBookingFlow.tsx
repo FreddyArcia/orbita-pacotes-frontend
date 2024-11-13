@@ -45,7 +45,6 @@ export const useBookingFlow = () => {
 
           return null;
         } else {
-          console.log("[response] [booking_flow]", response);
           setCourier({
             severity: "success",
             type: "snackbar",

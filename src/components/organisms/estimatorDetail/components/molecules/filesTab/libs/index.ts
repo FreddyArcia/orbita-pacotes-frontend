@@ -53,7 +53,6 @@ export const handleDrop = (
   event: React.DragEvent<HTMLDivElement>,
   setFiles: (value: React.SetStateAction<File[]>) => void
 ) => {
-  console.log('[handleDrop]', event)
   event.preventDefault();
   const draggedFiles = Array.from(event.dataTransfer.files);
   setFiles((prevFiles) => [...prevFiles, ...draggedFiles]);

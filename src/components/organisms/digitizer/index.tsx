@@ -48,7 +48,6 @@ export const DigitizerOrganism = () => {
                     handleGetDigitizers(setGridData)
                   )}
                   onCellClicked={(e) => {
-                    console.log(e.data.state);
                     if (
                       e.colDef.field !== "request_uuid" &&
                       e.data.state !== "in-progress"

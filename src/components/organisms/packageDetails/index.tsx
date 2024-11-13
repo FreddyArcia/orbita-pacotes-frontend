@@ -75,7 +75,6 @@ export const PackageDetailsOrganisms = () => {
           });
           console.error("[error] [preBooking_flow]", response);
         } else {
-          // console.log("[response] [preBooking_flow]", response);
           setPreBookingData(response.data as PreBookingResponse);
           setCourier({
             severity: "success",

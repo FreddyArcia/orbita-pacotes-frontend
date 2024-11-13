@@ -11,7 +11,7 @@ export const DialogModal = (dialogData: Courier) => {
       description={dialogData.contentNode ?? <>{dialogData.message}</>}
       actionDialog={dialogData.actionDialog}
       onCallBack={(e) => {
-        console.log("[DialogAtom callBackGoBack]", e);
+        console.info("[DialogAtom callBackGoBack]", e);
       }}
     />
   );

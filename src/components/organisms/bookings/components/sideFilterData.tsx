@@ -73,7 +73,7 @@ export const SideFilterData = <T extends { state?: string; booking?: string }>({
               <LabelAtom htmlFor="">Desde</LabelAtom>
               <DateInputsAtom
                 onChangeCallback={(value) => {
-                  console.log(value);
+                  console.info(value);
                 }}
               />
             </GridAtom>
@@ -81,7 +81,7 @@ export const SideFilterData = <T extends { state?: string; booking?: string }>({
               <LabelAtom htmlFor="">Até</LabelAtom>
               <DateInputsAtom
                 onChangeCallback={(value) => {
-                  console.log(value);
+                  console.info(value);
                 }}
               />
             </GridAtom>

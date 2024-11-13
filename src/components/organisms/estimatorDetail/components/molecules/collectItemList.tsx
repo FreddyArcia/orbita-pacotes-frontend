@@ -25,7 +25,6 @@ export const RenderItem = ({
   const [isSelected, setIsSelected] = useState(false);
   const { handleSearchPackage } = useSearchPackage();
   const handleActions = (action: ActionType) => {
-    console.log("[handleActions]", uuid_id, action);
     switch (action) {
       case "reserve": {
         setSearchFormData(itemData.package_search!);
@@ -45,7 +44,7 @@ export const RenderItem = ({
         break;
       }
       default: {
-        console.log("[handleActions]: Action not mash!");
+        console.info("[handleActions]: Action not mash!");
         break;
       }
     }

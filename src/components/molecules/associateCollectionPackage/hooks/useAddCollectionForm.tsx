@@ -170,10 +170,6 @@ export const useAddCollectionForm = ({
         email: data.person_data![0].email,
         phone: data.person_data![0].phone,
       };
-      console.log(
-        "[setDefaultFormData]",
-        updateFormWithDefaults(fieldData, [preData])
-      );
       setDefaultFormData(updateFormWithDefaults(fieldData, [preData]));
     }
   }, []);

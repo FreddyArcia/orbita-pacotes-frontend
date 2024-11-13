@@ -72,7 +72,6 @@ export const AssociateCollection = (
             length={5}
             filter
             onCellClicked={(e: { data: ListCollectionsData }) => {
-              console.log("[EstimatorContent TableAtom]", e.data);
               setItemSelected(e.data);
             }}
           />

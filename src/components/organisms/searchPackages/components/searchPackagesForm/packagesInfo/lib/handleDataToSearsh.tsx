@@ -82,7 +82,6 @@ export const handleDataToSearsh = (
       const { uuid: stdaUuid } = stdaData;
       if (stdaData) {
         onCallBack((prev: FormDataToSeach | null) => {
-          // console.log('[case "STDA": stdaData]', stdaData);
           if (!stdaUuid || stdaUuid.length === 0)
             return {
               ...prev!,

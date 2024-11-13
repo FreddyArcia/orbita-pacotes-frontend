@@ -44,14 +44,12 @@ export const SearchPackagesFormModules = () => {
               message:
                 "Não existem dados disponíveis neste momento, tente novamente mais tarde!",
             });
-            // console.error("\n[error] [get_destinations]", response);
             setDestinyPackData([]);
           } else {
-            // console.log("\n[response] [get_destinations]", newData);
             setDestinyPackData(newData);
           }
         })
-        .catch((error) => console.log("[get_destinations]", error));
+        .catch((error) => console.error("[get_destinations]", error));
     }
   }, []);
 

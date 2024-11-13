@@ -1,6 +1,6 @@
 import { CustomDayClassNameItem as DayClass } from "@/components/molecules";
 import { CircularProgress } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Continent,
   FormDataToSeach,
@@ -42,12 +42,6 @@ export const PackagesInfoModule = ({
   );
   const [needCleanValue, setNeedCleanValue] = useState<boolean>(false)
 
-  useEffect(() => {
-    if (dataToFields) {
-      console.log("[dataToFields]", dataToFields);
-    }
-  }, [dataToFields]);
-
   if (loading) {
     return <CircularProgress />;
   }
@@ -85,7 +79,6 @@ export const PackagesInfoModule = ({
           setMissingDays={setDataMissingDays}
           onCallBack={(data) => {
             setNeedCleanValue(false)
-            // console.log("[PREV] [EXPO]", data);
             handleDataToSearsh(setFieldsData, data, "EXPO");
           }}
         />
@@ -95,7 +88,6 @@ export const PackagesInfoModule = ({
           startingDay={dataToStartingDay!}
           missingDays={dataMissingDays}
           onCallBack={(data) => {
-            // console.log("[PREV] [STDA]", data);
             handleDataToSearsh(setFieldsData, data, "STDA");
           }}
         />
@@ -110,7 +102,6 @@ export const PackagesInfoModule = ({
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}
           onCallBack={(data, index) => {
-            // console.log("[PREV] [DIST]", data);
             handleDataToSearsh(setFieldsData, data, "DIST", index);
           }}
         />

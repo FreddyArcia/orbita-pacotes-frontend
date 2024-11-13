@@ -17,9 +17,9 @@ globalThis.render = () => {
   );
 }
 if (import.meta.env.MODE === "development") {
-  console.log("Running in development mode");
-  console.log(signatureRLdev, 'color: #fdcb6e;');
+  console.info("Running in development mode");
+  console.info(signatureRLdev, 'color: #fdcb6e;');
   globalThis.render()
 } else {
-  console.log(signatureRL, 'color: #6f98a8;');
+  console.info(signatureRL, 'color: #6f98a8;');
 }

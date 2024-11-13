@@ -38,7 +38,6 @@ export const handleAddGroupFields = async ({
   value: OnChangeSmartGroupValue;
   groupsFields: GroupFields[];
 }) => {
-  console.log("[handleAddGroupFields]", { value, groupsFields });
   try {
     if (!value.fieldInfo) return groupsFields;
 

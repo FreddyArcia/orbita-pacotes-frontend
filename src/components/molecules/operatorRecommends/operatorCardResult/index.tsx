@@ -9,7 +9,6 @@ const OpetarorCardResultMolecule = () => {
 
   useEffect(() => {
     if (import.meta.env.MODE === "development") {
-      console.log("[getOperatorsApi result development]", testData);
       setOperatorData(testData);
     }
   }, []);

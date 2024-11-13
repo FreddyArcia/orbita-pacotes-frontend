@@ -43,7 +43,7 @@ export const PaymentDialog = ({
             field={{ id: "data", name: "data" }}
             defaultValue={"2025-10-03"}
             onChangeCallback={(value) => {
-              console.log(value);
+              console.info(value);
             }}
           />
         </GridAtom>
@@ -90,7 +90,7 @@ export const PaymentDialog = ({
               type="number"
               field={{ id: "value", name: "value", placeholder: "0" }}
               onChangeCallback={(value) => {
-                console.log(value);
+                console.info(value);
               }}
             />
             <TitleAtom

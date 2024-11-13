@@ -16,7 +16,6 @@ export const StartingDayFieldMolecule = ({
   disabled,
 }: StartingDayFieldProps) => {
   const handleStartingDay = (data: DayValue) => {
-    // console.log("handleStartingDay data", data);
     const baseData = {
       year: data?.year,
       month: data?.month,
@@ -36,7 +35,6 @@ export const StartingDayFieldMolecule = ({
             return item;
           }
         });
-    // console.log("handleStartingDay newData", newData);
 
     onCallBack(newData!);
   };

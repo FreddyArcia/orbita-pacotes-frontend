@@ -44,7 +44,6 @@ export const HotelCard = ({ hotels, staysIndex }: HotelCardProps) => {
     });
   };
 
-  // console.log("[hotels]", hotels);
   return (
     <GridAtom gap={4}>
       {hotels.map((hotel: Hotels) => {

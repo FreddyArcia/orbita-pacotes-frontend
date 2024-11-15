@@ -28,7 +28,7 @@ const useAddGroupFields = ({
         id: Math.max(...groupsFields.map((group) => group.id)) + index + 1,
         smartGroup: {
           uuid: v4(),
-          ref_id: `smart-item-${index + 1}`,
+          ref_id: `${index + 1}`,
           ref_name: groupName ?? "",
           isLastItem: index + 1 === quantity,
           isFirstItem: index === 0,

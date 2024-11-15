@@ -55,6 +55,16 @@ input:focus-visible {
   outline-offset: initial;
   outline: none;
 }
+.customTextField.TextArea .MuiInputBase-multiline {
+  height: auto;
+  padding: 0;
+}
+
+.customTextField.TextArea .MuiInputBase-multiline textarea,
+.customTextField.TextArea .MuiInputBase-multiline textarea:focus,
+.customTextField.TextArea .MuiInputBase-multiline textarea:focus-visible {
+  padding: 12px 16px;
+}
 .customTextField.ghost .MuiInputBase-root input,
 .customTextField.ghost .MuiInputBase-root textarea,
 .customTextField.ghost .MuiInputBase-root input:focus,

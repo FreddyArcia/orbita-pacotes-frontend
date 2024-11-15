@@ -46,7 +46,7 @@ export const RenderGroup = ({
           {subTitle?.length! > 0 && !smartGroup?.isEmpty && (
             <RowAtom xs={12} gap={2} alignItems="center">
               <TitleAtom type="h2">{subTitle}</TitleAtom>
-              {onChangeSmartGroup && !!smartGroup && (
+              {onChangeSmartGroup && !!smartGroup?.isSmartGroup && (
                 <DeleteSection
                   subTitle={groupFields.subTitle?.split(" ")[0]?.toLowerCase()}
                   onClick={() => {
@@ -73,7 +73,7 @@ export const RenderGroup = ({
             }}
           />
         </GridAtom>
-        {onChangeSmartGroup && !!smartGroup && smartGroup?.isLastItem && (
+        {onChangeSmartGroup && !!smartGroup?.isSmartGroup && smartGroup?.isLastItem && (
           <AddSection
             subTitle={groupFields.subTitle?.split(" ")[0]!}
             onClick={() =>

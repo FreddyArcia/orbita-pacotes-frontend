@@ -12,7 +12,7 @@ const addOneGroupField = ({
   isSmartGroup,
   isEmpty,
 }: AddOneGroupFieldsProps): GroupFields[] => {
-  const refIndex = isEmpty ? 0 : Number(ref_id.split("-")[2]);
+  const refIndex = isEmpty ? 0 : Number(ref_id);
   const insertIndex = groupsFields.findIndex(
     (group) => group.id === previousId
   );
@@ -38,7 +38,7 @@ const addOneGroupField = ({
     id: isEmpty ? previousId : previousId + 1,
     smartGroup: {
       uuid: v4(),
-      ref_id: `smart-item-${refIndex + 1}`,
+      ref_id: `${refIndex + 1}`,
       ref_name: groupName ?? "",
       isLastItem: true,
       isFirstItem: isEmpty ? true : false,

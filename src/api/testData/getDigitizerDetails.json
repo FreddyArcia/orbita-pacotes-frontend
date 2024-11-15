@@ -31,38 +31,27 @@
             "day": "2024-11-15",
             "departure_airport_code": "LAX",
             "flight_number": "EX1234",
-            "inbound_baggage_weight": "20kg",
-            "inbound_flight_class": "Economy",
-            "inbound_flight_date": "2024-11-15T10:00:00Z",
-            "inbound_kind_flight_fare": "Standard",
-            "inbound_landing_time": "2024-11-15T14:00:00Z",
-            "inbound_price": 300,
-            "inbound_scale": "No",
+            "baggage_weight": "20kg",
+            "flight_class": "Economy",
+            "flight_date": "2024-11-15T10:00:00Z",
+            "kind_flight_fare": "Standard",
+            "landing_time": "2024-11-15T14:00:00Z",
+            "price": 300,
+            "scale": "No",
             "location": "New York",
-            "outbound_baggage_weight": "20kg",
-            "outbound_flight_class": "Economy",
-            "outbound_flight_date": "2024-11-20T12:00:00Z",
-            "outbound_kind_flight_fare": "Standard",
-            "outbound_price": 350,
-            "outbound_takeoff_time": "2024-11-20T16:00:00Z",
 
-            "outbound_scale_1_baggage_weight": "1 mala de mão",
-            "outbound_scale_1_flight_class": "Económica",
-            "outbound_scale_1_flight_time": "2h",
-            "outbound_scale_1_kind_flight_fare": "1000",
-
-            "inbound_scale_1_baggage_weight": "1 mala de mão",
-            "inbound_scale_1_flight_class": "Económica",
-            "inbound_scale_1_flight_time": "2h",
-            "inbound_scale_1_kind_flight_fare": "1000",
-            "inbound_scale_2_baggage_weight": "1 mala de mão ",
-            "inbound_scale_2_flight_class": "Económica",
-            "inbound_scale_2_flight_time": "1h",
-            "inbound_scale_2_kind_flight_fare": "500",
-            "inbound_scale_3_baggage_weight": "2 mala de mão ",
-            "inbound_scale_3_flight_class": "Económica",
-            "inbound_scale_3_flight_time": "4h",
-            "inbound_scale_3_kind_flight_fare": "2000"
+            "scale_1_baggage_weight": "1 mala de mão",
+            "scale_1_flight_class": "Económica",
+            "scale_1_flight_time": "2h",
+            "scale_1_kind_flight_fare": "1000",
+            "scale_2_baggage_weight": "1 mala de mão ",
+            "scale_2_flight_class": "Económica",
+            "scale_2_flight_time": "1h",
+            "scale_2_kind_flight_fare": "500",
+            "scale_3_baggage_weight": "2 mala de mão ",
+            "scale_3_flight_class": "Económica",
+            "scale_3_flight_time": "4h",
+            "scale_3_kind_flight_fare": "2000"
           }
         ],
         "general_data": [
@@ -171,6 +160,11 @@
             "decription": "Booking terms and conditions",
             "penalty": 20,
             "value": 200
+          }
+        ],
+        "observations_data": [
+          {
+            "observation_description": "IMPORTANTE: Recordamos a importância de que os clientes comprovem os documentos necessários para a viagem em concretos e as suas condições particulares através da informação do Portal das Comunidades Portuguesas: https://portaldascomunidades.mne.gov.pt/pt/vai-viajar/conselhos-aos-viajantes. No caso de nacionalidades distintas à portuguesa devem consultar o seu Consulado / Embaixada. \n\n Bagagem de cabina. Consulte a política de bagagem de mão da sua companhia aérea. \n\n Cash from US USD cannot be used in Cuba. Who comes to Cuba, whether they are clients or not, should not bring USD in cash because they cannot exchange it, nor deposit it anywhere, they must exchange the USD abroad before traveling and come with another foreign currency to Cuba:"
           }
         ]
       }

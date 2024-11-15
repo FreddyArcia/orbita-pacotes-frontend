@@ -21,12 +21,14 @@ export const FieldsConstructor = ({
   setPreData,
   onChangeSmartSubGroup,
 }: FieldsConstructorProps) => {
+
   const handleFieldChange = (fieldName: string, value: any) => {
     setPreData((prev: any) => ({
       ...prev,
       [fieldName]: value,
     }));
   };
+
   useEffect(() => {
     fields.forEach((field) => {
       if (field.default !== undefined) {
@@ -61,6 +63,7 @@ export const FieldsConstructor = ({
           defaultValue: field.default,
           erroForm: field.important && errorForm?.fieldId === field.id,
           important: field.important,
+          multiline: type === 'textarea',
           onChangeCallback: (value: string | number) => {
             handleFieldChange(field.name!, value);
           },

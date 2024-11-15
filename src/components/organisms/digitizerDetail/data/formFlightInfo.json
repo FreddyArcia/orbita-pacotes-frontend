@@ -35,8 +35,8 @@
   {
     "id": 5,
     "subGroup": { "label": "Data de Partida" },
-    "label": "Data do Voo (Ida)",
-    "name": "flight_outbound_flight_date",
+    "label": "Data do Voo",
+    "name": "flight_take_off_date",
     "type": "date",
     "columnSize": 3,
     "default": ""
@@ -44,56 +44,48 @@
   {
     "id": 6,
     "label": "Hora de Partida",
-    "name": "flight_outbound_takeoff_time",
+    "name": "flight_take_off_time",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
   {
     "id": 7,
-    "label": "Código do Aeroporto de Partida",
-    "name": "flight_departure_airport_code",
+    "label": "Código do Aeroporto",
+    "name": "flight_take_off_airport_code",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
   {
     "id": 8,
-    "label": "Classe de Voo (Ida)",
-    "name": "flight_outbound_flight_class",
+    "label": "Classe de Voo",
+    "name": "flight_take_off_flight_class",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
   {
     "id": 9,
-    "label": "Bagagem (Ida)",
-    "name": "flight_outbound_baggage_weight",
+    "label": "Bagagem",
+    "name": "flight_take_off_baggage_weight",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
   {
     "id": 10,
-    "label": "Tarifa (Ida)",
-    "name": "flight_outbound_kind_flight_fare",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 11,
-    "label": "Preço (Ida)",
-    "name": "flight_outbound_price",
+    "label": "Preço",
+    "name": "flight_take_off_price",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
 
   {
-    "id": 12,
+    "id": 11,
     "subGroup": {
-      "label": "Escalas (Ida)"
+      "label": "Escalas"
     },
     "label": "",
     "name": "",
@@ -102,97 +94,41 @@
     "default": ""
   },
   {
-    "id": 13,
+    "id": 12,
     "subGroup": {
-      "name": "flight_outbound_scale",
+      "name": "flight_scale",
       "isPossibleAdd": true,
       "fieldQuantity": 4
     },
-    "label": "escala (Ida)",
-    "name": "flight_outbound_scale",
+    "label": "escala",
+    "name": "flight_scale",
     "type": "key",
     "columnSize": 3,
     "default": ""
   },
 
   {
-    "id": 14,
+    "id": 13,
     "subGroup": { "label": "Data de Chegada" },
-    "label": "Data do Voo (Volta)",
-    "name": "flight_inbound_flight_date",
+    "label": "Data do Voo",
+    "name": "flight_landing_date",
     "type": "date",
     "columnSize": 3,
     "default": ""
   },
   {
-    "id": 15,
+    "id": 14,
     "label": "Hora de Chegada",
-    "name": "flight_inbound_landing_time",
+    "name": "flight_landing_time",
     "type": "text",
     "columnSize": 3,
     "default": ""
   },
   {
-    "id": 16,
-    "label": "Código do Aeroporto de Chegada",
-    "name": "flight_arrival_airport_code",
+    "id": 15,
+    "label": "Código do Aeroporto",
+    "name": "flight_landing_airport_code",
     "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 17,
-    "label": "Classe de Voo (Volta)",
-    "name": "flight_inbound_flight_class",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 18,
-    "label": "Bagagem (Volta)",
-    "name": "flight_inbound_baggage_weight",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 19,
-    "label": "Tarifa (Volta)",
-    "name": "flight_inbound_kind_flight_fare",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 20,
-    "label": "Preço (Volta)",
-    "name": "flight_inbound_price",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 21,
-    "subGroup": {
-      "label": "Escalas (Volta)"
-    },
-    "label": "",
-    "name": "",
-    "type": "key",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 22,
-    "subGroup": {
-      "name": "flight_inbound_scale",
-      "isPossibleAdd": true,
-      "fieldQuantity": 4
-    },
-    "label": "escala (Volta)",
-    "name": "flight_inbound_scale",
-    "type": "key",
     "columnSize": 3,
     "default": ""
   }

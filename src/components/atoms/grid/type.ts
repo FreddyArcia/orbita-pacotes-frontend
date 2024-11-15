@@ -37,4 +37,5 @@ export interface GridAtomProps {
   p_xs?: number;
   gap?: number;
   className?: string;
+  ref?: ((instance: HTMLDivElement | null) => void) | React.RefObject<HTMLDivElement> | null | undefined
 };

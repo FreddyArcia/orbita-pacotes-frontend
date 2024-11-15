@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "subGroup": {
+      "label": "Escala",
+      "name": "flight_scale",
+      "isPossibleDelete": true,
+      "fieldQuantity": 5
+    },
+    "label": "Escala - Data do Voo",
+    "name": "flight_scale_flight_date",
+    "type": "date",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 2,
+    "label": "Escala - Hora de Partida",
+    "name": "flight_scale_takeoff_time",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 3,
+    "label": "Escala - Código do Aeroporto",
+    "name": "flight_scale_airport_code",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 4,
+    "label": "Escala - Classe de Voo",
+    "name": "flight_scale_flight_class",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  },
+  {
+    "id": 5,
+    "label": "Escala - Bagagem",
+    "name": "flight_scale_baggage_weight",
+    "type": "text",
+    "columnSize": 3,
+    "default": ""
+  }
+]

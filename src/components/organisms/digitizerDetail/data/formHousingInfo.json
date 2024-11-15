@@ -2,7 +2,7 @@
   {
     "id": 1,
     "label": "Nome",
-    "name": "hotel_name",
+    "name": "hotel_hotel_name",
     "type": "text",
     "columnSize": 3,
     "default": ""

@@ -44,8 +44,10 @@ export const DigitizerOrganism = () => {
                   length={20}
                   tableStyle="table"
                   rowData={gridData! ?? []}
-                  mainColDefs={colDefs(gridData!, () =>
-                    handleGetDigitizers(setGridData)
+                  mainColDefs={colDefs(
+                    gridData!,
+                    (action) =>
+                      action === "delete" && handleGetDigitizers(setGridData)
                   )}
                   onCellClicked={(e) => {
                     if (

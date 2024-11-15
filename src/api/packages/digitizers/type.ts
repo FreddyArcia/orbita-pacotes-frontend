@@ -15,6 +15,7 @@ export interface GetDigitizersData {
   updated_at: string;
   validated_at: string;
   number_of_files: number;
+  object_id: Array<string>
   file_name: string;
   file_type: string;
   bucket_name: string;
@@ -157,7 +158,7 @@ export interface DigitizerFlightData {
   inbound_kind_flight_fare: string;
   inbound_landing_time: string;
   inbound_price: string;
-  inbound_scale: string;
+  scale: string;
   location: string;
   outbound_baggage_weight: string;
   outbound_flight_class: string;

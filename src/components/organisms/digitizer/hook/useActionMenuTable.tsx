@@ -1,8 +1,14 @@
 // import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
+import {
+  delete_parser_result,
+  get_parsed_files,
+} from "@/api/packages/digitizers";
 import { GetDigitizersData } from "@/api/packages/digitizers/type";
+import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 import { useCourier } from "@/lib/CourierContext";
+import { fetchAndDownloadFile } from "@/utils";
 
-export type ActionType = "download" | "off";
+export type ActionType = "download" | "delete";
 
 export const useActionMenuTable = ({
   digitizer_uuid,
@@ -33,21 +39,75 @@ export const useActionMenuTable = ({
       setAnchorEl!(null);
     }
     const preData = {
-      digitizer_uuid,
-      object_id: calData.request_uuid,
+      object_ids: calData.object_id,
+      request_uuid: calData.request_uuid,
       bucket_name: calData.bucket_name,
     };
-    console.log("[handleDownload] [preData]", preData);
     onCallBack("download", digitizer_uuid);
     setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
-    showSnackbar(`A reserva foi desassociada com sucesso à coleção.`);
-    // await get_collection_file({ data: preData }).then((response) => {
-    //   const repData = response.data as GetCollectionFileResponse;
-    //   fetchAndDownloadFile(repData.signed_url, calData.name.split('/')[3])
-    // });
+
+    await get_parsed_files(preData).then((response) => {
+      const repData = response.data as Array<{
+        url: string;
+        file_name: string;
+      }>;
+      if (repData) {
+        showSnackbar(`O documento está a ser descarregado.`);
+        repData.forEach((item, index) => {
+          const prefixName = repData.length === index + 1 ? '' : `file_${index + 1}_${repData.length}_`
+          fetchAndDownloadFile(
+            item.url,
+            `${prefixName}${item.file_name}`
+          );
+        });
+      }
+    });
+  };
+  const handleDelete = async (calData: GetDigitizersData) => {
+    if (setAnchorEl) {
+      setAnchorEl!(null);
+    }
+    try {
+      const preData = {
+        request_uuid: calData.request_uuid,
+        bucket_name: calData.bucket_name,
+      };
+      const response = await delete_parser_result(preData);
+      if (response) {
+        onCallBack('delete', digitizer_uuid);
+        showSnackbar(`A reserva foi desassociada.`);
+        setCourier({ isOpen: false, type: "dialog", contentNode: undefined });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handleDeleteDialog = async (calData: GetDigitizersData) => {
+    setCourier({
+      isOpen: true,
+      type: "dialog",
+      size: 'small',
+      contentNode: (
+        <DialogTemplate
+          title="Eliminar digitalização de reserva?"
+          description="Esta ação será permanente."
+          textBtn="Eliminar"
+          actionBtnColor="warning"
+          onCallBack={() => handleDelete(calData)}
+          onCancelBack={() =>
+            setCourier({
+              isOpen: false,
+              type: "dialog",
+              contentNode: undefined,
+            })
+          }
+        />
+      ),
+    });
   };
 
   return {
     handleDownload,
+    handleDeleteDialog,
   };
 };

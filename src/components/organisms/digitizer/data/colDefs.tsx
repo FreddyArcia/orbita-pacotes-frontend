@@ -15,6 +15,12 @@ type ColDefsProps = (
   onCallBack: OnCallBack
 ) => ColDefsType[];
 
+function removeDuplicates(input: string): string {
+  const items = input.split(',');
+  const uniqueItems = Array.from(new Set(items.map(item => item.trim())));
+  return uniqueItems.join(', ');
+}
+
 export const colDefs: ColDefsProps = (data, onCallBack) => {
   const handleActionMenu = (e: any, data: GetDigitizersData[]) => {
     return (
@@ -32,7 +38,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       sortable: false,
       headerName: "",
       cellClass: "customCell",
-      minWidth: 60,
+      minWidth: 50,
       cellRenderer: (e) => {
         return handleActionMenu(e, data);
       },
@@ -57,12 +63,12 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
               cursor: "pointer",
             }}
           >
-            {e.value}
+            {removeDuplicates(e.value)}
           </TextAtom>
         </RowAtom>
       ),
-      minWidth: 160,
-      flex: 8,
+      minWidth: 280,
+      flex: 10,
     },
     {
       field: "state",
@@ -71,7 +77,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       headerName: "Estado",
       cellClass: "customCell",
       minWidth: 120,
-      flex: 4,
+      flex: 1,
       cellStyle: (params: any) => {
         const value: BudgetStatus = params.value;
         if (value === "in-progress") {
@@ -86,7 +92,25 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       sortable: true,
       headerName: "Tipo",
       cellClass: "customCell uppercase",
-      minWidth: 140,
+      minWidth: 150,
+      cellRenderer: (e) => (
+        <RowAtom alignItems="center" gap={1}>
+          <IconAtom
+            icon={e.data.number_of_files > 1 ? "many-files" : "one-file"}
+            color="#78858C"
+          />
+          <TextAtom
+            style={{
+              width: "calc(100% - 24px)",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              cursor: "pointer",
+            }}
+          >
+            {removeDuplicates(e.value)}
+          </TextAtom>
+        </RowAtom>
+      ),
       flex: 4,
     },
     {
@@ -96,7 +120,7 @@ export const colDefs: ColDefsProps = (data, onCallBack) => {
       cellClass: "customCell",
 
       cellRenderer: (e) => uxDateFormat(e.value, true),
-      minWidth: 120,
+      minWidth: 150,
       flex: 3,
     },
   ];

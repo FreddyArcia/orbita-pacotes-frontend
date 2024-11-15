@@ -1,68 +1,52 @@
-import {
-  ButtonAtom,
-  CardAtom,
-  ContainerAtom,
-  GridAtom,
-  IconGoBack,
-  TextAtom,
-  TitleAtom,
-} from "../../atoms";
-import { FilesList } from "./components/filesList";
-import { FormModule } from "@/components/molecules";
+import { CircularProgress } from "@mui/material";
 import { useDigitizerDetail } from "./hooks/useDigitizerDetail";
+import { Suspense, lazy } from "react";
+import { ContainerAtom, GridAtom, TextAtom } from "@/components/atoms";
+
+const RenderDigitizerDetail = lazy(
+  () => import("./components/renderDigitizerDetail")
+);
+
+const RenderLoading = () => {
+  return (
+    <ContainerAtom>
+      <GridAtom p={2}>
+        <CircularProgress />
+      </GridAtom>
+    </ContainerAtom>
+  );
+};
+
+const NotData = () => {
+  return (
+    <ContainerAtom>
+      <GridAtom
+        style={{ minHeight: "20vh" }}
+        alignItems="center"
+        justifyContent="center"
+        p={2}
+      >
+        <TextAtom>Not Data</TextAtom>
+      </GridAtom>
+    </ContainerAtom>
+  );
+};
 
 export const DigitizerDetailOrganism = () => {
-  const {
-    filesData,
-    loading,
-    request_uuid,
-    defaultFormData,
-    deleteDialog,
-    handleFormGroups,
-    validateFieldsDialog,
-  } = useDigitizerDetail();
+  const props = useDigitizerDetail();
+  const { request_uuid, defaultFormData, loading, error } = props;
 
-  if (!request_uuid || !defaultFormData) {
-    return;
+  if (loading && !defaultFormData) {
+    return <RenderLoading />;
+  }
+  if (error || !request_uuid) {
+    return <NotData />;
   }
 
   return (
-    <ContainerAtom>
-      <GridAtom p={2} gap={8}>
-        <TitleAtom startIcon={<IconGoBack url="/digitizer" />} type="h1">
-          Nova reserva
-        </TitleAtom>
-        {filesData && <FilesList {...filesData} />}
-        <FormModule
-          error={null}
-          actionBtnLabel="Validar"
-          onCallBack={validateFieldsDialog}
-          externalAction={
-            <ButtonAtom
-              onClick={() => deleteDialog()}
-              className="linkStyle"
-              style={{ color: "#D82F39" }}
-            >
-              Apagar nova reserva
-            </ButtonAtom>
-          }
-          onChangeSmartGroup={handleFormGroups}
-          groupsFields={defaultFormData}
-          externalApproval={true}
-          info={
-            <GridAtom gap={4}>
-              <TitleAtom type="h1">Observações</TitleAtom>
-              <CardAtom>
-                <GridAtom p={2}>
-                  <TextAtom>IMPORTANTE: Info...</TextAtom>
-                </GridAtom>
-              </CardAtom>
-            </GridAtom>
-          }
-          loading={loading}
-        />
-      </GridAtom>
-    </ContainerAtom>
+    <Suspense fallback={<RenderLoading />}>
+      <RenderDigitizerDetail {...{ ...props, defaultFormData }} />
+    </Suspense>
   );
 };
 

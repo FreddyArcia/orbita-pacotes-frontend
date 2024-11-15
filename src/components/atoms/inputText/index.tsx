@@ -1,27 +1,9 @@
 import { TextField } from "@mui/material";
-import {
-  HTMLInputTypeAttribute,
-  ReactElement,
-  useEffect,
-  useState,
-} from "react";
+import { ReactElement, useEffect, useRef, useState } from "react";
 import "./style.css";
-import { FieldsStructure } from "@/components/molecules/form/type";
 import { validateField } from "@/components/molecules/form/lib/validateFields";
+import { InputAtomProps } from "./type";
 
-export type InputAtomProps = {
-  field: Partial<FieldsStructure>;
-  cleanValue?: boolean;
-  type?: HTMLInputTypeAttribute;
-  disabled?: boolean;
-  onChangeCallback: (value: string | number) => void | undefined;
-  erroForm?: boolean;
-  defaultValue?: any;
-  style?: React.CSSProperties | undefined;
-  multiline?: boolean;
-  rows?: number;
-  variant?: "main" | "ghost";
-};
 export const InputTextAtom = ({
   field,
   type,
@@ -38,9 +20,12 @@ export const InputTextAtom = ({
   const [value, setValue] = useState(defaultValue ?? "");
   const [helperText, setHelperText] = useState("");
   const { name, placeholder, minlength, maxlength, important, id } = field;
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setValue(defaultValue ?? "");
+    if (defaultValue !== undefined) {
+      setValue(defaultValue);
+    }
   }, [defaultValue]);
 
   useEffect(() => {
@@ -50,11 +35,11 @@ export const InputTextAtom = ({
     }
   }, [erroForm, cleanValue]);
 
-  const validationAction = async (value: string | number) => {
-    setValue(value);
+  const validationAction = async (newValue: string | number) => {
+    setValue(newValue);
     const validateError = await validateField({
       field,
-      value,
+      value: newValue,
     });
     if (validateError) {
       setError(true);
@@ -63,12 +48,20 @@ export const InputTextAtom = ({
       setHelperText("");
       setError(false);
     }
-    // important && value == "" ? setError(true) : setError(false);
-    onChangeCallback(value);
+    onChangeCallback(newValue);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    if (newValue.length <= (maxlength ?? 60)) {
+      setValue(newValue);
+      validationAction(newValue);
+    }
   };
 
   return (
     <TextField
+      inputRef={inputRef}
       style={style}
       className={`customTextField ${multiline ? "TextArea" : ""} ${
         variant ?? "main"
@@ -76,20 +69,12 @@ export const InputTextAtom = ({
       error={error}
       helperText={helperText}
       multiline={multiline}
-      rows={multiline && variant !== "ghost" ? 4 : undefined}
+      rows={multiline && variant !== "ghost" ? 9 : undefined}
       type={type ?? "text"}
       inputProps={{ max: maxlength ?? 60, min: minlength ?? 0 }}
       id={id?.toString() ?? ""}
       name={name ?? ""}
-      onChange={(e) => {
-        if (e.target.value.length <= (maxlength ?? 60)) {
-          setValue(e.target.value);
-          validationAction(e.target.value);
-        }
-      }}
-      // onBlur={(e) => {
-      //    validationAction(e.target.value);
-      // }}
+      onChange={handleChange}
       value={
         type === "number" && maxlength && value > maxlength ? maxlength : value
       }

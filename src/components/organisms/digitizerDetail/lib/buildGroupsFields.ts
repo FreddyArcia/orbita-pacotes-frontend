@@ -69,7 +69,16 @@ export const buildGroupsFields = async ({
       groupName: "terms_Info",
       isSmartGroup: true,
     });
-    return cancellationTermsInfo;
+    const observationInfo = addGroupFields({
+      groupsFields: cancellationTermsInfo,
+      quantity: quantity.observations,
+      newData: handleNewData("observations"),
+      title: "Observações",
+      subTitle: "",
+      groupName: "observations_Info",
+      isSmartGroup: false,
+    });
+    return observationInfo;
   } catch (error) {
     console.error(error);
     return null;

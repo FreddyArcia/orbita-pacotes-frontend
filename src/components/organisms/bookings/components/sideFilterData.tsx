@@ -1,12 +1,5 @@
-import {
-  CardAtom,
-  DateInputsAtom,
-  GridAtom,
-  LabelAtom,
-  TitleAndActionBtnAtom,
-} from "@/components/atoms";
+import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
 import useSideFilterData from "@/components/atoms/table/hooks/useSideFilterData";
-import { FilterType } from "@/components/atoms/table/type";
 import { stateOptions } from "../lib";
 import { uxDateFormat } from "@/utils";
 import { useMemo } from "react";
@@ -15,12 +8,19 @@ import {
   FilterBySelect,
   FilterByReference,
 } from "@/components/atoms/table/filters";
+import { FilterByDateRange } from "@/components/atoms/table/filters/filterByDateRange";
+import { GetBookingsData } from "@/api/packages/bookings/type";
+import { AgGridReact } from "ag-grid-react";
 
-export const SideFilterData = <T extends { state?: string; booking?: string }>({
+export const SideFilterData = ({
   setGridData,
   mainGridData,
   gridRef,
-}: FilterType<T>) => {
+}: {
+  setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[] | null>>;
+  gridRef: React.RefObject<AgGridReact<any>>;
+  mainGridData: GetBookingsData[];
+}) => {
   const {
     width,
     originalData,
@@ -28,6 +28,7 @@ export const SideFilterData = <T extends { state?: string; booking?: string }>({
     onFilterBySelect,
     onFilterByTextBox,
     onFilterByCheckBox,
+    onFilterByDateRange,
   } = useSideFilterData(setGridData, gridRef, mainGridData);
 
   if (width <= 768) {
@@ -41,7 +42,7 @@ export const SideFilterData = <T extends { state?: string; booking?: string }>({
   }, [originalData]);
 
   return (
-    <CardAtom style={{ position: "sticky", top: 20 }}>
+    <CardAtom style={{ position: "sticky", top: 20, overflow: "initial", zIndex: 9 }}>
       <GridAtom p={3} gap={4}>
         <GridAtom>
           <TitleAndActionBtnAtom
@@ -65,27 +66,15 @@ export const SideFilterData = <T extends { state?: string; booking?: string }>({
             onChangeCallback={onFilterBySelect}
             name="Data de"
             options={dateOptions}
-            columnName={"booking"}
+            columnName={"created_at"}
           />
-
-          <GridAtom direction="row" gap={2}>
-            <GridAtom style={{ flex: 1 }}>
-              <LabelAtom htmlFor="">Desde</LabelAtom>
-              <DateInputsAtom
-                onChangeCallback={(value) => {
-                  console.info(value);
-                }}
-              />
-            </GridAtom>
-            <GridAtom style={{ flex: 1 }}>
-              <LabelAtom htmlFor="">Até</LabelAtom>
-              <DateInputsAtom
-                onChangeCallback={(value) => {
-                  console.info(value);
-                }}
-              />
-            </GridAtom>
-          </GridAtom>
+        
+          <FilterByDateRange
+            onChangeCallback={onFilterByDateRange}
+            nameFrom="Desde"
+            nameTo="Até"
+            columnName={"created_at"}
+          />
         </GridAtom>
       </GridAtom>
     </CardAtom>

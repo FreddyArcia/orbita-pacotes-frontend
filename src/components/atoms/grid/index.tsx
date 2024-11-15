@@ -24,18 +24,20 @@ export const GridAtom = ({
   p_xs,
   gap,
   className,
+  ref,
 }: GridAtomProps) => {
-  const {width} = useWindowSize()
+  const { width } = useWindowSize();
 
   const determinePadding = () => {
     if (width >= 1200 && p_lg) return p_lg;
     if (width >= 992 && p_md) return p_md;
     if (width >= 768 && p_sm) return p_sm;
     if (width < 768 && p_xs) return p_xs;
-    return p; 
+    return p;
   };
   return (
     <Grid
+      ref={ref}
       gap={gap ?? 0}
       p={determinePadding()}
       pt={pt}

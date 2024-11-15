@@ -21,8 +21,8 @@ export const useRenderGroup = (groupFields: GroupFields, index: number) => {
     const { title, smartGroup } = groupFields;
     if (!title) return false;
     if (smartGroup) {
-      const { isFirstItem, isSmartGroup } = smartGroup;
-      if (isSmartGroup && !isFirstItem) return false;
+      const { isFirstItem } = smartGroup;
+      if ( !isFirstItem) return false;
     }
     return true;
   };
@@ -32,7 +32,7 @@ export const useRenderGroup = (groupFields: GroupFields, index: number) => {
     onChangeSmartGroup: OnChangeSmartGroup
   ) => {
     const group = fieldInfo.groupName.split("_")[0];
-    const id = fieldInfo.ref_id.split("-")[2];
+    const id = fieldInfo.ref_id;
     const regex = new RegExp(`^${group}_.+_${id}$`);
 
     if (onChangeSmartGroup) {

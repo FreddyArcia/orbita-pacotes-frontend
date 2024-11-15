@@ -2,7 +2,7 @@
   {
     "id": 1,
     "label": "Descrição",
-    "name": "service_decription",
+    "name": "service_description",
     "type": "text",
     "columnSize": 3,
     "default": ""
@@ -18,7 +18,7 @@
   {
     "id": 3,
     "label": "Data",
-    "name": "service_date",
+    "name": "service_service_date",
     "type": "date",
     "columnSize": 3,
     "default": ""

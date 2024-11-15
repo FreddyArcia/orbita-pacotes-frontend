@@ -2,7 +2,7 @@
   {
     "id": 1,
     "label": "Descrição",
-    "name": "terms_decription",
+    "name": "terms_terms_description",
     "type": "text",
     "columnSize": 3,
     "default": ""

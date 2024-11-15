@@ -31,6 +31,7 @@ export const handleGroupsFields = async ({
           guest: 0,
           service: 0,
           terms: 0,
+          observations: 0,
         };
 
         let addSubGroupData = [
@@ -39,14 +40,9 @@ export const handleGroupsFields = async ({
             groupIndex: 0,
             subGroupsStructure: [
               {
-                subGroupName: "flight_outbound_scale",
+                subGroupName: "flight_scale",
                 quantity: 0,
-                structureData: handleNewSubData("flight_outbound_scale"),
-              },
-              {
-                subGroupName: "flight_inbound_scale",
-                quantity: 0,
-                structureData: handleNewSubData("flight_inbound_scale"),
+                structureData: handleNewSubData("flight_scale"),
               },
             ],
           },
@@ -67,17 +63,12 @@ export const handleGroupsFields = async ({
               if (groupName === "flight") {
                 processed_json[`${groupName}_data`].forEach(
                   (flight, flightInx) => {
-                    let inboundMaxNQ = 0;
-                    let outboundMaxNQ = 0;
+                    let maxNQ = 0;
 
                     Object.keys(flight).forEach((flightKey) => {
-                      if (flightKey.startsWith("inbound_scale")) {
-                        const nQ = Number(flightKey.split("_")[2]);
-                        if (nQ > inboundMaxNQ) inboundMaxNQ = nQ;
-                      }
-                      if (flightKey.startsWith("outbound_scale")) {
-                        const nQ = Number(flightKey.split("_")[2]);
-                        if (nQ > outboundMaxNQ) outboundMaxNQ = nQ;
+                      if (flightKey.startsWith("scale")) {
+                        const nQ = Number(flightKey.split("_")[1]);
+                        if (nQ > maxNQ) maxNQ = nQ;
                       }
                     });
 
@@ -89,11 +80,8 @@ export const handleGroupsFields = async ({
 
                     if (flightGroup) {
                       flightGroup.subGroupsStructure.forEach((subGroup) => {
-                        if (subGroup.subGroupName === "flight_outbound_scale") {
-                          subGroup.quantity = outboundMaxNQ;
-                        }
-                        if (subGroup.subGroupName === "flight_inbound_scale") {
-                          subGroup.quantity = inboundMaxNQ;
+                        if (subGroup.subGroupName === "flight_scale") {
+                          subGroup.quantity = maxNQ;
                         }
                       });
                     }

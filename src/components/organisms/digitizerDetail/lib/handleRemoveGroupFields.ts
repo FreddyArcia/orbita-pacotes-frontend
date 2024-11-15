@@ -40,7 +40,7 @@ export const handleRemoveGroupFields = async ({
           smartGroup: {
             ...group.smartGroup,
             isFirstItem: group.id === id! + 1,
-            ref_id: `smart-item-${newIndex}`,
+            ref_id: `${newIndex}`,
           },
         };
       } else if (!isFirstItem && isLastItem) {
@@ -66,7 +66,7 @@ export const handleRemoveGroupFields = async ({
           groupName: `${splitGroupName.join("_")}_${newIndex}`,
           smartGroup: {
             ...group.smartGroup,
-            ref_id: `smart-item-${newIndex}`,
+            ref_id: `${newIndex}`,
           },
         };
       }

@@ -10,7 +10,6 @@ export const ActionMenuTable = ({
   data,
   id,
   onCallBack,
-  fullItemData,
 }: {
   id?: string;
   data?: GetDigitizersData[];
@@ -26,7 +25,7 @@ export const ActionMenuTable = ({
     setAnchorEl(null);
   };
 
-  const { handleDownload } = useActionMenuTable({
+  const { handleDownload, handleDeleteDialog } = useActionMenuTable({
     digitizer_uuid: id!,
     onCallBack: onCallBack,
     setAnchorEl,
@@ -53,14 +52,14 @@ export const ActionMenuTable = ({
         onClose={handleClose}
         MenuListProps={{
           "aria-labelledby": "basic-button",
-        }} 
+        }}
       >
         <MenuItem onClick={() => handleDownload(itemSelected!)}>
           Download de ficheiros
         </MenuItem>
         <MenuItem
           style={{ width: "100%" }}
-          onClick={() => console.info({ itemSelected, fullItemData })}
+          onClick={() => handleDeleteDialog(itemSelected!)}
         >
           Apagar
         </MenuItem>

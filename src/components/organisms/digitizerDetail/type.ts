@@ -4,6 +4,15 @@ import {
   GetCollectionsData,
   GetCollectionsDetailsData,
 } from "@/api/packages/collections/type";
+import {
+  DigitizerDetailFiles,
+  DigitizerDetailParser,
+} from "@/api/packages/digitizers/type";
+import {
+  GroupFields,
+  OnChangeSmartGroupValue,
+  PreDataType,
+} from "@/components/molecules/form/type";
 
 export type CollectionListVariant =
   | "selected-by-clients"
@@ -82,7 +91,7 @@ export interface HeaderRenderActionsProps {
   actionsList: Array<HeaderActionsType>;
   variant: HeaderVariant;
   onCallBack: (actionName: HeaderActionsType, value?: BudgetStatus) => void;
-  closeMenu?: () => void
+  closeMenu?: () => void;
 }
 
 export interface CollectionsSectionProps {
@@ -96,4 +105,14 @@ export interface CollectionsSectionProps {
     ids: Array<string>;
     variant?: CollectionListVariant;
   }) => void;
+}
+
+export interface RenderDigitizerDetailProps {
+  parserResultData: DigitizerDetailParser | null;
+  filesData: DigitizerDetailFiles | null;
+  loading: boolean;
+  defaultFormData: GroupFields[] | null;
+  deleteDialog: (request_uuid: string, bucket_name: string) => void;
+  handleFormGroups: (value: OnChangeSmartGroupValue) => Promise<void>;
+  validateFieldsDialog: (data: PreDataType) => void;
 }

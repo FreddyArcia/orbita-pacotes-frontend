@@ -4,12 +4,13 @@ import formFlightInfo from "../data/formFlightInfo.json";
 import formGatewayInfo from "../data/formGatewayInfo.json";
 import formServiceInfo from "../data/formServiceInfo.json";
 import formTermsInfo from "../data/formTermsInfo.json";
+import formObservation from "../data/formObservation.json";
 import {
   GroupFields,
   OnChangeSmartGroupValue,
 } from "@/components/molecules/form/type";
 
-export type GroupName = "hotel" | "guest"| "flight" | "service" | "terms";
+export type GroupName = "hotel" | "guest"| "flight" | "service" | "terms" | 'observations';
 
 export const handleNewData = (groupName: GroupName) => {
   switch (groupName) {
@@ -27,6 +28,9 @@ export const handleNewData = (groupName: GroupName) => {
     }
     case "terms": {
       return formTermsInfo;
+    }
+    case 'observations': {
+      return formObservation;
     }
   }
 };

@@ -1,57 +1,7 @@
 [
+
   {
     "id": 1,
-    "title": "Informações Gerais",
-    "groupName": "general_info",
-    "fields": [
-      {
-        "id": 1,
-        "label": "Código de Referência DataSync",
-        "name": "general_datasync_ref_1",
-        "type": "text",
-        "columnSize": 3,
-        "default": ""
-      },
-      {
-        "id": 2,
-        "label": "Código de reserva",
-        "name": "general_booking_ref_1",
-        "type": "text",
-        "columnSize": 3,
-        "default": ""
-      },
-      {
-        "id": 3,
-        "label": "Operadora",
-        "name": "general_operator_1",
-        "type": "text",
-        "columnSize": 3,
-        "default": ""
-      },
-      {
-        "id": 4,
-        "label": "Data de criação de reserva",
-        "name": "general_created_at_1",
-        "type": "date",
-        "columnSize": 3,
-        "default": ""
-      },
-      {
-        "id": 5,
-        "label": "Data de criação de reserva",
-        "name": "general_state_1",
-        "type": "select",
-        "columnSize": 3,
-        "options": [
-          { "option": "Ativo", "value": "active" },
-          { "option": "Inativo", "value": "inactive" }
-        ],
-        "default": "active"
-      }
-    ]
-  },
-  {
-    "id": 2,
     "title": "Dados da agência",
     "groupName": "agent_info",
     "fields": [
@@ -73,6 +23,14 @@
       },
       {
         "id": 3,
+        "label": "Telefone do agente",
+        "name": "agent_phone_1",
+        "type": "phone",
+        "columnSize": 3,
+        "default": ""
+      },
+      {
+        "id": 4,
         "label": "Telefone do cliente",
         "name": "agent_client_phone_1",
         "type": "phone",
@@ -82,7 +40,7 @@
     ]
   },
   {
-    "id": 3,
+    "id": 2,
     "title": "Informações pessoais de titular",
     "groupName": "owner_info",
     "fields": [
@@ -145,7 +103,7 @@
     ]
   },
   {
-    "id": 4,
+    "id": 3,
     "groupName": "tax_info",
     "title": "Informações fiscais de titular",
     "fields": [
@@ -467,26 +425,10 @@
     ]
   },
   {
-    "id": 5,
+    "id": 4,
     "title": "Informações de pagamento",
     "groupName": "payment_info",
     "fields": [
-      {
-        "id": 1,
-        "label": "Valor Pendente",
-        "name": "payment_pending_value_1",
-        "type": "number",
-        "columnSize": 3,
-        "default": ""
-      },
-      {
-        "id": 2,
-        "label": "Tipo de Pagamento",
-        "name": "payment_type_1",
-        "type": "text",
-        "columnSize": 3,
-        "default": ""
-      },
       {
         "id": 3,
         "label": "Preço (PVP)",

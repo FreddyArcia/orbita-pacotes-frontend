@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "label": "",
+    "name": "observations_observation_description",
+    "type": "textarea",
+    "columnSize": 12,
+    "default": "",
+    "maxlength": 999999
+  }
+]

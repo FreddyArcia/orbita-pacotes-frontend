@@ -133,7 +133,7 @@ export interface PackageFlight {
   id: number;
   price: number | string;
   currency: string;
-  option_type: string;
+  option_type?: string | null;
   outbound_flight: FlightDetails;
   multi_flight?: Array<FlightDetails> | null;
   inbound_flight: FlightDetails;
@@ -161,6 +161,8 @@ export interface Scales {
   baggage_weight: string;
   flight_time: string;
   flight_class: string;
+  flight_date: string;
+  airport_code: string;
   kind_flight_fare: string;
   flight_dates: FlightDates;
 }

@@ -24,7 +24,6 @@ export const FormModule = ({
   const [preData, setPreData] = useState<PreDataType | null>(null);
   const [error, setError] = useState<ErrorFrormType[] | null>(externalError);
 
-
   const visibleGroups = useGroupVisibility({
     groupsFields,
     keys: keysList ?? [],

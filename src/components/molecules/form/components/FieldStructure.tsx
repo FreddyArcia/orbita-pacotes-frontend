@@ -104,12 +104,12 @@ export const FieldStructure = ({
                 : `100%`,
           }}
         >
-          <LabelAtom
+          {field.label && field.label.length !== 0 &&<LabelAtom
             htmlFor={`${groupId}${field.id}_${field.name}_${index + 1}`}
             important={field.important}
           >
             {field.label}
-          </LabelAtom>
+          </LabelAtom>}
           {children}
         </GridAtom>
       )}

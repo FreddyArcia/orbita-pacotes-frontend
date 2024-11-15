@@ -65,7 +65,7 @@ const addGroupFields = ({
       id: Math.max(...groupsFields.map((group) => group.id)) + index + 1,
       smartGroup: {
         uuid: v4(),
-        ref_id: `smart-item-${index + 1}`,
+        ref_id: `${index + 1}`,
         ref_name: groupName ?? "",
         isLastItem: index + 1 === quantity,
         isFirstItem: index === 0,
@@ -79,7 +79,7 @@ const addGroupFields = ({
       title: title ?? "Passageiros",
       subTitle: subTitle
         ? `${subTitle} ${index + 1}`
-        : `Passageiro ${index + 1}`,
+        : undefined,
 
       fields: newFields,
     };

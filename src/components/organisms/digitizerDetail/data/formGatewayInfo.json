@@ -1,35 +1,8 @@
 [
   {
-    "id": 1,
-    "label": "Título",
-    "name": "guest_title",
-    "type": "select",
-    "placeholder": "e.g. Sra",
-    "columnSize": 3,
-    "options": [
-      {
-        "option": "Sr",
-        "value": "sr"
-      },
-      {
-        "option": "Sra",
-        "value": "sra"
-      }
-    ],
-    "default": ""
-  },
-  {
     "id": 2,
     "label": "Nome",
-    "name": "guest_name",
-    "type": "text",
-    "columnSize": 3,
-    "default": ""
-  },
-  {
-    "id": 3,
-    "label": "Seguro",
-    "name": "guest_insurance",
+    "name": "guest_guest_name",
     "type": "text",
     "columnSize": 3,
     "default": ""
@@ -37,7 +10,7 @@
   {
     "id": 5,
     "label": "Sexo",
-    "name": "guest_sex",
+    "name": "guest_guest_sex",
     "type": "select",
     "columnSize": 3,
     "important": false,
@@ -57,7 +30,7 @@
   {
     "id": 6,
     "label": "Nacionalidade",
-    "name": "guest_nationality",
+    "name": "guest_guest_nationality",
     "type": "select",
     "placeholder": "e.g. PT",
     "columnSize": 3,
@@ -315,7 +288,7 @@
   {
     "id": 7,
     "label": "Data de Nascimento",
-    "name": "guest_birthday",
+    "name": "guest_guest_birthday",
     "type": "date",
     "columnSize": 3,
     "default": ""
@@ -323,7 +296,7 @@
   {
     "id": 8,
     "label": "Telefone",
-    "name": "guest_company",
+    "name": "guest_guest_phone",
     "type": "phone",
     "columnSize": 3,
     "default": ""
@@ -331,7 +304,7 @@
   {
     "id": 9,
     "label": "E-mail",
-    "name": "guest_email",
+    "name": "guest_guest_email",
     "type": "email",
     "columnSize": 3,
     "default": ""

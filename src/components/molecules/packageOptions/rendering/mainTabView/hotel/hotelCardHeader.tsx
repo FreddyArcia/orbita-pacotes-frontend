@@ -56,7 +56,7 @@ export const HotelCardHeader = ({
       >
         <GridAtom style={{ flex: 2, minWidth: 150, maxHeight: 170 }}>
           <ImgAtom
-            url={hotel.image.length !== 0 ? hotel.image : TestImg}
+            url={hotel?.image && hotel?.image?.length! !== 0 ? hotel.image : TestImg}
             alt="Hotel Img"
             width={251}
             height={168}
@@ -66,7 +66,7 @@ export const HotelCardHeader = ({
           <GridAtom gap={1}>
             <HotelOperatorAndStarsAtom
               useTag={false}
-              starsCuantity={hotel.stars}
+              starsCuantity={hotel.stars ?? 0}
               title={hotel.hotel_name}
               layout={{starsInLineBreak: false}}
             />

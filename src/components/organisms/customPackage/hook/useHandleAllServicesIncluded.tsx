@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 interface PackageServices {
-  option_type: string;
+  option_type: string | null;
 }
 
 const useHandleAllServicesIncluded = (

@@ -1,0 +1,243 @@
+{
+  "data": {
+    "booking": {
+      "provider": null,
+      "created_at": "2024-11-18 12:16:35.701385",
+      "updated_at": "2024-11-18 12:16:35.701385",
+      "is_external": true,
+      "booking_uuid": "0d311ef8-fb28-45a4-9753-06dae484f076",
+      "provider_data": null,
+      "booking_status": null,
+      "provider_token": null,
+      "collection_uuid": null
+    },
+    "tax_data": [
+      {
+        "nif": "123456789",
+        "city": "Porto",
+        "name": "João",
+        "address": "Rua da x",
+        "company": "",
+        "country": "PT",
+        "zip_code": "1234-456",
+        "last_name": "Silva",
+        "tax_information": false
+      }
+    ],
+    "guest_data": [
+      {
+        "name": "João",
+        "email": "teste@teste.pt",
+        "title": null,
+        "company": null,
+        "birthday": "1985-05-12",
+        "insurance": null,
+        "last_name": "Silva",
+        "nationality": "PT"
+      },
+      {
+        "name": "Ana",
+        "email": "teste2@teste.pt",
+        "title": null,
+        "company": null,
+        "birthday": "1987-11-20",
+        "insurance": null,
+        "last_name": "Costa",
+        "nationality": "PT"
+      }
+    ],
+    "agency_data": [
+      {
+        "ref": "123456",
+        "name": "James Bond",
+        "phone": "987654321",
+        "client_phone": "9871234586"
+      }
+    ],
+    "collections": [],
+    "person_data": [
+      {
+        "name": "João",
+        "email": "teste@teste.pt",
+        "phone": "9871234586",
+        "company": "",
+        "birthday": "1985-05-12",
+        "zip_code": "1234-567",
+        "last_name": "Silva",
+        "collection_uuid": null
+      }
+    ],
+    "observations": [
+      {
+        "text": "Late Check-out Guarantee upon request (subject to availability)."
+      }
+    ],
+    "payment_dates": [],
+    "selected_data": {
+      "package_hotel": {
+        "hotel_stays": [
+          {
+            "id": 35,
+            "hotels": [
+              {
+                "id": 35,
+                "image": null,
+                "stars": null,
+                "token": null,
+                "hotel_name": "Gran Hotel Madrid",
+                "hotel_state": null,
+                "pension_type": null,
+                "distributions": [
+                  {
+                    "id": 35,
+                    "rooms": [
+                      {
+                        "id": 31,
+                        "price": null,
+                        "token": null,
+                        "currency": null,
+                        "room_type": "Deluxe Double Room",
+                        "pension_type": "Daily buffet breakfast"
+                      }
+                    ]
+                  }
+                ],
+                "hotel_address": "Calle Gran Vía, 12, 28013 Madrid, Spain",
+                "operator_name": null,
+                "hotel_description": null
+              }
+            ],
+            "check_in": "2024-11-10",
+            "check_out": "2024-11-14"
+          }
+        ]
+      },
+      "package_flight": [
+        {
+          "id": 26,
+          "price": 35,
+          "currency": "300.00",
+          "option_type": "Eur",
+          "multi_flight": null,
+          "inbound_flight": {
+            "id": 52,
+            "price": "ativo",
+            "token": null,
+            "currency": "150.00",
+            "flight_time": "Eur",
+            "flight_class": "16:00",
+            "flight_dates": {
+              "landing_data": {
+                "day": "Thursday",
+                "time": "18:45",
+                "location": "Madrid",
+                "airlineName": "TAP Air Portugal",
+                "flight_date": "2024-11-14",
+                "airport_code": "OPO",
+                "flight_number": null
+              },
+              "take_off_data": {
+                "day": "Thursday",
+                "time": "16:00",
+                "location": "Madrid",
+                "airlineName": "TAP Air Portugal",
+                "flight_date": "2024-11-14",
+                "airport_code": "MAD",
+                "flight_number": null
+              }
+            },
+            "baggage_weight": "Económica",
+            "kind_flight_fare": "1 peça de mão até 8 kg"
+          },
+          "outbound_flight": {
+            "id": 51,
+            "price": "ativo",
+            "token": null,
+            "currency": "150.00",
+            "flight_time": "Eur",
+            "flight_class": "07:00",
+            "flight_dates": {
+              "landing_data": {
+                "day": "Sunday",
+                "time": "10:10",
+                "location": "Porto",
+                "airlineName": "TAP Air Portugal",
+                "flight_date": "2024-11-10",
+                "airport_code": "MAD",
+                "flight_number": null
+              },
+              "take_off_data": {
+                "day": "Sunday",
+                "time": "07:00",
+                "location": "Porto",
+                "airlineName": "TAP Air Portugal",
+                "flight_date": "2024-11-10",
+                "airport_code": "OPO",
+                "flight_number": null
+              }
+            },
+            "baggage_weight": "Económica",
+            "kind_flight_fare": "1 peça de mão até 8 kg"
+          }
+        }
+      ],
+      "package_details": {
+        "currency": null,
+        "net_price": "200.00",
+        "price_pvp": "1200.00",
+        "total_price": null,
+        "product_code": null,
+        "commition_value": "150.00",
+        "committion_taxes": "0.00",
+        "commissionable_price": "1000.00",
+        "commition_percentage": "15.00",
+        "noncommissionable_price": "200.00"
+      },
+      "package_services": [
+        {
+          "id": 132,
+          "type": "Additional Service",
+          "image": null,
+          "price": "20.00",
+          "title": "Private parking",
+          "currency": null,
+          "description": "Private parking",
+          "option_type": null,
+          "selection_type": null
+        },
+        {
+          "id": 133,
+          "type": "Additional Service",
+          "image": null,
+          "price": "50.00",
+          "title": "Restaurant with tasting menu",
+          "currency": null,
+          "description": "Restaurant with tasting menu",
+          "option_type": null,
+          "selection_type": null
+        },
+        {
+          "id": 134,
+          "type": "Additional Service",
+          "image": null,
+          "price": "40.00",
+          "title": "Airport-hotel transfer",
+          "currency": null,
+          "description": "Airport-hotel transfer",
+          "option_type": null,
+          "selection_type": null
+        }
+      ]
+    },
+    "emission_conditions": [],
+    "cancellation_conditions": [
+      {
+        "amount": "0.00",
+        "date_to": null,
+        "penalty": "0",
+        "date_from": null,
+        "description": "Free up to 48 hours before check-in."
+      }
+    ]
+  }
+}

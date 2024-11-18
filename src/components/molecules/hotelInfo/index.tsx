@@ -51,7 +51,7 @@ export const HotelInfoMolecule = ({
   return (
     <GridAtom gap={2}>
       <HotelOperatorAndStarsAtom
-        starsCuantity={hotel.stars}
+        starsCuantity={hotel.stars ?? 0}
         useTag={!!operator}
         tagLabel={operator}
         title={hotel.hotel_name}

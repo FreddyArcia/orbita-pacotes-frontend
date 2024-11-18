@@ -5,7 +5,7 @@ import {
 } from "@/utils";
 import preBookingTestData from "../../testData/preBookingTestData.json";
 import getBookingData from "../../testData/getBooking.json";
-import getBookingDetailsData from "../../testData/getBookingDetails.json";
+import getBookingDetailsWithNulls from "../../testData/getBookingDetailsWithNulls.json";
 import {
   BookingRequirements,
   GetBookingDetailsResponse,
@@ -218,7 +218,7 @@ export const get_booking_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: { ...getBookingDetailsData.data } as GetBookingDetailsResponse,
+        data: { ...getBookingDetailsWithNulls.data } as GetBookingDetailsResponse,
       };
       return newData;
     }

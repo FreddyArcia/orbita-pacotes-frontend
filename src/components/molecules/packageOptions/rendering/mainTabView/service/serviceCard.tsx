@@ -74,7 +74,7 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
       >
         <GridAtom style={{ flex: 3, minWidth: 150, maxHeight: 170 }}>
           <ImgAtom
-            url={data[0]?.image.length !== 0 ? data[0]?.image : TestImg}
+            url={data[0]?.image && data[0]?.image.length !== 0 ? data[0]?.image : TestImg}
             alt="Hotel Img"
             width={251}
             height={168}

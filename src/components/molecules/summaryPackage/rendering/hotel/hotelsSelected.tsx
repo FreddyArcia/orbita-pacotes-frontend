@@ -19,7 +19,11 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
     <GridAtom gap={2} className="HotelStay">
       <GridAtom className="ImgContent" style={{ marginTop: 16 }}>
         <img
-          src={hotels[0].image.length > 0 ? hotels[0].image : TestImg}
+          src={
+            hotels[0]?.image && hotels[0].image.length > 0
+              ? hotels[0].image
+              : TestImg
+          }
           alt="IMG Operator Detail"
         />
       </GridAtom>
@@ -27,7 +31,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
         <HotelOperatorAndStarsAtom
           useTag={true}
           tagLabel={packData?.package_search?.availability_request.provider}
-          starsCuantity={hotels[0].stars}
+          starsCuantity={hotels[0].stars ?? 0}
           title={hotels[0].hotel_name}
         />
         {hotels[0].hotel_address.length > 0 && (
@@ -43,7 +47,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
             </span>
           }
         />
-        {hotels[0].hotel_state.length > 0 && (
+        {hotels[0].hotel_state && hotels[0].hotel_state.length > 0 && (
           <IconTextAtom
             icon={<VerifiedRoundedIcon />}
             label={hotels[0].hotel_state}

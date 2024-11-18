@@ -34,16 +34,16 @@ export const useBookingDetail = (
     if (!bookingData) return undefined;
     const { guest_data } = bookingData;
     const presetData = guest_data.map((guest: GuestData) => [
-      { option: "Título", value: guest.title },
-      { option: "Nome", value: `${guest.name} ${guest.last_name}` },
-      { option: "Seguro", value: guest.insurance },
+      { option: "Título", value: guest.title ?? "" },
+      { option: "Nome", value: `${guest.name ?? ""} ${guest.last_name ?? ""}` },
+      { option: "Seguro", value: guest.insurance ?? "" },
       { option: "Nacionalidade", value: guest.nationality },
       {
         option: "Data de Nascimento",
         value: uxDateFormat(guest.birthday, true),
       },
       { option: "Email", value: guest.email },
-      { option: "Empresa", value: guest.company },
+      { option: "Empresa", value: guest.company ?? "" },
       { option: "Sexo", value: "" },
       { option: "Telefone", value: "" },
       { option: "Tipo de documento", value: "" },
@@ -170,53 +170,62 @@ export const useBookingDetail = (
       {
         option: "Valor Pendente",
         value:
-          formatNumberWithCommas(Number(package_details.total_price)) + " €",
+          formatNumberWithCommas(Number(package_details.total_price ?? "0")) +
+          " €",
       },
       { option: "Tipo de Pagamento", value: "---" },
       {
         option: "Preço (PVP)",
-        value: formatNumberWithCommas(Number(package_details.price_pvp)) + " €",
+        value:
+          formatNumberWithCommas(Number(package_details.price_pvp ?? "0")) +
+          " €",
       },
       {
         option: "Comissionável",
         value:
-          formatNumberWithCommas(Number(package_details.commissionable_price)) +
-          "€",
+          formatNumberWithCommas(
+            Number(package_details.commissionable_price ?? "0")
+          ) + "€",
       },
       {
         option: "Não comissionável",
         value:
           formatNumberWithCommas(
-            Number(package_details.noncommissionable_price)
+            Number(package_details.noncommissionable_price ?? "0")
           ) + " €",
       },
       {
         option: "Comissão (%)",
         value:
           formatNumberWithCommas(
-            Number(package_details?.commition_percentage!)
+            Number(package_details?.commition_percentage ?? "0")
           ) + " %",
       },
       {
         option: "Comissão (€)",
         value:
-          formatNumberWithCommas(Number(package_details.commition_value)) +
-          " €",
+          formatNumberWithCommas(
+            Number(package_details.commition_value ?? "0")
+          ) + " €",
       },
       {
         option: "Imposto de comissão",
         value:
-          formatNumberWithCommas(Number(package_details.committion_taxes)) +
-          " €",
+          formatNumberWithCommas(
+            Number(package_details.committion_taxes ?? "0")
+          ) + " €",
       },
       {
         option: "Preço líquido",
-        value: formatNumberWithCommas(Number(package_details.net_price)) + " €",
+        value:
+          formatNumberWithCommas(Number(package_details.net_price ?? "0")) +
+          " €",
       },
       {
         option: "Preço total",
         value:
-          formatNumberWithCommas(Number(package_details.total_price)) + " €",
+          formatNumberWithCommas(Number(package_details.total_price ?? "0")) +
+          " €",
       },
     ];
     return presetData;
@@ -265,15 +274,15 @@ export const useBookingDetail = (
     const presetData = [
       {
         option: "Código de Referência DataSync",
-        value: booking.provider_token,
+        value: booking.provider_token ?? "",
       },
-      { option: "Código de reserva", value: booking.booking_uuid },
-      { option: "Operadora", value: booking.provider },
+      { option: "Código de reserva", value: booking.booking_uuid ?? "" },
+      { option: "Operadora", value: booking.provider ?? "" },
       {
         option: "Data de criação de reserva",
         value: uxDateFormat(booking.updated_at, true),
       },
-      { option: "Estado", value: booking.booking_status },
+      { option: "Estado", value: booking.booking_status ?? "" },
     ];
 
     return presetData;

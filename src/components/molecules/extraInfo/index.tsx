@@ -17,10 +17,10 @@ export const ExtraInfo = ({ data, totalPrice }: { data: PreBookingInfo, totalPri
   const cancellationConditions = data?.cancellation_conditions?.map((item) => {
     return [
       item.description,
-      item.date_from,
-      item.date_to,
+      item.date_from ?? '---',
+      item.date_to ?? '---',
       item.penalty,
-      formatNumberWithCommas(item.amount).toString() + " €",
+      formatNumberWithCommas(Number(item.amount)).toString() + " €",
     ];
   });
   const paymentDates = data?.payment_dates?.map((item) => {

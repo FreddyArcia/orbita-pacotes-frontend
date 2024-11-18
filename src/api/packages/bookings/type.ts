@@ -31,10 +31,10 @@ export interface PreBookingInfo {
   }>;
   cancellation_conditions: Array<{
     description: string;
-    date_from: string;
-    date_to: string;
+    date_from: string | null;
+    date_to: string | null;
     penalty: string;
-    amount: number;
+    amount: number | string;
   }>;
   payment_dates: Array<{
     description: string;
@@ -145,15 +145,15 @@ interface ProviderData {
 
 export interface BookingData {
   user_id?: string;
-  provider: string;
+  provider: string | null;
+  booking_uuid: string | null;
   booking_id?: number;
   created_at: string;
   updated_at: string;
   is_external: boolean;
-  booking_uuid: string;
-  provider_data: ProviderData;
-  booking_status: string;
-  provider_token: string;
+  provider_data: ProviderData | null;
+  booking_status: string | null;
+  provider_token: string | null;
 }
 
 export interface TaxData {
@@ -169,14 +169,14 @@ export interface TaxData {
 }
 
 export interface GuestData {
-  title: string;
+  title: string | null;
   name: string;
   last_name: string;
-  insurance: string;
+  insurance: string | null;
   nationality: string;
   birthday: string;
   email: string;
-  company: string;
+  company: string | null;
 }
 
 export interface AgencyData {

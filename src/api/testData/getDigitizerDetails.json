@@ -1,173 +1,170 @@
 {
   "data": {
-    "files": {
-      "bucket_name": "pacotes",
-      "folder_name": "parser",
-      "files_data": [
-        {
-          "file_name": "20240709varaderogolfloverspdf",
-          "file_type": "PDF",
-          "file_size": 39398,
-          "object_id": "cf261578-8492-41ad-a120-b9b2f8265c7c"
-        }
-      ]
-    },
-    "parser_result": {
-      "uuid": "ac6b3566-dc52-469d-879e-6c971c257d50",
-      "created_at": "2024-11-11 15:51:29.594758",
-      "parser_entries_request_uuid": "58e31bc3-4b0d-48cd-8b09-848ef9d225f8",
-      "processed_json": {
-        "agent_data": [
-          {
-            "client_phone": "+123456789",
-            "name": "John Doe",
-            "ref": "AGENT-001"
-          }
-        ],
-        "flight_data": [
-          {
-            "airline_name": "AirExample",
-            "arrival_airport_code": "JFK",
-            "day": "2024-11-15",
-            "departure_airport_code": "LAX",
-            "flight_number": "EX1234",
-            "baggage_weight": "20kg",
-            "flight_class": "Economy",
-            "flight_date": "2024-11-15T10:00:00Z",
-            "kind_flight_fare": "Standard",
-            "landing_time": "2024-11-15T14:00:00Z",
-            "price": 300,
-            "scale": "No",
-            "location": "New York",
+      "files": {
+          "files_data": [
+              {
+                  "file_name": "voo-multiplo-escalas",
+                  "file_size": 30626,
+                  "file_type": "pdf",
+                  "object_id": "77dcaab1-d040-4e9b-89a4-32b31f7a41d8"
+              },
+              {
+                  "file_name": "reservahoteis",
+                  "file_size": 22158,
+                  "file_type": "pdf",
+                  "object_id": "e180d22d-c593-4421-bf39-1f0e7ff0eebe"
+              }
+          ],
+          "folder_name": "parser",
+          "bucket_name": "pacotes"
+      },
+      "parser_result": {
+          "uuid": "16114d9f-c778-4b25-be3c-637b129b1f5f",
+          "created_at": "2024-11-18 15:48:00.659420",
+          "processed_json": {
+              "guest_data": [
+                  {
+                      "guest_name": "João Silva",
+                      "guest_email": "",
+                      "guest_phone": "",
+                      "guest_birthday": "1985-05-12",
+                      "guest_nationality": ""
+                  },
+                  {
+                      "guest_name": "Ana Costa",
+                      "guest_email": "",
+                      "guest_phone": "",
+                      "guest_birthday": "1987-11-20",
+                      "guest_nationality": ""
+                  }
+              ],
+              "hotel_data": [
+                  {
+                      "date": "2024-11-10",
+                      "guests": "2 Adultos",
+                      "nights": "4",
+                      "address": "Calle Gran Vía, 12, 28013 Madrid, Espanha",
+                      "hotel_name": "Gran Hotel Madrid",
+                      "room_type_1": "Quarto Duplo Deluxe",
+                      "room_type_2": "",
+                      "room_type_3": "",
+                      "pension_type_1": "Pequeno-almoço buffet diário",
+                      "pension_type_2": "",
+                      "pension_type_3": ""
+                  },
+                  {
+                      "date": "2024-11-14",
+                      "guests": "2 Adultos",
+                      "nights": "3",
+                      "address": "Vasaplan 7, 101 37 Estocolmo, Suécia",
+                      "hotel_name": "Nordic Light Hotel",
+                      "room_type_1": "Quarto King Superior com Vista",
+                      "room_type_2": "",
+                      "room_type_3": "",
+                      "pension_type_1": "Pequeno-almoço escandinavo",
+                      "pension_type_2": "",
+                      "pension_type_3": ""
+                  }
+              ],
+              "owner_data": [
+                  {
+                      "name": "João",
+                      "email": "",
+                      "phone": "",
+                      "company": "",
+                      "birthday": "1985-05-12",
+                      "zip_code": "",
+                      "last_name": "Silva"
+                  },
+                  {
+                      "name": "Ana",
+                      "email": "",
+                      "phone": "",
+                      "company": "",
+                      "birthday": "1987-11-20",
+                      "zip_code": "",
+                      "last_name": "Costa"
+                  }
+              ],
+              "terms_data": [],
+              "flight_data": [
+                  {
+                    "id": 1,
+                      "day": "Monday",
+                      "location": "OPO",
+                      "airline_name": "Iberia",
+                      "landing_date": "2024-11-10",
+                      "landing_time": "10:10",
+                      "flight_number": "IB3091",
+                      "take_off_date": "2024-11-10",
+                      "take_off_time": "08:00",
+                      "take_off_price": 60,
+                      "landing_airport_code": "MAD",
+                      "take_off_airport_code": "OPO",
+                      "take_off_flight_class": "Económica",
+                      "take_off_baggage_weight": "",
 
-            "scale_1_baggage_weight": "1 mala de mão",
-            "scale_1_flight_class": "Económica",
-            "scale_1_flight_time": "2h",
-            "scale_1_kind_flight_fare": "1000",
-            "scale_2_baggage_weight": "1 mala de mão ",
-            "scale_2_flight_class": "Económica",
-            "scale_2_flight_time": "1h",
-            "scale_2_kind_flight_fare": "500",
-            "scale_3_baggage_weight": "2 mala de mão ",
-            "scale_3_flight_class": "Económica",
-            "scale_3_flight_time": "4h",
-            "scale_3_kind_flight_fare": "2000"
-          }
-        ],
-        "general_data": [
-          {
-            "booking_ref": "BOOK-1234-5678",
-            "created_at": "2024-11-12T12:00:00Z",
-            "datasync_ref": "SYNC-REF-1234",
-            "operator": "Operator Example",
-            "state": "active"
-          }
-        ],
-        "guest_data": [
-          {
-            "birthday": "1990-06-15",
-            "company": "Example Co.",
-            "email": "guest@example.com",
-            "insurance": "Insure1234",
-            "name": "Jane Smith",
-            "nationality": "US",
-            "sex": "feminine",
-            "title": "sra"
-          }
-        ],
-        "hotel_data": [
-          {
-            "address": "123 Hotel St, New York, NY",
-            "date": "2024-11-15",
-            "guests": "2",
-            "name": "Hotel Example",
-            "nights": "3",
-            "pension_type_1": "Full Board",
-            "pension_type_2": "Half Board",
-            "pension_type_3": "Breakfast Only",
-            "room_type_1": "Single",
-            "room_type_2": "Double",
-            "room_type_3": "Suite"
-          }
-        ],
-        "owner_data": [
-          {
-            "birthday": "1975-05-22",
-            "company": "Owner Co.",
-            "email": "owner@example.com",
-            "last_name": "Johnson",
-            "name": "Emily",
-            "phone": "+1987654321",
-            "zip_code": "10001"
-          }
-        ],
-        "payment_data": [
-          {
-            "commission": 50,
-            "commission_tax": 10,
-            "commission_value": 60,
-            "commissionable": 500,
-            "net_price": 450,
-            "not_commissionable": 100,
-            "pending_value": 200,
-            "pvp": 700,
-            "type": "Credit"
-          }
-        ],
-        "service_data": [
-          {
-            "date": "2024-11-15",
-            "decription": "Room cleaning service",
-            "price": 300,
-            "quantity": "1",
-            "status": "Completed",
-            "title": "Room Service",
-            "type": "Cleaning"
+                      "scale_1_flight_date": "2024-11-14",
+                      "scale_1_airport_code": "LIS",
+                      "scale_1_flight_class": "Económica",
+                      "scale_1_takeoff_time": "12:50",
+                      "scale_2_flight_date": "2024-11-14",
+                      "scale_2_airport_code": "LIS",
+                      "scale_2_flight_class": "Económica",
+                      "scale_2_takeoff_time": "12:50"
+                  },
+                  {
+                    "id": 2,
+                      "day": "Thursday",
+                      "location": "MAD",
+                      "airline_name": "TAP Air Portugal",
+                      "landing_date": "2024-11-14",
+                      "landing_time": "18:00",
+                      "flight_number": "TP1020",
+                      "take_off_date": "2024-11-14",
+                      "take_off_time": "12:00",
+                      "take_off_price": 180,
+                      "landing_airport_code": "ARN",
+
+
+                      "take_off_airport_code": "MAD",
+                      "take_off_flight_class": "Económica",
+                      "take_off_baggage_weight": ""
+                  },
+                  {
+                    "id": 3,
+                      "day": "Sunday",
+                      "location": "ARN",
+                      "airline_name": "Lufthansa",
+                      "landing_date": "2024-11-17",
+                      "landing_time": "15:30",
+                      "flight_number": "LH1010",
+                      "take_off_date": "2024-11-17",
+                      "take_off_time": "10:00",
+                      "take_off_price": 200,
+                      "landing_airport_code": "OPO",
+
+                      "scale_1_flight_date": "2024-11-14",
+                      "scale_1_airport_code": "LIS",
+                      "scale_1_flight_class": "Económica",
+                      "scale_1_takeoff_time": "12:50",
+                      
+                      "take_off_airport_code": "ARN",
+                      "take_off_flight_class": "Económica",
+                      "take_off_baggage_weight": ""
+                  }
+              ],
+              "payment_data": [],
+              "service_data": [],
+              "observations_data": [
+                  {
+                      "observation_description": "Política de Cancelamento: Gratuito até 48 horas antes do check-in. Garantia de Late Check-out: Mediante pedido (sujeito a disponibilidade).\n\nPolítica de Cancelamento: Taxa de 50% para cancelamentos até 7 dias antes do check-in. Política de Pagamento: Pré-pagamento de 50% no momento da reserva."
+                  }
+              ]
           },
-          {
-            "date": "2024-11-15",
-            "decription": "Room cleaning service 2",
-            "price": 300,
-            "quantity": "1",
-            "status": "Completed",
-            "title": "Room Service",
-            "type": "Cleaning"
-          }
-        ],
-        "tax_data": [
-          {
-            "address": "456 Tax St, New York, NY",
-            "city": "New York",
-            "company": "Tax Company",
-            "country": "PT",
-            "last_name": "Doe",
-            "name": "John",
-            "nif": "123456789",
-            "zip_code": "10001"
-          }
-        ],
-        "terms_data": [
-          {
-            "date_from": "2024-11-15",
-            "date_to": "2024-11-18",
-            "decription": "Booking terms and conditions",
-            "penalty": 10,
-            "value": 100
-          },
-          {
-            "date_from": "2024-12-15",
-            "date_to": "2024-12-18",
-            "decription": "Booking terms and conditions",
-            "penalty": 20,
-            "value": 200
-          }
-        ],
-        "observations_data": [
-          {
-            "observation_description": "IMPORTANTE: Recordamos a importância de que os clientes comprovem os documentos necessários para a viagem em concretos e as suas condições particulares através da informação do Portal das Comunidades Portuguesas: https://portaldascomunidades.mne.gov.pt/pt/vai-viajar/conselhos-aos-viajantes. No caso de nacionalidades distintas à portuguesa devem consultar o seu Consulado / Embaixada. \n\n Bagagem de cabina. Consulte a política de bagagem de mão da sua companhia aérea. \n\n Cash from US USD cannot be used in Cuba. Who comes to Cuba, whether they are clients or not, should not bring USD in cash because they cannot exchange it, nor deposit it anywhere, they must exchange the USD abroad before traveling and come with another foreign currency to Cuba:"
-          }
-        ]
+          "parser_entries_request_uuid": "49d684c5-d61b-4995-9a43-b8450eb11a31"
       }
-    }
-  }
+  },
+  "details": "Returning successfully parsed data from document",
+  "status_code": "200"
 }

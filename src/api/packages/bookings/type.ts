@@ -119,6 +119,7 @@ export interface GetBookingsData {
   refCode: string;
   state: GetBookingsState;
   holder: string;
+  is_external: boolean;
   checkin: string;
   created_at: string;
   checkout: string;

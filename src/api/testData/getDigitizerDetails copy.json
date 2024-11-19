@@ -1,0 +1,166 @@
+{
+  "data": {
+    "files": {
+      "bucket_name": "pacotes",
+      "folder_name": "parser",
+      "files_data": [
+        {
+          "file_name": "20240709varaderogolfloverspdf",
+          "file_type": "PDF",
+          "file_size": 39398,
+          "object_id": "cf261578-8492-41ad-a120-b9b2f8265c7c"
+        }
+      ]
+    },
+    "parser_result": {
+      "uuid": "ac6b3566-dc52-469d-879e-6c971c257d50",
+      "created_at": "2024-11-11 15:51:29.594758",
+      "parser_entries_request_uuid": "58e31bc3-4b0d-48cd-8b09-848ef9d225f8",
+      "processed_json": {
+        "agent_data": [
+          {
+            "client_phone": "+123456789",
+            "name": "John Doe",
+            "ref": "AGENT-001"
+          }
+        ],
+        "flight_data": [
+          {
+            "airline_name": "AirExample",
+            "arrival_airport_code": "JFK",
+            "day": "2024-11-15",
+            "departure_airport_code": "LAX",
+            "flight_number": "EX1234",
+            "baggage_weight": "20kg",
+            "flight_class": "Economy",
+            "flight_date": "2024-11-15T10:00:00Z",
+            "kind_flight_fare": "Standard",
+            "landing_time": "2024-11-15T14:00:00Z",
+            "price": 300,
+            "scale": "No",
+            "location": "New York",
+
+            "scale_1_baggage_weight": "1 mala de mão",
+            "scale_1_flight_class": "Económica",
+            "scale_1_flight_time": "2h",
+            "scale_1_kind_flight_fare": "1000"
+            
+          }
+        ],
+        "general_data": [
+          {
+            "booking_ref": "BOOK-1234-5678",
+            "created_at": "2024-11-12T12:00:00Z",
+            "datasync_ref": "SYNC-REF-1234",
+            "operator": "Operator Example",
+            "state": "active"
+          }
+        ],
+        "guest_data": [
+          {
+            "birthday": "1990-06-15",
+            "company": "Example Co.",
+            "email": "guest@example.com",
+            "insurance": "Insure1234",
+            "name": "Jane Smith",
+            "nationality": "US",
+            "sex": "feminine",
+            "title": "sra"
+          }
+        ],
+        "hotel_data": [
+          {
+            "address": "123 Hotel St, New York, NY",
+            "date": "2024-11-15",
+            "guests": "2",
+            "name": "Hotel Example",
+            "nights": "3",
+            "pension_type_1": "Full Board",
+            "pension_type_2": "Half Board",
+            "pension_type_3": "Breakfast Only",
+            "room_type_1": "Single",
+            "room_type_2": "Double",
+            "room_type_3": "Suite"
+          }
+        ],
+        "owner_data": [
+          {
+            "birthday": "1975-05-22",
+            "company": "Owner Co.",
+            "email": "owner@example.com",
+            "last_name": "Johnson",
+            "name": "Emily",
+            "phone": "+1987654321",
+            "zip_code": "10001"
+          }
+        ],
+        "payment_data": [
+          {
+            "commission": 50,
+            "commission_tax": 10,
+            "commission_value": 60,
+            "commissionable": 500,
+            "net_price": 450,
+            "not_commissionable": 100,
+            "pending_value": 200,
+            "pvp": 700,
+            "type": "Credit"
+          }
+        ],
+        "service_data": [
+          {
+            "date": "2024-11-15",
+            "decription": "Room cleaning service",
+            "price": 300,
+            "quantity": "1",
+            "status": "Completed",
+            "title": "Room Service",
+            "type": "Cleaning"
+          },
+          {
+            "date": "2024-11-15",
+            "decription": "Room cleaning service 2",
+            "price": 300,
+            "quantity": "1",
+            "status": "Completed",
+            "title": "Room Service",
+            "type": "Cleaning"
+          }
+        ],
+        "tax_data": [
+          {
+            "address": "456 Tax St, New York, NY",
+            "city": "New York",
+            "company": "Tax Company",
+            "country": "PT",
+            "last_name": "Doe",
+            "name": "John",
+            "nif": "123456789",
+            "zip_code": "10001"
+          }
+        ],
+        "terms_data": [
+          {
+            "date_from": "2024-11-15",
+            "date_to": "2024-11-18",
+            "decription": "Booking terms and conditions",
+            "penalty": 10,
+            "value": 100
+          },
+          {
+            "date_from": "2024-12-15",
+            "date_to": "2024-12-18",
+            "decription": "Booking terms and conditions",
+            "penalty": 20,
+            "value": 200
+          }
+        ],
+        "observations_data": [
+          {
+            "observation_description": "IMPORTANTE: Recordamos a importância de que os clientes comprovem os documentos necessários para a viagem em concretos e as suas condições particulares através da informação do Portal das Comunidades Portuguesas: https://portaldascomunidades.mne.gov.pt/pt/vai-viajar/conselhos-aos-viajantes. No caso de nacionalidades distintas à portuguesa devem consultar o seu Consulado / Embaixada. \n\n Bagagem de cabina. Consulte a política de bagagem de mão da sua companhia aérea. \n\n Cash from US USD cannot be used in Cuba. Who comes to Cuba, whether they are clients or not, should not bring USD in cash because they cannot exchange it, nor deposit it anywhere, they must exchange the USD abroad before traveling and come with another foreign currency to Cuba:"
+          }
+        ]
+      }
+    }
+  }
+}

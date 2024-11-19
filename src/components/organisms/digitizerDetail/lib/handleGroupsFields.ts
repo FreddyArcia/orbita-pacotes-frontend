@@ -61,33 +61,44 @@ export const handleGroupsFields = async ({
               quantity = { ...quantity, [groupName]: intQuantity };
 
               if (groupName === "flight") {
-                processed_json[`${groupName}_data`].forEach(
-                  (flight, flightInx) => {
-                    let maxNQ = 0;
-
-                    Object.keys(flight).forEach((flightKey) => {
-                      if (flightKey.startsWith("scale")) {
-                        const nQ = Number(flightKey.split("_")[1]);
-                        if (nQ > maxNQ) maxNQ = nQ;
+                processed_json[`${groupName}_data`].forEach((flight, flightInx) => {
+                  let maxNQ = 0;
+              
+                  Object.keys(flight).forEach((flightKey) => {
+                    if (flightKey.startsWith("scale")) {
+                      const nQ = Number(flightKey.split("_")[1]);
+                      if (nQ > maxNQ) maxNQ = nQ;
+                    }
+                  });
+              
+                  let flightGroup = addSubGroupData.find(
+                    (group) => group.groupName === "flight" && group.groupIndex === flightInx
+                  );
+              
+                  if (!flightGroup) {
+                    // Asegúrate de añadir un nuevo grupo si no existe
+                    addSubGroupData.push({
+                      groupName: "flight",
+                      groupIndex: flightInx,
+                      subGroupsStructure: [
+                        {
+                          subGroupName: "flight_scale",
+                          quantity: maxNQ,
+                          structureData: handleNewSubData("flight_scale"),
+                        },
+                      ],
+                    });
+                  } else {
+                    // Actualiza el subgrupo existente
+                    flightGroup.subGroupsStructure.forEach((subGroup) => {
+                      if (subGroup.subGroupName === "flight_scale") {
+                        subGroup.quantity = maxNQ;
                       }
                     });
-
-                    let flightGroup = addSubGroupData.find(
-                      (group) =>
-                        group.groupName === "flight" &&
-                        group.groupIndex === flightInx
-                    );
-
-                    if (flightGroup) {
-                      flightGroup.subGroupsStructure.forEach((subGroup) => {
-                        if (subGroup.subGroupName === "flight_scale") {
-                          subGroup.quantity = maxNQ;
-                        }
-                      });
-                    }
                   }
-                );
+                });
               }
+              
             }
           });
         }

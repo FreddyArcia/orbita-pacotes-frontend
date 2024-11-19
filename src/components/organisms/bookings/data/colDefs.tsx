@@ -16,6 +16,7 @@ type ColDefsProps = (
 
 export const colDefs: ColDefsProps = (data, onCallBack) => {
   const handleActionMenu = (e: any, data: GetBookingsData[]) => {
+    console.log({data: e.data.is_external})
     return (
       <ActionMenuTable
         onCallBack={onCallBack}

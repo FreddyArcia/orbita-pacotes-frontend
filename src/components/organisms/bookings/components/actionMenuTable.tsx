@@ -61,7 +61,7 @@ export const ActionMenuTable = ({
           "aria-labelledby": "basic-button",
         }}
       >
-        {itemSelected?.collections?.length! > 0 ? (
+        {!fullItemData.is_external && (itemSelected?.collections?.length! > 0 ? (
           <GridAtom style={{ width: "100%" }}>
             <MenuItem
               style={{ width: "100%" }}
@@ -89,7 +89,7 @@ export const ActionMenuTable = ({
           >
             Associar a coleção
           </MenuItem>
-        )}
+        ))}
         <MenuItem onClick={() => handleArchive(fullItemData.state)}>
           {fullItemData?.state !== "arquived" ? "Arquivar" : "Desarquivar"}
         </MenuItem>

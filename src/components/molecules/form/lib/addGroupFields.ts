@@ -19,14 +19,13 @@ const addGroupFields = ({
 
     if (addSubGroup && addSubGroup.length > 0) {
       addSubGroup.forEach(({ groupIndex, subGroupsStructure }) => {
-        const targetGroup = newFields[groupIndex];
-        if (targetGroup) {
+        if (groupIndex === index) { // Asegúrate de aplicar solo al vuelo correcto
           subGroupsStructure.forEach(
             ({ subGroupName, quantity, structureData }) => {
               const fieldKeyIndex = newFields.findIndex((field) =>
                 field.name.startsWith(subGroupName)
               );
-
+    
               if (fieldKeyIndex !== -1) {
                 const newSubGroupFields: any[] = [];
                 for (let i = 0; i < quantity; i++) {
@@ -41,7 +40,7 @@ const addGroupFields = ({
                       String(i + 1),
                       ...splitName.slice(baseNameParts.length),
                     ].join("_");
-
+    
                     newSubGroupFields.push({
                       ...structure,
                       name: `${joinName}_${index + 1}`,
@@ -49,7 +48,7 @@ const addGroupFields = ({
                       subGroup: structure.subGroup ? {
                         ...structure.subGroup,
                         label: `${structure.subGroup?.label} ${i + 1}`,
-                      }: undefined,
+                      } : undefined,
                     });
                   });
                 }
@@ -60,6 +59,7 @@ const addGroupFields = ({
         }
       });
     }
+    
 
     const newGroup: GroupFields = {
       id: Math.max(...groupsFields.map((group) => group.id)) + index + 1,

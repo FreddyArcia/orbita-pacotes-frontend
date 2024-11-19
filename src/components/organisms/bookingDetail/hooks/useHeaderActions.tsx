@@ -35,7 +35,7 @@ export const useHeaderActions = ({
         style={{
           borderBottom: "1px solid #e4e4e4",
           width: "100%",
-          padding: '8px 16px',
+          padding: "8px 16px",
         }}
       >
         Estado: {bookingData?.booking.booking_status}
@@ -54,36 +54,37 @@ export const useHeaderActions = ({
       booking_uuid={bookingData?.booking.booking_uuid!}
       color="#171F23"
     />,
-    bookingData?.collections?.length! > 0 ? (
-      <>
-        <MoveAction
-          onCallBack={onCallBack}
-          booking_uuid={bookingData?.booking.booking_uuid!}
-          collection_uuid={bookingData?.collections![0].collection_uuid!}
-          color="#171F23"
-        />
-        <DeassociateAction
-          onCallBack={onCallBack}
-          booking_uuid={bookingData?.booking.booking_uuid!}
-          collection_uuid={bookingData?.collections![0].collection_uuid!}
-          color="#171F23"
-        />
-      </>
-    ) : (
+    bookingData?.collections?.length! > 0 && !bookingData?.booking.is_external && (
+      <MoveAction
+        onCallBack={onCallBack}
+        booking_uuid={bookingData?.booking.booking_uuid!}
+        collection_uuid={bookingData?.collections![0].collection_uuid!}
+        color="#171F23"
+      />
+    ),
+    bookingData?.collections?.length! > 0 && !bookingData?.booking.is_external && (
+      <DeassociateAction
+        onCallBack={onCallBack}
+        booking_uuid={bookingData?.booking.booking_uuid!}
+        collection_uuid={bookingData?.collections![0].collection_uuid!}
+        color="#171F23"
+      />
+    ),
+    bookingData?.collections?.length! === 0 && !bookingData?.booking.is_external && (
       <AssociateAction
         onCallBack={onCallBack}
         booking_uuid={bookingData?.booking.booking_uuid!}
         color="#171F23"
       />
     ),
-    width <= 1300 && (
+    width <= 1350 && (
       <CustomerPayment
         onCallBack={onCallBack}
         booking_uuid={bookingData?.booking.booking_uuid!}
         color="#171F23"
       />
     ),
-    width <= 1050 && (
+    width <= 1150 && (
       <OperatorPayment
         onCallBack={onCallBack}
         booking_uuid={bookingData?.booking.booking_uuid!}
@@ -109,13 +110,13 @@ export const useHeaderActions = ({
         booking_uuid={bookingData?.booking.booking_uuid!}
       />
     ) : null,
-    width > 1300 ? (
+    width > 1350 ? (
       <CustomerPayment
         onCallBack={onCallBack}
         booking_uuid={bookingData?.booking.booking_uuid!}
       />
     ) : null,
-    width > 1050 ? (
+    width > 1150 ? (
       <OperatorPayment
         onCallBack={onCallBack}
         booking_uuid={bookingData?.booking.booking_uuid!}

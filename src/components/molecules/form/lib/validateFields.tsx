@@ -50,7 +50,10 @@ export const validateField = async ({
 
     switch (field.type) {
       case "text":
-        if (minlength || maxlength) {
+        if (
+          (value as string).length <= minlength ||
+          (value as string).length >= maxlength
+        ) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
@@ -75,7 +78,7 @@ export const validateField = async ({
         return null;
 
       case "number":
-        if (minlength || maxlength) {
+        if ((value as number) <= minlength || (value as number) >= maxlength) {
           return {
             groupId: groupId!,
             fieldId: field.id!,
@@ -87,7 +90,10 @@ export const validateField = async ({
         return null;
 
       case "tel":
-        if (minlength || maxlength) {
+        if (
+          (value as string).length <= minlength ||
+          (value as string).length >= maxlength
+        ) {
           return {
             groupId: groupId!,
             fieldId: field.id!,

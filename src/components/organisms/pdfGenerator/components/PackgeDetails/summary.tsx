@@ -10,7 +10,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
         <View style={styles.column}>
           <Text style={styles.small_text}>Destino</Text>
           <Text style={styles.text_bold}>
-            {data.package_search?.check_in_dates.origin}
+            {data.package_search?.availability_request.check_in_dates.origin}
           </Text>
         </View>
 
@@ -25,7 +25,10 @@ export const SummaryMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={styles.small_text}>Datas</Text>
             <Text style={styles.text_bold}>
-              {uxDateFormat(data.package_search.check_in_dates.date, true)}
+              {uxDateFormat(
+                data.package_search.availability_request.check_in_dates.date,
+                true
+              )}
             </Text>
           </View>
         )}
@@ -37,7 +40,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
               {
                 data.package_search.availability_request.package_details
                   .nights[0]
-              } 
+              }
               noites
             </Text>
           </View>
@@ -48,20 +51,20 @@ export const SummaryMolecule = (data: FullPackageData) => {
             <Text style={styles.small_text}>Distribuição</Text>
             <Text style={styles.text_bold}>
               {distributionsText(
-                data.package_search.distributions.length,
+                data.package_search.availability_request.distributions.length,
                 [
-                  data.package_search.distributions.reduce(
+                  data.package_search.availability_request.distributions.reduce(
                     (sum, item) => sum + item.adults,
                     0
                   ),
                 ],
                 [
-                  data.package_search.distributions.reduce(
+                  data.package_search.availability_request.distributions.reduce(
                     (sum, item) => sum + item.children,
                     0
                   ),
                 ]
-              ).text ?? '...'}
+              ).text ?? "..."}
             </Text>
           </View>
         )}

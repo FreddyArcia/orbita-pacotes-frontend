@@ -59,10 +59,10 @@ export const FlightInfo = (data: FullPackageData) => {
                     </View>
                     <View>
                       <Text style={styles.text}>
-                        {from.take_off_data.time.split(":")[0]}:
-                        {from.take_off_data.time.split(":")[1]}-
-                        {from.landing_data.time.split(":")[0]}:
-                        {from.landing_data.time.split(":")[1]}
+                        {from.take_off_data.time?.split(":")[0]}:
+                        {from.take_off_data.time?.split(":")[1]}-
+                        {from.landing_data.time?.split(":")[0]}:
+                        {from.landing_data.time?.split(":")[1]}
                       </Text>
                     </View>
                     {flight.inbound_flight.baggage_weight.length > 0 && (
@@ -116,10 +116,11 @@ export const FlightInfo = (data: FullPackageData) => {
                     </View>
                     <View>
                       <Text style={styles.text}>
-                        {to.take_off_data.time.split(":")[0]}:
-                        {to.take_off_data.time.split(":")[1]}-
-                        {to.landing_data.time.split(":")[0]}:
-                        {to.landing_data.time.split(":")[1]}
+                        ---
+                        {/* {to.take_off_data.time?.split(":")[0]}:
+                        {to.take_off_data.time?.split(":")[1]}-
+                        {to.landing_data.time?.split(":")[0]}:
+                        {to.landing_data.time?.split(":")[1]} */}
                       </Text>
                     </View>
                     {flight.inbound_flight.baggage_weight.length > 0 && (

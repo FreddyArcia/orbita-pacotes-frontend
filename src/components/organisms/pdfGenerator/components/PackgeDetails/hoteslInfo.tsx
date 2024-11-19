@@ -132,15 +132,15 @@ export const HotelsInfo = (data?: FullPackageData) => {
                         <Text style={styles.text}>
                           {
                             distributionsText(
-                              data.package_search.distributions.length,
+                              data.package_search.availability_request.distributions.length,
                               [
-                                data.package_search.distributions.reduce(
+                                data.package_search.availability_request.distributions.reduce(
                                   (sum, item) => sum + item.adults,
                                   0
                                 ),
                               ],
                               [
-                                data.package_search.distributions.reduce(
+                                data.package_search.availability_request.distributions.reduce(
                                   (sum, item) => sum + item.children,
                                   0
                                 ),

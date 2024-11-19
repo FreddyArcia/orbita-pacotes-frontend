@@ -87,7 +87,7 @@ export interface DistributionsPDR {
 
 // availability_flow
 export interface AvailabilityFlowResponse {
-  request_uuid : string
+  request_uuid: string;
 }
 
 // get_availability_flow
@@ -103,23 +103,13 @@ export interface getAvailabilityFlowResponse {
 }
 
 export interface FullAvailabilityRequest {
-  distributions: Array<AvailabilityDistribution>;
-  check_in_dates: AvailabilityCheckInDates;
+  provider: string;
   package_details: AvailabilityPackageDetails;
   availability_request: AvailabilityRequest;
 }
 
-export interface AvailabilityCheckInDates {
-  date: string;
-  origin: string;
-  uuid_id: string;
-  request_time: string;
-  create_timestamp: string;
-}
-
 export interface AvailabilityPackageDetails {
   user_id: string;
-  nights: Array<number>;
   zone: string;
   uuid_id: string;
   operator: string;
@@ -134,28 +124,23 @@ export interface AvailabilityPackageDetails {
 
 export interface AvailabilityRequest {
   provider: string;
-  distributions: Array<{
-    adults: number;
-    uuid_id: string;
-    children: number;
-    children_ages?: Array<number> | null;
-  }>;
-  check_in_dates: {
-    date: string;
-    uuid_id: string;
-  };
+  distributions: Array<AvailabilityDistribution>;
+  check_in_dates: AvailabilityCheckInDates;
   package_details: {
     nights: Array<number>;
     uuid_id: string;
   };
 }
 
+export interface AvailabilityCheckInDates {
+  origin: string;
+  date: string;
+  uuid_id?: string;
+}
+
 export interface AvailabilityDistribution {
   adults: number;
   uuid_id: string;
   children: number;
-  request_time: string;
-  childrenageto: number;
-  childrenagefrom: number;
-  create_timestamp: string;
+  children_ages?: Array<number> | null;
 }

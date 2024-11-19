@@ -104,7 +104,7 @@ export const useBookingDetail = (
               true
             ) +
             " | " +
-            summarizeTime(outbound_flight.flight_dates.take_off_data.time),
+            summarizeTime(outbound_flight.flight_dates.take_off_data.time!),
         },
         {
           option: "Día de chegada",
@@ -114,7 +114,7 @@ export const useBookingDetail = (
               true
             ) +
             " | " +
-            summarizeTime(outbound_flight.flight_dates.landing_data.time),
+            summarizeTime(outbound_flight.flight_dates.landing_data.time!),
         },
         {
           option: "Endereço",
@@ -137,7 +137,7 @@ export const useBookingDetail = (
               true
             ) +
             " | " +
-            summarizeTime(inbound_flight.flight_dates.take_off_data.time),
+            summarizeTime(inbound_flight.flight_dates.take_off_data.time!),
         },
         {
           option: "Día de chegada",
@@ -147,7 +147,7 @@ export const useBookingDetail = (
               true
             ) +
             " | " +
-            summarizeTime(inbound_flight.flight_dates.landing_data.time),
+            summarizeTime(inbound_flight.flight_dates.landing_data.time!),
         },
 
         {
@@ -212,7 +212,7 @@ export const useBookingDetail = (
         option: "Imposto de comissão",
         value:
           formatNumberWithCommas(
-            Number(package_details.committion_taxes ?? "0")
+            Number(package_details.commition_taxes ?? "0")
           ) + " €",
       },
       {

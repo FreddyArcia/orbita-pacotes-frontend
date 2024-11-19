@@ -99,10 +99,11 @@ export const PackFlightDetail = () => {
                       {from.landing_data.airport_code}
                     </TitleAtom>
                     <TitleAtom type="span">
-                      {from.take_off_data.time.split(":")[0]}:
-                      {from.take_off_data.time.split(":")[1]}-
-                      {from.landing_data.time.split(":")[0]}:
-                      {from.landing_data.time.split(":")[1]}
+                      ---
+                      {/* {from.take_off_data.time?.split(":")[0]}:
+                      {from.take_off_data.time?.split(":")[1]}-
+                      {from.landing_data.time?.split(":")[0]}:
+                      {from.landing_data.time?.split(":")[1]} */}
                     </TitleAtom>
                     {flight.outbound_flight.flight_class && (
                       <TitleAtom type="span">
@@ -180,10 +181,11 @@ export const PackFlightDetail = () => {
                       {to.landing_data.airport_code}
                     </TitleAtom>
                     <TitleAtom type="span">
-                      {to.take_off_data.time.split(":")[0]}:
-                      {to.take_off_data.time.split(":")[1]}-
-                      {to.landing_data.time.split(":")[0]}:
-                      {to.landing_data.time.split(":")[1]}
+                      ---
+                      {/* {to.take_off_data.time?.split(":")[0]}:
+                      {to.take_off_data.time?.split(":")[1]}-
+                      {to.landing_data.time?.split(":")[0]}:
+                      {to.landing_data.time?.split(":")[1]} */}
                     </TitleAtom>
                     {flight.inbound_flight.flight_class && (
                       <TitleAtom type="span">

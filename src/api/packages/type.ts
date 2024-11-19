@@ -64,15 +64,16 @@ export interface PackageDataIt {
 
 export type FullPackageData = {
   package_search?: FullAvailabilityRequest;
+  request_uuid?: string;
 } & PackageDataIt;
 
 export interface FullPackageDetails {
   price_pvp?: string;
-  commissionable_price?: string;
-  noncommissionable_price?: string;
-  commition_percentage?: string;
+  commissionable_price?: string | number;
+  noncommissionable_price?: string | number;
+  commition_percentage?: string | number;
   commition_value?: string;
-  committion_taxes?: string;
+  commition_taxes?: string;
   net_price: string;
   total_price: string | null;
   product_code?: string | null;
@@ -116,7 +117,7 @@ export interface Hotels {
 }
 
 export interface Distributions {
-  id: number;
+  id: number | string;
   rooms: Array<Rooms>;
 }
 
@@ -174,7 +175,7 @@ export interface FlightInfo {
   flight_date: string;
   location: string;
   airport_code: string;
-  flight_number?: string | null;
+  flight_number?: string | number | null;
 }
 
 // [PackageServices]

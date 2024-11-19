@@ -4,16 +4,18 @@ import {
   operatorPayment,
   pingIcon,
 } from "@/assets/icons";
+import { bellIcon } from "@/assets/icons/bellIcon";
 import { manyFiles } from "@/assets/icons/manyFiles";
 import { oneFile } from "@/assets/icons/oneFile";
 
 type Icon =
   | "bed"
-  | "ping"
+  | "bell"
   | "customer-payment"
+  | "many-files"
   | "operator-payment"
   | "one-file"
-  | "many-files";
+  | "ping";
 
 interface IconAtomProps {
   icon: Icon;
@@ -28,11 +30,14 @@ export const IconAtom = ({ icon, color, size }: IconAtomProps) => {
     case "bed": {
       return bedIcon(fillColor, size);
     }
-    case "ping": {
-      return pingIcon(fillColor, size);
+    case "bell": {
+      return bellIcon(fillColor, size);
     }
     case "customer-payment": {
       return customerPayment(fillColor, size);
+    }
+    case "many-files": {
+      return manyFiles(fillColor, size);
     }
     case "operator-payment": {
       return operatorPayment(fillColor, size);
@@ -40,8 +45,8 @@ export const IconAtom = ({ icon, color, size }: IconAtomProps) => {
     case "one-file": {
       return oneFile(fillColor, size);
     }
-    case "many-files": {
-      return manyFiles(fillColor, size);
+    case "ping": {
+      return pingIcon(fillColor, size);
     }
   }
 };

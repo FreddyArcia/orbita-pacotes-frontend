@@ -38,6 +38,20 @@
   box-shadow: none;
 }
 
+.MuiButtonBase-root.generalBtn.iconStyle {
+  background-color: transparent;
+  width: initial;
+  min-width: 30px;
+  height: initial;
+  min-height: 30px;
+  padding: 8px;
+  border-radius: 200px;
+  border: 0;
+}
+.MuiButtonBase-root.generalBtn.iconStyle:hover {
+  background-color: #f0fafe;
+}
+
 /* warning_color */
 .MuiButtonBase-root.generalBtn.warning_color:not(.Mui-disabled) {
   background-color: #d82f39;
@@ -106,7 +120,7 @@
   fill: #c7c7ca;
 }
 .MuiButtonBase-root.generalBtn.linkStyle.Mui-disabled {
-  border: 0px
+  border: 0px;
 }
 
 .resetStyles.MuiButtonBase-root {

@@ -23,8 +23,8 @@ export const ItemsBookingAction = ({
   bookingId: string;
 }) => {
   const { package_search } = data;
-  const guestNumber: number = package_search?.distributions
-    ? summarizeGuests(package_search?.distributions, false)
+  const guestNumber: number = package_search?.availability_request.distributions
+    ? summarizeGuests(package_search?.availability_request.distributions, false)
     : 0;
 
   const price = useMemo(() => {

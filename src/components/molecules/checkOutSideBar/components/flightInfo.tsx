@@ -81,10 +81,10 @@ export const FlightInfo = ({
             {date.take_off_data.airport_code}-{date.landing_data.airport_code}
           </TitleAtom>
           <TitleAtom type="span">
-            {date.take_off_data.time.split(":")[0]}:
-            {date.take_off_data.time.split(":")[1]}-
-            {date.landing_data.time.split(":")[0]}:
-            {date.landing_data.time.split(":")[1]}
+            {date.take_off_data.time?.split(":")[0]}:
+            {date.take_off_data.time?.split(":")[1]}-
+            {date.landing_data.time?.split(":")[0]}:
+            {date.landing_data.time?.split(":")[1]}
           </TitleAtom>
           {flight.outbound_flight.flight_class && type === "from" && (
             <TitleAtom type="span">

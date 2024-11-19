@@ -43,7 +43,7 @@ export const PackageDetailsSection = ({
         onCallBack={() => {
           handleSearchPackage({
             data: packData.package_search?.availability_request,
-            collection_uuid: collection_uuid
+            collection_uuid: collection_uuid,
           });
         }}
         onEstimatorCallBack={() => {

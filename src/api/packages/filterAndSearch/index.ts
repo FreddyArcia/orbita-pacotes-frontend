@@ -98,14 +98,23 @@ export const availability_flow = async ({
 }): Promise<ApiResponsePackages> => {
   const folder = "availability_flow";
   try {
+    const resp_data_local = () => {
+      if (request_uuid) {
+        const data = localData as getAvailabilityFlowResponse;
+        const new_data: FullPackageData = {
+          ...data.standard_availability_data,
+          package_search: data.request_data as FullAvailabilityRequest,
+          uuid_id: data.request_uuid as string,
+        };
+        return new_data as FullPackageData;
+      }
+      return response.data as AvailabilityFlowResponse;
+    };
     if (devmode) {
       if (request_uuid) {
         return {
           ...base_devdata,
-          data: {
-            request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
-            ...localData,
-          },
+          data: resp_data_local(),
         };
       } else {
         return {

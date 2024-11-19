@@ -32,6 +32,7 @@ export const RecommendedPackOrganism = ({
 
   const newPackageServices = useMemo(() => {
     if (apiRespData) {
+      console.log(apiRespData)
       return Object?.entries(groupedServices(apiRespData?.package_services!)!);
     }
   }, [apiRespData]);

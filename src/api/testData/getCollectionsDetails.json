@@ -206,7 +206,7 @@
             "total_price": "3560.00",
             "product_code": "W2HAVIF",
             "commition_value": "3170.00",
-            "committion_taxes": "0.00",
+            "commition_taxes": "0.00",
             "commissionable_price": "3170.00",
             "commition_percentage": "10.96",
             "noncommissionable_price": "390.00"
@@ -682,6 +682,7 @@
             }
           ],
           "package_search": {
+            "provider": "NewBlue",
             "distributions": [
               {
                 "adults": 2,
@@ -693,13 +694,6 @@
                 "create_timestamp": "2024-05-13T10:21:04.703567Z"
               }
             ],
-            "check_in_dates": {
-              "date": "2024-05-31",
-              "origin": "MAD",
-              "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e",
-              "request_time": "2024-05-13T10:21:04.982097Z",
-              "create_timestamp": "2024-05-13T10:21:04.982097Z"
-            },
             "package_details": {
               "zone": "Playa Mujeres y Costa Mujeres",
               "nights": [7, 10, 11, 14, 17, 21, 28],
@@ -726,6 +720,7 @@
               ],
               "check_in_dates": {
                 "date": "2024-05-31",
+                "origin": "",
                 "uuid_id": "0ad564fa-195e-4125-8744-d10e39f67d1e"
               },
               "package_details": {

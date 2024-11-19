@@ -93,7 +93,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           </View>
         </View>
       )}
-      {data.package_details?.committion_taxes! && (
+      {data.package_details?.commition_taxes! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
             <Text style={styles.text}>Imposto de comissão</Text>
@@ -101,7 +101,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>
               {formatNumberWithCommas(
-                Number(data.package_details?.committion_taxes!)
+                Number(data.package_details?.commition_taxes!)
               )}
               €
             </Text>

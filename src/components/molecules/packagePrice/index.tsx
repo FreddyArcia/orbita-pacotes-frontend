@@ -17,8 +17,12 @@ export const PriceInfo = ({
   request_uuid,
 }: PriceInfoProps) => {
   const [packData] = useAtom(packDataStore);
-  const guestNumber: number = packData?.package_search?.distributions
-    ? summarizeGuests(packData?.package_search?.distributions, false)
+  const guestNumber: number = packData?.package_search?.availability_request
+    .distributions
+    ? summarizeGuests(
+        packData?.package_search?.availability_request.distributions,
+        false
+      )
     : 0;
 
   const price = useMemo(() => {

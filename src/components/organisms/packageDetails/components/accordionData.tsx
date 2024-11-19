@@ -65,15 +65,19 @@ export const priceData = (data: FullPackageDetails) => ({
         <ListAtom
           gap={3}
           listData={[
-            data.price_pvp && <PVP value={data.price_pvp!} />,
-            <Commitionable value={data.commissionable_price!} />,
-            <NonCommitionable value={data.noncommissionable_price!} />,
-            <CommitionPercentage value={data?.commition_percentage!} />,
-            <Commition value={data.commition_value!} />,
-            data.committion_taxes && (
-              <CommittionTaxes value={data.committion_taxes!} />
+            data.price_pvp && <PVP value={String(data.price_pvp! ?? "")} />,
+            <Commitionable value={String(data.commissionable_price! ?? "")} />,
+            <NonCommitionable
+              value={String(data.noncommissionable_price! ?? "")}
+            />,
+            <CommitionPercentage
+              value={String(data?.commition_percentage! ?? "")}
+            />,
+            <Commition value={String(data.commition_value! ?? "")} />,
+            data.commition_taxes && (
+              <CommittionTaxes value={String(data.commition_taxes! ?? "")} />
             ),
-            <NetPrice value={data.net_price!} />,
+            <NetPrice value={String(data.net_price! ?? "")} />,
           ]}
         />
       )}

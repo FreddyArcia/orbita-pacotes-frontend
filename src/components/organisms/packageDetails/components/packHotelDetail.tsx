@@ -11,7 +11,7 @@ export const PackHotelDetail = () => {
   const packHotels = useMemo(() => {
     return {
       stays: packData?.package_hotel.hotel_stays,
-      dist: packData?.package_search?.distributions,
+      dist: packData?.package_search?.availability_request.distributions,
     };
   }, [packData]);
 

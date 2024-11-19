@@ -3,7 +3,11 @@ import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
 import "./style.css";
 import { FullAvailabilityRequest } from "@/api/packages/filterAndSearch/type";
 import { uxDateFormat } from "@/utils";
-export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest | null }) => {
+export const SearchDetailsMolecule = ({
+  data,
+}: {
+  data: FullAvailabilityRequest | null;
+}) => {
   if (!data) {
     return <>...</>;
   }
@@ -19,13 +23,15 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
           direction="column"
         >
           <TitleAtom type="h6">Destino</TitleAtom>
-          <TitleAtom type="h3">{data.check_in_dates.origin}</TitleAtom>
+          <TitleAtom type="h3">
+            {data.availability_request.check_in_dates.origin}
+          </TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{flex: 2, minWidth: 120 }}
+          style={{ flex: 2, minWidth: 120 }}
           direction="column"
         >
           <TitleAtom type="h6">Pacote</TitleAtom>
@@ -40,7 +46,7 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         >
           <TitleAtom type="h6">Datas</TitleAtom>
           <TitleAtom type="h3">
-            {uxDateFormat(data.check_in_dates.date, true)}
+            {uxDateFormat(data.availability_request.check_in_dates.date, true)}
           </TitleAtom>
         </GridAtom>
         <DividingLineAtom />
@@ -51,7 +57,9 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
           direction="column"
         >
           <TitleAtom type="h6">Número de noites</TitleAtom>
-          <TitleAtom type="h3">{data.availability_request.package_details.nights[0]} noites</TitleAtom>
+          <TitleAtom type="h3">
+            {data.availability_request.package_details.nights[0]} noites
+          </TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noMd noSm" />
         <GridAtom
@@ -62,11 +70,23 @@ export const SearchDetailsMolecule = ({ data }: { data: FullAvailabilityRequest 
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>
           <TitleAtom type="h3">
-            {distributionsText(
-              data.distributions.length,
-              [data.distributions.reduce((sum, item) => sum + item.adults, 0)],
-              [data.distributions.reduce((sum, item) => sum + item.children, 0)]
-            ).text}
+            {
+              distributionsText(
+                data.availability_request.distributions.length,
+                [
+                  data.availability_request.distributions.reduce(
+                    (sum, item) => sum + item.adults,
+                    0
+                  ),
+                ],
+                [
+                  data.availability_request.distributions.reduce(
+                    (sum, item) => sum + item.children,
+                    0
+                  ),
+                ]
+              ).text
+            }
           </TitleAtom>
         </GridAtom>
       </GridAtom>

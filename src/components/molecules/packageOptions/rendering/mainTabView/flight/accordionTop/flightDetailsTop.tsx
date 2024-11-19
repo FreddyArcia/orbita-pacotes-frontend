@@ -27,7 +27,7 @@ const FlightData = ({
         <GridAtom style={{ flex: 1, maxWidth: 45 }}>
           <TitleAtom type="h4">
             <strong>
-              {time.split(":")[0]}:{time.split(":")[1]}
+              {time?.split(":")![0]}:{time?.split(":")![1]}
             </strong>
           </TitleAtom>
         </GridAtom>

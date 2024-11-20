@@ -1,64 +1,38 @@
-import React from "react";
+import React, { useState } from "react";
 import { navigateTo } from "../../../utils";
-import { useLocation } from "react-router-dom";
 import windmillLogo from "../../../assets/Orbita-logo.png";
 import {
-  ButtonAtom,
   ColumnAtom,
-  IconAtom,
   RowAtom,
+  StepperAtomType,
 } from "../../atoms";
-import StepperAtom, { StepperAtomType } from "../../atoms/stepper";
 import "./style.css";
-import { ButtonContainer, Tab, TabContainer } from "./components/styles";
 import useWindowSize from "@/hooks/useWindowSize";
+import { BellSubMenu } from "./components/bellSubMenu";
+import { NavBarType } from "./components/navBarType";
 
-interface TabData {
+export interface TabData {
   label: string;
   path: string;
 }
 
-interface NavBarProps {
+export interface NavBarProps {
   tabs: TabData[];
   layoutType?: 1 | 2 | 3 | number;
   stepper?: StepperAtomType;
 }
 
-const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
+const NavBar: React.FC<NavBarProps> = (props) => {
+  const { layoutType } = props;
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleOpenMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
   const { width } = useWindowSize();
-  const location = useLocation();
-
-  const isActive = (path: string) => {
-    const currentHash = location.pathname;
-    if (!currentHash) return false;
-    return currentHash === path;
-  };
-
-  const navBarType = () => {
-    if (layoutType === 3) {
-      return;
-    } else if (layoutType === 2) {
-      return <StepperAtom {...stepper} />;
-    } else {
-      return (
-        <TabContainer>
-          {tabs.map((tab) => (
-            <ButtonContainer key={tab.label}>
-              <Tab
-                key={tab.label}
-                active={isActive(tab.path)}
-                onClick={() => {
-                  navigateTo(tab.path);
-                }}
-              >
-                {tab.label}
-              </Tab>
-            </ButtonContainer>
-          ))}
-        </TabContainer>
-      );
-    }
-  };
 
   return (
     <RowAtom
@@ -91,10 +65,13 @@ const NavBar: React.FC<NavBarProps> = ({ tabs, layoutType, stepper }) => {
 
       <ColumnAtom flex={6} style={{ maxWidth: 490 }}>
         <RowAtom alignItems="center" justifyContent="center" gap={1}>
-          <ColumnAtom flex={1}>{navBarType()}</ColumnAtom>
-          <ButtonAtom onClick={() => {}} adVariant="iconStyle" size="small">
-            <IconAtom icon="bell" size={20} />
-          </ButtonAtom>
+          <NavBarType {...{ ...props, handleOpenMenu }} />
+
+          <BellSubMenu
+            anchorEl={anchorEl}
+            open={open}
+            onCallBack={handleClose}
+          />
         </RowAtom>
       </ColumnAtom>
     </RowAtom>

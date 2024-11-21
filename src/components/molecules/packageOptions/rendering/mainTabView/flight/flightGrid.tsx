@@ -28,13 +28,6 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
         style={{ flex: 5, minWidth: 300 }}
         gap={2}
       >
-        <GridAtom style={{ flex: 1, maxWidth: 300 }}>
-          {/* <SelectAtom
-            placeholder="Preço: baixo para alto"
-            options={[{ option: "Preço: baixo para alto", value: "1" }]}
-          /> */}
-        </GridAtom>
-
         <GridAtom gap={4}>
           {packageFlight.map((itemFlight: PackageFlight) => (
             <GridAtom key={itemFlight.id} direction="row">

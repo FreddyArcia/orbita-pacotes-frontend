@@ -1,9 +1,17 @@
 import { PackageServices } from "@/api/packages/type";
 
-
-export const groupedServices = (package_services: PackageServices[]) => {
-  if(!package_services){return package_services}
-    return package_services.reduce(
+export const groupedServices = (
+  package_services: PackageServices[],
+  hotel_ids: Array<string>
+) => {
+  if (!package_services) {
+    return package_services;
+  }
+  return package_services
+    .filter(
+      (service) => service.hotel_id && hotel_ids && hotel_ids.includes(service.hotel_id)
+    )
+    .reduce(
       (acc: Record<string, PackageServices[]>, service: PackageServices) => {
         const { type } = service;
         if (!acc[type]) {
@@ -14,4 +22,4 @@ export const groupedServices = (package_services: PackageServices[]) => {
       },
       {}
     );
-  };
+};

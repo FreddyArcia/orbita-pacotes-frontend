@@ -30,9 +30,6 @@
   gap: calc(var(--baceSize) * 4);
 }
 .PackageOptions_Grid.isOnlyList {
-  margin-top: 16px;
-  padding: 40px;
-  background: #ffffff;
   border-radius: 12px;
   gap: 32px
 }

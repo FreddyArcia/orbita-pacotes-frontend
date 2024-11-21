@@ -42,6 +42,7 @@ export const useHeaderActions = ({
       </TextAtom>
     ),
     <PdfGenerator
+      style={{ padding: "8px 16px", width: "100%" }}
       data={bookingData!}
       type="BookingDetailView"
       btnLabel="Exportar"
@@ -54,29 +55,32 @@ export const useHeaderActions = ({
       booking_uuid={bookingData?.booking.booking_uuid!}
       color="#171F23"
     />,
-    bookingData?.collections?.length! > 0 && !bookingData?.booking.is_external && (
-      <MoveAction
-        onCallBack={onCallBack}
-        booking_uuid={bookingData?.booking.booking_uuid!}
-        collection_uuid={bookingData?.collections![0].collection_uuid!}
-        color="#171F23"
-      />
-    ),
-    bookingData?.collections?.length! > 0 && !bookingData?.booking.is_external && (
-      <DeassociateAction
-        onCallBack={onCallBack}
-        booking_uuid={bookingData?.booking.booking_uuid!}
-        collection_uuid={bookingData?.collections![0].collection_uuid!}
-        color="#171F23"
-      />
-    ),
-    bookingData?.collections?.length! === 0 && !bookingData?.booking.is_external && (
-      <AssociateAction
-        onCallBack={onCallBack}
-        booking_uuid={bookingData?.booking.booking_uuid!}
-        color="#171F23"
-      />
-    ),
+    bookingData?.collections?.length! > 0 &&
+      !bookingData?.booking.is_external && (
+        <MoveAction
+          onCallBack={onCallBack}
+          booking_uuid={bookingData?.booking.booking_uuid!}
+          collection_uuid={bookingData?.collections![0].collection_uuid!}
+          color="#171F23"
+        />
+      ),
+    bookingData?.collections?.length! > 0 &&
+      !bookingData?.booking.is_external && (
+        <DeassociateAction
+          onCallBack={onCallBack}
+          booking_uuid={bookingData?.booking.booking_uuid!}
+          collection_uuid={bookingData?.collections![0].collection_uuid!}
+          color="#171F23"
+        />
+      ),
+    bookingData?.collections?.length! === 0 &&
+      !bookingData?.booking.is_external && (
+        <AssociateAction
+          onCallBack={onCallBack}
+          booking_uuid={bookingData?.booking.booking_uuid!}
+          color="#171F23"
+        />
+      ),
     width <= 1350 && (
       <CustomerPayment
         onCallBack={onCallBack}

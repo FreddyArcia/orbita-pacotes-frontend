@@ -48,18 +48,22 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
 
   if (onlyList) {
     return (
-      <GridAtom gap={2}>
-        <TitleAtom type="h2">{formatingTypeToTitle(data[0].type)} Incluídos</TitleAtom>
-        {data.map((item: PackageServices, index: number) => {
-          return (
-            <IconTextAtom
-              key={index + 1}
-              icon={<CheckIcon style={{color: '#397189'}} />}
-              label={item.title}
-            />
-          );
-        })}{" "}
-      </GridAtom>
+      <CardAtom>
+        <GridAtom gap={2} p={3} p_xs={2}>
+          <TitleAtom type="h2">
+            {formatingTypeToTitle(data[0].type)} Incluídos
+          </TitleAtom>
+          {data.map((item: PackageServices, index: number) => {
+            return (
+              <IconTextAtom
+                key={index + 1}
+                icon={<CheckIcon style={{ color: "#397189" }} />}
+                label={`${item.title}`}
+              />
+            );
+          })}{" "}
+        </GridAtom>
+      </CardAtom>
     );
   }
 
@@ -74,7 +78,11 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
       >
         <GridAtom style={{ flex: 3, minWidth: 150, maxHeight: 170 }}>
           <ImgAtom
-            url={data[0]?.image && data[0]?.image.length !== 0 ? data[0]?.image : TestImg}
+            url={
+              data[0]?.image && data[0]?.image.length !== 0
+                ? data[0]?.image
+                : TestImg
+            }
             alt="Hotel Img"
             width={251}
             height={168}
@@ -111,7 +119,7 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
 
       <GridAtom style={{ flex: 1 }}>
         <GeneralTable
-        length={5}
+          length={5}
           mainColDefs={servicesColDefs()}
           rowData={data ?? []}
           onCellClicked={onCellClicked}

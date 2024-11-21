@@ -101,6 +101,7 @@
                     "id": 10,
                     "image": "https://cdn-newblue.optigest.net/w2m_esp/202010/HTL_2032.jpg",
                     "stars": "3",
+                    "hotel_id": "123456",
                     "token": null,
                     "hotel_name": "Starfish Montehabana",
                     "hotel_state": "OK",
@@ -209,7 +210,8 @@
             "commition_taxes": "0.00",
             "commissionable_price": "3170.00",
             "commition_percentage": "10.96",
-            "noncommissionable_price": "390.00"
+            "noncommissionable_price": "390.00",
+            "default_zero": true
           },
           "package_services": [
             {
@@ -221,7 +223,8 @@
               "currency": "included",
               "description": "Transfer service from the airport to the lodging",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 47,
@@ -232,7 +235,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 48,
@@ -243,7 +247,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 49,
@@ -254,7 +259,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 50,
@@ -265,7 +271,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 51,
@@ -276,7 +283,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 52,
@@ -287,7 +295,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 53,
@@ -298,7 +307,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 54,
@@ -309,7 +319,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 55,
@@ -320,7 +331,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 56,
@@ -331,7 +343,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 57,
@@ -342,7 +355,8 @@
               "currency": "included",
               "description": "",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             },
             {
               "id": 58,
@@ -353,7 +367,8 @@
               "currency": "included",
               "description": "Transfer service from the lodging to the airport",
               "option_type": "single",
-              "selection_type": "Euro"
+              "selection_type": "Euro",
+              "hotel_id": "123456"
             }
           ]
         },
@@ -411,6 +426,7 @@
                     "code": "JP02906V",
                     "image": "",
                     "stars": 1,
+                    "hotel_id": "123",
                     "hotel_name": "Hotel 1",
                     "hotel_state": "OK",
                     "distributions": [
@@ -522,7 +538,8 @@
             "commition_value": "5078",
             "commissionable_price": "5078",
             "commition_percentage": "11.73300886494003",
-            "noncommissionable_price": "675"
+            "noncommissionable_price": "675",
+            "default_zero": true
           },
           "package_services": [
             {
@@ -537,7 +554,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -551,7 +569,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -565,7 +584,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -579,7 +599,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -593,7 +614,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -608,7 +630,8 @@
               "selection_type": "single",
               "algop": [],
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -622,7 +645,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -636,7 +660,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -650,7 +675,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -664,7 +690,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             },
             {
               "id": 1,
@@ -678,7 +705,8 @@
               "option_type": "included",
               "selection_type": "single",
               "maxSelectedItems": 1,
-              "minSelectedItems": 1
+              "minSelectedItems": 1,
+              "hotel_id": "123456"
             }
           ],
           "package_search": {
@@ -706,7 +734,8 @@
               "request_time": "2024-05-13T10:21:04.514120Z",
               "destination_id": "WLCZ470",
               "create_timestamp": "2024-04-26T17:05:28.046016Z",
-              "destination_serial_id": 93
+              "destination_serial_id": 93,
+              "default_zero": true
             },
             "availability_request": {
               "provider": "newblue",

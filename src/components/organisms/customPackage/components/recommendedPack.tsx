@@ -16,7 +16,7 @@ import { filterFirstItems } from "../utils/filterFirstItems";
 
 interface RecommendedPackOrganismProps {
   apiRespData: FullPackageData | null;
-  fullDataForJotai: any;
+  fullDataForJotai: FullPackageData;
   request_uuid: string;
 }
 
@@ -31,11 +31,15 @@ export const RecommendedPackOrganism = ({
   const [, setAllServicesIncluded] = useState(false);
 
   const newPackageServices = useMemo(() => {
-    if (apiRespData) {
-      console.log(apiRespData)
-      return Object?.entries(groupedServices(apiRespData?.package_services!)!);
+    if (apiRespData && packData) {
+      const hotelIds = packData.package_hotel.hotel_stays.map(
+        (item) => item.hotels[0].hotel_id
+      );
+      return Object?.entries(
+        groupedServices(apiRespData?.package_services!, hotelIds)!
+      );
     }
-  }, [apiRespData]);
+  }, [apiRespData, packData]);
 
   useHandleAllServicesIncluded(newPackageServices!, setAllServicesIncluded);
 

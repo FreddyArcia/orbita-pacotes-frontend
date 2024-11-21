@@ -64,7 +64,6 @@ export const decoderBookingType = (bookingType: string) => {
   return { bookingTypeDecoded };
 };
 
-
 export const summarizeTime = (time: string): string => {
   return time.split(":").slice(0, 2).join(":");
 };
@@ -76,7 +75,7 @@ export const decoderPensionType = (pensionType: string) => {
     if (item.value === pensionType) {
       pensionTypeDecoded = item.option;
     } else {
-      item.value;
+      pensionTypeDecoded = pensionType;
     }
   });
 
@@ -153,9 +152,10 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
   packData?.package_services.map((service: PackageServices) => {
     priceServices += Number(service.price);
   });
-  if (packData?.package_details.total_price) {
+  if (packData?.package_details.total_price && packData?.package_details.default_zero) {
     const TotalPrice = Number(packData?.package_details.total_price);
     const fullPrice = TotalPrice + (priceHotel + priceFligth + priceServices);
+
     return { fullPrice, priceHotel, priceFligth, priceServices };
   }
   const fullPrice = priceHotel + priceFligth + priceServices;

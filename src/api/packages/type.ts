@@ -74,6 +74,7 @@ export interface FullPackageDetails {
   commition_percentage?: string | number;
   commition_value?: string;
   commition_taxes?: string;
+  default_zero: boolean
   net_price: string;
   total_price: string | null;
   product_code?: string | null;
@@ -108,6 +109,7 @@ export interface HotelStays {
 export interface Hotels {
   id: number;
   image: string | null;
+  hotel_id: string;
   hotel_name: string;
   hotel_state: string | null;
   hotel_address: string;
@@ -184,6 +186,7 @@ export interface PackageServices {
   id: number;
   type: string;
   title: string;
+  hotel_id: string;
   description: string;
   image: string | null;
   price: number | string;

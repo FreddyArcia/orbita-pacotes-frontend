@@ -23,6 +23,7 @@ interface PdfGeneratorProps {
   type: TypeData;
   color?: string;
   variant?: "link-style" | "outlined-icon";
+  style?: React.CSSProperties;
 }
 const PdfGenerator = ({
   data,
@@ -31,6 +32,7 @@ const PdfGenerator = ({
   type,
   variant,
   color,
+  style,
 }: PdfGeneratorProps) => {
   const dateToday = new Date();
   const day = dateToday.getDate().toString().padStart(2, "0");
@@ -59,10 +61,7 @@ const PdfGenerator = ({
   return (
     <PDFDownloadLink
       className={`PdfGeneralBtn ${variant ?? ""}`}
-      style={{
-        padding: "8px 16px",
-        width: "100%",
-      }}
+      style={{ ...style }}
       document={renderBuildDocument(data!, type)}
       fileName={`${formateDate}_${cleanFileName(
         generateName(data!, type)

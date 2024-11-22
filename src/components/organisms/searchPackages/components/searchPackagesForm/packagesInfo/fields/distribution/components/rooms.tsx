@@ -24,7 +24,7 @@ export const RoomsDist = ({
     setChildren((prev) => {
       if (!prev) {
         let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = "NA";
+        newArr[nRoom - 1] = ""; // "NA"
         return newArr;
       }
 

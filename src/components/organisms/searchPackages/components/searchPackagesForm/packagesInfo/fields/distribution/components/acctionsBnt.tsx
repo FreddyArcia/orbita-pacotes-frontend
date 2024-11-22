@@ -27,11 +27,11 @@ export const AcctionsBtn = ({
     if (nRooms > 1) setNRooms(nRooms - 1);
     setAdults((prev) => {
       const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
-      return newValue!;
+      return newValue ?? null;
     });
     setChildren((prev) => {
       const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
-      return newValue!;
+      return newValue ?? null;
     });
     handleRemoveRoom(nRooms)
   };

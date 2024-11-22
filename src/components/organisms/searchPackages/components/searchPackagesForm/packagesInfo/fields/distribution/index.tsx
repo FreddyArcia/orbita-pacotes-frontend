@@ -59,7 +59,7 @@ export const DistributionFieldMolecule = ({
       );
     }
 
-    setNRooms(id);
+    setNRooms((prev) => (prev < id ? id : prev));
     onCallBack(cliendData, id);
   };
 
@@ -123,10 +123,10 @@ export const DistributionFieldMolecule = ({
             handleRemoveRoom={handleRemoveRoom}
           >
             <GridAtom gap={2}>
-              {roomsExtra?.map((item) => {
+              {roomsExtra?.map((item, index) => {
                 if (item.id <= nRooms) {
                   return (
-                    <GridAtom key={item.id}>
+                    <GridAtom key={`${item.id}_${index + 1}`}>
                       <RoomsDist
                         data={{
                           formData,

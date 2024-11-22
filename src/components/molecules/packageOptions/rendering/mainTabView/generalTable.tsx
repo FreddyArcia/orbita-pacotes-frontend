@@ -15,12 +15,11 @@ export const GeneralTable = ({
   onCellClicked,
   tableStyle,
   onlyOne,
-  clearRowsSelected,
+  clearRowsSelected = false,
   defaultSelected,
   suppressSelection,
 }: TableAtomProps) => {
   const [heigthTable, setHeigthTable] = useState(length);
-
 
 
   return (
@@ -36,7 +35,7 @@ export const GeneralTable = ({
         defaultSelected={defaultSelected}
         suppressSelection={suppressSelection}
       />
-      {rowData.length > 4  && <DividingLineAtom orientation="h" />}
+      {rowData.length > 4 && <DividingLineAtom orientation="h" />}
       {rowData.length > 4 && (
         <GridAtom p={3} direction="row" justifyContent="center">
           <ButtonAtom

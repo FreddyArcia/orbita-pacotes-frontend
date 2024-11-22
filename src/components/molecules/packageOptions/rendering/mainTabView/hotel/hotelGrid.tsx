@@ -6,9 +6,15 @@ import {
   TabViewAtom,
 } from "@/components/atoms";
 import { BodyTabView, FiltersSidebar, HeaderTabView } from ".";
-import { FullPackageData } from "@/api/packages/type";
+import { FullPackageData, PackageServices } from "@/api/packages/type";
 
-export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
+export const HotelGrid = ({
+  hotelsData,
+  allApiServices,
+}: {
+  hotelsData: FullPackageData;
+  allApiServices: PackageServices[] | null;
+}) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -70,6 +76,7 @@ export const HotelGrid = ({ hotelsData }: { hotelsData: FullPackageData }) => {
             <BodyTabView
               tabValue={listValue}
               hotelStays={hotelsData?.package_hotel.hotel_stays}
+              allApiServices={allApiServices}
             />
           }
         />

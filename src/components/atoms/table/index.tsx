@@ -16,12 +16,15 @@ export const TableAtom = ({
   externalGridRef,
   extraActionNode,
   suppressSelection,
-  clearRowsSelected,
+  clearRowsSelected = false,
   defaultSelected,
 }: TableAtomProps) => {
   const gridRef = externalGridRef ?? useRef<AgGridReact>(null);
   const [colDefs, setColDefs] = useState<ColDefsType[]>(mainColDefs);
   const [isGridReady, setIsGridReady] = useState<boolean>(false);
+  const [intDefaultSelected, setIntDefaultSelected] = useState<number[] | null>(
+    defaultSelected ?? null
+  );
 
   const isOnlyOne = useMemo(() => onlyOne, [onlyOne]);
 
@@ -37,23 +40,34 @@ export const TableAtom = ({
   };
 
   useEffect(() => {
+    setIntDefaultSelected(defaultSelected ?? null);
+  }, [defaultSelected]);
+
+  useEffect(() => {
     if (clearRowsSelected) {
-      gridRef?.current?.api?.deselectAll();
+      if (gridRef.current && isGridReady) {
+        if (defaultSelected) {
+          setIntDefaultSelected(null);
+          gridRef.current.api.forEachNode((node) => node.setSelected(false));
+        } else {
+          gridRef.current.api.deselectAll();
+        }
+      }
     }
-  }, [clearRowsSelected]);
+  }, [clearRowsSelected, defaultSelected, isGridReady, gridRef.current]);
 
   useEffect(() => {
     // Asegúrate de sincronizar los nodos seleccionados cuando isGridReady y defaultSelected cambien
-    if (gridRef.current && isGridReady && defaultSelected) {
+    if (gridRef.current && isGridReady && intDefaultSelected) {
       gridRef.current.api.forEachNode((node) => {
-        if (defaultSelected.includes(node.data.id)) {
+        if (intDefaultSelected.includes(node.data.id)) {
           node.setSelected(true);
         } else {
           node.setSelected(false);
         }
       });
     }
-  }, [defaultSelected, isGridReady]);
+  }, [intDefaultSelected, isGridReady]);
 
   const handlePagination = () => {
     if (tableStyle === "table") {
@@ -65,11 +79,9 @@ export const TableAtom = ({
   const onGridReady = () => {
     setIsGridReady(true);
     // Aplica selección inicial si los datos están listos
-    if (defaultSelected && gridRef.current) {
+    if (intDefaultSelected && gridRef.current) {
       gridRef.current.api.forEachNode((node) => {
-        if (defaultSelected.includes(node.data.id)) {
-          node.setSelected(true);
-        }
+        if (intDefaultSelected.includes(node.data.id)) node.setSelected(true);
       });
     }
   };

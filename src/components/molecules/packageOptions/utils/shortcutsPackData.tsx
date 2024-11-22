@@ -18,6 +18,7 @@ const shortcutsPackData = (
   const hotelId_ST: number = hotels_ST.id as number;
   const distributions_ST: Distributions = hotels_ST?.distributions[distIndex!];
   const room_ST: Rooms = distributions_ST?.rooms[0];
+  const roomId_ST: number = room_ST ? (room_ST.id as number) : 0;
 
   return {
     packageHotel_ST,
@@ -26,6 +27,7 @@ const shortcutsPackData = (
     hotelId_ST,
     distributions_ST,
     room_ST,
+    roomId_ST,
   };
 };
-export default shortcutsPackData
+export default shortcutsPackData;

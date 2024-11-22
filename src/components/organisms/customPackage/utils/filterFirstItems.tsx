@@ -1,6 +1,9 @@
 import { FullPackageData, PackageServices } from "@/api/packages/type";
 
-export const filterFirstItems = (data: FullPackageData): FullPackageData => {
+export const filterFirstItems = (
+  data: FullPackageData,
+  sList: PackageServices[] | null
+): FullPackageData => {
   if (!data) return data;
 
   const firstItems = (obj: FullPackageData | null): FullPackageData | null => {
@@ -40,24 +43,31 @@ export const filterFirstItems = (data: FullPackageData): FullPackageData => {
   };
 
   const includedServices = (data: FullPackageData) => {
-    const hotelIds = data.package_hotel.hotel_stays.map(
-      (item) => item.hotels[0].hotel_id
+    if (!sList) return data;
+    
+    const hotelIds = data.package_hotel.hotel_stays.map((item) => {
+      return item.hotels[0].hotel_id;
+    });
+
+    const newFilterServices = sList.filter(
+      (service) =>
+        service.hotel_id && hotelIds && hotelIds.includes(service.hotel_id)
     );
+
+    const newFilterServicesInclud = newFilterServices.filter(
+      (servise: PackageServices) => servise.option_type === "included"
+    );
+
     const includedServices = {
       ...data,
-      package_services: data.package_services
-        .filter(
-          (service) =>
-            service.hotel_id && hotelIds && hotelIds.includes(service.hotel_id)
-        )
-        .filter(
-          (servise: PackageServices) => servise.option_type === "included"
-        ),
+      package_services: newFilterServicesInclud,
     };
+
+    console.log("[includedServices]", newFilterServicesInclud, hotelIds);
     return includedServices;
   };
 
   const newDataByFirstItem = firstItems(data);
-  const newData = includedServices(newDataByFirstItem!);
-  return newData;
+  const result = includedServices(newDataByFirstItem!);
+  return result;
 };

@@ -28,7 +28,11 @@ export const RecommendedPackOrganism = ({
   const [startListValue, setStartListValue] = useState(0);
   const [packData, setPackData] = useAtom(packDataStore);
   const [sectionRef, scrollToSection] = useSmoothScroll<HTMLDivElement>();
-  const [, setAllServicesIncluded] = useState(false);
+  const [allServicesInclided, setAllServicesIncluded] = useState(false);
+  const allApiServices = useMemo(
+    () => apiRespData ? apiRespData.package_services : null,
+    [apiRespData]
+  );
 
   const newPackageServices = useMemo(() => {
     if (apiRespData && packData) {
@@ -45,7 +49,7 @@ export const RecommendedPackOrganism = ({
 
   useEffect(() => {
     if (fullDataForJotai) {
-      setPackData(filterFirstItems(fullDataForJotai)!);
+      setPackData(filterFirstItems(fullDataForJotai, allApiServices)!);
     }
   }, [fullDataForJotai]);
 
@@ -59,7 +63,7 @@ export const RecommendedPackOrganism = ({
         step={1}
         request_uuid={request_uuid}
         onCallBack={() => navigateTo("/package-details")}
-        allServicesInclided
+        allServicesInclided={allServicesInclided}
         setStartListValue={(n) => {
           scrollToSection();
           setStartListValue(n);
@@ -70,6 +74,7 @@ export const RecommendedPackOrganism = ({
           packageData={apiRespData!}
           startListValue={startListValue}
           setStartListValue={setStartListValue}
+          allApiServices={allApiServices}
         />
       </Box>
     </GridAtom>

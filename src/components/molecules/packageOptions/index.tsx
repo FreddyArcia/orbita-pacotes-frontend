@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { BodyTabView, HeaderTabView } from "./rendering";
 import "./style.css";
-import { FullPackageData } from "@/api/packages/type";
+import { FullPackageData, PackageServices } from "@/api/packages/type";
 import { GridAtom, TabViewAtom } from "@/components/atoms";
 
 export const PackageOptionsMolecule = ({
   startListValue,
   setStartListValue,
   packageData,
+  allApiServices,
 }: {
   packageData: FullPackageData;
   setStartListValue: React.Dispatch<React.SetStateAction<number>>;
   startListValue: number;
+  allApiServices: PackageServices[] | null;
 }) => {
   const [listValue, setListValue] = useState(startListValue);
 
@@ -33,7 +35,13 @@ export const PackageOptionsMolecule = ({
             handleListChange={handleListChange}
           />
         }
-        body={<BodyTabView tabValue={listValue} bodyData={packageData} />}
+        body={
+          <BodyTabView
+            allApiServices={allApiServices}
+            tabValue={listValue}
+            bodyData={packageData}
+          />
+        }
       />
     </GridAtom>
   );

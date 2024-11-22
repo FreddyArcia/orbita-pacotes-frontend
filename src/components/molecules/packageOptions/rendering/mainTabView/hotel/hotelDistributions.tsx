@@ -38,13 +38,14 @@ export const HotelDistributions = ({
   const [packData] = useAtom(packDataStore);
   const [clearTable, setClearTable] = useState(false);
   const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
-  const { hotels_ST, room_ST, hotelId_ST } = useMemo(() => {
+  
+  const { room_ST, hotelId_ST } = useMemo(() => {
     return shortcutsPackData(packData, staysIndex, distIndex);
   }, [packData]);
 
   const newRowData = useMemo(() => {
     return distribution.rooms;
-  }, []);
+  }, [distribution]);
 
   const handleCellClicked = (params: any) => {
     const tableData = {
@@ -56,20 +57,22 @@ export const HotelDistributions = ({
   };
 
   useEffect(() => {
-    if (clearRooms && hotelId_ST !== hotelId) {
+    if (hotelId_ST !== hotelId) {
       setClearTable(true);
       setClearRooms(false);
     } else {
       setClearRooms(false);
       setClearTable(false);
     }
-  }, [clearRooms]);
+  }, [clearRooms, hotelId_ST]);
 
   useEffect(() => {
-    if (hotelId === hotels_ST.id) {
+    if (hotelId === hotelId_ST) {
       setRoomsStore(room_ST);
+    } else {
+      setRoomsStore(null)
     }
-  }, [room_ST]);
+  }, [room_ST, hotelId_ST, hotelId]);
 
   return (
     <GridAtom className="HotelGrid_BodyCard_Room">
@@ -91,7 +94,7 @@ export const HotelDistributions = ({
         onCellClicked={handleCellClicked}
         tableStyle="list"
         clearRowsSelected={clearTable}
-        defaultSelected={[roomsStore?.id as number]}
+        defaultSelected={roomsStore ? [roomsStore?.id as number] : [0]}
         onlyOne
         length={5}
       />

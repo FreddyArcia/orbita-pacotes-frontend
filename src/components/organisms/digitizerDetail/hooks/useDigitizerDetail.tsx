@@ -131,7 +131,6 @@ export const useDigitizerDetail = () => {
         request_uuid,
         bucket_name,
       };
-      console.log(preData);
       const response = await delete_parser_result(preData);
       if (response) {
         showSnackbar(`A reserva foi desassociada.`);

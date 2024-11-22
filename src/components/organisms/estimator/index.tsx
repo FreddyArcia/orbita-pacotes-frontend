@@ -48,7 +48,7 @@ export const EstimatorOrganism = () => {
                   onCellClicked={(e) => {
                     navigateTo("estimator/detail/" + e.data.collection_uuid);
                   }}
-                  defaultSelectedRowId={undefined}
+                  defaultSelected={undefined}
                   externalGridRef={gridRef}
                   extraActionNode={
                     <ExtraActionNode

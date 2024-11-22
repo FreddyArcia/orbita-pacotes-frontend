@@ -37,7 +37,7 @@ const NavBar: React.FC<NavBarProps> = (props) => {
   return (
     <RowAtom
       alignItems="center"
-      justifyContent="center"
+      justifyContent='space-between'
       p={5}
       p_xs={3}
       gap={width >= 905 ? 0 : 3}
@@ -61,11 +61,9 @@ const NavBar: React.FC<NavBarProps> = (props) => {
         </button>
       </ColumnAtom>
 
-      {width >= 905 && <ColumnAtom flex={1}></ColumnAtom>}
-
       <ColumnAtom flex={6} style={{ maxWidth: 490 }}>
         <RowAtom alignItems="center" justifyContent="center" gap={1}>
-          <NavBarType {...{ ...props, handleOpenMenu }} />
+          <NavBarType {...{ ...props, onCallBack: handleOpenMenu }} />
 
           <BellSubMenu
             anchorEl={anchorEl}

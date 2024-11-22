@@ -69,17 +69,8 @@ export const summarizeTime = (time: string): string => {
 };
 
 export const decoderPensionType = (pensionType: string) => {
-  let pensionTypeDecoded = "";
-
-  pension_type_options.forEach((item) => {
-    if (item.value === pensionType) {
-      pensionTypeDecoded = item.option;
-    } else {
-      pensionTypeDecoded = pensionType;
-    }
-  });
-
-  return pensionTypeDecoded;
+  const findData = pension_type_options.find((i) => i.value === pensionType);
+  return findData?.option ?? pensionType;
 };
 
 export const decoderGuestType = (guestType: string) => {
@@ -152,7 +143,10 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
   packData?.package_services.map((service: PackageServices) => {
     priceServices += Number(service.price);
   });
-  if (packData?.package_details.total_price && packData?.package_details.default_zero) {
+  if (
+    packData?.package_details.total_price &&
+    packData?.package_details.default_zero
+  ) {
     const TotalPrice = Number(packData?.package_details.total_price);
     const fullPrice = TotalPrice + (priceHotel + priceFligth + priceServices);
 

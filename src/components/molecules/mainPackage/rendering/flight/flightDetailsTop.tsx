@@ -46,7 +46,7 @@ const FlightData = ({
 interface FlightDetailsTopProps {
   take_off_data: FlightDataProps;
   landing_data: FlightDataProps;
-  scales?: Scales[];
+  scales?: Array<Partial<Scales>>;
 }
 export const FlightDetailsTop = ({
   take_off_data,

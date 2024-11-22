@@ -93,7 +93,7 @@ export const AssociateReserve = ({
       </GridAtom>
       <GridAtom>
         <TableAtom
-          defaultSelectedRowId={itemSelected?.id}
+          defaultSelected={[itemSelected?.id!]}
           rowData={handleFilter(gridData!)}
           mainColDefs={colDefs()}
           tableStyle="list"

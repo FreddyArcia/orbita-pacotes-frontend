@@ -17,8 +17,7 @@ export const TableAtom = ({
   extraActionNode,
   suppressSelection,
   clearRowsSelected,
-  defaultSelectedRowId,
-  defaultSelectedRowIds,
+  defaultSelected,
 }: TableAtomProps) => {
   const gridRef = externalGridRef ?? useRef<AgGridReact>(null);
   const [colDefs, setColDefs] = useState<ColDefsType[]>(mainColDefs);
@@ -44,17 +43,17 @@ export const TableAtom = ({
   }, [clearRowsSelected]);
 
   useEffect(() => {
-    gridRef.current?.api?.forEachNode((node: any) => {
-      if (defaultSelectedRowId || defaultSelectedRowIds) {
-        if (
-          node.data.id === defaultSelectedRowId ||
-          defaultSelectedRowIds?.includes(node.data.id)
-        ) {
+    // Asegúrate de sincronizar los nodos seleccionados cuando isGridReady y defaultSelected cambien
+    if (gridRef.current && isGridReady && defaultSelected) {
+      gridRef.current.api.forEachNode((node) => {
+        if (defaultSelected.includes(node.data.id)) {
           node.setSelected(true);
+        } else {
+          node.setSelected(false);
         }
-      }
-    });
-  }, [rowData, isGridReady, defaultSelectedRowId, defaultSelectedRowIds]);
+      });
+    }
+  }, [defaultSelected, isGridReady]);
 
   const handlePagination = () => {
     if (tableStyle === "table") {
@@ -63,7 +62,17 @@ export const TableAtom = ({
     return false;
   };
 
-  const onGridReady = () => setTimeout(() => setIsGridReady(true), 500);
+  const onGridReady = () => {
+    setIsGridReady(true);
+    // Aplica selección inicial si los datos están listos
+    if (defaultSelected && gridRef.current) {
+      gridRef.current.api.forEachNode((node) => {
+        if (defaultSelected.includes(node.data.id)) {
+          node.setSelected(true);
+        }
+      });
+    }
+  };
 
   const defaultColDef = useMemo(() => {
     return {

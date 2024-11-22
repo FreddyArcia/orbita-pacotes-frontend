@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ButtonAtom,
   DividingLineAtom,
@@ -9,31 +9,19 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import { TableAtomProps } from "@/components/atoms/table/type";
 
 export const GeneralTable = ({
+  length,
   rowData,
   mainColDefs,
   onCellClicked,
   tableStyle,
   onlyOne,
   clearRowsSelected,
-  defaultSelectedRowId,
-  defaultSelectedRowIds,
+  defaultSelected,
+  suppressSelection,
 }: TableAtomProps) => {
-  const minRenderItems = 4;
-  const [heigthTable, setHeigthTable] = useState(minRenderItems);
-  const [defaultData, setDefaultData] = useState(defaultSelectedRowId);
-  const [defaultDatas, setDefaultDatas] = useState(defaultSelectedRowIds);
+  const [heigthTable, setHeigthTable] = useState(length);
 
-  useEffect(() => {
-    if (defaultSelectedRowId) {
-      setDefaultData(defaultSelectedRowId);
-    }
-  }, [defaultSelectedRowId]);
 
-  useEffect(() => {
-    if (defaultSelectedRowIds) {
-      setDefaultDatas(defaultSelectedRowIds);
-    }
-  }, [defaultSelectedRowIds]);
 
   return (
     <GridAtom className="GeneralTableContainer">
@@ -45,8 +33,8 @@ export const GeneralTable = ({
         length={heigthTable}
         onlyOne={onlyOne}
         clearRowsSelected={clearRowsSelected}
-        defaultSelectedRowId={defaultData}
-        defaultSelectedRowIds={defaultDatas}
+        defaultSelected={defaultSelected}
+        suppressSelection={suppressSelection}
       />
       {rowData.length > 4  && <DividingLineAtom orientation="h" />}
       {rowData.length > 4 && (
@@ -56,7 +44,7 @@ export const GeneralTable = ({
             variant="outlined"
             onClick={() =>
               setHeigthTable(
-                rowData.length > heigthTable ? rowData.length : minRenderItems
+                rowData.length > heigthTable ? rowData.length : length
               )
             }
             endIcon={

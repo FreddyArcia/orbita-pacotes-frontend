@@ -1,5 +1,4 @@
 import {
-  ButtonAtom,
   CardAtom,
   DividingLineAtom,
   GridAtom,
@@ -8,9 +7,8 @@ import {
   TitleAtom,
 } from "@/components/atoms";
 import TestImg from "@/assets/testResources/testImg.webp";
-import { useState } from "react";
+import { useMemo, useRef } from "react";
 import { servicesColDefs } from "../../../data/servicesColDefs";
-import { GeneralTable } from "../generalTable";
 import { formatingTypeToTitle } from "../../../utils/formatingTypeToTitle";
 import { useAtom } from "jotai";
 import CheckIcon from "@mui/icons-material/Check";
@@ -21,6 +19,7 @@ import {
 } from "../../../utils/roomSelected";
 import { FullPackageData, PackageServices } from "@/api/packages/type";
 import { packDataStore } from "@/store/packages/packDataAtom";
+import { GeneralTable } from "../generalTable";
 
 interface ServiceCardProps {
   data: PackageServices[];
@@ -29,19 +28,22 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
   const [packData, setPackData] = useAtom(packDataStore);
-  const defaultSelectedRowIds = packData?.package_services.map(
-    (service: PackageServices) => service.id
+  const tableRef = useRef(null);
+  const defaultSelected = useMemo(
+    () => packData.package_services.map((service) => service.id),
+    [packData]
   );
-  const [expandText, setExpandText] = useState<boolean>(false);
 
   const onCellClicked = (params: any) => {
-    if (params.node.selected) {
+    const newDefault = packData.package_services.map((service) => service.id);
+    if (newDefault) {
+      const isSelected = newDefault?.includes(params.data.id);
       setPackData((prev: FullPackageData) => {
-        return newServiceSelected(prev, data, params.data.id);
-      });
-    } else {
-      setPackData((prev: FullPackageData) => {
-        return removeServiceById(prev, params.data.id);
+        const updatedData = isSelected
+          ? removeServiceById(prev, params.data.id)
+          : newServiceSelected(prev, data, params.data.id);
+
+        return updatedData;
       });
     }
   };
@@ -92,26 +94,6 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
           <TitleAtom type="h3" style={{}}>
             {formatingTypeToTitle(data[0].type)}
           </TitleAtom>
-          <p
-            style={{
-              fontSize: 16,
-              maxHeight: expandText ? "initial" : 40,
-              overflow: "hidden",
-            }}
-            className="ExpandText"
-          >
-            {data[0].description}
-          </p>
-          <ButtonAtom
-            style={{ padding: 0, lineHeight: 1 }}
-            className="linkStyle"
-            onClick={() => {
-              setExpandText(!expandText);
-            }}
-            variant="outlined"
-          >
-            {expandText ? "Ver menos" : "Ver mais"}
-          </ButtonAtom>
         </GridAtom>
       </GridAtom>
 
@@ -119,13 +101,17 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
 
       <GridAtom style={{ flex: 1 }}>
         <GeneralTable
+          externalGridRef={tableRef}
+          key={"GeneralTable"}
           length={5}
-          mainColDefs={servicesColDefs()}
+          mainColDefs={servicesColDefs(() => {})}
           rowData={data ?? []}
-          onCellClicked={onCellClicked}
-          clearRowsSelected={false}
+          onCellClicked={(data) => {
+            onCellClicked(data);
+          }}
           tableStyle="list"
-          defaultSelectedRowIds={defaultSelectedRowIds}
+          onlyOne={false}
+          defaultSelected={defaultSelected}
         />
       </GridAtom>
     </CardAtom>

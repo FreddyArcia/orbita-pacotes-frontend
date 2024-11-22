@@ -156,7 +156,7 @@ export interface FlightDetails {
 export interface FlightDates {
   take_off_data: FlightInfo;
   landing_data: FlightInfo;
-  scales?: Array<Scales>;
+  scales?: Array<Partial<Scales>>;
 }
 
 export interface Scales {

@@ -57,7 +57,7 @@ export const DigitizerOrganism = () => {
                       navigateTo("/digitizer/detail/" + e.data.request_uuid);
                     }
                   }}
-                  defaultSelectedRowId={undefined}
+                  defaultSelected={undefined}
                   externalGridRef={gridRef}
                   extraActionNode={
                     <ExtraActionNode

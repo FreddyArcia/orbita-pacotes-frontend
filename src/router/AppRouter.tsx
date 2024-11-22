@@ -14,6 +14,7 @@ import {
 } from "../pages";
 import Layout from "../components/layout";
 import { EstimatorDetailPage } from "@/pages/estimatorDetail";
+import { NewslettersPage } from "@/pages/newsletters";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -77,6 +78,7 @@ const RouteLists = () => {
           path="digitizer/detail/:uuid"
           element={<DigitizerDetailPage />}
         />
+        <Route path="newsletters" element={<NewslettersPage />} />
         {/* <Route
           path="check_out"
           element={

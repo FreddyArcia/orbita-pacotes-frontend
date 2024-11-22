@@ -12,6 +12,7 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import SettingsIcon from "@mui/icons-material/Settings";
 import WatchLaterRoundedIcon from "@mui/icons-material/WatchLaterRounded";
 import { slotProps } from "../libs/const";
+import { navigateTo } from "@/utils";
 
 const testData = [
   {
@@ -19,30 +20,35 @@ const testData = [
       "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
     data: "Hoje, 16:20",
     isRead: false,
+    booking_id: "123456",
   },
   {
     title:
       "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
     data: "Hoje, 16:20",
     isRead: false,
+    booking_id: "123456",
   },
   {
     title:
       "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
     data: "Hoje, 16:20",
     isRead: true,
+    booking_id: "123456",
   },
   {
     title:
       "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
     data: "Hoje, 16:20",
     isRead: true,
+    booking_id: "123456",
   },
   {
     title:
       "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
     data: "Hoje, 16:20",
     isRead: true,
+    booking_id: "123456",
   },
 ];
 
@@ -90,7 +96,10 @@ export const BellSubMenu = ({
             <div key={index + 1}>
               <MenuItem
                 selected={!item.isRead}
-                onClick={() => onCallBack("close")}
+                onClick={() => {
+                  onCallBack("close");
+                  navigateTo(`/booking/detail/${item.booking_id}`);
+                }}
                 style={{ gap: 16, padding: 16 }}
               >
                 <WatchLaterRoundedIcon style={{ color: "#397189" }} />
@@ -118,7 +127,10 @@ export const BellSubMenu = ({
       <ButtonAtom
         adVariant="linkStyle"
         style={{ width: "100%", paddingTop: 8 }}
-        onClick={() => onCallBack("close")}
+        onClick={() => {
+          onCallBack("close");
+          navigateTo("/newsletters");
+        }}
       >
         Ver tudo
       </ButtonAtom>

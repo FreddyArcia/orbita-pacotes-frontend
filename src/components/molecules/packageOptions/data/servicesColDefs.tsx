@@ -2,14 +2,14 @@ import { ColDefsType } from "@/components/atoms/table/type";
 import { ButtonAtom } from "../../../atoms";
 import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
 
-const CustomButtonComponent = (e: any) => {
-  if(e.data.option_type === 'included') {
-    return <span>Serviços Incluído</span>
+const CustomButtonComponent = (e: any, onCallBack: (data: any) => void) => {
+  if (e.data.option_type === "included") {
+    return <span>Serviços Incluído</span>;
   }
   return (
     <ButtonAtom
       variant="outlined"
-      onClick={() => {}}
+      onClick={() => onCallBack(e)}
       startIcon={<DoneRoundedIcon style={{ color: "var(--mainBtnColor)" }} />}
     >
       <span className="noSelected">Selecionar</span>
@@ -19,8 +19,8 @@ const CustomButtonComponent = (e: any) => {
 };
 
 const RenderPrice = (e: any) => {
-  if(e.data.option_type === 'included') {
-    return <span></span>
+  if (e.data.option_type === "included") {
+    return <span></span>;
   }
   return <span>+{e.value.toFixed(2)} €</span>;
 };
@@ -28,9 +28,9 @@ const Description = (e: any) => {
   return <span>{e.value}</span>;
 };
 
-
-export const servicesColDefs = (): ColDefsType[] => [
-
+export const servicesColDefs = (
+  onCallBack: (data: any) => void
+): ColDefsType[] => [
   {
     field: "description",
     sortable: true,
@@ -48,7 +48,7 @@ export const servicesColDefs = (): ColDefsType[] => [
     minWidth: 140,
     cellRenderer: RenderPrice,
     flex: 1,
-    maxWidth: 160
+    maxWidth: 160,
   },
   {
     field: "action",
@@ -56,7 +56,7 @@ export const servicesColDefs = (): ColDefsType[] => [
     headerName: "Selecione opções desejadas",
     cellClass: "CellAction",
     minWidth: 180,
-    cellRenderer: CustomButtonComponent,
+    cellRenderer: (e) => CustomButtonComponent(e, (e)=>onCallBack(e)),
     flex: 1,
   },
 ];

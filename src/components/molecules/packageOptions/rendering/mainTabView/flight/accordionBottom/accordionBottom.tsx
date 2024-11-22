@@ -1,11 +1,7 @@
 import { FlightDetails, PackageFlight } from "@/api/packages/type";
-import { GridAtom, IconTextAtom, TitleAtom } from "@/components/atoms";
+import { GridAtom, TitleAtom } from "@/components/atoms";
 import { useMemo } from "react";
-import DividingLineAtom from "@/components/atoms/dividingLine";
-import AccessTimeFilledOutlinedIcon from "@mui/icons-material/AccessTimeFilledOutlined";
-import FlightClassRoundedIcon from "@mui/icons-material/FlightClassRounded";
-import LuggageRoundedIcon from "@mui/icons-material/LuggageRounded";
-import LockRoundedIcon from "@mui/icons-material/LockRounded";
+import { ScalaItem } from "./scalaItem";
 
 export const AccordionBottom = ({
   flight,
@@ -80,162 +76,9 @@ export const AccordionBottom = ({
           >
             Escalas
           </TitleAtom>
-          <GridAtom direction="row">
-            <GridAtom gap={1} style={{ flex: 1 }}>
-              <TitleAtom
-                type="span"
-                style={{ background: "#EDEDEE", width: "100%", padding: 2 }}
-              >
-                Saída
-              </TitleAtom>
-              <GridAtom gap={0.75}>
-                <GridAtom direction="row" alignItems="center">
-                  <GridAtom style={{ flex: 1, maxWidth: 50 }}>
-                    <TitleAtom type="span">
-                      <strong> 11:00</strong>
-                    </TitleAtom>
-                  </GridAtom>
-                  <GridAtom
-                    direction="row"
-                    style={{ flex: 1, marginTop: 2 }}
-                    gap={0.25}
-                  >
-                    <TitleAtom type="span" style={{ fontSize: 12 }}>
-                      qua
-                    </TitleAtom>
-                    <TitleAtom type="span" style={{ fontSize: 12 }}>
-                      15/05/24
-                    </TitleAtom>
-                  </GridAtom>
-                </GridAtom>
-                <GridAtom gap={0.25}>
-                  <TitleAtom type="span" style={{ fontSize: 12 }}>
-                    (OPO) Porto
-                  </TitleAtom>
-                  <TitleAtom type="span" style={{ fontSize: 12 }}>
-                    Francisco Sá Carneiro
-                  </TitleAtom>
-                </GridAtom>
-              </GridAtom>
-            </GridAtom>
-
-            <GridAtom gap={1} style={{ flex: 1 }}>
-              <TitleAtom
-                type="span"
-                style={{ background: "#EDEDEE", width: "100%", padding: 2 }}
-              >
-                Chegada
-              </TitleAtom>
-              <GridAtom gap={0.75}>
-                <GridAtom direction="row" alignItems="center">
-                  <GridAtom style={{ flex: 1, maxWidth: 50 }}>
-                    <TitleAtom type="span">
-                      <strong> 13:25</strong>
-                    </TitleAtom>
-                  </GridAtom>
-                  <GridAtom
-                    direction="row"
-                    style={{ flex: 1, marginTop: 2 }}
-                    gap={0.25}
-                  >
-                    <TitleAtom type="span" style={{ fontSize: 12 }}>
-                      qua
-                    </TitleAtom>
-                    <TitleAtom type="span" style={{ fontSize: 12 }}>
-                      15/05/24
-                    </TitleAtom>
-                  </GridAtom>
-                </GridAtom>
-                <GridAtom gap={0.25}>
-                  <TitleAtom type="span" style={{ fontSize: 12 }}>
-                    (LIS) Lisboa
-                  </TitleAtom>
-                  <TitleAtom type="span" style={{ fontSize: 12 }}>
-                    Humberto Delgado
-                  </TitleAtom>
-                </GridAtom>
-              </GridAtom>
-            </GridAtom>
-          </GridAtom>
-
-          <DividingLineAtom
-            orientation="h"
-            style={{ background: "#397189", height: 1 }}
-          />
-          <GridAtom direction="row" gap={1} alignItems="stretch">
-            <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
-              <TitleAtom type="span" style={{ fontSize: 12 }}>
-                Turkish Airlines
-              </TitleAtom>
-            </GridAtom>
-
-            <DividingLineAtom />
-
-            <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
-              <TitleAtom
-                type="span"
-                style={{ fontSize: 12, textAlign: "center", width: "100%" }}
-              >
-                Nº do voo: 1756
-              </TitleAtom>
-            </GridAtom>
-
-            <DividingLineAtom />
-
-            <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
-              <TitleAtom
-                type="span"
-                style={{ fontSize: 12, textAlign: "right", width: "100%" }}
-              >
-                Terminal 3
-              </TitleAtom>
-            </GridAtom>
-          </GridAtom>
-          <DividingLineAtom
-            orientation="h"
-            style={{ background: "#397189", height: 1 }}
-          />
-          <GridAtom direction="row" gap={1}>
-            {scales![0]?.flight_time && <GridAtom style={{ flex: 1, minWidth: 90 }}>
-              <IconTextAtom
-                icon={<AccessTimeFilledOutlinedIcon />}
-                label={scales![0].flight_time}
-                className="Small"
-                alignItems="flex-start"
-              />
-            </GridAtom>}
-            {scales![0]?.flight_class &&<GridAtom style={{ flex: 1, minWidth: 90 }}>
-              <IconTextAtom
-                icon={<FlightClassRoundedIcon />}
-                label={"classe T"}
-                className="Small"
-                alignItems="flex-start"
-              />
-            </GridAtom>}
-            {scales![0]?.baggage_weight && (
-              <GridAtom style={{ flex: 1, minWidth: 90 }}>
-                <IconTextAtom
-                  icon={<LuggageRoundedIcon />}
-                  label={scales![0].baggage_weight}
-                  className="Small"
-                  alignItems="flex-start"
-                />
-              </GridAtom>
-            )}
-            {scales![0]?.kind_flight_fare && <GridAtom style={{ flex: 1, minWidth: 90 }}>
-              <IconTextAtom
-                icon={<LockRoundedIcon />}
-                label={scales![0].kind_flight_fare}
-                className="Small"
-                alignItems="flex-start"
-              />
-            </GridAtom>}
-          </GridAtom>
-
-          <DividingLineAtom
-            orientation="h"
-            style={{ background: "#397189", height: 1 }}
-          />
+          {scales?.map((scala, inx) => {
+            return <ScalaItem key={inx + 1} {...scala} />;
+          })}
         </GridAtom>
       )}
 

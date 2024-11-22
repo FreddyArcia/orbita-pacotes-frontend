@@ -1,9 +1,9 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef } from "react";
 
-import { connect, MqttClient } from 'mqtt';
+import { connect, MqttClient } from "mqtt";
 
-import MqttContext from './Context';
-import { Error, ConnectorProps } from './types';
+import MqttContext from "./Context";
+import { Error, ConnectorProps } from "./types";
 
 export default function Connector({
   children,
@@ -12,38 +12,38 @@ export default function Connector({
   parserMethod,
 }: ConnectorProps) {
   const mountedRef = useRef(true);
-  const [connectionStatus, setStatus] = useState<string | Error>('Offline');
+  const [connectionStatus, setStatus] = useState<string | Error>("Offline");
   const [client, setClient] = useState<MqttClient | null>(null);
 
   const mqttConnect = useCallback(async () => {
-    setStatus('Connecting');
+    setStatus("Connecting");
     const mqtt = connect(brokerUrl, options);
     mqtt.setMaxListeners(0);
-    mqtt.on('connect', () => {
+    mqtt.on("connect", () => {
       if (mountedRef.current) {
         setClient(mqtt);
-        setStatus('Connected');
+        setStatus("Connected");
       }
     });
-    mqtt.on('reconnect', () => {
+    mqtt.on("reconnect", () => {
       if (mountedRef.current) {
-        setStatus('Reconnecting');
+        setStatus("Reconnecting");
       }
     });
-    mqtt.on('error', err => {
+    mqtt.on("error", (err) => {
       if (mountedRef.current) {
-        console.log(`Connection error: ${err}`);
+        console.error(`Connection error: ${err}`);
         setStatus(err.message);
       }
     });
-    mqtt.on('offline', () => {
+    mqtt.on("offline", () => {
       if (mountedRef.current) {
-        setStatus('Offline');
+        setStatus("Offline");
       }
     });
-    mqtt.on('end', () => {
+    mqtt.on("end", () => {
       if (mountedRef.current) {
-        setStatus('Offline');
+        setStatus("Offline");
       }
     });
   }, [brokerUrl, options]);

@@ -29,8 +29,7 @@ export interface TableAtomProps {
   length: number;
   onlyOne?: boolean;
   clearRowsSelected?: boolean;
-  defaultSelectedRowId?: number;
-  defaultSelectedRowIds?: number[];
+  defaultSelected?: number[];
   externalGridRef?: React.RefObject<AgGridReact<any>>
 }
 

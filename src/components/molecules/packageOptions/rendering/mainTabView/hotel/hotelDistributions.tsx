@@ -91,7 +91,7 @@ export const HotelDistributions = ({
         onCellClicked={handleCellClicked}
         tableStyle="list"
         clearRowsSelected={clearTable}
-        defaultSelectedRowId={roomsStore?.id as number}
+        defaultSelected={[roomsStore?.id as number]}
         onlyOne
         length={5}
       />

@@ -15,6 +15,7 @@ export interface OptionsSelectAtomIt {
 }
 
 export type SelectAtomType = {
+  style?: React.CSSProperties;
   id?: string;
   name?: string;
   disabled?: boolean;
@@ -30,6 +31,7 @@ export type SelectAtomType = {
 };
 
 export const SelectAtom = ({
+  style,
   id,
   name,
   variant,
@@ -71,6 +73,7 @@ export const SelectAtom = ({
 
   return (
     <GridAtom
+      style={style}
       justifyContent="center"
       className={`${variant + "_box" ?? ""} ${
         IconComponent ? "baxSelectWithIcon" : ""

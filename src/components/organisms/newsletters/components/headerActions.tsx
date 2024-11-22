@@ -24,14 +24,14 @@ export const HeaderActions = ({
   return (
     <CardAtom>
       <RowAtom className="HeaderMlBooking">
-        <ColumnAtom style={{ flex: "none", width: "auto", minWidth: 240 }}>
+        <ColumnAtom style={{ flex: "none", width: "auto", minWidth: 190 }}>
           <TitleAtom startIcon={<IconGoBack url="/" />} type="h1">
             Notificações
           </TitleAtom>
         </ColumnAtom>
-        {width >= 810 && (
+        {width >= 810 ? (
           <ColumnAtom flex={1} style={{ minWidth: 0 }}>
-            <RowAtom gap={4} justifyContent='flex-end'>
+            <RowAtom gap={0} justifyContent="flex-end">
               {menu.map((itemMenu, index) => {
                 if (!itemMenu) return;
                 return (
@@ -49,45 +49,46 @@ export const HeaderActions = ({
               })}
             </RowAtom>
           </ColumnAtom>
-        )}
-        {dropdownMenu.length > 0 && (
-          <ColumnAtom style={{ flex: "none", width: 35 }}>
-            <Tooltip title="Ver mais opções">
-              <IconButton onClick={openMenu} style={{ padding: 6 }}>
-                <MoreVertIcon />
-              </IconButton>
-            </Tooltip>
-            <Menu
-              sx={{ mt: "60px" }}
-              id="menu-appbar"
-              anchorEl={anchorMenu}
-              anchorOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              open={Boolean(anchorMenu)}
-              onClose={closeMenu}
-            >
-              {dropdownMenu.map((itemMenu, index) => {
-                if (!itemMenu) return;
-                return (
-                  <MenuItem
-                    style={{ padding: 0, minHeight: "initial" }}
-                    disableRipple={true}
-                    key={index + 1}
-                    onClick={closeMenu}
-                  >
-                    {itemMenu}
-                  </MenuItem>
-                );
-              })}
-            </Menu>
-          </ColumnAtom>
+        ) : (
+          dropdownMenu.length > 0 && (
+            <ColumnAtom style={{ flex: "none", width: 35 }}>
+              <Tooltip title="Ver mais opções">
+                <IconButton onClick={openMenu} style={{ padding: 6 }}>
+                  <MoreVertIcon />
+                </IconButton>
+              </Tooltip>
+              <Menu
+                sx={{ mt: "60px" }}
+                id="menu-appbar"
+                anchorEl={anchorMenu}
+                anchorOrigin={{
+                  vertical: "top",
+                  horizontal: "right",
+                }}
+                keepMounted
+                transformOrigin={{
+                  vertical: "top",
+                  horizontal: "right",
+                }}
+                open={Boolean(anchorMenu)}
+                onClose={closeMenu}
+              >
+                {dropdownMenu.map((itemMenu, index) => {
+                  if (!itemMenu) return;
+                  return (
+                    <MenuItem
+                      style={{ padding: 0, minHeight: "initial" }}
+                      disableRipple={true}
+                      key={index + 1}
+                      onClick={closeMenu}
+                    >
+                      {itemMenu}
+                    </MenuItem>
+                  );
+                })}
+              </Menu>
+            </ColumnAtom>
+          )
         )}
       </RowAtom>
     </CardAtom>

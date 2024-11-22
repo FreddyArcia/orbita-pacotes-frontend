@@ -33,7 +33,6 @@ export const ChildSelect = ({
 
   const childList = useMemo(() => {
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
-
     if (apiData?.length > 0) {
       const uniqueChildren = Array.from(
         new Set(apiData.map((item) => Number(item.children)))
@@ -47,11 +46,11 @@ export const ChildSelect = ({
         }));
     }
 
-    return Array.from({ length: 6 }, (_, i) => ({
+    return Array.from({ length: 4 }, (_, i) => ({
       value: `${i + 1}_value`,
       option: formatOption(i + 1),
     }));
-  }, [apiData]);
+  }, [apiData, adults, nRoom]);
 
   const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
     const filteredData = apiData?.find(
@@ -99,15 +98,15 @@ export const ChildSelect = ({
   };
 
   const handleSetDefaultValue = (nField?: number) => {
-    if (!nField) return "NA";
+    if (!nField) return "";
     if (formData?.distributions) {
       const distData = formData?.distributions;
       if (distData.length > 0) {
         const findValue = distData.find((dist) => {
           if (dist.id === nRoom) return dist;
         });
-        if (!findValue?.children_ages) return "NA";
-        return findValue?.children_ages![nField - 1] ?? "NA";
+        if (!findValue?.children_ages) return "";
+        return findValue?.children_ages![nField - 1] ?? "";
       }
     }
   };
@@ -128,7 +127,7 @@ export const ChildSelect = ({
         variant="listStyle"
         name="children"
         placeholder={!nChildren ? "0 crianças" : undefined}
-        defaultValue={nChildren ? nChildren !== 0 ? `${nChildren}_value` : "NA" : "NA"}
+        defaultValue={nChildren ? nChildren !== 0 ? `${nChildren}_value` : "" : ""}
         options={childList}
         onChangeCallback={handleSelected}
       />

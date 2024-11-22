@@ -26,6 +26,21 @@ export interface RoomsDistProps {
   data: RoomsDistData;
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
+  childSelector:
+  | {
+      id: number;
+      data: Array<DistributionsToSeach>;
+    }[]
+  | null;
+  setChildSelector: React.Dispatch<
+    React.SetStateAction<
+      | {
+          id: number;
+          data: Array<DistributionsToSeach>;
+        }[]
+      | null
+    >
+  >;
   onCallBack: (
     selectData: DistributionsToSeach & { children_ages?: Array<number> | null },
     isChildSelect: boolean

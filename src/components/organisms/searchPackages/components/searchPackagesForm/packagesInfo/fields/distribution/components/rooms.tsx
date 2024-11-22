@@ -10,17 +10,41 @@ export const RoomsDist = ({
   setAdults,
   setChildren,
   onCallBack,
+  setChildSelector,
+  childSelector,
 }: RoomsDistProps) => {
   const { formData, nRoom, apiData, adults, children } = data;
 
   const [childSelectorData, setChildSelectorData] =
-    useState<Array<DistributionsToSeach> | null>(null);
+    useState<Array<DistributionsToSeach> | null>(
+      childSelector
+        ? childSelector?.find((i) => i.id === nRoom)?.data ?? null
+        : null
+    );
 
   const handleAdultSelected = (
     data: Array<DistributionsToSeach>,
     _nAdults: number
   ) => {
     setChildSelectorData(data);
+    setChildSelector((prev) => {
+      const newItem = { id: nRoom, data: data };
+
+      if (!prev) return [newItem];
+
+      const existingIndex = prev.findIndex((i) => i.id === nRoom);
+
+      if (existingIndex !== -1) {
+        const updatedDist = [
+          ...prev.slice(0, existingIndex),
+          ...[newItem],
+          ...prev.slice(existingIndex + 1),
+        ];
+        return { ...prev, distributions: updatedDist };
+      }
+
+      return [...prev, newItem];
+    });
     setChildren((prev) => {
       if (!prev) {
         let newArr = new Array(nRoom).fill(0);

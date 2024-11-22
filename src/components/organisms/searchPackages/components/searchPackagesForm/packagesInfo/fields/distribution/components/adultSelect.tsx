@@ -54,7 +54,6 @@ export const AdultSelect = ({
   };
   const adultList = useMemo(() => {
     const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
-
     if (apiData?.length > 0) {
       const uniqueAdults = Array.from(
         new Set(apiData.map((item) => item.adults))
@@ -65,7 +64,7 @@ export const AdultSelect = ({
       }));
     }
 
-    return Array.from({ length: 6 }, (_, item) => ({
+    return Array.from({ length: 5 }, (_, item) => ({
       value: `${item + 1}_value`,
       option: formatOption(item + 1),
     }));

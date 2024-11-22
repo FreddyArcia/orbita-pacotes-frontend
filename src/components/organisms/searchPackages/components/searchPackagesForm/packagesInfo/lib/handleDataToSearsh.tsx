@@ -123,38 +123,26 @@ export const handleDataToSearsh = (
       const distData = data as DistributionsToSeach | null;
       onCallBack((prev: FormDataToSeach | null) => {
         if (!prev || !prev.distributions) {
-          console.log({ data4: { ...prev, distributions: [{ id: index!, ...distData }] }.distributions });
           return { ...prev, distributions: [{ id: index!, ...distData }] };
         }
         if (distData === null) {
           const newDistributions = prev.distributions.filter(
             (d) => d.id !== index
           );
-          console.log({ data3: { ...prev, distributions: newDistributions }.distributions });
           return { ...prev, distributions: newDistributions };
         }
         const existingIndex = prev.distributions.findIndex(
           (d) => d.id === index
         );
         if (existingIndex !== -1) {
-          // const updatedDist = prev.distributions
-          //   .slice(0, existingIndex)
-          //   .concat([{ id: index!, ...distData }]);
           const newItem: DistributionsToSeach = { ...distData, id: index! };
           const updatedDist = [
             ...prev.distributions.slice(0, existingIndex),
             ...[newItem],
             ...prev.distributions.slice(existingIndex + 1),
           ];
-          console.log({ data2: { ...prev, distributions: updatedDist }.distributions });
           return { ...prev, distributions: updatedDist };
         }
-        console.log({
-          data1: {
-            ...prev,
-            distributions: [...prev.distributions, { id: index!, ...distData }],
-          }.distributions,
-        });
         return {
           ...prev,
           distributions: [...prev.distributions, { id: index!, ...distData }],

@@ -30,6 +30,11 @@ export const DistributionFieldMolecule = ({
   const [dataDistRoom2, setDataDistRoom2] = useState(dataToDistri);
   const [dataDistRoom3, setDataDistRoom3] = useState(dataToDistri);
 
+  const [childSelector, setChildSelector] = useState<Array<{
+    id: number;
+    data: Array<DistributionsToSeach>;
+  }> | null>(null);
+
   const [roomsExtra, setRoomsExtra] = useState<Array<{
     id: number;
     data: DistributionsPDR[];
@@ -135,6 +140,8 @@ export const DistributionFieldMolecule = ({
                           adults,
                           children,
                         }}
+                        childSelector={childSelector}
+                        setChildSelector={setChildSelector}
                         onCallBack={(data) => handleExtraRoom(data, item.id)}
                         setAdults={setAdults}
                         setChildren={setChildren}

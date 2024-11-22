@@ -1,4 +1,10 @@
-import { ButtonAtom, ColumnAtom, RowAtom, TitleAtom } from "@/components/atoms";
+import {
+  ButtonAtom,
+  ColumnAtom,
+  GridAtom,
+  RowAtom,
+  TitleAtom,
+} from "@/components/atoms";
 import {
   Divider,
   List,
@@ -11,46 +17,12 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 import SettingsIcon from "@mui/icons-material/Settings";
 import WatchLaterRoundedIcon from "@mui/icons-material/WatchLaterRounded";
-import { slotProps } from "../libs/const";
+import { slotProps, testData } from "../libs/const";
 import { navigateTo } from "@/utils";
-
-const testData = [
-  {
-    title:
-      "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
-    data: "Hoje, 16:20",
-    isRead: false,
-    booking_id: "123456",
-  },
-  {
-    title:
-      "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
-    data: "Hoje, 16:20",
-    isRead: false,
-    booking_id: "123456",
-  },
-  {
-    title:
-      "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
-    data: "Hoje, 16:20",
-    isRead: true,
-    booking_id: "123456",
-  },
-  {
-    title:
-      "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
-    data: "Hoje, 16:20",
-    isRead: true,
-    booking_id: "123456",
-  },
-  {
-    title:
-      "Reserva 23324354 irá implicar custos de cancelamento dentro de 7 dias",
-    data: "Hoje, 16:20",
-    isRead: true,
-    booking_id: "123456",
-  },
-];
+import { Courier, useCourier } from "@/lib/CourierContext";
+import { MessSettingsDialog } from "@/components/organisms/newsletters/components/messSettingsDialog";
+import { BASE_COLORS } from "@/style/constants";
+import useWindowDimensions from "@/hooks/useWindowDimensions";
 
 export const BellSubMenu = ({
   anchorEl,
@@ -61,6 +33,21 @@ export const BellSubMenu = ({
   open: boolean;
   onCallBack: (cation: "close") => void;
 }) => {
+  const { setCourier } = useCourier();
+  const { width } = useWindowDimensions();
+
+  const handleMessSettings = () => {
+    const courierDialog: Courier = {
+      isOpen: true,
+      type: "dialog",
+      size: "small",
+      contentNode: (
+        <MessSettingsDialog onCallBack={() => onCallBack("close")} />
+      ),
+    };
+    setCourier(courierDialog);
+  };
+
   return (
     <Menu
       anchorEl={anchorEl}
@@ -73,18 +60,37 @@ export const BellSubMenu = ({
       anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
     >
       <RowAtom p={2} pt={1} alignItems="center">
-        <ColumnAtom flex={1}>
+        <RowAtom style={{ flex: 1, minWidth: 160 }} alignItems="center" gap={2}>
           <TitleAtom type="h2">Notificações</TitleAtom>
-        </ColumnAtom>
-        <ColumnAtom flex={2} style={{ maxWidth: 220 }}>
-          <RowAtom alignItems="center">
-            <ColumnAtom flex={1}>
-              <ButtonAtom adVariant="linkStyle" onClick={() => {}}>
-                Marcar tudo como lido
-              </ButtonAtom>
-            </ColumnAtom>
-            <ButtonAtom onClick={() => {}} adVariant="iconStyle" size="small">
-              <SettingsIcon style={{ color: "#4992B1" }} />
+          <GridAtom
+            style={{
+              background: BASE_COLORS.blue,
+              color: BASE_COLORS.white,
+              borderRadius: 100,
+              width: 30,
+              height: 30,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            2
+          </GridAtom>
+        </RowAtom>
+        <ColumnAtom flex={width > 480 ? 2 : 1} style={{ maxWidth: 220 }}>
+          <RowAtom alignItems="center" justifyContent="flex-end">
+            {width > 480 && (
+              <ColumnAtom flex={1}>
+                <ButtonAtom adVariant="linkStyle" onClick={() => {}}>
+                  Marcar tudo como lido
+                </ButtonAtom>
+              </ColumnAtom>
+            )}
+            <ButtonAtom
+              onClick={handleMessSettings}
+              adVariant="iconStyle"
+              size="small"
+            >
+              <SettingsIcon style={{ color: BASE_COLORS.blue }} />
             </ButtonAtom>
           </RowAtom>
         </ColumnAtom>
@@ -102,7 +108,7 @@ export const BellSubMenu = ({
                 }}
                 style={{ gap: 16, padding: 16 }}
               >
-                <WatchLaterRoundedIcon style={{ color: "#397189" }} />
+                <WatchLaterRoundedIcon style={{ color: BASE_COLORS.blue }} />
                 <ColumnAtom flex={1}>
                   <ListItemText
                     style={{ whiteSpace: "break-spaces" }}

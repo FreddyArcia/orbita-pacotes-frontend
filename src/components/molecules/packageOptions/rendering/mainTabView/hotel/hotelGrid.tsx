@@ -7,6 +7,7 @@ import {
 } from "@/components/atoms";
 import { BodyTabView, FiltersSidebar, HeaderTabView } from ".";
 import { FullPackageData, PackageServices } from "@/api/packages/type";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const HotelGrid = ({
   hotelsData,
@@ -16,21 +17,21 @@ export const HotelGrid = ({
   allApiServices: PackageServices[] | null;
 }) => {
   const [listValue, setListValue] = useState(0);
-
+  const { width } = useWindowSize();
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
     setListValue(newValue);
   };
 
   return (
     <GridAtom className="TabViewItem" direction="row" gap={3}>
-      <GridAtom
+      {width >= 1124 && <GridAtom
         className="PackageOptions_Sidebar"
         direction="row"
         style={{ flex: 1.5, minWidth: 260 }}
         alignItems="stretch"
       >
         <FiltersSidebar />
-      </GridAtom>
+      </GridAtom>}
 
       <GridAtom
         className="PackageOptions_Grid HotelGrid_Card"

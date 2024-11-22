@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import { navigateTo } from "../../../utils";
 import windmillLogo from "../../../assets/Orbita-logo.png";
-import {
-  ColumnAtom,
-  RowAtom,
-  StepperAtomType,
-} from "../../atoms";
+import { ColumnAtom, RowAtom, StepperAtomType } from "../../atoms";
 import "./style.css";
 import useWindowSize from "@/hooks/useWindowSize";
 import { BellSubMenu } from "./components/bellSubMenu";
@@ -37,7 +33,7 @@ const NavBar: React.FC<NavBarProps> = (props) => {
   return (
     <RowAtom
       alignItems="center"
-      justifyContent='space-between'
+      justifyContent="space-between"
       p={5}
       p_xs={3}
       gap={width >= 905 ? 0 : 3}

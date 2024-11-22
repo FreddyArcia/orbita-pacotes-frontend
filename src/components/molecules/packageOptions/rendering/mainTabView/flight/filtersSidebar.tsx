@@ -9,14 +9,9 @@ import {
   TitleAndActionBtnAtom,
 } from "@/components/atoms";
 import { RangeScheduleAtom } from "@/components/atoms/range/schedule";
-import useWindowSize from "@/hooks/useWindowSize";
 
 export const FiltersSidebar = () => {
-  const { width } = useWindowSize();
 
-  if (width <= 768) {
-    return;
-  }
   return (
     <CardAtom>
       <GridAtom p={3} gap={4}>

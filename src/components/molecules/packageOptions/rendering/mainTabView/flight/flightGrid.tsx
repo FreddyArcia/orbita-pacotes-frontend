@@ -3,6 +3,7 @@ import { GridAtom } from "../../../../../atoms";
 import "./style.css";
 import { FlightCard } from "./flightCard";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
+import useWindowSize from "@/hooks/useWindowSize";
 
 interface FlightGridProps {
   data: FullPackageData;
@@ -10,17 +11,20 @@ interface FlightGridProps {
 
 export const FlightGrid = ({ data }: FlightGridProps) => {
   const packageFlight = data.package_flight;
+  const { width } = useWindowSize();
 
   return (
     <GridAtom className="FlightGrid" direction="row" gap={3}>
-      <GridAtom
-        className="PackageOptions_Sidebar"
-        direction="row"
-        style={{ flex: 1.5, minWidth: 260 }}
-        alignItems="stretch"
-      >
-        <FiltersSidebar />
-      </GridAtom>
+      {width >= 1124 && (
+        <GridAtom
+          className="PackageOptions_Sidebar"
+          direction="row"
+          style={{ flex: 1.5, minWidth: 260 }}
+          alignItems="stretch"
+        >
+          <FiltersSidebar />
+        </GridAtom>
+      )}
 
       <GridAtom
         className="PackageOptions_Grid"

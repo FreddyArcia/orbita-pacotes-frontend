@@ -15,6 +15,7 @@ export const pension_type_options = [
   { option: "Pensão completa", value: "FB" },
   { option: "Tudo incluído", value: "AI" },
   { option: "Tudo incluído", value: "TI" },
+  { option: "Não Reembolsável", value: "NR" },
 ];
 
 export const countAdultsAndChildren = (
@@ -69,8 +70,9 @@ export const summarizeTime = (time: string): string => {
 };
 
 export const decoderPensionType = (pensionType: string) => {
-  const findData = pension_type_options.find((i) => i.value === pensionType);
-  return findData?.option ?? pensionType;
+  const splitPt = pensionType.split('/')
+  const findData = splitPt.map((pt)=>pension_type_options.find((i) => i.value === pt)?.option) ;
+  return findData?.join(', ') ?? pensionType;
 };
 
 export const decoderGuestType = (guestType: string) => {

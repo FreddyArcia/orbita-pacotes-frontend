@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
 import { formatNumberWithCommas } from "@/utils";
-import { GridAtom, TitleAtom } from "@/components/atoms";
+import { GridAtom, RowAtom, TitleAtom } from "@/components/atoms";
 import { handlePackFullPrice } from "@/api/utils";
 import { ActionsModule } from "./components/ActionsModule";
 
@@ -31,8 +31,12 @@ export const PriceInfo = ({
   }, [packData]);
 
   return (
-    <GridAtom gap={4} style={style}>
-      <GridAtom gap={4}>
+    <RowAtom
+      gap={4}
+      style={{ ...style, flexFlow: "wrap" }}
+      alignItems="flex-end"
+    >
+      <GridAtom style={{ flex: 1 }} gap={4}>
         {!small && <TitleAtom type="h2">Preço</TitleAtom>}
         <GridAtom gap={2}>
           {!small && (
@@ -96,6 +100,6 @@ export const PriceInfo = ({
           onEstimatorCallBack={onEstimatorCallBack}
         />
       )}
-    </GridAtom>
+    </RowAtom>
   );
 };

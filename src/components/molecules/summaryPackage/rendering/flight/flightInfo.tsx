@@ -23,7 +23,7 @@ export const FlightInfo = ({ package_flight, onCallBack }: FlightInfoProps) => {
           <GridAtom style={{ flex: 1.6, minWidth: 30 }}>
             <img src={SvgIcon.FlightIcon} alt="icon Flight" />
           </GridAtom>
-          <GridAtom style={{ flex: 20, minWidth: 260 }} gap={1}>
+          <GridAtom style={{ flex: 20, minWidth: 140 }} gap={1}>
             <FlightDetailsBox {...package_flight[0].outbound_flight} />
           </GridAtom>
         </GridAtom>
@@ -31,7 +31,7 @@ export const FlightInfo = ({ package_flight, onCallBack }: FlightInfoProps) => {
           <GridAtom style={{ flex: 1.6, minWidth: 30 }}>
             <img src={SvgIcon.FlightBackIcon} alt="icon Flight" />
           </GridAtom>
-          <GridAtom style={{ flex: 20, minWidth: 260 }} gap={1}>
+          <GridAtom style={{ flex: 20, minWidth: 140 }} gap={1}>
             <FlightDetailsBox {...package_flight[0].inbound_flight} />
           </GridAtom>
         </GridAtom>

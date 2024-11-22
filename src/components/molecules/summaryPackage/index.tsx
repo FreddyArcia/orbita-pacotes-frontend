@@ -6,6 +6,7 @@ import { PriceInfo } from "../packagePrice";
 import { CircularProgress } from "@mui/material";
 import { SummaryPackageProps } from "./type";
 import "./style.css";
+import useWindowSize from "@/hooks/useWindowSize";
 
 export const SummaryPackage = ({
   data,
@@ -18,6 +19,8 @@ export const SummaryPackage = ({
   isSelected,
   request_uuid,
 }: SummaryPackageProps) => {
+  const { width } = useWindowSize();
+
   if (!data) {
     return (
       <GridAtom justifyContent="center" alignItems="center">
@@ -52,32 +55,34 @@ export const SummaryPackage = ({
 
           <DividingLineAtom />
 
-          <GridAtom style={{ flex: 2, minWidth: 280 }} p={2} p_sm={3} p_xs={1}>
+          <GridAtom style={{ flex: 2, minWidth: 191 }} p={2} p_sm={3} p_xs={1}>
             <FlightInfo
               package_flight={data?.package_flight}
               onCallBack={step !== 3 ? setStartListValue : undefined}
             />
           </GridAtom>
 
-          <DividingLineAtom />
+          {width >= 830 && <DividingLineAtom />}
+
+          {width >= 1224 && (
+            <GridAtom
+              style={{ flex: 1, minWidth: 250, maxWidth: 250 }}
+              p={2}
+              p_sm={3}
+              p_xs={1}
+            >
+              <ServiceInfo
+                package_services={data?.package_services}
+                allServicesInclided={allServicesInclided!}
+                onCallBack={step !== 3 ? setStartListValue : undefined}
+              />
+            </GridAtom>
+          )}
+
+          {width >= 1224 && <DividingLineAtom className="" />}
 
           <GridAtom
-            style={{ flex: 1, minWidth: 250, maxWidth: 250 }}
-            p={2}
-            p_sm={3}
-            p_xs={1}
-          >
-            <ServiceInfo
-              package_services={data?.package_services}
-              allServicesInclided={allServicesInclided!}
-              onCallBack={step !== 3 ? setStartListValue : undefined}
-            />
-          </GridAtom>
-
-          <DividingLineAtom className="" />
-
-          <GridAtom
-            style={{ flex: 1, minWidth: 220, maxWidth: 250 }}
+            style={{ flex: 1, minWidth: 220, maxWidth: width >= 830 ? 250 : 830 }}
             p={2}
             p_sm={3}
             p_xs={1}

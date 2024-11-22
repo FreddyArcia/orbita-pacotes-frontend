@@ -1,4 +1,4 @@
-import { GridAtom, IconTextAtom } from "../../../../atoms";
+import { GridAtom, IconTextAtom, RowAtom } from "../../../../atoms";
 import AccessTimeFilledOutlinedIcon from "@mui/icons-material/AccessTimeFilledOutlined";
 import FlightClassRoundedIcon from "@mui/icons-material/FlightClassRounded";
 import LuggageRoundedIcon from "@mui/icons-material/LuggageRounded";
@@ -17,9 +17,9 @@ export const FlightDetailsBottom = ({
   kind_flight_fare,
 }: FlightDetailsBottomProps) => {
   return (
-    <GridAtom direction="row" gap={1}>
+    <RowAtom gap={1} style={{flexFlow: 'wrap'}}>
       {flight_time && (
-        <GridAtom style={{ flex: 1, minWidth: 80 }}>
+        <GridAtom style={{ flex: 1, minWidth: 85 }}>
           <IconTextAtom
             icon={<AccessTimeFilledOutlinedIcon />}
             label={flight_time}
@@ -30,7 +30,7 @@ export const FlightDetailsBottom = ({
       )}
 
       {flight_class && (
-        <GridAtom style={{ flex: 1, minWidth: 80 }}>
+        <GridAtom style={{ flex: 1, minWidth: 85 }}>
           <IconTextAtom
             icon={<FlightClassRoundedIcon />}
             label={`Classe ${flight_class}`}
@@ -41,7 +41,7 @@ export const FlightDetailsBottom = ({
       )}
 
       {baggage_weight && (
-        <GridAtom style={{ flex: 1, minWidth: 80 }}>
+        <GridAtom style={{ flex: 1, minWidth: 85 }}>
           <IconTextAtom
             icon={<LuggageRoundedIcon />}
             label={baggage_weight}
@@ -52,7 +52,7 @@ export const FlightDetailsBottom = ({
       )}
 
       {kind_flight_fare && (
-        <GridAtom style={{ flex: 1, minWidth: 80 }}>
+        <GridAtom style={{ flex: 1, minWidth: 85 }}>
           <IconTextAtom
             icon={<LockRoundedIcon />}
             label={kind_flight_fare}
@@ -61,6 +61,6 @@ export const FlightDetailsBottom = ({
           />
         </GridAtom>
       )}
-    </GridAtom>
+    </RowAtom>
   );
 };

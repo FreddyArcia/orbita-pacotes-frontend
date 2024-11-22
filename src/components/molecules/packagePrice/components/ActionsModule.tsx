@@ -32,7 +32,7 @@ export const ActionsModule = ({
   };
 
   return (
-    <GridAtom gap={1}>
+    <GridAtom style={{flex: 1}} gap={1}>
       {(step === 1 || step === 4) && (
         <ButtonAtom style={{ width: "100%" }} onClick={() => onCallBack(step)}>
           Reservar

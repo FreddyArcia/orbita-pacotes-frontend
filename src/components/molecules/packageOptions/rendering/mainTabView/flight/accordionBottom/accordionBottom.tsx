@@ -12,9 +12,9 @@ export const AccordionBottom = ({
 }) => {
   const flightDates = useMemo(() => {
     if (returnFlight) {
-      return flight.outbound_flight;
-    } else {
       return flight.inbound_flight;
+    } else {
+      return flight.outbound_flight;
     }
   }, [flight]);
 
@@ -42,12 +42,12 @@ export const AccordionBottom = ({
           style={{
             background: "#fff",
             borderRadius: "5px",
-            maxWidth: 126,
+            maxWidth: 426,
             width: "100%",
             padding: 2,
           }}
         >
-          Origen
+          Origem
         </TitleAtom>
         <GridAtom gap={0.25}>
           <TitleAtom type="span">
@@ -88,7 +88,7 @@ export const AccordionBottom = ({
           style={{
             background: "#fff",
             borderRadius: "5px",
-            maxWidth: 126,
+            maxWidth: 426,
             width: "100%",
             padding: 2,
           }}

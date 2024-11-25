@@ -85,6 +85,7 @@ export const useCheckOutSimple = (testFormMode: boolean) => {
               provider: packData.package_search?.package_details.provider!,
               form_data: groupingData as Partial<FormDataBooking>,
               request_uuid: preBookingData.request_uuid,
+              token: preBookingData.prebooking_standard_data.token,
             },
           };
           handleBookingFlow(prevData, setBookingData);

@@ -8,6 +8,7 @@ export interface DistributionFieldProps {
   formData: FormDataToSeach | null;
   dataToDistri: Array<DistributionsPDR>;
   disabled: boolean;
+  cleanValue: Boolean;
   onCallBack: (
     data: (DistributionsToSeach & { children_ages?: Array<number> }) | null,
     index: number
@@ -27,11 +28,11 @@ export interface RoomsDistProps {
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   childSelector:
-  | {
-      id: number;
-      data: Array<DistributionsToSeach>;
-    }[]
-  | null;
+    | {
+        id: number;
+        data: Array<DistributionsToSeach>;
+      }[]
+    | null;
   setChildSelector: React.Dispatch<
     React.SetStateAction<
       | {

@@ -84,6 +84,9 @@ export const DistributionFieldMolecule = ({
 
   useEffect(() => {
     if (!formData?.distributions) {
+      setChildSelector(null);
+      setNRooms(1);
+      setAnchorEl(null);
       setAdults(null);
       setChildren(null);
     }

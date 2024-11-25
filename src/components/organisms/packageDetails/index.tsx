@@ -18,19 +18,15 @@ import { useCourier } from "@/lib/CourierContext";
 import { preBookingDataStore } from "@/store/packages/preBooking";
 import { preBooking_flow } from "@/api/packages/bookings";
 import { PreBookingResponse } from "@/api/packages/bookings/type";
-import { useNavigate } from "react-router-dom";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
   const [, setPreBookingData] = useAtom(preBookingDataStore);
   const { setCourier } = useCourier();
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (!packData) {
       delay(1000);
-      navigate(-1); // goBack
-      // navigateTo(`/custom-package/`);
     }
   }, [packData]);
 
@@ -113,7 +109,12 @@ export const PackageDetailsOrganisms = () => {
     <ContainerAtom>
       <GridAtom gap={6} p={2} p_xs={1}>
         <GridAtom>
-          <TitleAtom startIcon={<IconGoBack url="/custom-package" />} type="h1">
+          <TitleAtom
+            startIcon={
+              <IconGoBack url={`/custom-package/${packData.uuid_id}`} />
+            }
+            type="h1"
+          >
             Detalhes de pacote
           </TitleAtom>
         </GridAtom>
@@ -123,7 +124,7 @@ export const PackageDetailsOrganisms = () => {
             allServicesInclided
             onCallBack={handleGoTocheckOut}
             setStartListValue={() => {
-              navigateTo("/custom-package");
+              navigateTo(`/custom-package/${packData.uuid_id}`);
             }}
           />
 

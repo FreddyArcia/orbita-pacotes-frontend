@@ -28,6 +28,7 @@ export default function AutocompletePackages({
   const [autocompletevalue, setAutocompletevalue] = useState<any>(null);
 
   const options = useMemo(() => {
+    setAutocompletevalue(null)
     if (!packages) {
       return null;
     }
@@ -79,6 +80,7 @@ export default function AutocompletePackages({
       callBack(newData);
     }
   };
+
 
   if (!packages) {
     return (

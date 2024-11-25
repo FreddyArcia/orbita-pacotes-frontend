@@ -27,7 +27,7 @@ export interface DataTofieldsIt {
   dataToNights?: OptionsSelectAtomIt[] | null;
   dataDestiny?: Destinations | null;
   dataPack?: ProductDetailsResponse | null;
-  dataSelected?: DataSelected;
+  dataSelected?: DataSelected | null;
 }
 
 export type StartingDayData = CustomDayClassNameItem & {

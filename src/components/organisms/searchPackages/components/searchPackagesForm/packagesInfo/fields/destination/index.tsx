@@ -66,19 +66,19 @@ export const DestinationFieldMolecule = ({
       >
         <GridAtom p={1}>
           <TabViewAtom
+            header={
+              <HeaderList
+                value={listValue}
+                data={fullValue}
+                handleListChange={handleListChange}
+              />
+            }
             body={
               <BodyList
                 onCallBack={onCallBack}
                 value={listValue}
                 data={fullValue}
                 setAnchorEl={setAnchorEl}
-              />
-            }
-            header={
-              <HeaderList
-                value={listValue}
-                data={fullValue}
-                handleListChange={handleListChange}
               />
             }
           />

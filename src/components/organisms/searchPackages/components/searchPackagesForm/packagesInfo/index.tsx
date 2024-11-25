@@ -28,6 +28,14 @@ interface PackagesInfoModuleProps {
   formData: FormDataToSeach | null;
 }
 
+const defaultData = {
+  dataToExitPoint: null,
+  dataToNights: null,
+  dataDestiny: null,
+  dataPack: null,
+  dataSelected: null,
+};
+
 export const PackagesInfoModule = ({
   formData,
   setFieldsData,
@@ -40,7 +48,7 @@ export const PackagesInfoModule = ({
   const [dataToStartingDay, setDataToStartingDay] = useState<DayData[] | null>(
     null
   );
-  const [needCleanValue, setNeedCleanValue] = useState<boolean>(false)
+  const [needCleanValue, setNeedCleanValue] = useState<boolean>(false);
 
   if (loading) {
     return <CircularProgress />;
@@ -53,9 +61,11 @@ export const PackagesInfoModule = ({
       </GridAtom>
       <GridAtom direction="row" gap={2}>
         <DestinationFieldMolecule
-          onCallBack={(data) =>
-            setDataToFields({ ...dataToFields, dataDestiny: data })
-          }
+          onCallBack={(data) => {
+            setNeedCleanValue(true);
+            setFieldsData(null);
+            setDataToFields({ ...defaultData, dataDestiny: data });
+          }}
           error={error!}
           value={dataToFields?.dataDestiny!}
           fullValue={mergedData}
@@ -65,8 +75,8 @@ export const PackagesInfoModule = ({
           packages={dataToFields?.dataDestiny?.packages!}
           setDataToFields={setDataToFields}
           onCallBack={(data) => {
-            setNeedCleanValue(true)
-            handleDataToSearsh(setFieldsData, data, "PACK");
+            setNeedCleanValue(true);
+            if (data) handleDataToSearsh(setFieldsData, data, "PACK");
           }}
         />
 
@@ -78,7 +88,7 @@ export const PackagesInfoModule = ({
           calculateMissingDays={calculateMissingDays}
           setMissingDays={setDataMissingDays}
           onCallBack={(data) => {
-            setNeedCleanValue(false)
+            setNeedCleanValue(false);
             handleDataToSearsh(setFieldsData, data, "EXPO");
           }}
         />
@@ -98,6 +108,7 @@ export const PackagesInfoModule = ({
           onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "NIGH")}
         />
         <DistributionFieldMolecule
+          cleanValue={needCleanValue}
           disabled={!formData?.package_details?.nights}
           formData={formData}
           dataToDistri={dataToFields?.dataPack?.distributions!}

@@ -53,7 +53,7 @@ export const NavBarType = ({
   } else {
     return (
       <>
-        <ColumnAtom flex={1} alignItems='flex-end' justifyContent='flex-end'>
+        <ColumnAtom flex={1} alignItems="flex-end" justifyContent="flex-end">
           {width > 868 ? (
             <TabContainer>
               {tabs.map((tab) => (
@@ -71,7 +71,7 @@ export const NavBarType = ({
               ))}
             </TabContainer>
           ) : (
-            <GridAtom style={{width: 40}}>
+            <GridAtom style={{ width: 40 }}>
               <ButtonAtom
                 onClick={handleOpenMenu}
                 adVariant="iconStyle"
@@ -88,7 +88,13 @@ export const NavBarType = ({
                 open={open}
                 onClose={handleClose}
                 onClick={handleClose}
-                slotProps={{...slotProps, paper: {...slotProps.paper, sx: {...slotProps.paper.sx, maxWidth: 200}}}}
+                slotProps={{
+                  ...slotProps,
+                  paper: {
+                    ...slotProps.paper,
+                    sx: { ...slotProps.paper.sx, maxWidth: 200 },
+                  },
+                }}
                 transformOrigin={{ horizontal: "right", vertical: "top" }}
                 anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
               >
@@ -97,7 +103,7 @@ export const NavBarType = ({
                     <MenuItem
                       key={`${tab.label}_${inx + 1}`}
                       selected={isActive(tab.path)}
-                      onClick={() =>  (tab.path)}
+                      onClick={() => navigateTo(tab.path)}
                       style={{ gap: 16, padding: 16 }}
                     >
                       {tab.label}

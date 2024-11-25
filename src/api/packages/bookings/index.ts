@@ -40,19 +40,21 @@ export const preBooking_flow = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: preBookingTestData as any,
+        data: {
+          prebooking_standard_data: preBookingTestData,
+          request_uuid: "drt5y6-zp4uts-udy653o",
+        } as any,
       };
+      console.log(`[DEV] [RESPONSE] [${folder}]`, newData);
       return newData;
     }
-
-    
 
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log(`[RESPONSE] [${folder}]`, prev_data);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -77,6 +79,10 @@ export const booking_flow = async ({
 }: BookingRequirements): Promise<ApiResponsePackages> => {
   const folder = "booking_flow";
   try {
+    const prev_data = { ...data, user: username };
+
+    console.log(`[PREV] [${folder}]`, prev_data);
+
     if (devmode) {
       const newData = {
         ...base_devdata,
@@ -85,16 +91,12 @@ export const booking_flow = async ({
       return newData;
     }
 
-    const prev_data = { ...data, user: username };
-
-    console.log(`[PREV] [${folder}]`, prev_data);
-
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/${folder}`,
       prev_data
     );
 
-    console.log(`[RESPONSE] [${folder}]`, prev_data);
+    console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
       handleAppError(response, String(response.error.message));
@@ -218,7 +220,9 @@ export const get_booking_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: { ...getBookingDetailsWithNulls.data } as GetBookingDetailsResponse,
+        data: {
+          ...getBookingDetailsWithNulls.data,
+        } as GetBookingDetailsResponse,
       };
       return newData;
     }

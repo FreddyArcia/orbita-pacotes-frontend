@@ -70,9 +70,12 @@ export const summarizeTime = (time: string): string => {
 };
 
 export const decoderPensionType = (pensionType: string) => {
-  const splitPt = pensionType.split('/')
-  const findData = splitPt.map((pt)=>pension_type_options.find((i) => i.value === pt)?.option) ;
-  return findData?.join(', ') ?? pensionType;
+  const splitPt = pensionType.split("/");
+  const findData = splitPt.map(
+    (pt, ptInx) =>
+      pension_type_options.find((i) => i.value === pt)?.option ?? splitPt[ptInx]
+  );
+  return findData?.join(", ") ?? pensionType;
 };
 
 export const decoderGuestType = (guestType: string) => {

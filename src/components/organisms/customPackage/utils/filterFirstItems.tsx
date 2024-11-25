@@ -63,7 +63,7 @@ export const filterFirstItems = (
       package_services: newFilterServicesInclud,
     };
 
-    console.log("[includedServices]", newFilterServicesInclud, hotelIds);
+    // console.log("[includedServices]", newFilterServicesInclud, hotelIds);
     return includedServices;
   };
 

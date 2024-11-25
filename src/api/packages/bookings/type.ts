@@ -42,6 +42,7 @@ export interface PreBookingInfo {
     amount: number;
   }>;
   total?: number;
+  token?: string;
 }
 interface FormAgencyData {
   clientPhone: string;
@@ -89,6 +90,7 @@ export interface BookingRequirements {
     provider: string;
     request_uuid: string;
     form_data: Partial<FormDataBooking>;
+    token?: string;
   };
 }
 

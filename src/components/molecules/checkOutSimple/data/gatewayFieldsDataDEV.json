@@ -384,5 +384,32 @@
     "validate": null,
     "minlength": 0,
     "maxlength": 60
+  },
+  {
+    "id": 10,
+    "label": "Quarto",
+    "name": "guest_room_number",
+    "type": "select",
+    "columnSize": 3,
+    "important": false,
+    "options": [
+      {
+        "option": "Quarto 1",
+        "value": "1"
+      },
+      {
+        "option": "Quarto 2",
+        "value": "2"
+      },
+      {
+        "option": "Quarto 3",
+        "value": "3"
+      }
+    ],
+    "default": "1",
+    "textError": "",
+    "validate": null,
+    "minlength": 0,
+    "maxlength": 1
   }
 ]

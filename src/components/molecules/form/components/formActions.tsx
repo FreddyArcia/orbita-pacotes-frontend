@@ -88,7 +88,7 @@ export const FormActions = ({
                 }}
                 className="linkStyle"
                 startIcon={
-                  !actionBackBtnLabel ?? <ArrowBackIosNewRoundedIcon />
+                  !actionBackBtnLabel ? <ArrowBackIosNewRoundedIcon /> : undefined
                 }
               >
                 {actionBackBtnLabel ?? "Voltar"}

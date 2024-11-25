@@ -23,7 +23,6 @@ export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
   useEffect(() => {
     if (!packData) {
       navigate(-1);
-      // navigateTo("/custom-package");
     }
   }, [packData]);
 

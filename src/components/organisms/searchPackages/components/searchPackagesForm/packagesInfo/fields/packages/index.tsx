@@ -1,15 +1,15 @@
 import { GridAtom } from "@/components/atoms";
-import AutocompletePackages, { OptionAuto } from "../destination/components/autocomplete/AutocompleteAtom";
+import AutocompletePackages, {
+  OptionAuto,
+} from "../destination/components/autocomplete/AutocompleteAtom";
 import { handlePackSelected } from "../../../lib/handlePackSelected";
-import {
-  Packages,
-} from "@/api/packages/filterAndSearch/type";
+import { Packages } from "@/api/packages/filterAndSearch/type";
 import { DataTofieldsIt } from "../../type";
 
 interface PackagesFieldProps {
   packages: Array<Packages>;
-  setDataToFields: React.Dispatch<React.SetStateAction<DataTofieldsIt | null>>
-  onCallBack: (data:OptionAuto | null) => void
+  setDataToFields: React.Dispatch<React.SetStateAction<DataTofieldsIt | null>>;
+  onCallBack: (data: OptionAuto | null) => void;
 }
 
 export const PackagesFieldMolecule = ({
@@ -19,15 +19,11 @@ export const PackagesFieldMolecule = ({
 }: PackagesFieldProps) => {
   return (
     <GridAtom style={{ flex: 1, minWidth: 200 }}>
-      
       <AutocompletePackages
         packages={packages}
         callBack={(data) => {
-          handlePackSelected(
-            data,
-            setDataToFields,
-          );
-          onCallBack(data)
+          handlePackSelected(data, setDataToFields);
+          onCallBack(data);
         }}
       />
     </GridAtom>

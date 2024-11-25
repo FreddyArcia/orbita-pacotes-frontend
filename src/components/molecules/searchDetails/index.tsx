@@ -1,13 +1,23 @@
 import { distributionsText } from "@/api/utils";
-import { GridAtom, TitleAtom, DividingLineAtom } from "../../atoms";
+import { GridAtom, TitleAtom, DividingLineAtom, RowAtom } from "../../atoms";
 import "./style.css";
 import { FullAvailabilityRequest } from "@/api/packages/filterAndSearch/type";
 import { uxDateFormat } from "@/utils";
+import useWindowSize from "@/hooks/useWindowSize";
+import { useMemo } from "react";
 export const SearchDetailsMolecule = ({
   data,
 }: {
   data: FullAvailabilityRequest | null;
 }) => {
+  const { width } = useWindowSize();
+
+  const screen = useMemo(() => {
+    if (width > 1400) return "desktop";
+    if (width > 1024 && width < 1400) return "tablet";
+    if (width < 768) return "mobile";
+  }, [width]);
+
   if (!data) {
     return <>...</>;
   }
@@ -15,11 +25,15 @@ export const SearchDetailsMolecule = ({
   return (
     <GridAtom gap={3}>
       <TitleAtom type="h2">Detalhes da Pesquisa</TitleAtom>
-      <GridAtom direction="row" className="searchRecapMolecule">
+      <RowAtom className="searchRecapMolecule">
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 140, flex: 1, minWidth: 100 }}
+          style={{
+            maxWidth: 120,
+            flex: screen === "desktop" ? 1 : 2,
+            minWidth: screen === "desktop" ? 100 : 120,
+          }}
           direction="column"
         >
           <TitleAtom type="h6">Destino</TitleAtom>
@@ -31,7 +45,10 @@ export const SearchDetailsMolecule = ({
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{ flex: 2, minWidth: 120 }}
+          style={{
+            flex: screen === "desktop" ? 4 : 4,
+            minWidth: screen === "desktop" ? 120 : 280,
+          }}
           direction="column"
         >
           <TitleAtom type="h6">Pacote</TitleAtom>
@@ -41,7 +58,11 @@ export const SearchDetailsMolecule = ({
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 150, flex: 1, minWidth: 90 }}
+          style={{
+            maxWidth: 120,
+            flex: screen === "desktop" ? 1 : 2,
+            minWidth: screen === "desktop" ? 90 : 120,
+          }}
           direction="column"
         >
           <TitleAtom type="h6">Datas</TitleAtom>
@@ -53,7 +74,11 @@ export const SearchDetailsMolecule = ({
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{ maxWidth: 100, flex: 1, minWidth: 90 }}
+          style={{
+            maxWidth: 120,
+            flex: screen === "desktop" ? 1 : 2,
+            minWidth: screen === "desktop" ? 90 : 120,
+          }}
           direction="column"
         >
           <TitleAtom type="h6">Número de noites</TitleAtom>
@@ -65,7 +90,7 @@ export const SearchDetailsMolecule = ({
         <GridAtom
           className="SRM_item"
           gap={0.5}
-          style={{ flex: 2 }}
+          style={{ flex: 2, minWidth: screen === "desktop" ? 90 : 120, }}
           direction="column"
         >
           <TitleAtom type="h6">Distribuição</TitleAtom>
@@ -89,7 +114,7 @@ export const SearchDetailsMolecule = ({
             }
           </TitleAtom>
         </GridAtom>
-      </GridAtom>
+      </RowAtom>
     </GridAtom>
   );
 };

@@ -10,7 +10,6 @@ import { formatNumberWithCommas } from "@/utils";
 
 export const ExtraInfo = ({
   data,
-  totalPrice = 0,
 }: {
   data: PreBookingInfo;
   totalPrice?: number;
@@ -102,7 +101,7 @@ export const ExtraInfo = ({
           </GridAtom>
         </GridAtom>
       )}
-      {(data.payment_dates.length > 0 || totalPrice) && (
+      {data && data?.total && data?.total! > 0 && (
         <GridAtom gap={5}>
           <DividingLineAtom orientation="h" />
           <RowAtom justifyContent="space-between" gap={2}>
@@ -110,17 +109,9 @@ export const ExtraInfo = ({
               <TitleAtom type="span">Total</TitleAtom>
             </GridAtom>
             <GridAtom style={{ width: "initial", flex: 1, minWidth: 85 }}>
-              {totalPrice > 0 ? (
-                <TitleAtom type="span">
-                  {formatNumberWithCommas(totalPrice)} €
-                </TitleAtom>
-              ) : data.payment_dates[0].amount ? (
-                <TitleAtom type="span">
-                  {formatNumberWithCommas(data.payment_dates[0].amount)} €
-                </TitleAtom>
-              ) : (
-                <TitleAtom type="span">0 €</TitleAtom>
-              )}
+              <TitleAtom type="span">
+                {formatNumberWithCommas(data?.total!)} €
+              </TitleAtom>
             </GridAtom>
           </RowAtom>
         </GridAtom>

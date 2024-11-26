@@ -9,6 +9,8 @@ interface SliderInputAtomProps {
     activeThumb: number
   ) => void;
   max: number;
+  min: number;
+  step?: number;
   className: string;
 }
 
@@ -17,6 +19,8 @@ export const SliderInputAtom = ({
   value,
   onChange,
   max,
+  min,
+  step,
   className,
 }: SliderInputAtomProps) => {
   return (
@@ -28,7 +32,9 @@ export const SliderInputAtom = ({
         onChange={onChange}
         disableSwap
         max={max}
+        min={min}
         style={{ width: "100%" }}
+        step={step}
       />
     </GridAtom>
   );

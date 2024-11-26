@@ -28,12 +28,9 @@ export const HotelCard = ({ hotels, staysIndex, allApiServices }: HotelCardProps
   }, [packData]);
 
   const [clearRooms, setClearRooms] = useState(false);
-
-  // handles the click that is made on a table cell
   const onCellClicked = (cellData: any) => {
     const newHotelId: number = cellData.hotelId;
     if (hotelId_ST !== newHotelId) {
-      // setClearRooms(true);
       setPackData((prev: FullPackageData) => {
         const selectNewHotel = newHotelSelected(
           prev,
@@ -49,7 +46,6 @@ export const HotelCard = ({ hotels, staysIndex, allApiServices }: HotelCardProps
         );
         return selectRoom;
       });
-      // setPackData(filterFirstItems(packData)!); // Esto no se si tiene centido
     } else {
       setPackData((prev: FullPackageData) => {
         return newRoomSelected(

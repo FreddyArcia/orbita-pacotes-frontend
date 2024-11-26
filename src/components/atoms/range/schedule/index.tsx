@@ -1,36 +1,43 @@
 import { GridAtom, SliderInputAtom } from "../..";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./style.css";
 import DividingLineAtom from "../../dividingLine";
 
 interface RangeScheduleAtomProps {
   label: string;
+  initialMin: string; // Formato "hh:mm"
+  initialMax: string; // Formato "hh:mm"
+  onChangeCallback: (minTime: string, maxTime: string) => void; // Devuelve "hh:mm"
 }
 
-export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
-  const minDistance = 0;
-  const maxRangeValue = 24;
-  const [price, setPrice] = useState<number[]>([minDistance, maxRangeValue]);
+export const RangeScheduleAtom = ({
+  label,
+  initialMin,
+  initialMax,
+  onChangeCallback,
+}: RangeScheduleAtomProps) => {
+  const [range, setRange] = useState<number[]>([
+    convertTimeToDecimal(initialMin),
+    convertTimeToDecimal(initialMax),
+  ]);
+
+  useEffect(() => {
+    // Actualizar el rango si initialMin o initialMax cambian
+    setRange([convertTimeToDecimal(initialMin), convertTimeToDecimal(initialMax)]);
+  }, [initialMin, initialMax]);
 
   const handleChangeRange = (
     _event: Event,
     newValue: number | number[],
-    activeThumb: number
+    _activeThumb: number
   ) => {
-    if (!Array.isArray(newValue)) {
-      return;
-    }
-    if (newValue[1] - newValue[0] < minDistance) {
-      if (activeThumb === 0) {
-        const clamped = Math.min(newValue[0], maxRangeValue - minDistance);
-        setPrice([clamped, clamped + minDistance]);
-      } else {
-        const clamped = Math.max(newValue[1], minDistance);
-        setPrice([clamped - minDistance, clamped]);
-      }
-    } else {
-      setPrice(newValue);
-    }
+    if (!Array.isArray(newValue)) return;
+
+    setRange(newValue as number[]);
+
+    // Convertir a formato "hh:mm" y llamar al callback
+    const [minTime, maxTime] = newValue.map(convertDecimalToTime);
+    onChangeCallback(minTime, maxTime);
   };
 
   return (
@@ -47,7 +54,7 @@ export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
           gap={1}
         >
           <GridAtom style={{ flex: 1 }}>
-            <span className="HourLabel">{price[0]}:00</span>
+            <span className="HourLabel">{convertDecimalToTime(range[0])}</span>
           </GridAtom>
           <GridAtom
             style={{ width: 8, paddingTop: 0 }}
@@ -60,17 +67,32 @@ export const RangeScheduleAtom = ({ label }: RangeScheduleAtomProps) => {
             />
           </GridAtom>
           <GridAtom style={{ flex: 1 }}>
-            <span className="HourLabel">{price[1]}:00</span>
+            <span className="HourLabel">{convertDecimalToTime(range[1])}</span>
           </GridAtom>
         </GridAtom>
       </GridAtom>
       <SliderInputAtom
         className="Slider"
         getAriaLabel={() => "Minimum distance shift"}
-        value={price}
+        value={range}
         onChange={handleChangeRange}
-        max={maxRangeValue}
+        max={24}
+        min={0}
+        step={0.25} // Intervalos de 15 minutos
       />
     </GridAtom>
   );
+};
+
+// Función para convertir "hh:mm" a formato decimal
+const convertTimeToDecimal = (time: string): number => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours + minutes / 60;
+};
+
+// Función para convertir formato decimal a "hh:mm"
+const convertDecimalToTime = (decimal: number): string => {
+  const hours = Math.floor(decimal);
+  const minutes = Math.round((decimal - hours) * 60);
+  return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 };

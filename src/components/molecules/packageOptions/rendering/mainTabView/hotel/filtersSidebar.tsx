@@ -1,17 +1,22 @@
-import { FormGroup } from "@mui/material";
-import {
-  CardAtom,
-  GridAtom,
-  InputCheckBoxAtom,
-  InputTextAtom,
-  LabelAtom,
-  TitleAndActionBtnAtom,
-} from "@/components/atoms";
-import { RangePriceAtom } from "@/components/atoms/range/price";
+import { CardAtom, GridAtom, TitleAndActionBtnAtom } from "@/components/atoms";
 import useWindowSize from "@/hooks/useWindowSize";
+import { PackageHotel } from "@/api/packages/type";
+import { useFiltersHotels } from "../../../hooks/useFiltersHotels";
+import { FilterByTerm } from "./atoms/filterByTerm";
+import { FilterByPrice } from "./atoms/filterByPrice";
+import { FilterByStars } from "./atoms/filterByStars";
+import { FilterByRegimes } from "./atoms/filterByRegimes";
 
-export const FiltersSidebar = () => {
+export const FiltersSidebar = ({
+  originalData,
+  setFilteredData,
+}: {
+  originalData: PackageHotel;
+  setFilteredData: React.Dispatch<React.SetStateAction<PackageHotel>>;
+}) => {
   const { width } = useWindowSize();
+  const { filterByTerm, filterByPrice, filterByStars, filterByRegimes } =
+    useFiltersHotels(setFilteredData, originalData);
 
   if (width <= 768) {
     return;
@@ -27,102 +32,16 @@ export const FiltersSidebar = () => {
           />
         </GridAtom>
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Pesquisar termo</strong>
-          </LabelAtom>
-          <InputTextAtom
-            onChangeCallback={() => {}}
-            field={{
-              placeholder: "e.g. 2909924"
-            }}
-          />
-        </GridAtom>
+        <FilterByTerm onFilter={filterByTerm} />
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Preço</strong>
-          </LabelAtom>
-          <RangePriceAtom />
-        </GridAtom>
+        <FilterByPrice originalData={originalData} onFilter={filterByPrice} />
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Categorias</strong>
-          </LabelAtom>
-          <FormGroup>
-            <GridAtom gap={1}>
-              <InputCheckBoxAtom
-                name="zone"
-                options={[
-                  { option: "5 estrelas", value: "5" },
-                  { option: "4 estrelas", value: "4" },
-                  { option: "3 estrelas", value: "3" },
-                  { option: "2 estrelas", value: "2" },
-                  { option: "1 estrelas", value: "1" },
-                ]}
-                onChangeCallback={() => {}}
-              />
-            </GridAtom>
-          </FormGroup>
-        </GridAtom>
+        <FilterByStars originalData={originalData} onFilter={filterByStars} />
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Regimes</strong>
-          </LabelAtom>
-          <FormGroup>
-            <GridAtom gap={1}>
-              <InputCheckBoxAtom
-                name="zone"
-                options={[
-                  { option: "Tudo Incluído", value: "1" },
-                  { option: "Pequeno-almoço", value: "2" },
-                  { option: "Pequeno-almoço e almoço", value: "3" },
-                ]}
-                onChangeCallback={() => {}}
-              />
-            </GridAtom>
-          </FormGroup>
-        </GridAtom>
-
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Zona</strong>
-          </LabelAtom>
-          <FormGroup>
-            <GridAtom gap={1}>
-              <InputCheckBoxAtom
-                name="zone"
-                options={[
-                  { option: "Jemaa El-Fna", value: "1" },
-                  { option: "Northern Medina", value: "2" },
-                  { option: "Southern Medina", value: "3" },
-                  { option: "Gueliz", value: "4" },
-                ]}
-                onChangeCallback={() => {}}
-              />
-            </GridAtom>
-          </FormGroup>
-        </GridAtom>
-
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Estado</strong>
-          </LabelAtom>
-          <FormGroup>
-            <GridAtom gap={1}>
-              <InputCheckBoxAtom
-                name="state"
-                options={[
-                  { option: "OK", value: "ok" },
-                  { option: "RQ", value: "rq" },
-                ]}
-                onChangeCallback={() => {}}
-              />
-            </GridAtom>
-          </FormGroup>
-        </GridAtom>
+        <FilterByRegimes
+          originalData={originalData}
+          onFilter={filterByRegimes}
+        />
       </GridAtom>
     </CardAtom>
   );

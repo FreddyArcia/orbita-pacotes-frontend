@@ -14,7 +14,12 @@ export const BodyTabView = ({
   return (
     <div className="BodyList">
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={0}>
-        <HotelGrid hotelsData={bodyData} allApiServices={allApiServices}/>
+        {bodyData?.package_hotel! && (
+          <HotelGrid
+            data={bodyData.package_hotel}
+            allApiServices={allApiServices}
+          />
+        )}
       </CustomTabPanel>
 
       <CustomTabPanel className="BodyTabView_Hotel" value={tabValue} index={1}>

@@ -9,25 +9,27 @@ interface BodyTabViewProps {
   allApiServices: PackageServices[] | null;
 }
 
-export const BodyTabView = ({ tabValue, hotelStays, allApiServices }: BodyTabViewProps) => {
+export const BodyTabView = ({
+  tabValue,
+  hotelStays,
+  allApiServices,
+}: BodyTabViewProps) => {
   return (
     <GridAtom className="BodyList">
-      {hotelStays?.map((hotelStay: HotelStays, index: number) => {
-        return (
-          <CustomTabPanel
-            key={hotelStay.id}
-            value={tabValue}
-            index={index}
-            className="BodyTabView_Hotel"
-          >
-            <HotelCard
-              allApiServices={allApiServices}
-              hotels={hotelStay.hotels}
-              staysIndex={index}
-            />
-          </CustomTabPanel>
-        );
-      })}
+      {hotelStays?.map((hotelStay: HotelStays, index: number) => (
+        <CustomTabPanel
+          key={`${hotelStay.id}_${index + 1}`}
+          value={tabValue}
+          index={index}
+          className="BodyTabView_Hotel"
+        >
+          <HotelCard
+            allApiServices={allApiServices}
+            hotels={hotelStay.hotels}
+            staysIndex={index}
+          />
+        </CustomTabPanel>
+      ))}
     </GridAtom>
   );
 };

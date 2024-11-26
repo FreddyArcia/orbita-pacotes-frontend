@@ -10,7 +10,10 @@ import {
   ListCollectionsData,
   UploadCollectionFileResponse,
 } from "./collections/type";
-import { GetDigitizerDetailData, GetDigitizersResponse } from "./digitizers/type";
+import {
+  GetDigitizerDetailData,
+  GetDigitizersResponse,
+} from "./digitizers/type";
 import {
   AvailabilityFlowResponse,
   Continent,
@@ -37,7 +40,7 @@ export type ResponsePackagesData =
   | GetCollectionFileResponse
   | UploadCollectionFileResponse
   // Digitizers
-  | GetDigitizersResponse 
+  | GetDigitizersResponse
   | GetDigitizerDetailData
   // Global
   | string
@@ -68,15 +71,15 @@ export type FullPackageData = {
 } & PackageDataIt;
 
 export interface FullPackageDetails {
-  price_pvp?: string;
+  price_pvp?: string | number;
   commissionable_price?: string | number;
   noncommissionable_price?: string | number;
   commition_percentage?: string | number;
-  commition_value?: string;
-  commition_taxes?: string;
-  default_zero: boolean
-  net_price: string;
-  total_price: string | null;
+  commition_value?: string | number;
+  commition_taxes?: string | number;
+  default_zero: boolean;
+  net_price: string | number;
+  total_price: string  | number | null;
   product_code?: string | null;
   currency?: string | null;
 }

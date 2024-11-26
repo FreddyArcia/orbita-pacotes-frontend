@@ -3,14 +3,26 @@ import {
   CardAtom,
   GridAtom,
   InputCheckBoxAtom,
-  InputTextAtom,
   LabelAtom,
   SelectAtom,
   TitleAndActionBtnAtom,
 } from "@/components/atoms";
-import { RangeScheduleAtom } from "@/components/atoms/range/schedule";
+import { PackageFlight } from "@/api/packages/type";
+import { useFiltersFlight } from "../../../hooks/useFiltersFlight";
+import { FilterByTerm } from "./atoms/filterByTerm";
+import { FilterBySchedule } from "./atoms/filterBySchedule";
 
-export const FiltersSidebar = () => {
+export const FiltersSidebar = ({
+  originalData,
+  setFilteredData,
+}: {
+  originalData: PackageFlight[];
+  setFilteredData: React.Dispatch<React.SetStateAction<PackageFlight[]>>;
+}) => {
+  const { filterByTerm, filterBySchedule } = useFiltersFlight(
+    setFilteredData,
+    originalData
+  );
 
   return (
     <CardAtom>
@@ -23,25 +35,12 @@ export const FiltersSidebar = () => {
           />
         </GridAtom>
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Pesquisar termo</strong>
-          </LabelAtom>
-          <InputTextAtom
-            onChangeCallback={() => {}}
-            field={{
-              placeholder: "e.g. 2909924"
-            }}
-          />
-        </GridAtom>
+        <FilterByTerm onFilter={filterByTerm} />
 
-        <GridAtom>
-          <LabelAtom htmlFor="">
-            <strong>Horário</strong>
-          </LabelAtom>
-          <RangeScheduleAtom label="Ida" />
-          <RangeScheduleAtom label="Volta" />
-        </GridAtom>
+        <FilterBySchedule
+          originalData={originalData}
+          onFilter={filterBySchedule}
+        />
 
         <GridAtom>
           <LabelAtom htmlFor="">

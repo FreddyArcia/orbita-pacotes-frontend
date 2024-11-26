@@ -1,40 +1,65 @@
 import { GridAtom, InputTextAtom, SliderInputAtom } from "../..";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EuroRoundedIcon from "@mui/icons-material/EuroRounded";
 import "./style.css";
 import DividingLineAtom from "../../dividingLine";
 
-export const RangePriceAtom = () => {
+export const RangePriceAtom = ({
+  onChangeCallback,
+  initialMin,
+  initialMax,
+}: {
+  onChangeCallback: (minPrice: number, maxPrice: number) => void;
+  initialMin: number;
+  initialMax: number;
+}) => {
   const minDistance = 100;
-  const maxRangeValue = 5000;
-  const [price, setPrice] = useState<number[]>([0, maxRangeValue]);
+  const [price, setPrice] = useState<number[]>([initialMin, initialMax]);
+
+  useEffect(() => {
+    if (price[0] !== initialMin || price[1] !== initialMax) {
+      setPrice([initialMin, initialMax]);
+    }
+  }, [initialMin, initialMax]);
 
   const handleChangeRange = (
     _event: Event,
     newValue: number | number[],
     activeThumb: number
   ) => {
-    if (!Array.isArray(newValue)) {
-      return;
-    }
+    if (!Array.isArray(newValue)) return;
     if (newValue[1] - newValue[0] < minDistance) {
       if (activeThumb === 0) {
-        const clamped = Math.min(newValue[0], maxRangeValue - minDistance);
+        const clamped = Math.min(newValue[0], initialMax - minDistance);
         setPrice([clamped, clamped + minDistance]);
+        onChangeCallback(clamped, clamped + minDistance);
       } else {
         const clamped = Math.max(newValue[1], minDistance);
         setPrice([clamped - minDistance, clamped]);
+        onChangeCallback(clamped - minDistance, clamped);
       }
     } else {
       setPrice(newValue);
+      onChangeCallback(newValue[0], newValue[1]);
     }
   };
 
-  const handleMinvalueInput = (e: number) => {
-    e < price[1] - minDistance
-      ? setPrice([e, price[1]])
-      : setPrice([price[0], price[1]]);
+  const handleMaxvalueInput = (value: number) => {
+    if (isNaN(value) || value < 0 || value < price[0] + minDistance) return;
+    setPrice([price[0], value]);
+    onChangeCallback(price[0], value);
   };
+
+  const handleMinvalueInput = (value: number) => {
+    if (isNaN(value) || value < 0 || value > initialMax) return;
+    if (value < price[1] - minDistance) {
+      setPrice([value, price[1]]);
+      onChangeCallback(value, price[1]);
+    } else {
+      setPrice([price[0], price[1]]);
+    }
+  };
+
   return (
     <GridAtom
       className="RangePriceAtom"
@@ -52,11 +77,11 @@ export const RangePriceAtom = () => {
           style={{ position: "relative" }}
         >
           <InputTextAtom
-            field={{maxlength: 15}}
+            field={{ }}
             type="number"
             defaultValue={price[0]}
-            onChangeCallback={(e) => {
-              handleMinvalueInput(e as number);
+            onChangeCallback={(value) => {
+              handleMinvalueInput(value as number);
             }}
           />
           <span className="icon">
@@ -85,10 +110,10 @@ export const RangePriceAtom = () => {
           <InputTextAtom
             type="number"
             defaultValue={price[1]}
-            onChangeCallback={(e) => {
-              setPrice([price[0], e as number]);
+            onChangeCallback={(value) => {
+              handleMaxvalueInput(value as number);
             }}
-            field={{maxlength: 15}}
+            field={{ }}
           />
           <span className="icon">
             <EuroRoundedIcon />
@@ -100,7 +125,8 @@ export const RangePriceAtom = () => {
         getAriaLabel={() => "Minimum distance shift"}
         value={price}
         onChange={handleChangeRange}
-        max={maxRangeValue}
+        max={initialMax}
+        min={initialMin}
       />
     </GridAtom>
   );

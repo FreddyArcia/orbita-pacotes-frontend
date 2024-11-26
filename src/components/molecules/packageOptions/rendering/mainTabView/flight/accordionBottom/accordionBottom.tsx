@@ -51,11 +51,11 @@ export const AccordionBottom = ({
         </TitleAtom>
         <GridAtom gap={0.25}>
           <TitleAtom type="span">
-            {landingData.location} ({landingData.airport_code})
+            {takeOffData.location} ({takeOffData.airport_code})
           </TitleAtom>
-          {landingData.flight_number && (
+          {takeOffData.flight_number && (
             <TitleAtom type="span">
-              Nº do voo: {landingData.flight_number}
+              Nº do voo: {takeOffData.flight_number}
             </TitleAtom>
           )}
           <TitleAtom type="span">Classe: {flightDates.flight_class}</TitleAtom>
@@ -97,11 +97,11 @@ export const AccordionBottom = ({
         </TitleAtom>
         <GridAtom gap={0.25}>
           <TitleAtom type="span">
-            {takeOffData.location} ({takeOffData.airport_code})
+            {landingData.location} ({landingData.airport_code})
           </TitleAtom>
-          {takeOffData.flight_number && (
+          {landingData.flight_number && (
             <TitleAtom type="span">
-              Nº do voo: {takeOffData.flight_number}
+              Nº do voo: {landingData.flight_number}
             </TitleAtom>
           )}
           <TitleAtom type="span">Classe: {flightDates.flight_class}</TitleAtom>

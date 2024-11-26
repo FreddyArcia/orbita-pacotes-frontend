@@ -115,7 +115,7 @@ export const ScalaItem = (scale: Partial<Scales>) => {
       <GridAtom direction="row" gap={1} alignItems="stretch" p={1}>
         <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
           <TitleAtom type="span" style={{ fontSize: 12 }}>
-            Turkish Airlines
+            {landing_data.airlineName}
           </TitleAtom>
         </GridAtom>
 
@@ -126,20 +126,20 @@ export const ScalaItem = (scale: Partial<Scales>) => {
             type="span"
             style={{ fontSize: 12, textAlign: "center", width: "100%" }}
           >
-            Nº do voo: 1756
+            Nº do voo: {landing_data.flight_number}
           </TitleAtom>
         </GridAtom>
 
-        <DividingLineAtom />
+        {/* <DividingLineAtom /> */}
 
-        <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
+        {/* <GridAtom gap={1} style={{ flex: 1, width: "100%" }}>
           <TitleAtom
             type="span"
             style={{ fontSize: 12, textAlign: "right", width: "100%" }}
           >
             Terminal 3
           </TitleAtom>
-        </GridAtom>
+        </GridAtom> */}
       </GridAtom>
       <DividingLineAtom
         orientation="h"

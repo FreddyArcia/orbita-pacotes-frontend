@@ -5,7 +5,7 @@
     "name": "guest_title",
     "type": "select",
     "columnSize": 3,
-    "important": false,
+    "important": true,
     "options": [
       {
         "option": "Sr",

@@ -4,13 +4,14 @@ import "./style.css";
 import { FlightCard } from "./flightCard";
 import { FullPackageData, PackageFlight } from "@/api/packages/type";
 import useWindowSize from "@/hooks/useWindowSize";
+import { useState } from "react";
 
 interface FlightGridProps {
   data: FullPackageData;
 }
 
 export const FlightGrid = ({ data }: FlightGridProps) => {
-  const packageFlight = data.package_flight;
+  const [filteredData, setFilteredData] = useState(data.package_flight);
   const { width } = useWindowSize();
 
   return (
@@ -22,7 +23,10 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
           style={{ flex: 1.5, minWidth: 260 }}
           alignItems="stretch"
         >
-          <FiltersSidebar />
+          <FiltersSidebar
+            setFilteredData={setFilteredData}
+            originalData={data.package_flight}
+          />
         </GridAtom>
       )}
 
@@ -33,7 +37,7 @@ export const FlightGrid = ({ data }: FlightGridProps) => {
         gap={2}
       >
         <GridAtom gap={4}>
-          {packageFlight.map((itemFlight: PackageFlight) => (
+          {filteredData.map((itemFlight: PackageFlight) => (
             <GridAtom key={itemFlight.id} direction="row">
               <FlightCard itemFlight={itemFlight} fullData={data} />
             </GridAtom>

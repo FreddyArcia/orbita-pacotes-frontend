@@ -9,6 +9,7 @@ import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownR
 import { TableAtomProps } from "@/components/atoms/table/type";
 
 export const GeneralTable = ({
+  tag,
   length,
   rowData,
   mainColDefs,
@@ -61,8 +62,8 @@ export const GeneralTable = ({
             }}
           >
             {rowData.length > heigthTable
-              ? "Ver mais quartos"
-              : "Ver menos quartos"}
+              ? `Ver mais ${tag ?? ''}`
+              : `Ver menos ${tag ?? ''}`}
           </ButtonAtom>
         </GridAtom>
       )}

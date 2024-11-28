@@ -17,7 +17,7 @@ export const useGetCollections = () => {
     const response = await get_collections()
       .then((response) => {
         if (response) {
-          if (response.status_code === 422) {
+          if (response.status_code === 204) {
             setCourier({
               severity: "error",
               type: "snackbar",

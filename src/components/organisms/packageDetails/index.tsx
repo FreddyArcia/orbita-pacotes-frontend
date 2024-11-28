@@ -49,7 +49,7 @@ export const PackageDetailsOrganisms = () => {
 
     preBooking_flow({ ...preData })
       .then((response) => {
-        if (response.status_code === 422) {
+        if (response.status_code === 204) {
           console.error("[error] [preBooking_flow]", response);
           setCourier({
             severity: "error",

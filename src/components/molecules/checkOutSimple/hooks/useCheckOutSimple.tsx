@@ -6,7 +6,7 @@ import { useAtom } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 import { ErrorFrormType, PreDataType } from "../../form/type";
 import { useBookingFlow } from "@/hooks/apiQueri/useBookingFlow";
-import { delay, navigateTo } from "@/utils";
+import { navigateTo } from "@/utils";
 import { distributionsText } from "@/api/utils";
 import useAddGroupFields from "../../form/hook/useAddGroupFields";
 import gatewayFieldsData from "../data/gatewayFieldsData.json";
@@ -67,39 +67,35 @@ export const useCheckOutSimple = (testFormMode: boolean) => {
     return null;
   };
 
-  const handleSendData = (data: PreDataType) => {
+  const handleSendData = async (data: PreDataType) => {
     setError(null);
     setCourier({
       type: "loading",
       isOpen: true,
     });
-    const groupingData = groupingFormData(data);
-    validateRef(groupingData.agency_data[0].ref)
-      .then((error) => {
-        if (error) {
-          setError([error]);
-        } else {
-          setError(null);
-          const prevData: BookingRequirements = {
-            data: {
-              provider: packData.package_search?.package_details.provider!,
-              form_data: groupingData as Partial<FormDataBooking>,
-              request_uuid: preBookingData.request_uuid,
-              token: preBookingData.prebooking_standard_data.token,
-            },
-          };
-          handleBookingFlow(prevData, setBookingData);
-        }
-      })
-      .finally(() => {
-        delay(2000).then(() => {
-          setCourier({
-            type: "loading",
-            isOpen: false,
-          });
-          setLoading(false);
-        });
-      });
+
+    try {
+      const groupingData = groupingFormData(data);
+
+      const validateError = await validateRef(groupingData.agency_data[0].ref);
+      setError(validateError ? [validateError] : null);
+
+      if (!validateError) {
+        const prevData: BookingRequirements = {
+          data: {
+            provider: packData.package_search?.package_details.provider!,
+            form_data: groupingData as Partial<FormDataBooking>,
+            request_uuid: preBookingData.request_uuid,
+            token: preBookingData.prebooking_standard_data.token,
+          },
+        };
+        await handleBookingFlow(prevData, setBookingData);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return { extendedGroupsFields, handleSendData, loading, error };

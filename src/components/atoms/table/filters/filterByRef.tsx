@@ -8,7 +8,7 @@ export const FilterByReference = ({
   return (
     <GridAtom>
       <LabelAtom htmlFor="">
-        <strong>Pesquisar termo ww</strong>
+        <strong>Pesquisar termo</strong>
       </LabelAtom>
       <InputTextAtom
         onChangeCallback={(value) => onFilterByTextBox(value)}

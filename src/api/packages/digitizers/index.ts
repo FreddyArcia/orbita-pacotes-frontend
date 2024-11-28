@@ -43,7 +43,7 @@ export const get_digitizers = async (): Promise<ApiResponsePackages> => {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as GetDigitizersData[];
@@ -115,7 +115,7 @@ export const get_digitizer_detail = async (props: {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as GetDigitizerDetailData;
@@ -162,7 +162,7 @@ export const get_parsed_files = async (props: {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as Array<string>;
@@ -208,7 +208,7 @@ export const delete_parser_result = async (props: {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as any;
@@ -254,7 +254,7 @@ export const validate_parser_result = async (props: {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as any;

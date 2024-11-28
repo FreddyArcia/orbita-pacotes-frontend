@@ -19,7 +19,7 @@ export const useBookingFlow = () => {
 
     const response = await booking_flow(prevData)
       .then((response) => {
-        if (response.status_code === 422) {
+        if (response.status_code === 204) {
           console.error("[error] [Booking_flow]", response);
           setCourier({
             severity: "error",
@@ -39,7 +39,6 @@ export const useBookingFlow = () => {
             type: "snackbar",
             isOpen: true,
             duration: 9000,
-            title: response.errorData.name,
             message: response.errorData.body,
           });
 
@@ -53,6 +52,7 @@ export const useBookingFlow = () => {
             message: "A Reserva foi efectuada com sucesso!",
           });
           setState!(response.data as BookingResponse);
+          
           setTimeout(() => {
             navigateTo("check_out/sales_receipt");
           }, 400);

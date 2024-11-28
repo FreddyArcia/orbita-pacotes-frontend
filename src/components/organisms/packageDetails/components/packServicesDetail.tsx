@@ -6,22 +6,22 @@ import { useMemo } from "react";
 import DirectionsBusIcon from "@mui/icons-material/DirectionsBus";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
-import { distributionsText } from "@/api/utils";
+// import { distributionsText } from "@/api/utils";
 
 export const PackServicesDetail = () => {
   const [packData] = useAtom(packDataStore);
 
-  const quantity = useMemo(() => {
-    const availability = packData.package_search?.availability_request;
-    if (!availability) {
-      return 0;
-    }
-    return distributionsText(
-      availability.distributions.length,
-      [availability.distributions.reduce((sum, item) => sum + item.adults, 0)],
-      [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
-    ).quantity;
-  }, [packData.package_search?.availability_request]);
+  // const quantity = useMemo(() => {
+  //   const availability = packData.package_search?.availability_request;
+  //   if (!availability) {
+  //     return 0;
+  //   }
+  //   return distributionsText(
+  //     availability.distributions.length,
+  //     [availability.distributions.reduce((sum, item) => sum + item.adults, 0)],
+  //     [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
+  //   ).quantity;
+  // }, [packData.package_search?.availability_request]);
 
   const packServicesStays = useMemo(
     () => packData?.package_services,
@@ -51,12 +51,12 @@ export const PackServicesDetail = () => {
               style={{ flex: "initial", width: "auto", flexWrap: "nowrap" }}
               gap={2}
             >
-              <TitleAtom type="span" style={{ fontWeight: 600, width: 90 }}>
+              {/* <TitleAtom type="span" style={{ fontWeight: 600, width: 90 }}>
                 Quantidade
               </TitleAtom>
               <TitleAtom type="span" style={{ fontWeight: 600, width: 90 }}>
                 Data
-              </TitleAtom>
+              </TitleAtom> */}
               <TitleAtom
                 type="span"
                 style={{ fontWeight: 600, width: 90, textAlign: "center" }}
@@ -88,7 +88,14 @@ export const PackServicesDetail = () => {
                       alignItems="center"
                       gap={2}
                     >
-                      <GridAtom style={{ flex: 1.6, width: 30, maxWidth: 30, minWidth: 25 }}>
+                      <GridAtom
+                        style={{
+                          flex: 1.6,
+                          width: 30,
+                          maxWidth: 30,
+                          minWidth: 25,
+                        }}
+                      >
                         {service.type === "transfer" ? (
                           <DirectionsBusIcon />
                         ) : service.type === "insurance" ? (
@@ -108,7 +115,7 @@ export const PackServicesDetail = () => {
                       }}
                       gap={2}
                     >
-                      <TitleAtom
+                      {/* <TitleAtom
                         type="span"
                         style={{ width: 90, textAlign: "center" }}
                       >
@@ -116,12 +123,12 @@ export const PackServicesDetail = () => {
                       </TitleAtom>
                       <TitleAtom type="span" style={{ width: 90 }}>
                         ...
-                      </TitleAtom>
+                      </TitleAtom> */}
                       <TitleAtom
                         type="span"
                         style={{ width: 90, textAlign: "center" }}
                       >
-                        OK
+                        {service.status}
                       </TitleAtom>
                     </GridAtom>
                   </GridAtom>

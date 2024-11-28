@@ -189,7 +189,7 @@ export interface PackageServices {
   id: number;
   type: string;
   title: string;
-  hotel_id: string;
+  hotel_id?: string;
   description: string;
   image: string | null;
   price: number | string;

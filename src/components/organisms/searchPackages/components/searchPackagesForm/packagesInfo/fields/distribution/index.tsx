@@ -27,8 +27,8 @@ export const DistributionFieldMolecule = ({
   const [adults, setAdults] = useState<Array<number> | null>(null);
   const [children, setChildren] = useState<Array<number> | null>(null);
 
-  const [dataDistRoom2, setDataDistRoom2] = useState(dataToDistri);
-  const [dataDistRoom3, setDataDistRoom3] = useState(dataToDistri);
+  // const [dataDistRoom2, setDataDistRoom2] = useState(dataToDistri);
+  // const [dataDistRoom3, setDataDistRoom3] = useState(dataToDistri);
 
   const [childSelector, setChildSelector] = useState<Array<{
     id: number;
@@ -51,18 +51,18 @@ export const DistributionFieldMolecule = ({
       children_ages: selectData.children_ages ?? [],
       uuid_id: selectData.uuid_id,
     };
-    if (id == 1) {
-      setDataDistRoom2(
-        dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
-      );
-      setDataDistRoom3(
-        dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
-      );
-    } else if (id == 2) {
-      setDataDistRoom3((prev) =>
-        prev.filter((i) => i.uuid_id !== selectData.uuid_id)
-      );
-    }
+    // if (id == 1) {
+    //   setDataDistRoom2(
+    //     dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
+    //   );
+    //   setDataDistRoom3(
+    //     dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
+    //   );
+    // } else if (id == 2) {
+    //   setDataDistRoom3((prev) =>
+    //     prev.filter((i) => i.uuid_id !== selectData.uuid_id)
+    //   );
+    // }
 
     setNRooms((prev) => (prev < id ? id : prev));
     onCallBack(cliendData, id);
@@ -76,11 +76,11 @@ export const DistributionFieldMolecule = ({
     if (dataToDistri) {
       setRoomsExtra([
         { id: 1, data: dataToDistri },
-        { id: 2, data: dataDistRoom2 },
-        { id: 3, data: dataDistRoom3 },
+        { id: 2, data: dataToDistri },
+        { id: 3, data: dataToDistri },
       ]);
     }
-  }, [dataToDistri, dataDistRoom2, dataDistRoom3]);
+  }, [dataToDistri]);
 
   useEffect(() => {
     if (!formData?.distributions) {

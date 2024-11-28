@@ -23,7 +23,7 @@ export const DigitizerOrganism = () => {
     <ContainerAtom>
       <GridAtom p={2} gap={8}>
         <GridAtom>
-          <TitleAtom type="h1">Digitalizador (Em construção)</TitleAtom>
+          <TitleAtom type="h1">Digitalizador</TitleAtom>
         </GridAtom>
         {loading || !gridRef ? (
           <CircularProgress />

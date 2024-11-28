@@ -51,7 +51,7 @@ export const get_collections = async (): Promise<ApiResponsePackages> => {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data: ListCollectionsData[] = cleanDataGetCollections(
@@ -97,7 +97,7 @@ export const get_collection_details = async ({
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as GetCollectionsDetailsData;

@@ -26,14 +26,34 @@ export const useSearchPackage = () => {
 
     const response = await availability_flow({ ...props })
       .then((response) => {
-        if (response) {
-          const fullPackageData = response.data as FullPackageData;
-          const data = response.data as AvailabilityFlowResponse;
-          if (data.request_uuid && !fullPackageData.uuid_id) {
-            navigateTo(`custom-package/${data.request_uuid}`);
-          }
-          return data as AvailabilityFlowResponse | FullPackageData;
+        if (!response) return null;
+        if (!!response.errorData || response.status_code === 503) {
+          setCourier({
+            type: "snackbar",
+            isOpen: true,
+            duration: 7000,
+            severity: "error",
+            message: response.detail,
+          });
+          return null;
         }
+
+        const fullPackageData = response.data as FullPackageData;
+        const data = response.data as AvailabilityFlowResponse;
+        if (data.request_uuid && !fullPackageData.uuid_id) {
+          navigateTo(`custom-package/${data.request_uuid}`);
+        }
+        return data as AvailabilityFlowResponse | FullPackageData;
+      })
+      .catch((error) => {
+        console.error(error);
+        setCourier({
+          type: "snackbar",
+          isOpen: true,
+          duration: 7000,
+          severity: "error",
+          message: error,
+        });
         return null;
       })
       .finally(() => {

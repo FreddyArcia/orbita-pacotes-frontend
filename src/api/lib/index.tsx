@@ -5,7 +5,7 @@ export const appfolder_op = "orbita_pacotes";
 export const appfolder_utils = "utils";
 export const devmode = import.meta.env.MODE === "development";
 export const base_devdata: ApiResponsePackages = {
-  status_code: 700,
+  status_code: 725,
   detail: "[devmode]",
 };
 
@@ -18,7 +18,7 @@ export function handleAppError(
   message: string
 ): ApiResponsePackages {
   const error_result = {
-    status_code: error.status_code ?? 400,
+    status_code: error.status_code ?? 500,
     detail: message,
     errorData: error,
   };

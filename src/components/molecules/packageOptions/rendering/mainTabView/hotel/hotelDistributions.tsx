@@ -38,7 +38,7 @@ export const HotelDistributions = ({
   const [packData] = useAtom(packDataStore);
   const [clearTable, setClearTable] = useState(false);
   const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
-  
+
   const { room_ST, hotelId_ST } = useMemo(() => {
     return shortcutsPackData(packData, staysIndex, distIndex);
   }, [packData]);
@@ -70,7 +70,7 @@ export const HotelDistributions = ({
     if (hotelId === hotelId_ST) {
       setRoomsStore(room_ST);
     } else {
-      setRoomsStore(null)
+      setRoomsStore(null);
     }
   }, [room_ST, hotelId_ST, hotelId]);
 
@@ -89,6 +89,7 @@ export const HotelDistributions = ({
       </GridAtom>
 
       <GeneralTable
+        tag="quarto"
         mainColDefs={roomsColDefs()}
         rowData={newRowData ?? []}
         onCellClicked={handleCellClicked}

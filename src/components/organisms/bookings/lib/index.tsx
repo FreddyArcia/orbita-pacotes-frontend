@@ -17,7 +17,7 @@ export const handleGetBookings = async (
   setGridData: React.Dispatch<React.SetStateAction<GetBookingsData[]>>
 ) => {
   await get_bookings().then((response) => {
-    if (response.status_code === 422) {
+    if (response.status_code === 204) {
       console.error("[error] [get_bookings]", response);
       setGridData([]);
       setCourier({

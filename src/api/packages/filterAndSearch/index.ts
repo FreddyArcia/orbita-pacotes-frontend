@@ -32,6 +32,7 @@ export const get_destinations = async (): Promise<ApiResponsePackages> => {
         ...base_devdata,
         data: test_display_details_data as Array<Continent>,
       };
+      console.log(`[DEV] [RESPONSE] [${folder}]`, newData);
       return newData;
     }
 
@@ -45,7 +46,7 @@ export const get_destinations = async (): Promise<ApiResponsePackages> => {
     const prev_result = response.data as Array<Continent>;
 
     if (!prev_result) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = prev_result.filter((item) => item.destinations.length > 0);
@@ -81,6 +82,10 @@ export const get_package_details = async (
 
     const new_data = response.data as ProductDetailsResponse;
 
+    if (!new_data) {
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
+    }
+
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
     return handleAppError(error, `[${folder}]`);
@@ -110,6 +115,7 @@ export const availability_flow = async ({
       }
       return response.data as AvailabilityFlowResponse;
     };
+
     if (devmode) {
       if (request_uuid) {
         return {
@@ -158,18 +164,13 @@ export const availability_flow = async ({
 
     console.log(`[RESPONSE] [${folder}]`, response);
 
-    if (!!response.error) {
-      try {
-        let fixedMessage = response.error.message
-          .replace(/'/g, '"')
-          .replace(/(\w+):/g, '"$1":')
-          .replace(/: ([^",]+)([,}])/g, ': "$1"$2');
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
+    }
 
-        return handleAppError(response.error, fixedMessage.split(", ")[4]);
-      } catch (parseError) {
-        console.error(`[${folder}]`, " Error parsing JSON: ", parseError);
-        return handleAppError(response.error, "Error parsing error message.");
-      }
+    // Operator Error
+    if (response.status_code === 503) {
+      return handleAppError({ ...response }, response.detail);
     }
 
     const resp_data = () => {

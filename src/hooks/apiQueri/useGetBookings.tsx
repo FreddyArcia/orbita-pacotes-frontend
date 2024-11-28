@@ -15,7 +15,7 @@ export const useGetBookings = () => {
     const response = await get_bookings()
       .then((response) => {
         if (response) {
-          if (response.status_code === 422) {
+          if (response.status_code === 204) {
             setCourier({
               severity: "error",
               type: "snackbar",

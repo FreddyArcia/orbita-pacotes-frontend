@@ -101,6 +101,7 @@ export const ServiceCard = ({ data, onlyList }: ServiceCardProps) => {
 
       <GridAtom style={{ flex: 1 }}>
         <GeneralTable
+          tag="serviços"
           externalGridRef={tableRef}
           key={"GeneralTable"}
           length={5}

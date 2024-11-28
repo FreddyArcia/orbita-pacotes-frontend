@@ -32,7 +32,7 @@ export const SearchPackagesFormModules = () => {
           if (
             !newData ??
             newData?.length === 0 ??
-            status_code === 422 ??
+            status_code === 204 ??
             status_code === 400
           ) {
             setCourier({

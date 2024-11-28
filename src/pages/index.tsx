@@ -1,5 +1,4 @@
 export * from './bookingDetail'
-export * from './bookingResult'
 export * from './bookings'
 export * from './checkOut'
 export * from './customPackage'

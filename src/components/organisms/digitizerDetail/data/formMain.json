@@ -1,5 +1,4 @@
 [
-
   {
     "id": 1,
     "title": "Dados da agência",
@@ -11,6 +10,7 @@
         "name": "agent_ref_1",
         "type": "text",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -19,6 +19,7 @@
         "name": "agent_name_1",
         "type": "text",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -27,6 +28,7 @@
         "name": "agent_phone_1",
         "type": "phone",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -35,6 +37,7 @@
         "name": "agent_client_phone_1",
         "type": "phone",
         "columnSize": 3,
+        "important": true,
         "default": ""
       }
     ]
@@ -50,6 +53,7 @@
         "name": "owner_name_1",
         "type": "text",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -58,6 +62,7 @@
         "name": "owner_last_name_1",
         "type": "text",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -66,6 +71,7 @@
         "name": "owner_company_1",
         "type": "text",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -74,6 +80,7 @@
         "name": "owner_birthday_1",
         "type": "date",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -82,6 +89,7 @@
         "name": "owner_email_1",
         "type": "email",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -90,6 +98,7 @@
         "name": "owner_phone_1",
         "type": "phone",
         "columnSize": 3,
+        "important": true,
         "default": ""
       },
       {
@@ -98,6 +107,7 @@
         "name": "owner_zip_code_1",
         "type": "text",
         "columnSize": 2,
+        "important": true,
         "default": ""
       }
     ]
@@ -113,6 +123,7 @@
         "name": "tax_name_1",
         "type": "text",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -121,6 +132,7 @@
         "name": "tax_last_name_1",
         "type": "text",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -129,6 +141,7 @@
         "name": "tax_company_1",
         "type": "text",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -137,6 +150,7 @@
         "name": "tax_nif_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -394,6 +408,7 @@
           { "value": "ZM", "option": "Zambia" },
           { "value": "ZW", "option": "Zimbabwe" }
         ],
+        "important": false,
         "default": "PT"
       },
       {
@@ -402,8 +417,8 @@
         "name": "tax_address_1",
         "type": "text",
         "columnSize": 3,
-        "important": false,
         "options": null,
+        "important": false,
         "default": ""
       },
       {
@@ -412,6 +427,7 @@
         "name": "tax_city_1",
         "type": "text",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -420,6 +436,7 @@
         "name": "tax_zip_code_1",
         "type": "text",
         "columnSize": 2,
+        "important": false,
         "default": ""
       }
     ]
@@ -435,6 +452,7 @@
         "name": "payment_pvp_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -443,6 +461,7 @@
         "name": "payment_commissionable_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -451,6 +470,7 @@
         "name": "payment_not_commissionable_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -459,6 +479,7 @@
         "name": "payment_commission_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -467,6 +488,7 @@
         "name": "payment_commission_value_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -475,6 +497,7 @@
         "name": "payment_commission_tax_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       },
       {
@@ -483,6 +506,7 @@
         "name": "payment_net_price_1",
         "type": "number",
         "columnSize": 3,
+        "important": false,
         "default": ""
       }
     ]

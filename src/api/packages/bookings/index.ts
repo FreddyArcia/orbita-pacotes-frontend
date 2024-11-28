@@ -63,7 +63,7 @@ export const preBooking_flow = async ({
       return handleAppError(response, response.detail);
     }
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data;
@@ -107,7 +107,7 @@ export const booking_flow = async ({
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data;
@@ -147,7 +147,7 @@ export const get_bookings = async (): Promise<ApiResponsePackages> => {
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data as GetBookingsData[];
@@ -199,7 +199,7 @@ export const arquive_booking = async ({
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = true;
@@ -247,7 +247,7 @@ export const get_booking_details = async ({
     }
 
     if (!response.data) {
-      return handleAppError({ ...response, status_code: 422 }, response.detail);
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const new_data = response.data;

@@ -17,7 +17,7 @@ export const RoomsDist = ({
 
   const [childSelectorData, setChildSelectorData] =
     useState<Array<DistributionsToSeach> | null>(
-      childSelector
+      childSelector && childSelector.length > 0
         ? childSelector?.find((i) => i.id === nRoom)?.data ?? null
         : null
     );
@@ -30,7 +30,8 @@ export const RoomsDist = ({
     setChildSelector((prev) => {
       const newItem = { id: nRoom, data: data };
 
-      if (!prev) return [newItem];
+      if (!prev || prev.length === 0) return [newItem];
+      console.log({prev})
 
       const existingIndex = prev.findIndex((i) => i.id === nRoom);
 
@@ -40,7 +41,7 @@ export const RoomsDist = ({
           ...[newItem],
           ...prev.slice(existingIndex + 1),
         ];
-        return { ...prev, distributions: updatedDist };
+        return [ ...updatedDist ];
       }
 
       return [...prev, newItem];

@@ -24,45 +24,50 @@ export const useSearchPackage = () => {
       isOpen: true,
     });
 
-    const response = await availability_flow({ ...props })
-      .then((response) => {
-        if (!response) return null;
-        if (!!response.errorData || response.status_code === 503) {
-          setCourier({
-            type: "snackbar",
-            isOpen: true,
-            duration: 7000,
-            severity: "error",
-            message: response.detail,
-          });
-          return null;
-        }
+    try {
+      const response = await availability_flow({ ...props });
 
-        const fullPackageData = response.data as FullPackageData;
-        const data = response.data as AvailabilityFlowResponse;
-        if (data.request_uuid && !fullPackageData.uuid_id) {
-          navigateTo(`custom-package/${data.request_uuid}`);
-        }
-        return data as AvailabilityFlowResponse | FullPackageData;
-      })
-      .catch((error) => {
-        console.error(error);
+      if (!response) return null;
+
+      if (response.status_code === 503) {
         setCourier({
           type: "snackbar",
           isOpen: true,
           duration: 7000,
           severity: "error",
-          message: error,
+          message: response.detail,
         });
         return null;
-      })
-      .finally(() => {
-        setCourier({
-          type: "loading",
-          isOpen: false,
-        });
+      }
+
+      const fullPackageData = response.data as FullPackageData;
+      const data = response.data as AvailabilityFlowResponse;
+
+      if (data.request_uuid && !fullPackageData.uuid_id) {
+        navigateTo(`custom-package/${data.request_uuid}`);
+      }
+
+      return data as AvailabilityFlowResponse | FullPackageData;
+    } catch (error) {
+      console.error(error);
+
+      setCourier({
+        type: "snackbar",
+        isOpen: true,
+        duration: 7000,
+        severity: "error",
+        message: JSON.stringify(error),
       });
-    return response;
+
+      return null;
+    } finally {
+      setTimeout(() => {
+        setCourier({
+          isOpen: false,
+          type: "loading",
+        });
+      }, 500);
+    }
   };
   return { handleSearchPackage };
 };

@@ -26,8 +26,7 @@ export const PriceInfo = ({
     : 0;
 
   const price = useMemo(() => {
-    const { fullPrice } = handlePackFullPrice(packData);
-    return Number(fullPrice);
+    return handlePackFullPrice(packData);
   }, [packData]);
 
   return (
@@ -39,13 +38,13 @@ export const PriceInfo = ({
       <GridAtom style={{ flex: 1 }} gap={4}>
         {!small && <TitleAtom type="h2">Preço</TitleAtom>}
         <GridAtom gap={2}>
-          {!small && (
+          {price.fullPrice !== price.mainTotalPrice && !small && (
             <GridAtom gap={1}>
               <TitleAtom type="span" style={{ color: textColor, fontSize: 14 }}>
                 <b>Antes</b>
                 <br />
                 {formatNumberWithCommas(
-                  Number(packData?.package_details.total_price)
+                  Number(price.mainTotalPrice?.toFixed(2))
                 )}
                 €
               </TitleAtom>
@@ -53,7 +52,7 @@ export const PriceInfo = ({
           )}
           <GridAtom>
             <TitleAtom type="h1" style={{ fontSize: 32, color: textColor }}>
-              {formatNumberWithCommas(Number(price.toFixed(2)))}€
+              {formatNumberWithCommas(price.fullPrice)}€
             </TitleAtom>
             {!small && (
               <TitleAtom
@@ -84,7 +83,7 @@ export const PriceInfo = ({
             <GridAtom gap={1}>
               <TitleAtom type="span" style={{ color: textColor }}>
                 {formatNumberWithCommas(
-                  Number((price / guestNumber).toFixed(2))
+                  Number((price.fullPrice / guestNumber).toFixed(2))
                 )}
                 € por pessoa
               </TitleAtom>

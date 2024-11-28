@@ -33,7 +33,7 @@ export const AccordionBottom = ({
       p={4}
       style={{ background: "#F6F6F6" }}
       direction="row"
-      gap={4}
+      gap={2}
       justifyContent="space-between"
     >
       <GridAtom gap={1} style={{ flex: 2, minWidth: 100 }}>
@@ -44,12 +44,12 @@ export const AccordionBottom = ({
             borderRadius: "5px",
             maxWidth: 426,
             width: "100%",
-            padding: 2,
+            padding: '4px 8px',
           }}
         >
           Origem
         </TitleAtom>
-        <GridAtom gap={0.25}>
+        <GridAtom gap={0.25} pl={1} pr={1}>
           <TitleAtom type="span">
             {takeOffData.location} ({takeOffData.airport_code})
           </TitleAtom>
@@ -71,14 +71,16 @@ export const AccordionBottom = ({
               background: "#fff",
               borderRadius: "5px",
               width: "100%",
-              padding: 2,
+              padding: '4px 8px',
             }}
           >
             Escalas
           </TitleAtom>
-          {scales?.map((scala, inx) => {
-            return <ScalaItem key={inx + 1} {...scala} />;
-          })}
+          <GridAtom gap={4}>
+            {scales?.map((scala, inx) => {
+              return <ScalaItem key={inx + 1} {...scala} />;
+            })}
+          </GridAtom>
         </GridAtom>
       )}
 
@@ -90,12 +92,12 @@ export const AccordionBottom = ({
             borderRadius: "5px",
             maxWidth: 426,
             width: "100%",
-            padding: 2,
+            padding: '4px 8px',
           }}
         >
           Destino
         </TitleAtom>
-        <GridAtom gap={0.25}>
+        <GridAtom gap={0.25} pl={1} pr={1}>
           <TitleAtom type="span">
             {landingData.location} ({landingData.airport_code})
           </TitleAtom>

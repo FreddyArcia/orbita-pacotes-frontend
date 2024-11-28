@@ -60,10 +60,7 @@ export const ScalaItem = (scale: Partial<Scales>) => {
             </GridAtom>
             <GridAtom gap={0.5}>
               <TitleAtom type="span" style={{ fontSize: 12 }}>
-                ({take_off_data.airport_code}) {take_off_data.airlineName}
-              </TitleAtom>
-              <TitleAtom type="span" style={{ fontSize: 12 }}>
-                {take_off_data.location}
+                ({take_off_data.airport_code}) {take_off_data.location}
               </TitleAtom>
             </GridAtom>
           </GridAtom>
@@ -98,10 +95,7 @@ export const ScalaItem = (scale: Partial<Scales>) => {
             </GridAtom>
             <GridAtom gap={0.25}>
               <TitleAtom type="span" style={{ fontSize: 12 }}>
-                ({landing_data.airport_code}) {landing_data.airlineName}
-              </TitleAtom>
-              <TitleAtom type="span" style={{ fontSize: 12 }}>
-                {landing_data.location}
+                ({landing_data.airport_code}) {landing_data.location}
               </TitleAtom>
             </GridAtom>
           </GridAtom>

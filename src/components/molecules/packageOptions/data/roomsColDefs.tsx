@@ -2,6 +2,7 @@ import { ColDefsType } from "@/components/atoms/table/type";
 import { ButtonAtom } from "../../../atoms";
 import DoneRoundedIcon from "@mui/icons-material/DoneRounded";
 import { decoderPensionType } from "@/api/utils";
+import { formatNumberWithCommas } from "@/utils";
 
 const CustomButtonComponent = () => {
   return (
@@ -19,11 +20,21 @@ const CustomButtonComponent = () => {
 const RenderPensionType = (e: any) => {
   return <span>{decoderPensionType(e.value)}</span>;
 };
-const RenderPrice = (e: any) => {
-  return <span>{e.value > 0 ? '+' + e.value.toFixed(2) : e.value.toFixed(2)} €</span>;
+const RenderPrice = (e: any, selectedPrice: number) => {
+  const newValue = Number(e.value ?? 0) - selectedPrice;
+  if (newValue >= 0)
+    return (
+      <span>{`+${formatNumberWithCommas(Number(newValue.toFixed(2)))}`} €</span>
+    );
+  return (
+    <span>{`${formatNumberWithCommas(Number(newValue.toFixed(2)))}`} €</span>
+  );
+  return (
+    <span>{e.value > 0 ? "+" + e.value.toFixed(2) : e.value.toFixed(2)} €</span>
+  );
 };
 
-export const roomsColDefs = (): ColDefsType[] => [
+export const roomsColDefs = (selectedPrice: number): ColDefsType[] => [
   {
     field: "room_type",
     sortable: true,
@@ -47,7 +58,7 @@ export const roomsColDefs = (): ColDefsType[] => [
     headerName: "Preço Total",
     cellClass: "customCell",
     minWidth: 120,
-    cellRenderer: RenderPrice,
+    cellRenderer: (e) => RenderPrice(e, selectedPrice),
     flex: 1,
   },
   {

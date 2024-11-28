@@ -8,8 +8,10 @@ export const groupedServices = (
     return package_services;
   }
   return package_services
-    .filter(
-      (service) => service.hotel_id && hotel_ids && hotel_ids.includes(service.hotel_id)
+    .filter((service) =>
+      service.hotel_id && hotel_ids
+        ? hotel_ids.includes(service.hotel_id)
+        : true
     )
     .reduce(
       (acc: Record<string, PackageServices[]>, service: PackageServices) => {

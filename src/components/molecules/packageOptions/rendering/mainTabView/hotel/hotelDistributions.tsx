@@ -39,7 +39,7 @@ export const HotelDistributions = ({
   const [clearTable, setClearTable] = useState(false);
   const [roomsStore, setRoomsStore] = useState<Rooms | null>(null);
 
-  const { room_ST, hotelId_ST } = useMemo(() => {
+  const { room_ST, hotelId_ST, hotels_ST } = useMemo(() => {
     return shortcutsPackData(packData, staysIndex, distIndex);
   }, [packData]);
 
@@ -89,8 +89,8 @@ export const HotelDistributions = ({
       </GridAtom>
 
       <GeneralTable
-        tag="quarto"
-        mainColDefs={roomsColDefs()}
+        tag="quartos"
+        mainColDefs={roomsColDefs(Number(hotels_ST.distributions[distIndex].rooms[0].price))}
         rowData={newRowData ?? []}
         onCellClicked={handleCellClicked}
         tableStyle="list"

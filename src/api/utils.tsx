@@ -1,12 +1,5 @@
 // OLD import { ApiResponse, TransformedData } from "./type";
-import {
-  Distributions,
-  FullPackageData,
-  HotelStays,
-  Hotels,
-  PackageFlight,
-  PackageServices,
-} from "./packages/type";
+import { FullPackageData } from "./packages/type";
 
 export const pension_type_options = [
   { option: "Só alojamento", value: "RO" },
@@ -126,37 +119,58 @@ export const distributionsText = (
 };
 
 export const handlePackFullPrice = (packData?: FullPackageData) => {
-  let priceHotel = 0;
-  let priceFligth = 0;
-  let priceServices = 0;
+  const toNumber = (value: string | number | undefined | null): number => {
+    const num = Number(value);
+    return isNaN(num) ? 0 : num;
+  };
 
-  if (!packData?.package_hotel?.hotel_stays)
-    return { fullPrice: 0, priceHotel, priceFligth, priceServices };
-
-  packData?.package_hotel?.hotel_stays!.map((stay: HotelStays) => {
-    stay.hotels.map((hotel: Hotels) => {
-      hotel.distributions.map((distribution: Distributions) => {
-        priceHotel += Number(distribution.rooms[0].price);
-      });
-    });
-  });
-
-  packData?.package_flight.map((flight: PackageFlight) => {
-    priceFligth += Number(flight.price);
-  });
-
-  packData?.package_services.map((service: PackageServices) => {
-    priceServices += Number(service.price);
-  });
-  if (
-    packData?.package_details.total_price &&
-    packData?.package_details.default_zero
-  ) {
-    const TotalPrice = Number(packData?.package_details.total_price);
-    const fullPrice = TotalPrice + (priceHotel + priceFligth + priceServices);
-
-    return { fullPrice, priceHotel, priceFligth, priceServices };
+  if (!packData) {
+    return { fullPrice: 0, priceHotel: 0, priceFligth: 0, priceServices: 0 };
   }
-  const fullPrice = priceHotel + priceFligth + priceServices;
-  return { fullPrice, priceHotel, priceFligth, priceServices };
+
+  // Total principal
+  const mainTotalPrice = toNumber(packData.package_details?.total_price);
+
+  // Precio de hoteles
+  const priceHotel =
+    packData.package_hotel?.hotel_stays?.reduce((total, stay) => {
+      return (
+        total +
+        stay.hotels.reduce((hotelTotal, hotel) => {
+          return (
+            hotelTotal +
+            hotel.distributions.reduce((distTotal, distribution) => {
+              const roomPrice = distribution.rooms?.[0]?.price;
+              return distTotal + toNumber(roomPrice);
+            }, 0)
+          );
+        }, 0)
+      );
+    }, 0) ?? 0;
+
+  const priceFligth =
+    packData.package_flight?.reduce((total, flight) => {
+      return total + toNumber(flight.price);
+    }, 0) ?? 0;
+
+  const priceServices =
+    packData.package_services?.reduce((total, service) => {
+      return total + toNumber(service.price);
+    }, 0) ?? 0;
+
+  const baseFullPrice = priceHotel + priceFligth + priceServices;
+
+  const fullPrice =
+    packData.package_details?.default_zero &&
+    packData.package_details?.total_price
+      ? baseFullPrice + mainTotalPrice
+      : baseFullPrice;
+
+  return {
+    fullPrice: Number(fullPrice.toFixed(2)),
+    priceHotel: Number(priceHotel.toFixed(2)),
+    priceFligth: Number(priceFligth.toFixed(2)),
+    priceServices: Number(priceServices.toFixed(2)),
+    mainTotalPrice: Number(mainTotalPrice.toFixed(2)),
+  };
 };

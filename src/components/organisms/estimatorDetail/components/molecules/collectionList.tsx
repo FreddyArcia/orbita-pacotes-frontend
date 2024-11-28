@@ -44,7 +44,11 @@ export const CollectionList = ({
     } else {
       return (
         <GridAtom style={{ width: "100%" }} gap={2}>
-          <TitleAtom type="h2">Pacote(s) Não selecionados</TitleAtom>
+          <TitleAtom type="h2">
+            {state === "reserved"
+              ? "Pesquisa(s) realizadas"
+              : "Pacote(s) não selecionados"}
+          </TitleAtom>
 
           <TextAtom style={{ opacity: 0.7, width: "100%", maxWidth: 560 }}>
             Ainda não adicionou pacotes a esta coleção
@@ -77,7 +81,11 @@ export const CollectionList = ({
         <TitleAtom type="h2">Pacote(s) seleção(s) do cliente</TitleAtom>
       )}
       {variant === "não-selecionado" && (
-        <TitleAtom type="h2">Pacote(s) Não selecionados</TitleAtom>
+        <TitleAtom type="h2">
+          {state === "reserved"
+            ? "Pesquisa(s) realizadas"
+            : "Pacote(s) não selecionados"}
+        </TitleAtom>
       )}
       <BarActions
         data={{

@@ -63,7 +63,7 @@ export const HotelCard = ({ hotels, staysIndex, allApiServices }: HotelCardProps
       {newHotelData.map((hotel: Hotels, index: number) => {
         return (
           <CardAtom key={`${hotel.id}_${index + 1}`}>
-            <HotelCardHeader hotel={hotel} staysIndex={staysIndex} />
+            <HotelCardHeader hotel={hotel} staysIndex={staysIndex} hotelIndex={index} />
             <DividingLineAtom orientation="h" />
 
             {hotel.distributions.map(

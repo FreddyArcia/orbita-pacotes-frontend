@@ -1,6 +1,7 @@
 import {
   Distributions,
   FullPackageData,
+  FullPackageDetails,
   HotelStays,
   Hotels,
   PackageHotel,
@@ -13,6 +14,7 @@ const shortcutsPackData = (
   distIndex?: number
 ) => {
   const packageHotel_ST: PackageHotel = packData?.package_hotel;
+  const packageDetails_ST: FullPackageDetails = packData?.package_details;
   const hotelStays_ST: HotelStays = packageHotel_ST.hotel_stays[staysIndex!];
   const hotels_ST: Hotels = hotelStays_ST?.hotels[0];
   const hotelId_ST: number = hotels_ST.id as number;
@@ -22,6 +24,7 @@ const shortcutsPackData = (
 
   return {
     packageHotel_ST,
+    packageDetails_ST,
     hotelStays_ST,
     hotels_ST,
     hotelId_ST,

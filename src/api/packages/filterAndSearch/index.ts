@@ -163,14 +163,14 @@ export const availability_flow = async ({
     );
 
     console.log(`[RESPONSE] [${folder}]`, response);
-
-    if (!response.data) {
-      return handleAppError({ ...response, status_code: 204 }, response.detail);
-    }
-
+    
     // Operator Error
     if (response.status_code === 503) {
       return handleAppError({ ...response }, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
     const resp_data = () => {

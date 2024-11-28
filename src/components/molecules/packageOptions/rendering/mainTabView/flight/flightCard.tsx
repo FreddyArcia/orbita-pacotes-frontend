@@ -33,6 +33,14 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
       });
     }
   };
+
+  const formatePrice = (price: number) => {
+    const newValue = Number(price) - Number(packData.package_flight[0].price);
+    if (newValue >= 0)
+      return `+${formatNumberWithCommas(Number(newValue.toFixed(2)))}`;
+    return `${formatNumberWithCommas(Number(newValue.toFixed(2)))}`;
+  };
+  
   return (
     <CardAtom>
       <GridAtom
@@ -72,7 +80,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
         <GridAtom
           style={{
             flex: 1,
-            minWidth: 130,
+            minWidth: 140,
             background: flightId_ST === itemFlight.id ? "#397189" : "#fff",
           }}
           p={1}
@@ -87,11 +95,7 @@ export const FlightCard = ({ itemFlight, fullData }: FildhtCardProps) => {
               fontWeight: 700,
             }}
           >
-            +
-            {formatNumberWithCommas(
-              Number(Number(itemFlight.price).toFixed(2))
-            )}{" "}
-            €
+            {formatePrice(Number(itemFlight.price))} €
           </TitleAtom>
           {flightId_ST === itemFlight.id ? (
             <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>

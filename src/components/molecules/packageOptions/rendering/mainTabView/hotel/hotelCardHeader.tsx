@@ -18,6 +18,7 @@ export const HotelCardHeader = ({
   staysIndex,
 }: {
   hotel: Hotels;
+  hotelIndex: number;
   staysIndex: number;
 }) => {
   const [packData] = useAtom(packDataStore);
@@ -30,14 +31,23 @@ export const HotelCardHeader = ({
 
   const handleSetHotelPrice = (hotel: Hotels) => {
     let newHotelPrice: number = 0;
+    let selectedHotelPrice: number = 0;
+
     hotel.distributions.forEach((dist: Distributions) => {
       const roomPrice = dist.rooms[0].price as number;
       newHotelPrice += roomPrice;
     });
 
-    return newHotelPrice > 0
-      ? `+${newHotelPrice.toFixed(2)}`
-      : newHotelPrice.toFixed(2).toString();
+    hotels_ST.distributions.forEach((dist: Distributions) => {
+      const roomPrice = dist.rooms[0].price as number;
+      selectedHotelPrice += roomPrice;
+    });
+
+    const newValue = newHotelPrice - selectedHotelPrice;
+
+    return newValue >= 0
+      ? `+${formatNumberWithCommas(Number(newValue.toFixed(2)))}`
+      : `${formatNumberWithCommas(Number(newValue.toFixed(2)))}`;
   };
 
   return (
@@ -56,7 +66,11 @@ export const HotelCardHeader = ({
       >
         <GridAtom style={{ flex: 2, minWidth: 150, maxHeight: 170 }}>
           <ImgAtom
-            url={hotel?.image && hotel?.image?.length! !== 0 ? hotel.image : TestImg}
+            url={
+              hotel?.image && hotel?.image?.length! !== 0
+                ? hotel.image
+                : TestImg
+            }
             alt="Hotel Img"
             width={251}
             height={168}
@@ -68,7 +82,7 @@ export const HotelCardHeader = ({
               useTag={false}
               starsCuantity={hotel.stars ?? 0}
               title={hotel.hotel_name}
-              layout={{starsInLineBreak: false}}
+              layout={{ starsInLineBreak: false }}
             />
             <p style={{ fontSize: 14 }}>{hotel.hotel_address}</p>
           </GridAtom>
@@ -112,12 +126,7 @@ export const HotelCardHeader = ({
             fontWeight: 700,
           }}
         >
-          {formatNumberWithCommas(
-            Number(
-              handleSetHotelPrice(hotelId_ST === hotel.id ? hotels_ST : hotel)
-            )
-          )}{" "}
-          €
+          {handleSetHotelPrice(hotelId_ST === hotel.id ? hotels_ST : hotel)} €
         </TitleAtom>
         {hotelId_ST === hotel.id && (
           <TitleAtom type="span" style={{ color: "#fff", fontSize: 14 }}>

@@ -3,6 +3,7 @@ import { GridAtom } from "@/components/atoms";
 import { Destinations } from "@/api/packages/filterAndSearch/type";
 import "./style.css";
 import { ItemList } from "../item";
+import { useMemo } from "react";
 
 export interface ListAtomPropIt {
   subheader?: React.ReactNode;
@@ -15,6 +16,13 @@ export const ListAtom = ({
   dropdownData,
   onCallBack,
 }: ListAtomPropIt) => {
+  const sortData = useMemo(
+    () =>
+      dropdownData?.sort((a, b) =>
+        a.destination_name.localeCompare(b.destination_name)
+      ),
+    [dropdownData]
+  );
   return (
     <List
       sx={{
@@ -35,13 +43,14 @@ export const ListAtom = ({
         )
       }
     >
-      {dropdownData?.map((item: Destinations, index: number) => {
-        return (
-          <GridAtom key={`${item.sequential_id}_${index + 1}`} p={0}>
-            <ItemList data={item} onCallBack={onCallBack} />
-          </GridAtom>
-        );
-      })}
+      {sortData &&
+        sortData.map((item: Destinations, index: number) => {
+          return (
+            <GridAtom key={`${item.sequential_id}_${index + 1}`} p={0}>
+              <ItemList data={item} onCallBack={onCallBack} />
+            </GridAtom>
+          );
+        })}
     </List>
   );
 };

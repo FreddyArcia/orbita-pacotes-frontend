@@ -32,8 +32,7 @@ export const SearchPackagesFormModules = () => {
           if (
             !newData ??
             newData?.length === 0 ??
-            status_code === 204 ??
-            status_code === 400
+            status_code !== 200
           ) {
             setCourier({
               severity: "error",

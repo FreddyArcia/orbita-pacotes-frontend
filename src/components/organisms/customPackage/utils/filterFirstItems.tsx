@@ -44,14 +44,13 @@ export const filterFirstItems = (
 
   const includedServices = (data: FullPackageData) => {
     if (!sList) return data;
-    
+
     const hotelIds = data.package_hotel.hotel_stays.map((item) => {
       return item.hotels[0].hotel_id;
     });
 
-    const newFilterServices = sList.filter(
-      (service) =>
-        service.hotel_id && hotelIds && hotelIds.includes(service.hotel_id)
+    const newFilterServices = sList.filter((service) =>
+      service.hotel_id && hotelIds ? hotelIds.includes(service.hotel_id) : true
     );
 
     const newFilterServicesInclud = newFilterServices.filter(

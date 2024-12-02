@@ -33,7 +33,7 @@ export const PriceTableMolecule = (data: FullPackageData) => {
       {data.package_details?.commissionable_price! && (
         <View style={styles.row}>
           <View style={styles.columnW4}>
-            <Text style={styles.text}>Commissary</Text>
+            <Text style={styles.text}>Comissionável</Text>
           </View>
           <View style={styles.column}>
             <Text style={[styles.text, { textAlign: "right" }]}>

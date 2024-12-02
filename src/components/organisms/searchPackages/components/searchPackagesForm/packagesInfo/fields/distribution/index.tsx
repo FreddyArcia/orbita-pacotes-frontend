@@ -21,14 +21,16 @@ export const DistributionFieldMolecule = ({
   dataToDistri,
   onCallBack,
   disabled,
+  setUpdatingData,
 }: DistributionFieldProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [nRooms, setNRooms] = useState(1);
   const [adults, setAdults] = useState<Array<number> | null>(null);
   const [children, setChildren] = useState<Array<number> | null>(null);
 
-  // const [dataDistRoom2, setDataDistRoom2] = useState(dataToDistri);
-  // const [dataDistRoom3, setDataDistRoom3] = useState(dataToDistri);
+  const [prevDistrib, setPrevDistrib] = useState<DistributionsToSeach[] | null>(
+    null
+  );
 
   const [childSelector, setChildSelector] = useState<Array<{
     id: number;
@@ -41,36 +43,48 @@ export const DistributionFieldMolecule = ({
   }> | null>(null);
 
   const handleDestinationClick = (event: React.MouseEvent<HTMLElement>) => {
+    console.log("handleDestinationClick", prevDistrib);
+    onCallBack(prevDistrib, nRooms);
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
   const handleExtraRoom = (selectData: DistributionsToSeach, id: number) => {
-    const cliendData = {
+    const newData = {
+      id: id,
       adults: selectData.adults,
       children: selectData.children,
       children_ages: selectData.children_ages ?? [],
       uuid_id: selectData.uuid_id,
     };
-    // if (id == 1) {
-    //   setDataDistRoom2(
-    //     dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
-    //   );
-    //   setDataDistRoom3(
-    //     dataToDistri.filter((i) => i.uuid_id !== selectData.uuid_id)
-    //   );
-    // } else if (id == 2) {
-    //   setDataDistRoom3((prev) =>
-    //     prev.filter((i) => i.uuid_id !== selectData.uuid_id)
-    //   );
-    // }
 
     setNRooms((prev) => (prev < id ? id : prev));
-    onCallBack(cliendData, id);
+    setPrevDistrib((prev) => {
+      if (!prev) return [newData];
+      const prevIndex = prev.findIndex((d) => d.id === nRooms);
+
+      const updateDistrib = [
+        ...prev.slice(0, prevIndex),
+        ...[newData],
+        ...prev.slice(prevIndex + 1),
+      ];
+
+      return [...updateDistrib];
+    });
+    //onCallBack(newData, id);
   };
 
   const handleRemoveRoom = (id: number) => {
-    onCallBack(null, id);
+    setPrevDistrib((prev) => {
+      if (!prev) return prev;
+      const updateDistrib = prev.filter((d) => d.id === id - 1);
+      return [...updateDistrib];
+    });
+    //onCallBack(null, id);
   };
+
+  useEffect(() => {
+    setUpdatingData(!!anchorEl);
+  }, [anchorEl]);
 
   useEffect(() => {
     if (dataToDistri) {

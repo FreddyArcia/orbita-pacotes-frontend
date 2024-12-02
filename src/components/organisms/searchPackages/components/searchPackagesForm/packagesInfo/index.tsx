@@ -26,6 +26,7 @@ interface PackagesInfoModuleProps {
   setFieldsData: React.Dispatch<React.SetStateAction<FormDataToSeach | null>>;
   destinyPackData: Array<Continent>;
   formData: FormDataToSeach | null;
+  setUpdatingData: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const defaultData = {
@@ -41,6 +42,7 @@ export const PackagesInfoModule = ({
   setFieldsData,
   error,
   destinyPackData,
+  setUpdatingData,
 }: PackagesInfoModuleProps) => {
   const [mergedData, loading] = useProcessContinents(destinyPackData);
   const [dataToFields, setDataToFields] = useState<DataTofieldsIt | null>(null);
@@ -108,6 +110,7 @@ export const PackagesInfoModule = ({
           onCallBack={(data) => handleDataToSearsh(setFieldsData, data, "NIGH")}
         />
         <DistributionFieldMolecule
+          setUpdatingData={setUpdatingData}
           cleanValue={needCleanValue}
           disabled={!formData?.package_details?.nights}
           formData={formData}

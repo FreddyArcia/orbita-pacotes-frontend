@@ -43,8 +43,8 @@ export const CheckoutOrganism = ({ setLayoutType }: CheckoutOrganismType) => {
   };
 
   useEffect(() => {
-    setLayoutTypeFunc();
-  }, [1]);
+    if (packData) setLayoutTypeFunc();
+  }, [packData]);
 
   if (!packData) {
     return (

@@ -62,16 +62,7 @@ export const useEstimatorDetail = (collection_uuid: string) => {
     getCollectionById(collection_uuid);
   }, []);
 
-  useEffect(() => {
-    if (collectionData) {
-      console.info(
-        "[EstimatorDetailOrganism] [uuid] %c%s",
-        "color: #00c3ff",
-        collection_uuid,
-        collectionData
-      );
-    }
-  }, [collectionData]);
+
 
   return {
     collectionData,
@@ -81,5 +72,6 @@ export const useEstimatorDetail = (collection_uuid: string) => {
     handleCollectionData,
     setCollectionData,
     packageData,
+    getCollectionById,
   };
 };

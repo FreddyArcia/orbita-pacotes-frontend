@@ -23,7 +23,7 @@ export const MoveAction = ({
       onClick={() => handleMove(booking_uuid, collection_uuid)}
       adVariant="linkStyle"
       startIcon={
-        <SwapHorizRoundedIcon style={{ color: "var(--mainBtnColor)" }} />
+        <SwapHorizRoundedIcon style={{ color: color ?? "var(--mainBtnColor)" }} />
       }
       style={{
         textDecoration: "none",

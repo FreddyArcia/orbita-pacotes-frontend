@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import {
+  HashRouter,
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import {
   BookingDetailPage,
   BookingsPage,
@@ -39,7 +45,7 @@ const RouteLists = () => {
   });
 
   useEffect(() => {
-    if (location.pathname != "/check_out") {
+    if (!location.pathname.startsWith("/check_out/")) {
       setLayoutType({ type: 1, sideBar: undefined });
     }
   }, [location.pathname]);
@@ -50,14 +56,19 @@ const RouteLists = () => {
       <Routes>
         <Route path="" element={<Home />} />
         <Route path="custom-package/:uuid" element={<CustomPackagePage />} />
-        <Route path="package-details" element={<PackageDetailsPage />} />
+        <Route path="custom-package/*" element={<Navigate to="/" replace />} />
+
+        <Route path="package-details/:uuid" element={<PackageDetailsPage />} />
+        <Route path="package-details/*" element={<Navigate to="/" replace />} />
+
         <Route
-          path="check_out"
+          path="check_out/:uuid"
           element={<CheckOutPage setLayoutType={setLayoutType} />}
-        ></Route>
+        />
+        <Route path="check_out/*" element={<Navigate to="/" replace />} />
         <Route
           path="check_out/sales_receipt"
-          element={<PackageSalesReceiptPage />}
+          element={<PackageSalesReceiptPage setLayoutType={setLayoutType} />}
         />
         <Route path="bookings" element={<BookingsPage />} />
         <Route
@@ -75,17 +86,6 @@ const RouteLists = () => {
           element={<DigitizerDetailPage />}
         />
         <Route path="newsletters" element={<NewslettersPage />} />
-        {/* <Route
-          path="check_out"
-          element={
-            <CheckOutPage
-              setStepper={setStepper}
-              setLayoutType={setLayoutType}
-              stepper={stepper}
-            />
-          }
-          />
-        */}
       </Routes>
     </Layout>
   );

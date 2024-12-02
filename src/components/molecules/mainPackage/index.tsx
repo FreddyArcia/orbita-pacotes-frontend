@@ -13,6 +13,7 @@ export const MainPackageMolecule = ({
   onEstimatorCallBack,
   allServicesInclided,
   request_uuid,
+  loading,
 }: MainPackageMoleculeProps) => {
   const [packData] = useAtom(packDataStore);
 
@@ -28,6 +29,7 @@ export const MainPackageMolecule = ({
     <GridAtom gap={3} direction="row">
       {step === 1 && <TitleAtom type="h2">Pacote Recomendado</TitleAtom>}
       <SummaryPackage
+        loading={loading}
         request_uuid={packData.uuid_id ?? request_uuid}
         data={packData}
         step={step}

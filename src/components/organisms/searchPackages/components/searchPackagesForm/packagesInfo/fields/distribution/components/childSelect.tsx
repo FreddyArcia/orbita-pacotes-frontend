@@ -20,16 +20,14 @@ export const ChildSelect = ({
   apiData: Array<DistributionsToSeach>;
   children: number[] | null;
   adults: number[];
-  onCallBack: (
-    data: DistributionsToSeach & { children_ages?: Array<number> }
-  ) => void;
+  onCallBack: (data: DistributionsToSeach) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }) => {
+  const [childAges, setChildAges] = useState<Array<number>>([]);
+
   const nChildren = useMemo(() => {
     return children ? children[nRoom - 1] : 0;
   }, [children]);
-
-  const [childAges, setChildAges] = useState<Array<number>>([]);
 
   const childList = useMemo(() => {
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
@@ -73,19 +71,12 @@ export const ChildSelect = ({
     pushData(childValue, arrayChildAges);
 
     setChildren((prev) => {
-      if (!prev) {
-        let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = childValue;
-        return newArr;
-      }
-
-      const updatedChildren = prev.slice(0, nRoom - 1);
-      updatedChildren.push(childValue);
-
-      if (updatedChildren.length === 1 && updatedChildren[0] === 0) {
-        return [];
-      }
-
+      if (!prev || prev.length === 0) return [childValue];
+      const updatedChildren = [
+        ...prev.slice(0, nRoom - 1),
+        childValue,
+        ...prev.slice(nRoom),
+      ];
       return updatedChildren;
     });
   };
@@ -98,14 +89,14 @@ export const ChildSelect = ({
   };
 
   const handleSetDefaultValue = (nField?: number) => {
-    if (!nField) return "";
+if (!nField) return "";
     if (formData?.distributions) {
       const distData = formData?.distributions;
       if (distData.length > 0) {
         const findValue = distData.find((dist) => {
           if (dist.id === nRoom) return dist;
         });
-        if (!findValue?.children_ages) return "";
+      if (!findValue?.children_ages) return "";
         return findValue?.children_ages![nField - 1] ?? "";
       }
     }
@@ -138,7 +129,7 @@ export const ChildSelect = ({
           </LabelAtom>
         )}
         <GridAtom direction="row" gap={1} style={{ flexFlow: "wrap" }}>
-          {Array.from({ length: nChildren }, (_, index: number) => (
+          {Array.from({ length: nChildren }, (_, index) => (
             <InputText
               field={{ maxlength: 11, placeholder: "00" }}
               defaultValue={handleSetDefaultValue(index + 1)}

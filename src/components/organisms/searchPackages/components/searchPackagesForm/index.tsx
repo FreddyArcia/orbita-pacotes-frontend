@@ -16,6 +16,7 @@ import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
 export const SearchPackagesFormModules = () => {
   const { setCourier } = useCourier();
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
+  const [updatingData, setUpdatingData] = useState(false);
   const [destinyPackData, setDestinyPackData] =
     useState<Array<Continent> | null>(null);
   const [errorField] = useState<boolean | null>(false);
@@ -29,11 +30,7 @@ export const SearchPackagesFormModules = () => {
         .then((response: ApiResp) => {
           const { data, status_code } = response;
           const newData = data as Array<Continent>;
-          if (
-            !newData ??
-            newData?.length === 0 ??
-            status_code !== 200
-          ) {
+          if (!newData ?? newData?.length === 0 ?? status_code !== 200) {
             setCourier({
               severity: "error",
               type: "snackbar",
@@ -88,8 +85,10 @@ export const SearchPackagesFormModules = () => {
             error={errorField!}
             setFieldsData={setFormData}
             destinyPackData={destinyPackData}
+            setUpdatingData={setUpdatingData}
           />
           <FormActions
+            disabled={updatingData}
             formData={formData}
             error={errorField}
             refreshPage={refreshPage}

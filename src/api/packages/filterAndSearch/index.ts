@@ -5,7 +5,12 @@ import {
 } from "@/utils";
 import test_display_details_data from "../../testData/displayDetails.json";
 import test_product_details_data from "../../testData/productDetails.json";
-import { ApiResponsePackages, FullPackageData } from "../type";
+import {
+  ApiResponsePackages,
+  FullPackageData,
+  FullPackageDetails,
+  StandardPackageData,
+} from "../type";
 import {
   AvailabilityFlowResponse,
   Continent,
@@ -23,6 +28,7 @@ import {
   handleAppResponse,
 } from "@/api/lib";
 import { AppResponse } from "@/api/type";
+import { windmillError } from "@/api/utils";
 
 export const get_destinations = async (): Promise<ApiResponsePackages> => {
   const folder = "get_destinations";
@@ -88,6 +94,47 @@ export const get_package_details = async (
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
+    return handleAppError(error, `[${folder}]`);
+  }
+};
+
+export const calculate_final_prices = async (props: {
+  data: StandardPackageData;
+  provider: string;
+}) => {
+  const folder = "calculate_final_prices";
+
+  try {
+    console.log(`[PREV] [${folder}]`, props);
+    
+    if (devmode)
+      return {
+        ...base_devdata,
+        data: props.data.package_details as FullPackageDetails,
+      };
+
+    const response: AppResponse = await executeWorkspaceFlow(
+      `f/${appfolder_op}/${folder}`,
+      props
+    );
+
+    console.log(`[RESPONSE] [${folder}]`, response);
+
+    if (response.error) {
+      return await windmillError(response.error, handleAppError);
+    }
+
+    if (response.status_code === 503) {
+      return handleAppError({ ...response }, response.detail);
+    }
+
+    if (!response.data) {
+      return handleAppError({ ...response, status_code: 204 }, response.detail);
+    }
+
+    const new_data = response.data as FullPackageDetails;
+    return handleAppResponse(new_data, response.detail);
+  } catch (error) {
     return handleAppError(error, `[${folder}]`);
   }
 };
@@ -163,7 +210,11 @@ export const availability_flow = async ({
     );
 
     console.log(`[RESPONSE] [${folder}]`, response);
-    
+
+    if (response.error) {
+      return await windmillError(response.error, handleAppError);
+    }
+
     // Operator Error
     if (response.status_code === 503) {
       return handleAppError({ ...response }, response.detail);

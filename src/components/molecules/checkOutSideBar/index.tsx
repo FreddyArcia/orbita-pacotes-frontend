@@ -8,7 +8,7 @@ export const CheckOutSideBarMolecule = () => {
   const [packData] = useAtom(packDataStore);
 
   if (!packData) {
-    return;
+    return <>...</>;
   }
 
   return (

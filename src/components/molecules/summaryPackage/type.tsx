@@ -10,4 +10,5 @@ export interface SummaryPackageProps {
   sectionPriceNode?: React.ReactNode;
   isSelected?: boolean;
   request_uuid?: string;
+  loading?: boolean;
 }

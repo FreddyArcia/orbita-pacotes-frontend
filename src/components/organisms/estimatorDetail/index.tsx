@@ -23,6 +23,7 @@ export const EstimatorDetailOrganism = () => {
     handleCollectionData,
     setCollectionData,
     packageData,
+    getCollectionById,
   } = useEstimatorDetail(collection_uuid);
 
   if (!collectData) {
@@ -58,12 +59,16 @@ export const EstimatorDetailOrganism = () => {
             {switchView === "notes" && (
               <NotesSection
                 onCallBack={(value) => {
-                  setCollectionData((prev) => {
-                    if (prev) {
-                      return { ...prev, notes: value };
-                    }
-                    return prev;
-                  });
+                  if (value) {
+                    setCollectionData((prev) => {
+                      if (prev) {
+                        return { ...prev, notes: value };
+                      }
+                      return prev;
+                    });
+                  } else {
+                    getCollectionById(collection_uuid);
+                  }
                 }}
                 uuid={collection_uuid}
                 notes={collectData?.notes ?? ""}

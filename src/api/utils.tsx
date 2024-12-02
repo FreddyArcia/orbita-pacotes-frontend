@@ -1,5 +1,5 @@
 // OLD import { ApiResponse, TransformedData } from "./type";
-import { FullPackageData } from "./packages/type";
+import { ApiResponsePackages, FullPackageData } from "./packages/type";
 
 export const pension_type_options = [
   { option: "Só alojamento", value: "RO" },
@@ -128,10 +128,8 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
     return { fullPrice: 0, priceHotel: 0, priceFligth: 0, priceServices: 0 };
   }
 
-  // Total principal
   const mainTotalPrice = toNumber(packData.package_details?.total_price);
 
-  // Precio de hoteles
   const priceHotel =
     packData.package_hotel?.hotel_stays?.reduce((total, stay) => {
       return (
@@ -173,4 +171,30 @@ export const handlePackFullPrice = (packData?: FullPackageData) => {
     priceServices: Number(priceServices.toFixed(2)),
     mainTotalPrice: Number(mainTotalPrice.toFixed(2)),
   };
+};
+
+export const windmillError = async (
+  error: any,
+  handleAppError: (error: any, message: string) => ApiResponsePackages
+) => {
+  try {
+    const message = JSON.parse(error.message.replace(/'/g, '"'));
+
+    console.log("[Parsed Error Message]", message);
+
+    return handleAppError(
+      {
+        detail: message.detail,
+        status_code: Number(message.status_code),
+        data: message.data,
+      },
+      String(message.detail)
+    );
+  } catch (parseError) {
+    console.error("[Error Parsing]", parseError, error.message);
+    return handleAppError(
+      { detail: "Error al procesar el mensaje de error", status_code: 500 },
+      "Error al procesar el mensaje de error"
+    );
+  }
 };

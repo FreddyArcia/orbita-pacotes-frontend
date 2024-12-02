@@ -18,6 +18,7 @@ export const SummaryPackage = ({
   sectionPriceNode,
   isSelected,
   request_uuid,
+  loading,
 }: SummaryPackageProps) => {
   const { width } = useWindowSize();
 
@@ -82,13 +83,18 @@ export const SummaryPackage = ({
           {width >= 1224 && <DividingLineAtom className="" />}
 
           <GridAtom
-            style={{ flex: 1, minWidth: 220, maxWidth: width >= 830 ? 250 : 830 }}
+            style={{
+              flex: 1,
+              minWidth: 220,
+              maxWidth: width >= 830 ? 250 : 830,
+            }}
             p={2}
             p_sm={3}
             p_xs={1}
           >
             {sectionPriceNode ?? (
               <PriceInfo
+                loading={loading}
                 request_uuid={request_uuid}
                 step={step}
                 onCallBack={onCallBack}

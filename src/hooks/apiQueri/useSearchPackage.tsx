@@ -29,21 +29,21 @@ export const useSearchPackage = () => {
 
       if (!response) return null;
 
-      if (response.status_code === 503) {
+      if (response.status_code.toString().startsWith("50")) {
         setCourier({
           type: "snackbar",
           isOpen: true,
-          duration: 7000,
           severity: "error",
+          title: `Error: ${response.status_code}`,
           message: response.detail,
         });
         return null;
       }
 
       const fullPackageData = response.data as FullPackageData;
-      const data = response.data as AvailabilityFlowResponse;
+      const data = response.data as AvailabilityFlowResponse | undefined;
 
-      if (data.request_uuid && !fullPackageData.uuid_id) {
+      if (data && data.request_uuid && !fullPackageData.uuid_id) {
         navigateTo(`custom-package/${data.request_uuid}`);
       }
 

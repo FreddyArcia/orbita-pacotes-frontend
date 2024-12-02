@@ -8,9 +8,9 @@ import getBookingData from "../../testData/getBooking.json";
 import getBookingDetailsWithNulls from "../../testData/getBookingDetailsWithNulls.json";
 import {
   BookingRequirements,
-  GetBookingDetailsResponse,
   GetBookingsData,
   PreBookingRequirements,
+  PreBookingResponse,
 } from "./type";
 import { ApiResponsePackages } from "../type";
 import {
@@ -21,6 +21,7 @@ import {
   handleAppResponse,
 } from "@/api/lib";
 import { AppResponse } from "@/api/type";
+import { windmillError } from "@/api/utils";
 
 export const preBooking_flow = async ({
   request_uuid,
@@ -57,16 +58,16 @@ export const preBooking_flow = async ({
     console.log(`[RESPONSE] [${folder}]`, response);
 
     if (response.error) {
-      handleAppError(response, String(response.error.message));
+      return await windmillError(response.error, handleAppError);
     }
-    if (response.status_code === 400) {
-      return handleAppError(response, response.detail);
+    if (response.status_code === 503) {
+      return handleAppError({ ...response }, response.detail);
     }
     if (!response.data) {
       return handleAppError({ ...response, status_code: 204 }, response.detail);
     }
 
-    const new_data = response.data;
+    const new_data = response.data as PreBookingResponse;
 
     return handleAppResponse(new_data, response.detail);
   } catch (error: any) {
@@ -222,7 +223,7 @@ export const get_booking_details = async ({
         ...base_devdata,
         data: {
           ...getBookingDetailsWithNulls.data,
-        } as GetBookingDetailsResponse,
+        } as any,
       };
       return newData;
     }

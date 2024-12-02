@@ -6,11 +6,10 @@ export const SnackBarModal = (snackbarData: Courier) => {
     <SnackbarAtom
       key={snackbarData.message}
       severity={snackbarData.severity!}
+      title={snackbarData.title}
       isOpen={snackbarData.isOpen}
       message={snackbarData.message!}
-      onCallBack={(e) => {
-        console.info("[SnackbarAtom onCallBack]", e);
-      }}
+      onCallBack={() => {}}
       duration={snackbarData.duration}
     />
   );

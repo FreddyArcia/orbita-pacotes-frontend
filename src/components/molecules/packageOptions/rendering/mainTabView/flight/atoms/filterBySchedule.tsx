@@ -4,13 +4,13 @@ import { RangeScheduleAtom } from "@/components/atoms/range/schedule";
 import { getScheduleRange } from "@/components/molecules/packageOptions/libs/getScheduleRange";
 
 export const FilterBySchedule = ({
-  originalData,
+  data,
   onFilter,
 }: {
-  originalData: PackageFlight[];
+  data: PackageFlight[];
   onFilter: (minTime: string, maxTime: string, type: "from" | "to") => void;
 }) => {
-  const scheduleRange = getScheduleRange(originalData);
+  const scheduleRange = getScheduleRange(data);
   return (
     <GridAtom>
       <LabelAtom htmlFor="">

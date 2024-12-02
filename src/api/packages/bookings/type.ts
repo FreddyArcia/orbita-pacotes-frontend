@@ -1,5 +1,6 @@
 import {
   FullPackageData,
+  FullPackageDetails,
   PackageFlight,
   PackageHotel,
   PackageServices,
@@ -21,6 +22,7 @@ export interface PreBookingResponse {
 }
 
 export interface PreBookingInfo {
+  package_details: FullPackageDetails;
   observations: Array<{
     text: string;
   }>;

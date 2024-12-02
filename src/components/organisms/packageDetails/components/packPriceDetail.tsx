@@ -1,47 +1,39 @@
-import {
-  AccordionAtom,
-  CardAtom,
-  GridAtom,
-} from "@/components/atoms";
-import { packDataStore } from "@/store/packages/packDataAtom";
+import { AccordionAtom, CardAtom, GridAtom } from "@/components/atoms";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
-import { useAtom } from "jotai";
-import { useMemo } from "react";
 import { priceData } from "./accordionData";
+import { CircularProgress } from "@mui/material";
+import { FullPackageDetails } from "@/api/packages/type";
 
-export const PackPriceDetail = () => {
-  const [packData] = useAtom(packDataStore);
-
-  const packDetails = useMemo(() => {
-    if (packData) {
-      return packData?.package_details;
-    }
-  }, [packData]);
-
-  const handleDefaultExpanded = () => {
-    return true;
-  };
+export const PackPriceDetail = ({
+  packDetails,
+  loading,
+}: {
+  packDetails?: FullPackageDetails;
+  loading: boolean;
+}) => {
+  if (loading)
+    return (
+      <CardAtom>
+        <GridAtom
+          p={8}
+          alignItems="center"
+          justifyContent="center"
+          style={{ minHeight: 320 }}
+        >
+          <CircularProgress />
+        </GridAtom>
+      </CardAtom>
+    );
 
   return (
     <CardAtom>
       <GridAtom p={4}>
         <AccordionAtom
-          initialExpanded={handleDefaultExpanded()}
+          initialExpanded={true}
           expandIcon={<KeyboardArrowDownRoundedIcon />}
-          data={[
-            priceData(packDetails!)
-          ]}
+          data={[priceData(packDetails!)]}
         />
       </GridAtom>
     </CardAtom>
   );
 };
-
-
-
-
-
-
-
-
-

@@ -15,6 +15,7 @@ export const PriceInfo = ({
   onCallBack,
   onEstimatorCallBack,
   request_uuid,
+  loading,
 }: PriceInfoProps) => {
   const [packData] = useAtom(packDataStore);
   const guestNumber: number = packData?.package_search?.availability_request
@@ -93,6 +94,7 @@ export const PriceInfo = ({
       </GridAtom>
       {!small && (
         <ActionsModule
+          loading={loading}
           request_uuid={request_uuid}
           step={step}
           onCallBack={onCallBack}

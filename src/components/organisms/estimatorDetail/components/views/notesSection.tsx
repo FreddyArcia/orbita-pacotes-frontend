@@ -24,7 +24,7 @@ const notesTabData = (
     {
       id: 2,
       header: "Ficheiros",
-      body: <FilesTab collection_uuid={uuid} data={fileData} />,
+      body: <FilesTab onCallBack={onCallBack} collection_uuid={uuid} data={fileData} />,
     },
   ];
 };

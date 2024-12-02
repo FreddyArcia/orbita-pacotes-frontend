@@ -12,9 +12,11 @@ import { DialogTemplate } from "@/components/atoms/dialog/components/templates";
 import { handleDownload } from "../libs";
 
 export const useFilesTab = ({
+  onCallBack,
   collection_uuid,
   data,
 }: {
+  onCallBack: (newNote?: string) => void
   collection_uuid: string;
   data: Array<FileData>;
 }) => {
@@ -40,11 +42,11 @@ export const useFilesTab = ({
         setCourier({
           ...courier,
           isOpen: true,
-          duration: 7000,
           type: "snackbar",
           severity: "success",
           message: "Ficheiros carregados com sucesso.",
         });
+        onCallBack()
       }, 100);
     }
     setCourier({
@@ -101,6 +103,7 @@ export const useFilesTab = ({
             severity: "success",
             message: "Ficheiro eliminado com sucesso.",
           });
+          onCallBack()
         }, 100);
       }
       setCourier({

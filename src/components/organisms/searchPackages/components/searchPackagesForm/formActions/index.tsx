@@ -8,6 +8,7 @@ interface ActionsFormProps {
   refreshPage: () => void;
   onCallBack: () => void;
   formData: FormDataToSeach | null;
+  disabled: boolean;
 }
 
 export const FormActions = ({
@@ -15,6 +16,7 @@ export const FormActions = ({
   formData,
   refreshPage,
   onCallBack,
+  disabled,
 }: ActionsFormProps) => {
   return (
     <GridAtom>
@@ -45,7 +47,7 @@ export const FormActions = ({
         </Grid>
         <Grid p={1}>
           <ButtonAtom
-            disabled={!mandatoryFields(formData!)}
+            disabled={disabled ? disabled : !mandatoryFields(formData!)}
             onClick={() => {
               onCallBack();
             }}

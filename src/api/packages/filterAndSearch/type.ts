@@ -1,9 +1,4 @@
-import {
-  FullPackageDetails,
-  PackageFlight,
-  PackageHotel,
-  PackageServices,
-} from "../type";
+import { StandardPackageData } from "../type";
 
 export interface Continent {
   continent: string;
@@ -94,12 +89,7 @@ export interface AvailabilityFlowResponse {
 export interface getAvailabilityFlowResponse {
   request_data?: FullAvailabilityRequest;
   request_uuid?: string;
-  standard_availability_data: {
-    package_details: FullPackageDetails;
-    package_hotel: PackageHotel;
-    package_flight: Array<PackageFlight>;
-    package_services: Array<PackageServices>;
-  };
+  standard_availability_data: StandardPackageData;
 }
 
 export interface FullAvailabilityRequest {
@@ -120,6 +110,7 @@ export interface AvailabilityPackageDetails {
   destination_id: string;
   create_timestamp: string;
   destination_serial_id: number;
+  token?: string;
 }
 
 export interface AvailabilityRequest {

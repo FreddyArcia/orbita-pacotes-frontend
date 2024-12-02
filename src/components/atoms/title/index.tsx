@@ -1,3 +1,4 @@
+import { AlertColor } from "@mui/material";
 import ColumnAtom from "../column";
 import RowAtom from "../row";
 import { TypeTitle } from "./lib/typesTitle";
@@ -16,6 +17,7 @@ export interface TitleAtomProps {
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
   weight?: TitleWeight;
+  severity?: AlertColor
 }
 
 export const TitleAtom = ({
@@ -27,6 +29,7 @@ export const TitleAtom = ({
   variant,
   weight,
   endIcon,
+  severity,
 }: TitleAtomProps) => {
   if (startIcon || endIcon) {
     return (
@@ -41,6 +44,7 @@ export const TitleAtom = ({
             style={style}
             variant={variant}
             weight={weight}
+            severity={severity}
           >
             {children}
           </TypeTitle>
@@ -56,6 +60,7 @@ export const TitleAtom = ({
       style={style}
       variant={variant}
       weight={weight}
+      severity={severity}
     >
       {children}
     </TypeTitle>

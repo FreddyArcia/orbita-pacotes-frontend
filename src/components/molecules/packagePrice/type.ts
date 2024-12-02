@@ -6,4 +6,5 @@ interface PriceInfoProps {
   onCallBack: (step: number) => void;
   onEstimatorCallBack?: () => void;
   request_uuid?: string;
+  loading?: boolean;
 }

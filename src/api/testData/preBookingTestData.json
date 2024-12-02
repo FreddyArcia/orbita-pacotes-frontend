@@ -10,11 +10,13 @@
       "text": "Cash from US USD cannot be used in Cuba. Who comes to Cuba, whether they are clients or not, should not bring USD in cash because they cannot exchange it, nor deposit it anywhere, they must exchange the USD abroad before traveling and come with another foreign currency to Cuba:"
     }
   ],
-  "emission_conditions": [{
-    "description": "Apenas garantimos o preço da tarifa aérea mediante pagamento para emissão no dia da realização da reserva. Caso a tarifa não seja emitida no momento da reserva poderão existir alterações ao PVP. Junto com a confirmação iremos enviar Referência Multibanco para pagamento.",
-    "dateLimit": "15/05/24",
-    "value": 7139.61
-  }],
+  "emission_conditions": [
+    {
+      "description": "Apenas garantimos o preço da tarifa aérea mediante pagamento para emissão no dia da realização da reserva. Caso a tarifa não seja emitida no momento da reserva poderão existir alterações ao PVP. Junto com a confirmação iremos enviar Referência Multibanco para pagamento.",
+      "dateLimit": "15/05/24",
+      "value": 7139.61
+    }
+  ],
   "cancellation_conditions": [
     {
       "description": "Aviação - Após emissão o cancelamento é conforme as regras da tarifa.",
@@ -28,7 +30,7 @@
       "from": "15/05/24",
       "to": "15/05/24",
       "penalty": "40%",
-      "amount": 3569.80
+      "amount": 3569.8
     }
   ],
   "payment_dates": [
@@ -40,9 +42,22 @@
     {
       "description": "Valor total - Nos 30 dias anteriores à viagem.",
       "date": "15/05/24",
-      "amount": 3569.80
+      "amount": 3569.8
     }
   ],
   "total": 7139.61,
-  "token": "qweasg-qw4rfe-234rfd-67ywse"
+  "token": "qweasg-qw4rfe-234rfd-67ywse",
+  "package_details": {
+    "price_pvp": 0,
+    "commissionable_price": 0,
+    "noncommissionable_price": 0,
+    "commition_percentage": 0,
+    "commition_value": 0,
+    "commition_taxes": 0,
+    "default_zero": true,
+    "net_price": 0,
+    "total_price": 0,
+    "product_code": "",
+    "currency": ""
+  }
 }

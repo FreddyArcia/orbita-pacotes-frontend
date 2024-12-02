@@ -5,4 +5,5 @@ interface MainPackageMoleculeProps {
   setStartListValue: React.Dispatch<React.SetStateAction<number>>;
   allServicesInclided?: boolean;
   request_uuid?: string;
+  loading?: boolean;
 }

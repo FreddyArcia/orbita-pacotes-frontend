@@ -62,7 +62,7 @@ export const RecommendedPackOrganism = ({
       <MainPackageMolecule
         step={1}
         request_uuid={request_uuid}
-        onCallBack={() => navigateTo("/package-details")}
+        onCallBack={() => navigateTo(`/package-details/${request_uuid}`)}
         allServicesInclided={allServicesInclided}
         setStartListValue={(n) => {
           scrollToSection();

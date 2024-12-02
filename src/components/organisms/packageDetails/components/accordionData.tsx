@@ -54,6 +54,7 @@ const Header = () => {
     </GridAtom>
   );
 };
+
 export const priceData = (data: FullPackageDetails) => ({
   id: "Informações de Hóspedes",
   header: <Header />,

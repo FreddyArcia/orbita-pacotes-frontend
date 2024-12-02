@@ -74,7 +74,7 @@ export const get_collection_details = async ({
     if (devmode) {
       const newData = {
         ...base_devdata,
-        data: getCollectionsDetailsData.data as GetCollectionsDetailsData,
+        data: getCollectionsDetailsData.data as any,
       };
       return newData;
     }

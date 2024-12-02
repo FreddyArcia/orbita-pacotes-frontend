@@ -64,8 +64,50 @@ export const useFiltersFlight = (
     });
   };
 
+  const filterByScales = (selectedScales: string[]) => {
+    setFilteredData(() => {
+      if (selectedScales.length === 0) return originalData; // Mostrar todos los vuelos si no hay filtros activos
+
+      const filteredFlights = originalData.filter((flight) => {
+        const outboundScales =
+          flight.outbound_flight.flight_dates.scales?.length || 0;
+        const inboundScales =
+          flight.inbound_flight.flight_dates.scales?.length || 0;
+
+        // Verificar si el vuelo coincide con alguna escala seleccionada
+        return (
+          selectedScales.includes(String(outboundScales)) ||
+          selectedScales.includes(String(inboundScales))
+        );
+      });
+
+      return filteredFlights.length > 0 ? filteredFlights : originalData;
+    });
+  };
+
+  const filterByBaggage = (selectedBaggage: string[]) => {
+    setFilteredData(() => {
+      if (selectedBaggage.length === 0) return originalData; // Mostrar todos los vuelos si no hay filtros activos
+
+      const filteredFlights = originalData.filter((flight) => {
+        const outboundBaggage = flight.outbound_flight.baggage_weight;
+        const inboundBaggage = flight.inbound_flight.baggage_weight;
+
+        // Verificar si el baggage_weight coincide con alguna opción seleccionada
+        return (
+          selectedBaggage.includes(outboundBaggage) ||
+          selectedBaggage.includes(inboundBaggage)
+        );
+      });
+
+      return filteredFlights.length > 0 ? filteredFlights : originalData;
+    });
+  };
+
   return {
     filterByTerm,
     filterBySchedule,
+    filterByScales,
+    filterByBaggage,
   };
 };

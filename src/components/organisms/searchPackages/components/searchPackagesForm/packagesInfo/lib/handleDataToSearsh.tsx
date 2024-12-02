@@ -13,7 +13,7 @@ export const handleDataToSearsh = (
   onCallBack: React.Dispatch<React.SetStateAction<FormDataToSeach | null>>,
   data: SwitchData,
   field: string,
-  index?: number
+  _index?: number
 ) => {
   switch (field) {
     case "PACK":
@@ -120,32 +120,34 @@ export const handleDataToSearsh = (
       });
       break;
     case "DIST":
-      const distData = data as DistributionsToSeach | null;
+      const distData = data as DistributionsToSeach[] | null;
       onCallBack((prev: FormDataToSeach | null) => {
+        if (!distData) return prev;
+
         if (!prev || !prev.distributions) {
-          return { ...prev, distributions: [{ id: index!, ...distData }] };
+          return { ...prev, distributions: [...distData] };
         }
-        if (distData === null) {
-          const newDistributions = prev.distributions.filter(
-            (d) => d.id !== index
-          );
-          return { ...prev, distributions: newDistributions };
-        }
-        const existingIndex = prev.distributions.findIndex(
-          (d) => d.id === index
-        );
-        if (existingIndex !== -1) {
-          const newItem: DistributionsToSeach = { ...distData, id: index! };
-          const updatedDist = [
-            ...prev.distributions.slice(0, existingIndex),
-            ...[newItem],
-            ...prev.distributions.slice(existingIndex + 1),
-          ];
-          return { ...prev, distributions: updatedDist };
-        }
+        // if (distData === null) {
+        //   const newDistributions = prev.distributions.filter(
+        //     (d) => d.id !== index
+        //   );
+        //   return { ...prev, distributions: newDistributions };
+        // }
+        // const existingIndex = prev.distributions.findIndex(
+        //   (d) => d.id === index
+        // );
+        // if (existingIndex !== -1) {
+        //   const newItem: DistributionsToSeach = { ...distData, id: index! };
+        //   const updatedDist = [
+        //     ...prev.distributions.slice(0, existingIndex),
+        //     ...[newItem],
+        //     ...prev.distributions.slice(existingIndex + 1),
+        //   ];
+        //   return { ...prev, distributions: updatedDist };
+        // }
         return {
           ...prev,
-          distributions: [...prev.distributions, { id: index!, ...distData }],
+          distributions: [...distData],
         };
       });
       break;

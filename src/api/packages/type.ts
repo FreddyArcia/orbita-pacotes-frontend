@@ -29,6 +29,7 @@ export type ResponsePackagesData =
   | FullPackageData
   | getAvailabilityFlowResponse
   | AvailabilityFlowResponse
+  | FullPackageDetails
   // Booking
   | PreBookingResponse
   | BookingResponse
@@ -54,16 +55,16 @@ export interface ApiResponsePackages {
   data?: ResponsePackagesData;
   errorData?: any;
 }
-export interface PackageDataIt {
-  // packData
-  uuid_id?: string;
-
+export interface StandardPackageData {
+  package_details: FullPackageDetails;
   package_hotel: PackageHotel;
   package_flight: Array<PackageFlight>;
   package_services: Array<PackageServices>;
-
-  package_details: FullPackageDetails;
 }
+
+export type PackageDataIt = StandardPackageData & {
+  uuid_id?: string;
+};
 
 export type FullPackageData = {
   package_search?: FullAvailabilityRequest;
@@ -79,7 +80,7 @@ export interface FullPackageDetails {
   commition_taxes?: string | number;
   default_zero: boolean;
   net_price: string | number;
-  total_price: string  | number | null;
+  total_price: string | number | null;
   product_code?: string | null;
   currency?: string | null;
 }
@@ -129,8 +130,16 @@ export interface Distributions {
 export interface Rooms {
   id: number | string;
   room_type: string;
+  room_status?: string;
   pension_type: string | null;
   price: number | string | null;
+  commission_value?: number;
+  description?: string;
+  currency?: string;
+  token?: {
+    room_id: string;
+    group_id: number;
+  };
 }
 
 // [PackageFlight]
@@ -138,6 +147,7 @@ export interface Rooms {
 export interface PackageFlight {
   id: number;
   price: number | string;
+  commission_value?: number;
   currency: string;
   option_type?: string | null;
   outbound_flight: FlightDetails;
@@ -198,4 +208,5 @@ export interface PackageServices {
   date?: string;
   quantity?: string;
   status?: string;
+  commission_value?: number;
 }

@@ -42,6 +42,7 @@ export type DistributionsData = DistributionsPDR & {
 
 export type SwitchData =
   | DistributionsToSeach
+  | DistributionsToSeach[]
   | OptionAuto
   | StartingDayData
   | string

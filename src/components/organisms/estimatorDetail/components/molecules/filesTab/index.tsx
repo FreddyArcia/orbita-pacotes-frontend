@@ -5,6 +5,7 @@ import { FileData } from "@/api/packages/collections/type";
 import { useFilesTab } from "./hooks/useFilesTab";
 
 export const FilesTab = (props: {
+  onCallBack: (newNote?: string) => void
   collection_uuid: string;
   data: Array<FileData>;
 }) => {

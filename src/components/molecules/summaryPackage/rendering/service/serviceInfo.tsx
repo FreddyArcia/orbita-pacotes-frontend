@@ -46,7 +46,7 @@ export const ServiceInfo = ({
           );
         })}
       </GridAtom>
-      {package_services.length > 5 && (
+      {package_services.length > 6 && (
         <span
           style={{
             background: "linear-gradient(0deg, #fff, #ffffff00 90%)",
@@ -60,7 +60,7 @@ export const ServiceInfo = ({
           }}
         />
       )}
-      {package_services.length > 5 && onCallBack && (
+      {package_services.length > 6 && onCallBack && (
         <ButtonAtom
           style={{ padding: 0, lineHeight: 1 }}
           className="linkStyle"

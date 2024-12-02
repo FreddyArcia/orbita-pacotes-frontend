@@ -29,44 +29,34 @@ export const RoomsDist = ({
     setChildSelectorData(data);
     setChildSelector((prev) => {
       const newItem = { id: nRoom, data: data };
-
       if (!prev || prev.length === 0) return [newItem];
-      console.log({prev})
-
       const existingIndex = prev.findIndex((i) => i.id === nRoom);
-
       if (existingIndex !== -1) {
         const updatedDist = [
           ...prev.slice(0, existingIndex),
           ...[newItem],
           ...prev.slice(existingIndex + 1),
         ];
-        return [ ...updatedDist ];
+        return [...updatedDist];
       }
 
       return [...prev, newItem];
     });
     setChildren((prev) => {
-      if (!prev) {
-        let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = ""; // "NA"
-        return newArr;
-      }
-
-      const updatedChildren = prev.slice(0, nRoom - 1);
-      updatedChildren.push(data[0].children as number);
-
-      if (updatedChildren.length === 1 && updatedChildren[0] === 0) {
-        return [];
-      }
-
-      return updatedChildren;
+      const newItem = Number(data[0].children ?? 0);
+      if (!prev || prev.length === 0) return [newItem];
+      const updatedChildren = [
+        ...prev.slice(0, nRoom - 1),
+        ...[newItem],
+        ...prev.slice(nRoom),
+      ];
+      return [...updatedChildren];
     });
     onCallBack(data[0], false);
   };
 
   const handleChildSelected = (
-    data: DistributionsToSeach & { children_ages?: Array<number> }
+    data: DistributionsToSeach
   ) => {
     onCallBack(data!, true);
   };

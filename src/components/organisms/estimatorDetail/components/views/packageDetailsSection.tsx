@@ -54,7 +54,7 @@ export const PackageDetailsSection = ({
       <DividingLineAtom orientation="h" />
       <SearchDetailsMolecule data={data.package_search!} />
       <TitleAtom type="h2">Detalhes de Pacote </TitleAtom>
-      <PackPriceDetail />
+      <PackPriceDetail loading={false} />
       <PackHotelDetail />
       <PackFlightDetail />
       <PackServicesDetail />

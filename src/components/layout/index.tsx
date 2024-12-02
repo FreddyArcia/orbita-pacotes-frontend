@@ -25,10 +25,10 @@ const LayoutContent = ({ children, layoutType, stepper }: LayoutType) => {
   useEffect(() => {
     if (courier.type === "snackbar") {
       setSnackbarData(courier);
-      if (courier.isOpen && courier.duration) {
+      if (courier.isOpen) {
         setTimeout(() => {
           setCourier({ type: "snackbar", isOpen: false });
-        }, courier.duration);
+        }, courier.duration ?? 9000);
       }
     }
     if (courier.type === "dialog") {

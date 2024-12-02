@@ -3,10 +3,9 @@ import { bookingDataStore } from "@/store/packages/booking";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { preBookingDataStore } from "@/store/packages/preBooking";
 import { useAtom } from "jotai";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ErrorFrormType, PreDataType } from "../../form/type";
 import { useBookingFlow } from "@/hooks/apiQueri/useBookingFlow";
-import { navigateTo } from "@/utils";
 import { distributionsText } from "@/api/utils";
 import useAddGroupFields from "../../form/hook/useAddGroupFields";
 import gatewayFieldsData from "../data/gatewayFieldsData.json";
@@ -29,11 +28,6 @@ export const useCheckOutSimple = (testFormMode: boolean) => {
   const { handleBookingFlow, loading: useLoading } = useBookingFlow();
   const [loading, setLoading] = useState(useLoading);
 
-  useEffect(() => {
-    if (!packData ?? !preBookingData) {
-      navigateTo("/package-details");
-    }
-  }, [packData, preBookingData]);
 
   const quantity = useMemo(() => {
     const availability = packData.package_search?.availability_request;

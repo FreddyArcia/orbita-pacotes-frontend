@@ -1,5 +1,5 @@
 import { Scales } from "@/api/packages/type";
-import { GridAtom, TitleAtom } from "../../../../atoms";
+import { GridAtom, RowAtom, TitleAtom } from "../../../../atoms";
 import { uxDateFormat } from "@/utils";
 
 interface FlightDataProps {
@@ -27,7 +27,9 @@ const FlightData = ({
       <GridAtom direction="row" alignItems="center" gap={0.6}>
         <GridAtom style={{ flex: 1, maxWidth: 45 }}>
           <TitleAtom type="h4">
-            <strong>{time.split(':')[0]}:{time.split(':')[1]}</strong>
+            <strong>
+              {time.split(":")[0]}:{time.split(":")[1]}
+            </strong>
           </TitleAtom>
         </GridAtom>
         <GridAtom style={{ flex: 2, marginTop: 3 }}>
@@ -51,36 +53,31 @@ interface FlightDetailsTopProps {
 export const FlightDetailsTop = ({
   take_off_data,
   landing_data,
-  // scales,
+  scales,
 }: FlightDetailsTopProps) => {
-
-
-
   return (
-    <GridAtom direction="row" gap={2}>
-      <GridAtom style={{ flex: 1.3, minWidth: 130 }}>
+    <RowAtom gap={2} alignItems="center">
+      <GridAtom style={{ flex: 2, minWidth: 125 }}>
         <FlightData {...take_off_data} />
       </GridAtom>
-      {/* {scales && (
-        <GridAtom style={{ flex: 1 }}>
-          <TitleAtom type="h5" style={{ color: "#397189", padding: 5 }}>
-            <br />
-          </TitleAtom>
+      {scales && scales.length > 0 && (
+        <GridAtom style={{ flex: 1, minWidth: 60 }}>
           <TitleAtom type="h5" style={{ fontSize: 12 }}>
-            {scales.length} escala
+            {scales.length} escala{scales.length > 1 ? "s" : ""}
           </TitleAtom>
-          {scales.map((scale: Scales) => {
+          {scales.map((scale: Partial<Scales>) => {
             return (
               <TitleAtom type="h5" style={{ fontSize: 12 }}>
-                5h ({scale.flight_dates.take_off_data.airport_code})
+                {scale.flight_time?.split(":")[0]}h{" "}
+                {scale.flight_time?.split(":")[1]}min
               </TitleAtom>
             );
           })}
         </GridAtom>
-      )} */}
-      <GridAtom style={{ flex: 1.3, minWidth: 130  }}>
+      )}
+      <GridAtom style={{ flex: 2, minWidth: 125 }}>
         <FlightData {...landing_data} />
       </GridAtom>
-    </GridAtom>
+    </RowAtom>
   );
 };

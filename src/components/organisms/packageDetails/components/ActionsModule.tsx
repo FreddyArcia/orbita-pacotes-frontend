@@ -5,13 +5,16 @@ import { AssociateCollection } from "@/components/molecules";
 import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import PdfGenerator from "@/components/organisms/pdfGenerator";
+import { CircularProgress } from "@mui/material";
 
 export const ActionsModule = ({
   onCallBack,
   request_uuid,
+  loading,
 }: {
   onCallBack: () => void;
   request_uuid?: string;
+  loading?: boolean;
 }) => {
   const [packData] = useAtom(packDataStore);
   const { setCourier } = useCourier();
@@ -39,7 +42,7 @@ export const ActionsModule = ({
           btnLabel="PDF de orçamento"
         />
         <ButtonAtom
-          style={{}}
+          disabled={loading}
           onClick={handleEstimator}
           variant="outlined"
           startIcon={<AddIcon />}
@@ -47,8 +50,8 @@ export const ActionsModule = ({
           Orçamentador
         </ButtonAtom>
       </GridAtom>
-      <ButtonAtom style={{}} onClick={onCallBack}>
-        Continuar Reserva
+      <ButtonAtom disabled={loading} onClick={onCallBack}>
+        {loading ? <CircularProgress size={24} /> : "Continuar Reserva"}
       </ButtonAtom>
     </GridAtom>
   );

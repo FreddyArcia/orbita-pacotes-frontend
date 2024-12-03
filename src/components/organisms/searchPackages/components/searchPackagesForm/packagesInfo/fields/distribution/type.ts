@@ -55,3 +55,11 @@ export interface ChildSelectProps {
   onCallBack: (data: DistributionsToSeach) => void;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
 }
+
+export interface AdultSelectProps {
+  roomId: number;
+  apiData: Array<DistributionsPDR>;
+  adults: number[] | null;
+  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
+  onCallBack: (data: Array<DistributionsToSeach>, nAdults: number) => void;
+}

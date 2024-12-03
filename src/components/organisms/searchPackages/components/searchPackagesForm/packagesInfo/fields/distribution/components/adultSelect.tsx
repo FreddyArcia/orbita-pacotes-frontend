@@ -1,10 +1,7 @@
-import {
-  DistributionsPDR,
-  DistributionsToSeach,
-} from "@/api/packages/filterAndSearch/type";
 import { SelectAtom } from "@/components/atoms";
 import { useMemo } from "react";
 import { noDistribution } from "../../../../lib";
+import { AdultSelectProps } from "../type";
 
 export const AdultSelect = ({
   roomId,
@@ -12,13 +9,7 @@ export const AdultSelect = ({
   onCallBack,
   adults,
   setAdults,
-}: {
-  roomId: number;
-  apiData: Array<DistributionsPDR>;
-  adults: number[] | null;
-  setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  onCallBack: (data: Array<DistributionsToSeach>, nAdults: number) => void;
-}) => {
+}: AdultSelectProps) => {
   const handleSelected = (nSelected: string) => {
     const adultValue =
       nSelected.length > 0 ? Number(nSelected.split("_")[0]) : 0;
@@ -39,14 +30,14 @@ export const AdultSelect = ({
     }
 
     setAdults((prev) => {
-      if (!prev) {
-        let newArr = new Array(roomId).fill(0);
-        newArr[roomId - 1] = adultValue;
-        return newArr;
-      }
+      if (!prev) return [adultValue];
 
-      const updatedAdults = prev.slice(0, roomId - 1);
-      updatedAdults.push(adultValue);
+      const updatedAdults = [
+        ...prev.slice(0, roomId - 1),
+        adultValue,
+        ...prev.slice(roomId),
+      ];
+      //updatedAdults.push(adultValue);
 
       if (updatedAdults.length === 1 && updatedAdults[0] === 0) {
         return [];
@@ -55,6 +46,7 @@ export const AdultSelect = ({
       return updatedAdults;
     });
   };
+
   const adultList = useMemo(() => {
     const formatOption = (n: number) => `${n} adulto${n !== 1 ? "s" : ""}`;
     if (apiData?.length > 0) {

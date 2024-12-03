@@ -31,6 +31,7 @@ export const RoomsDist = ({
       const newItem = { id: roomId, data: data };
       if (!prev || prev.length === 0) return [newItem];
       const existingIndex = prev.findIndex((i) => i.id === roomId);
+      
       if (existingIndex !== -1) {
         const updatedDist = [
           ...prev.slice(0, existingIndex),

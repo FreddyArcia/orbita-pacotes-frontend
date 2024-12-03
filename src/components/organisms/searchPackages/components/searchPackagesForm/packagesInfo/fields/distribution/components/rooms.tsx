@@ -13,12 +13,12 @@ export const RoomsDist = ({
   setChildSelector,
   childSelector,
 }: RoomsDistProps) => {
-  const { formData, nRoom, apiData, adults, children } = data;
+  const { formData, roomId, apiData, adults, children } = data;
 
   const [childSelectorData, setChildSelectorData] =
     useState<Array<DistributionsToSeach> | null>(
       childSelector && childSelector.length > 0
-        ? childSelector?.find((i) => i.id === nRoom)?.data ?? null
+        ? childSelector?.find((i) => i.id === roomId)?.data ?? null
         : null
     );
 
@@ -28,9 +28,9 @@ export const RoomsDist = ({
   ) => {
     setChildSelectorData(data);
     setChildSelector((prev) => {
-      const newItem = { id: nRoom, data: data };
+      const newItem = { id: roomId, data: data };
       if (!prev || prev.length === 0) return [newItem];
-      const existingIndex = prev.findIndex((i) => i.id === nRoom);
+      const existingIndex = prev.findIndex((i) => i.id === roomId);
       if (existingIndex !== -1) {
         const updatedDist = [
           ...prev.slice(0, existingIndex),
@@ -46,9 +46,9 @@ export const RoomsDist = ({
       const newItem = Number(data[0].children ?? 0);
       if (!prev || prev.length === 0) return [newItem];
       const updatedChildren = [
-        ...prev.slice(0, nRoom - 1),
+        ...prev.slice(0, roomId - 1),
         ...[newItem],
-        ...prev.slice(nRoom),
+        ...prev.slice(roomId),
       ];
       return [...updatedChildren];
     });
@@ -67,11 +67,11 @@ export const RoomsDist = ({
       gap={1}
       p={2}
     >
-      Quarto {nRoom}
+      Quarto {roomId}
       <GridAtom direction="row" gap={1} className="CustomSelectBox">
         <AdultSelect
           apiData={apiData}
-          nRoom={nRoom}
+          roomId={roomId}
           onCallBack={handleAdultSelected}
           adults={adults}
           setAdults={setAdults}
@@ -79,7 +79,7 @@ export const RoomsDist = ({
         <ChildSelect
           formData={formData}
           apiData={childSelectorData!}
-          nRoom={nRoom}
+          roomId={roomId}
           onCallBack={handleChildSelected}
           children={children}
           adults={adults!}

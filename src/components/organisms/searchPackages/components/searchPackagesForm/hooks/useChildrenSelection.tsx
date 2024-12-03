@@ -1,25 +1,20 @@
-import { DistributionsToSeach } from "@/api/packages/filterAndSearch/type";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ChildSelectProps } from "../packagesInfo/fields/distribution/type";
 
 export const useChildrenSelection = ({
+  formData,
   apiData,
   adults,
-  nRoom,
+  roomId,
   children,
-  setChildren,
   onCallBack,
-}: {
-  apiData: Array<DistributionsToSeach>; // Usa los tipos correctos
-  adults: number[];
-  nRoom: number;
-  children: number[] | null;
-  setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  onCallBack: (data: DistributionsToSeach) => void; // Usa los tipos correctos
-}) => {
-  const nChildren = useMemo(
-    () => (children ? children[nRoom - 1] : 0),
-    [children, nRoom]
-  );
+  setChildren,
+}: ChildSelectProps) => {
+  const [childAges, setChildAges] = useState<Array<number>>([]);
+
+  const nChildren = useMemo(() => {
+    return children ? children[roomId - 1] : 0;
+  }, [children]);
 
   const childList = useMemo(() => {
     const formatOption = (n: number) => `${n} criança${n !== 1 ? "s" : ""}`;
@@ -40,30 +35,71 @@ export const useChildrenSelection = ({
       value: `${i + 1}_value`,
       option: formatOption(i + 1),
     }));
-  }, [apiData]);
+  }, [apiData, adults, roomId]);
 
-  const handleSelected = (nSelected: string) => {
-    const childValue = Number(nSelected.split("_")[0]);
-
-    setChildren((prev) => {
-      if (!prev || prev.length === 0) return [childValue];
-      const updatedChildren = [
-        ...prev.slice(0, nRoom - 1),
-        childValue,
-        ...prev.slice(nRoom),
-      ];
-      return updatedChildren;
-    });
-
-    const adultsCount = adults ? adults[nRoom - 1] : 0;
-    const filteredData = apiData?.find((item) => item.children === childValue);
+  const pushData = (nSelected: number, arrayChildAges: Array<number>) => {
+    const filteredData = apiData?.find(
+      (distribution) => distribution.children === nSelected
+    );
     onCallBack({
-      adults: adultsCount,
-      children: childValue,
-      children_ages: Array(childValue).fill(0),
+      adults: !adults ? 0 : adults[roomId - 1],
+      children: nSelected,
+      children_ages: arrayChildAges ?? [],
       uuid_id: filteredData?.uuid_id ?? "",
     });
   };
 
-  return { nChildren, childList, handleSelected };
+  const handleSelected = (nSelected: string) => {
+    const childValue = Number(nSelected.split("_")[0]);
+    const currentInx = roomId - 1;
+
+    let updatedChildAges = [...childAges];
+
+    if (childValue < updatedChildAges.length) {
+      updatedChildAges = updatedChildAges.slice(0, childValue);
+    } else if (childValue > updatedChildAges.length) {
+      while (updatedChildAges.length < childValue) {
+        updatedChildAges.push(0);
+      }
+    }
+
+    if (JSON.stringify(updatedChildAges) !== JSON.stringify(childAges)) {
+      setChildAges(updatedChildAges);
+    }
+
+    pushData(childValue, updatedChildAges ?? []);
+
+    setChildren((prev) => {
+      if (!prev || prev.length === 0) return [childValue];
+      const updatedChildren = [
+        ...prev.slice(0, currentInx),
+        childValue,
+        ...prev.slice(roomId),
+      ];
+      return updatedChildren;
+    });
+  };
+
+  useEffect(() => {
+    if (!adults || !adults[roomId - 1]) {
+      handleSelected("0_value");
+    }
+  }, [nChildren, adults]);
+
+  useEffect(() => {
+    if (formData && formData.distributions) {
+      const currentDist = formData.distributions.find((d) => d.id === roomId);
+      console.log("[currentDist]", { roomId, currentDist });
+      setChildAges(currentDist?.children_ages ?? []);
+    }
+  }, [formData]);
+
+  return {
+    childList,
+    childAges,
+    nChildren,
+    setChildAges,
+    pushData,
+    handleSelected,
+  };
 };

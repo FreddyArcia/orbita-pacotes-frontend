@@ -7,20 +7,21 @@ import { useMemo } from "react";
 import { noDistribution } from "../../../../lib";
 
 export const AdultSelect = ({
-  nRoom,
+  roomId,
   apiData,
   onCallBack,
   adults,
   setAdults,
 }: {
-  nRoom: number;
+  roomId: number;
   apiData: Array<DistributionsPDR>;
   adults: number[] | null;
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   onCallBack: (data: Array<DistributionsToSeach>, nAdults: number) => void;
 }) => {
   const handleSelected = (nSelected: string) => {
-    const adultValue = Number(nSelected.split("_")[0]);
+    const adultValue =
+      nSelected.length > 0 ? Number(nSelected.split("_")[0]) : 0;
 
     if (apiData.length === 0) {
       const newData =
@@ -32,17 +33,19 @@ export const AdultSelect = ({
       const filteredData = apiData.filter(
         (distribution) => distribution?.adults! === adultValue
       );
-      onCallBack(filteredData, adultValue);
+      console.log({ nSelected, adultValue, filteredData });
+      const newData = filteredData.length > 0 ? filteredData : [noDistribution];
+      onCallBack(newData, adultValue);
     }
 
     setAdults((prev) => {
       if (!prev) {
-        let newArr = new Array(nRoom).fill(0);
-        newArr[nRoom - 1] = adultValue;
+        let newArr = new Array(roomId).fill(0);
+        newArr[roomId - 1] = adultValue;
         return newArr;
       }
 
-      const updatedAdults = prev.slice(0, nRoom - 1);
+      const updatedAdults = prev.slice(0, roomId - 1);
       updatedAdults.push(adultValue);
 
       if (updatedAdults.length === 1 && updatedAdults[0] === 0) {
@@ -73,8 +76,8 @@ export const AdultSelect = ({
   const defaultAdultSelect = (adults: number[] | null) => {
     if (!adults) return "";
     if (adults.length === 0) return "";
-    if (!adults[nRoom - 1]) return "";
-    return `${adults![nRoom - 1]}_value`;
+    if (!adults[roomId - 1]) return "";
+    return `${adults![roomId - 1]}_value`;
   };
 
   if (!adultList) {
@@ -88,7 +91,7 @@ export const AdultSelect = ({
       defaultValue={defaultAdultSelect(adults)}
       options={adultList}
       placeholder={"Selecionar"}
-      onChangeCallback={handleSelected}
+      onChangeCallback={(value: string) => handleSelected(value)}
     />
   );
 };

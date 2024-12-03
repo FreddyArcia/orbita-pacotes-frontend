@@ -15,7 +15,7 @@ export interface DistributionFieldProps {
 
 interface RoomsDistData {
   formData: FormDataToSeach | null;
-  nRoom: number;
+  roomId: number;
   apiData: Array<DistributionsPDR>;
   adults: number[] | null;
   children: number[] | null;
@@ -48,7 +48,7 @@ export interface RoomsDistProps {
 
 export interface ChildSelectProps {
   formData: FormDataToSeach | null;
-  nRoom: number;
+  roomId: number;
   apiData: Array<DistributionsToSeach>;
   children: number[] | null;
   adults: number[];

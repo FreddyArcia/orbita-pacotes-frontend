@@ -5,40 +5,40 @@ import { MouseEventHandler } from "react";
 
 export const AcctionsBtn = ({
   children,
-  nRooms,
+  nRoom,
   onClick,
   setAdults,
   setChildren,
-  setNRooms,
+  setNRoom,
   handleRemoveRoom
 }: {
   children: React.ReactNode;
-  nRooms: number;
+  nRoom: number;
   onClick: MouseEventHandler<HTMLButtonElement>;
   setAdults: React.Dispatch<React.SetStateAction<Array<number> | null>>;
   setChildren: React.Dispatch<React.SetStateAction<Array<number> | null>>;
-  setNRooms: (value: React.SetStateAction<number>) => void;
+  setNRoom: (value: React.SetStateAction<number>) => void;
   handleRemoveRoom: (id: number) => void
 }) => {
   const handleMoreRoom = () => {
-    if (nRooms < 3) setNRooms(nRooms + 1);
+    if (nRoom < 3) setNRoom(nRoom + 1);
   };
   const handleLessRoom = () => {
-    if (nRooms > 1) setNRooms(nRooms - 1);
+    if (nRoom > 1) setNRoom(nRoom - 1);
     setAdults((prev) => {
-      const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
+      const newValue = prev?.filter((_item, index) => index !== nRoom - 1);
       return newValue ?? null;
     });
     setChildren((prev) => {
-      const newValue = prev?.filter((_item, index) => index !== nRooms - 1);
+      const newValue = prev?.filter((_item, index) => index !== nRoom - 1);
       return newValue ?? null;
     });
-    handleRemoveRoom(nRooms)
+    handleRemoveRoom(nRoom)
   };
   return (
     <GridAtom gap={2}>
       <GridAtom direction="row" justifyContent="space-between">
-        {nRooms < 3 && (
+        {nRoom < 3 && (
           <ButtonAtom
             className="linkStyle"
             onClick={handleMoreRoom}
@@ -48,7 +48,7 @@ export const AcctionsBtn = ({
           </ButtonAtom>
         )}
         <SpaceAtom h={2} />
-        {nRooms > 1 && (
+        {nRoom > 1 && (
           <ButtonAtom
             className="linkStyle"
             onClick={handleLessRoom}

@@ -8,7 +8,8 @@ export const pension_type_options = [
   { option: "Pensão completa", value: "FB" },
   { option: "Tudo incluído", value: "AI" },
   { option: "Tudo incluído", value: "TI" },
-  { option: "Não Reembolsável", value: "NR" },
+  { option: "Não reembolsável", value: "NR" },
+  { option: "Jantar buffet", value: "BD" },
 ];
 
 export const countAdultsAndChildren = (

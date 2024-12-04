@@ -27,14 +27,14 @@
                       "guest_name": "João Silva",
                       "guest_email": "",
                       "guest_phone": "",
-                      "guest_birthday": "1985-05-12",
+                      "guest_birthday": "",
                       "guest_nationality": ""
                   },
                   {
                       "guest_name": "Ana Costa",
                       "guest_email": "",
                       "guest_phone": "",
-                      "guest_birthday": "1987-11-20",
+                      "guest_birthday": "",
                       "guest_nationality": ""
                   }
               ],
@@ -69,11 +69,11 @@
               "owner_data": [
                   {
                       "name": "João",
-                      "email": "",
-                      "phone": "",
+                      "email": "João@Silva.com",
+                      "phone": "0000000000",
                       "company": "",
-                      "birthday": "1985-05-12",
-                      "zip_code": "",
+                      "birthday": "",
+                      "zip_code": "1234-568",
                       "last_name": "Silva"
                   },
                   {
@@ -81,7 +81,7 @@
                       "email": "",
                       "phone": "",
                       "company": "",
-                      "birthday": "1987-11-20",
+                      "birthday": "",
                       "zip_code": "",
                       "last_name": "Costa"
                   }

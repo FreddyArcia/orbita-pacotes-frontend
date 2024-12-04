@@ -63,6 +63,17 @@ export const validateField = async ({
           };
         }
         return null;
+      case "date":
+        if ((value as string).length <= minlength) {
+          return {
+            groupId: groupId!,
+            fieldId: field.id!,
+            errorMessage:
+              field.textError ||
+              `O formato é inválido.`,
+          };
+        }
+        return null;
 
       case "email":
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -8,8 +8,8 @@ import { handlePackFullPrice } from "@/api/utils";
 export const PriceTableMolecule = (data: FullPackageData) => {
 
   const price = useMemo(() => {
-    const { fullPrice } = handlePackFullPrice(data);
-    return Number(fullPrice);
+    const { mainTotalPrice } = handlePackFullPrice(data);
+    return Number(mainTotalPrice);
   }, [data]);
 
   const commitionPercentage = Number(data.package_details?.commition_percentage!)

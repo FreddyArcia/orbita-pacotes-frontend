@@ -24,13 +24,13 @@ export const ItemsAction = ({
     : 0;
 
   const price = useMemo(() => {
-    const { fullPrice } = handlePackFullPrice(data);
-    return Number(fullPrice);
+    const { mainTotalPrice } = handlePackFullPrice(data);
+    return Number(mainTotalPrice);
   }, [data]);
 
   return (
     <GridAtom gap={2}>
-      <TitleAtom type="h2">Preço</TitleAtom>
+      <TitleAtom type="h2">Preço ...</TitleAtom>
       <GridAtom>
         <TitleAtom type="h1" style={{ fontSize: 32, lineHeight: 1.5 }}>
           {formatNumberWithCommas(price)}€

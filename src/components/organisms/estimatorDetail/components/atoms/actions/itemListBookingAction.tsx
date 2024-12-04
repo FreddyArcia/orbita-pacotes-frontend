@@ -28,8 +28,8 @@ export const ItemsBookingAction = ({
     : 0;
 
   const price = useMemo(() => {
-    const { fullPrice } = handlePackFullPrice(data);
-    return Number(fullPrice);
+    const { mainTotalPrice } = handlePackFullPrice(data);
+    return Number(mainTotalPrice);
   }, [data]);
 
   return (

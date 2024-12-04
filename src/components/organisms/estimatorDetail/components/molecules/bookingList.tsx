@@ -13,7 +13,9 @@ import { BudgetStatus } from "@/api/packages/collections/type";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { RenderBookingItem } from "./bookingItemList";
 // import { SendAction } from "../atoms";
-import PdfGenerator from "@/components/organisms/pdfGenerator";
+// import PdfGenerator from "@/components/organisms/pdfGenerator";
+// import { useMemo } from "react";
+// import { FullPackageData } from "@/api/packages/type";
 
 type OnCallBack = {
   action?: "reload";
@@ -31,6 +33,15 @@ export const BookingList = ({
   state: BudgetStatus;
   onCallBack: ({ action, ids }: OnCallBack) => void;
 }) => {
+  // const localSelectedData = useMemo(() => {
+  //   const selectedData =
+  //     !!bookings && !!bookings[0].selected_data
+  //       ? bookings.map((i) => i.selected_data as FullPackageData)
+  //       : [];
+  //   console.log("[NavBarActions]", selectedData);
+  //   return selectedData;
+  // }, [bookings]);
+
   const { setCourier } = useCourier();
   const handleEstimator = () => {
     setCourier({
@@ -94,15 +105,15 @@ export const BookingList = ({
           </ButtonAtom>
         </ColumnAtom>
         {/* <ColumnAtom style={{ flex: "none", width: "auto" }}>
-          <SendAction />
+          <SendAction dataList={localSelectedData} type="PackgeDetails" />
         </ColumnAtom> */}
-        <ColumnAtom style={{ flex: "none", width: "auto" }}>
+        {/* <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <PdfGenerator
-            data={{}}
+            dataList={localSelectedData}
             type="PackgeDetails"
             variant="outlined-icon"
           />
-        </ColumnAtom>
+        </ColumnAtom> */}
       </RowAtom>
       {bookings.map((itemData: Partial<GetBookingDetailsResponse>, index) => {
         return (

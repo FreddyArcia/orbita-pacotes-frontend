@@ -66,7 +66,9 @@ export const priceData = (data: FullPackageDetails) => ({
         <ListAtom
           gap={3}
           listData={[
-            data.price_pvp && <PVP value={String(data.price_pvp! ?? "")} />,
+            data.price_pvp ? (
+              <PVP value={String(data.price_pvp! ?? "")} />
+            ) : undefined,
             <Commitionable value={String(data.commissionable_price! ?? "")} />,
             <NonCommitionable
               value={String(data.noncommissionable_price! ?? "")}
@@ -75,11 +77,11 @@ export const priceData = (data: FullPackageDetails) => ({
               value={String(data?.commition_percentage! ?? "")}
             />,
             <Commition value={String(data.commition_value! ?? "")} />,
-            data.commition_taxes && (
+            data.commition_taxes ? (
               <CommittionTaxes value={String(data.commition_taxes! ?? "")} />
-            ),
+            ) : undefined,
             <NetPrice value={String(data.net_price! ?? "")} />,
-          ]}
+          ].filter((i) => i)}
         />
       )}
     </GridAtom>

@@ -48,15 +48,15 @@
   "total": 7139.61,
   "token": "qweasg-qw4rfe-234rfd-67ywse",
   "package_details": {
-    "price_pvp": 0,
-    "commissionable_price": 0,
-    "noncommissionable_price": 0,
-    "commition_percentage": 0,
-    "commition_value": 0,
-    "commition_taxes": 0,
+    "price_pvp": 1,
+    "commissionable_price": 2,
+    "noncommissionable_price": 3,
+    "commition_percentage": 4,
+    "commition_value": 5,
+    "commition_taxes": 6,
     "default_zero": true,
-    "net_price": 0,
-    "total_price": 0,
+    "net_price": 7,
+    "total_price": 8,
     "product_code": "",
     "currency": ""
   }

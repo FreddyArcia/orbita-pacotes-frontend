@@ -28,7 +28,6 @@ export const useCheckOutSimple = (testFormMode: boolean) => {
   const { handleBookingFlow, loading: useLoading } = useBookingFlow();
   const [loading, setLoading] = useState(useLoading);
 
-
   const quantity = useMemo(() => {
     const availability = packData.package_search?.availability_request;
     if (!availability) {
@@ -79,8 +78,8 @@ export const useCheckOutSimple = (testFormMode: boolean) => {
           data: {
             provider: packData.package_search?.package_details.provider!,
             form_data: groupingData as Partial<FormDataBooking>,
-            request_uuid: preBookingData.request_uuid,
-            token: preBookingData.prebooking_standard_data.token,
+            request_uuid: preBookingData?.request_uuid!,
+            token: preBookingData?.prebooking_standard_data.token,
           },
         };
         await handleBookingFlow(prevData, setBookingData);

@@ -1,12 +1,282 @@
 {
   "data": {
     "notes": null,
-    "state": "in-progress",
+    "state": "reserved",
     "active": true,
     "user_id": "automacao",
-    "bookings": [],
+    "bookings": [
+      {
+        "booking": {
+          "provider": "solferias",
+          "created_at": "2024-12-03 15:53:36.759544",
+          "updated_at": "2024-12-03 15:53:36.759544",
+          "is_external": false,
+          "booking_uuid": "0ef999d3-4297-4fa8-8bf2-e4b3ed174c02",
+          "provider_data": {
+            "booking_data": "ok"
+          },
+          "booking_status": "active",
+          "provider_token": null,
+          "collection_uuid": null
+        },
+        "tax_data": [
+          {
+            "nif": "",
+            "city": "",
+            "name": "",
+            "address": "",
+            "company": "",
+            "country": "  ",
+            "zip_code": "",
+            "last_name": "",
+            "tax_information": false
+          }
+        ],
+        "guest_data": [
+          {
+            "name": "João",
+            "email": "orbita@orbitaviagens.com",
+            "title": "sr",
+            "company": "",
+            "birthday": "1980-09-21",
+            "insurance": "",
+            "last_name": "Santos",
+            "nationality": "PT",
+            "room_number": 1
+          },
+          {
+            "name": "Joana",
+            "email": "orbita@orbitaviagens.com",
+            "title": "sra",
+            "company": "",
+            "birthday": "1980-09-21",
+            "insurance": "",
+            "last_name": "Santos",
+            "nationality": "PT",
+            "room_number": 1
+          }
+        ],
+        "agency_data": [
+          {
+            "ref": "weqweqwd",
+            "name": "João",
+            "phone": "+351 253924243",
+            "client_phone": "+351 253924243"
+          }
+        ],
+        "person_data": [
+          {
+            "name": "João",
+            "email": "orbita@orbitaviagens.com",
+            "phone": "+351 253924243",
+            "company": "Orbita Viagens",
+            "birthday": "1990-10-02",
+            "zip_code": "1600-239",
+            "last_name": "Santos",
+            "collection_uuid": null
+          }
+        ],
+        "observations": [
+          {
+            "text": "1. Consulte as \"Condições Gerais de Venda\" constantes nas brochuras ou em www.solferias.pt .\r\n\r\n2. CONDIÇÕES PARTICULARES DE RESERVA\r\n\r\n2.1 Despesas de Cancelamento/Alteração\r\n\r\n2.1.1. Todas as reservas efetuadas e confirmadas onde se verifique alteração ou anulação do contrato de viagem, estão sujeitas a taxas de rescisão, de acordo com os termos constantes nas nossas \"Condições Gerais de Venda\" - https://www.solferias.pt/#content/condicoesreserva  \r\n\r\n2.2 Em adição aos gastos irrecuperáveis apurados aquando da solicitação do cancelamento ou na ausência dos mesmos, e no caso particular da presente reserva, por se tratar de um produto charter, todos os cancelamentos estão sujeitos às seguintes condições particulares de anulação, no que respeita à parte aérea:\r\n\r\na) Cancelamentos efetuados a menos de 72h da presente confirmação: 100% (se data viagem entre 14 e 0 dias), 20€ (se data de viagem entre 45 e 15 dias).\r\n\r\nb) Cancelamentos efetuados após 72h da presente confirmação: 100% (se data viagem entre 45 e 0 dias) ou 20€ (se data de viagem for a 46 ou mais dias)\r\n\r\nc) Para os devidos efeitos, deve ser tomado como base para apuramento dos gastos da parte aérea deste programa, o valor de 440EUR/passageiro \r\n\r\nNota: todos os cancelamentos de reserva fora do horário de expediente da Solférias, têm de ser obrigatoriamente reportados para os contatos da permanência (24horas@solferias.com ), não podendo a Solférias ser responsabilizada por despesas inerentes ao não cumprimento dos prazos estipulados. \r\n\r\n2.3 Além da parte aérea, todos os restantes serviços confirmados na presente reserva estão sujeitos a todos os encargos a que o início do cumprimento do contrato e a sua desistência derem lugar.\r\n\r\n2.4 A Solférias não assume qualquer responsabilidade por não conformidades, resultantes de nomes indevidamente informados. Os nomes dos passageiros deverão estar de acordo com o documento de identificação a ser usado na altura da viagem.\r\n\r\n2.5. No caso de o programa incluir a reserva de transporte (seja aéreo, fluvial, terrestre ou outros), após a Vossa autorização para emissão, serão aplicadas as condições de cancelamento de acordo com a regra tarifária. Em caso de dúvida, não deixe de nos contactar.\r\n\r\n3. CONDIÇÕES PARTICULARES DE PAGAMENTO\r\n\r\n3.1. 30% de sinalização 72 h após confirmação da reserva\r\n\r\n3.2 Restante pagamento aquando do pedido de emissão de documentação.\r\n\r\n3.3 Tarifas de alojamento \"não reembolsável\": ao reservar uma tarifa não reembolsável, a mesma não poderá ser cancelada ou modificada, sendo que todos os custos inerentes ao incumprimento desta regra, correspondentes à totalidade do valor reservado, serão integralmente debitados. \r\n\r\n4. CONDIÇÕES DE ACESSO AO PAÍS E INFORMAÇÃO GERAL SOBRE O DESTINO\r\n\r\n4.1. Encontra um resumo da documentação necessária e informações úteis adicionais sobre o destino disponíveis para consulta no nosso \"Guia de Viagem Tunisia\" em https://static.solferias.pt/solferias/gpcmsficheiro/000/169/00043274.pdf\r\n\r\n5. FICHA INFORMATIVA NORMALIZADA-FIN\r\n\r\n5.1. Ficha Informativa Normalizada:\r\nA combinação de serviços de viagem que lhe é proposta constitui uma viagem organizada na acessão da legislação em vigor do Decreto-Lei nº 17/2018 de 8 de março. Por conseguinte, beneficiará de todos os direitos da União Europeia aplicáveis às viagens organizadas. A Soliférias - Operadores Turísticos, S.A e a agência de viagens que efetuou a venda ao cliente serão plenamente responsáveis pela correta execução da globalidade da viagem organizada. Além disso, conforme exigido por lei, a Soliférias - Operadores Turísticos, S.A, e a agência de viagens que efetuou a venda ao cliente têm uma proteção para reembolsar os pagamentos que tenha efetuado e, se o transporte estiver incluído na viagem organizada, assegurar o seu repatriamento caso seja(m) declarada(s) insolvente(s). Mais informações sobre os principais direitos ao abrigo do Decreto-Lei nº 17/2018 de 08 de março, devem ser consultadas em www.solferias.pt . \r\n\r\n6. SEGUROS\r\n\r\n6.1 Este programa dispõe de um seguro contratado. As coberturas, em formato PDF, poderão ser consultadas em: http://www.solferias.pt/#content/seguros  \r\nDeverá informar de imediato os passageiros desta reserva, das condições especiais do seguro contratado e que em caso de cancelamento da reserva, os mesmos são não reembolsáveis, pelo que estão sujeitos às seguintes condições de anulação (verificar na confirmação da reserva, qual o seguro contratado):\r\nSeguro Travel Classic Plus: 25 EUR/pessoa\r\nSeguro Travel Silver Plus: 35 EUR/pessoa \r\nSeguro Travel Gold Plus: 65 EUR/pessoa \r\nSeguro Travel Platinum Plus: 114 EUR/pessoa\r\n\r\n7.OUTRAS INFORMAÇÕES IMPORTANTES\r\n\r\n7.1. O programa não inclui serviços terrestres durante a(s) escala(s) até ao destino final, ou regresso;\r\n\r\n7.2. Os nomes dos passageiros inseridos no nosso online, são os usados para a criação das reservas e serviços contratados. Os mesmos devem ser inseridos no modelo apelido/nome, não sendo admitido o uso de carateres especiais e espaços entre os mesmos. O não cumprimento desta regra e consequente alteração de nomes por parte da Solférias junto dos fornecedores da reserva, resultará numa despesa administrativa de 20€ por processo, acrescido de eventuais custos dos nossos fornecedores. \r\n\r\n7.3. É obrigatório o preenchimento dos dados de passaporte dos passageiros para todas as reservas online até 5 dias úteis (quinto dia não incluído) antes da partida. Mais informamos que também poderão enviar os dados de passaporte para a Solférias, por email, contudo, o preenchimento dos dados de passaporte pelos nossos serviços, terá uma taxa administrativa, por reserva. Os dados de passaporte recolhidos são, única e exclusivamente, para cumprimento da Norma Europeia 681/2016 \"PNR Directive\" (https://eur-lex.europa.eu/legal-content/PT/TXT/PDF/?uri=CELEX:32016L0681&from=EN , em que passou a ser requisito obrigatório a inserção dos dados de passageiros nas reservas de todos os passageiros que viajem para Portugal, provenientes de países não-Schengen ou que transitem em Portugal vindos desses países. Este requisito é obrigatório também para todos os passageiros (incluindo portugueses) que, tendo iniciado a viagem em Portugal, estejam de regresso, provenientes de um país não-Schengen. Todos os dados recolhidos, serão tratados de acordo com o Regime Geral da Proteção de Dados.\r\nCom a entrada em vigor, da norma 830d da IATA (https://www.iata.org/en/fmc-documents/66d008ff-94e1-4e26-bf5c-0e2b2c64ea56/ ), que tem como propósito melhorar o serviço ao passageiro com informações sobre alterações ocorridas nos seus voos, é estritamente necessário que nos sejam transmitidos, com o devido consentimento dos passageiros e antes da emissão dos títulos de viagem ou da saída da documentação, o número de contacto telefónico e/ou endereço de correio eletrónico de pelo menos um passageiro maior de idade, da reserva. A Solférias compromete-se a utilizar os dados apenas para o cumprimento da norma 830d da IATA (informação à companhia aérea de acordo com propósito anteriormente referido). A não transmissão destes dados até 5 dias úteis (quinto dia não incluído) antes da partida, poderá resultar, em caso de alterações dos voos, em prejuízos para o cliente, pelo que a Solférias não se responsabilizará por eventuais prejuízos causados pela não transmissão dos contatos acima referidos. A Solférias respeita a privacidade individual e garante que os dados que lhe são voluntariamente fornecidos são tratados com confidencialidade, exclusivamente para as finalidades que sustentam a sua disponibilização, seguindo as diretivas da legislação RGPD e durante o período necessário ou estabelecido por lei.\r\n\r\n7.4 Taxas Locais (a serem pagas no Hotel):\r\n12 Dinares adulto/noite em Hotéis 4* e 5* (aproximadamente 3,5€/adulto/noite) e 8 Dinares adulto/noite em Hotéis 3* (aproximadamente 2,5€/adulto/noite)\r\nMáximo de 10 noites pagas. \r\nEsta taxa não está incluída nas tarifas e pode sofrer alterações sem aviso prévio\r\n\r\n8.PUBLICAÇÃO DA INFORMAÇÃO\r\n\r\n8.1 Publicação das condições acima expostas a 16/10/2024 (12h30).\r\n\r\nSOLFÉRIAS - VIAJAR APROXIMA"
+          }
+        ],
+        "payment_dates": [],
+        "selected_data": {
+          "package_hotel": {
+            "hotel_stays": [
+              {
+                "id": 84,
+                "hotels": [
+                  {
+                    "id": 68,
+                    "image": "https://static.solferias.pt/solferias/gpcmsimagem/003/218/00250695.jpg",
+                    "stars": "3",
+                    "token": null,
+                    "hotel_name": "Meninx Hotel",
+                    "hotel_state": "OK",
+                    "pension_type": null,
+                    "distributions": [
+                      {
+                        "id": 71,
+                        "rooms": [
+                          {
+                            "id": 68,
+                            "price": "1057.90",
+                            "token": null,
+                            "currency": null,
+                            "room_type": "Standard",
+                            "pension_type": "AI"
+                          }
+                        ]
+                      }
+                    ],
+                    "hotel_address": "",
+                    "operator_name": null,
+                    "hotel_description": ""
+                  }
+                ],
+                "check_in": "2025-07-07",
+                "check_out": "2025-07-14"
+              }
+            ]
+          },
+          "package_flight": [
+            {
+              "id": 51,
+              "price": 79,
+              "currency": "390.00",
+              "option_type": "Eur",
+              "multi_flight": null,
+              "inbound_flight": {
+                "id": 106,
+                "price": "active",
+                "token": null,
+                "currency": "390.00",
+                "flight_time": "Eur",
+                "flight_class": "3:00:00",
+                "flight_dates": {
+                  "landing_data": {
+                    "day": "TUE",
+                    "time": "06:10:00",
+                    "location": "Lisbon",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-15",
+                    "airport_code": "LIS",
+                    "flight_number": "9002"
+                  },
+                  "take_off_data": {
+                    "day": "TUE",
+                    "time": "03:10:00",
+                    "location": "Mellita",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-15",
+                    "airport_code": "DJE",
+                    "flight_number": "9002"
+                  }
+                },
+                "baggage_weight": "S1",
+                "kind_flight_fare": "1PC:23KG"
+              },
+              "outbound_flight": {
+                "id": 107,
+                "price": "active",
+                "token": null,
+                "currency": "390.00",
+                "flight_time": "Eur",
+                "flight_class": "2:55:00",
+                "flight_dates": {
+                  "landing_data": {
+                    "day": "TUE",
+                    "time": "02:30:00",
+                    "location": "Mellita",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-08",
+                    "airport_code": "DJE",
+                    "flight_number": "TP9001"
+                  },
+                  "take_off_data": {
+                    "day": "MON",
+                    "time": "23:35:00",
+                    "location": "Lisbon",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-07",
+                    "airport_code": "LIS",
+                    "flight_number": "TP9001"
+                  }
+                },
+                "baggage_weight": "S1",
+                "kind_flight_fare": "1PC:23KG"
+              }
+            }
+          ],
+          "package_details": {
+            "currency": "EUR",
+            "net_price": "1310.63",
+            "price_pvp": "0.00",
+            "total_price": "91473.10",
+            "product_code": "35db207ed5a9ee679bdf43eabf870764",
+            "commition_value": "162.47",
+            "committion_taxes": "0.00",
+            "commissionable_price": "1083.10",
+            "commition_percentage": "15.00",
+            "noncommissionable_price": "390.00"
+          },
+          "package_services": [
+            {
+              "id": 273,
+              "type": "Assistência",
+              "image": "",
+              "price": "0.00",
+              "title": "Assistência Tunísia",
+              "currency": "included",
+              "description": "[Quarto 1] Assistência",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            },
+            {
+              "id": 274,
+              "type": "Visto",
+              "image": "",
+              "price": "0.00",
+              "title": "Processamento de Dados de Passaporte",
+              "currency": "included",
+              "description": "[Quarto 1] Processamento de Dados de Passaporte",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            },
+            {
+              "id": 275,
+              "type": "Despesas de Reserva",
+              "image": "",
+              "price": "0.00",
+              "title": "Sem Despesas de Reserva",
+              "currency": "included",
+              "description": "[Quarto 1] Sem Despesas de Reserva",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            },
+            {
+              "id": 276,
+              "type": "Seguro de Viagens",
+              "image": "",
+              "price": "0.00",
+              "title": "Travel Classic Plus",
+              "currency": "included",
+              "description": "[Quarto 1] Travel Classic Plus",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            },
+            {
+              "id": 277,
+              "type": "Transfers",
+              "image": "",
+              "price": "12.60",
+              "title": "Aeroporto » Hotel Djerba » Aeroporto (Charter) (para o hotel)",
+              "currency": "included",
+              "description": "Transfer service from the airport to the lodging",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            },
+            {
+              "id": 278,
+              "type": "Transfers",
+              "image": "",
+              "price": "12.60",
+              "title": "Aeroporto » Hotel Djerba » Aeroporto (Charter) (para o aeroporto)",
+              "currency": "included",
+              "description": "Transfer service from the lodging to the airport",
+              "option_type": "multiple",
+              "selection_type": "Eur"
+            }
+          ]
+        },
+        "emission_conditions": [],
+        "cancellation_conditions": []
+      }
+    ],
     "created_at": "2024-12-03 15:11:23.594914",
-    "updated_at": "2024-12-03 15:11:23.594914",
+    "updated_at": "2024-12-03 15:53:41.127888",
     "person_data": [
       {
         "name": "Tunes",
@@ -606,6 +876,297 @@
           ]
         },
         "availability_request_uuid": "b4cacd60-c062-4b3e-898b-09bee45c1dba"
+      },
+      {
+        "provider": "solferias",
+        "selected": false,
+        "created_at": "2024-12-03 15:50:44.117127",
+        "selected_data": {
+          "uuid_id": "a2b5abc0-ce21-4448-891a-24d3ef518bd4",
+          "package_hotel": {
+            "hotel_stays": [
+              {
+                "id": 1,
+                "hotels": [
+                  {
+                    "id": 21,
+                    "image": "https://static.solferias.pt/solferias/gpcmsimagem/003/208/00248157.jpg",
+                    "stars": 4,
+                    "token": {
+                      "idopcao": "b98ccc1d1dfe3c72962e6fbd741b7b1010",
+                      "idopcaolist": "0a4a2d1fa09eab1ff3f6b12f9cf0e523"
+                    },
+                    "hotel_id": "11763",
+                    "hotel_name": "Iberostar Waves Mehari Djerba",
+                    "hotel_state": "OK",
+                    "distributions": [
+                      {
+                        "id": 1,
+                        "rooms": [
+                          {
+                            "id": 1,
+                            "price": 1942.6,
+                            "token": {
+                              "room_id": "78cdc1da5b050174175a35153cebfe9c",
+                              "group_id": 1
+                            },
+                            "status": "OK",
+                            "currency": "Eur",
+                            "room_type": "Vista Jardim Premium (A)",
+                            "description": "Iberostar Waves Mehari Djerba - Vista Jardim Premium (A) - 2 adultos - TI/AI",
+                            "pension_type": "AI",
+                            "commission_value": 291.39
+                          }
+                        ]
+                      }
+                    ],
+                    "hotel_address": "",
+                    "hotel_description": ""
+                  }
+                ],
+                "check_in": "2025-07-07",
+                "check_out": "2025-07-14"
+              }
+            ]
+          },
+          "package_flight": [
+            {
+              "id": 1,
+              "price": 390,
+              "currency": "Eur",
+              "option_type": "included",
+              "inbound_flight": {
+                "id": 1,
+                "price": 390,
+                "token": "098de7358cc64ae7e74692048fcc3257",
+                "status": "active",
+                "currency": "Eur",
+                "flight_time": "3:00:00",
+                "flight_class": "S1",
+                "flight_dates": {
+                  "scales": [],
+                  "landing_data": {
+                    "day": "TUE",
+                    "time": "06:10:00",
+                    "location": "Lisbon",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-15",
+                    "airport_code": "LIS",
+                    "flight_number": "9002"
+                  },
+                  "take_off_data": {
+                    "day": "TUE",
+                    "time": "03:10:00",
+                    "location": "Mellita",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-15",
+                    "airport_code": "DJE",
+                    "flight_number": "9002"
+                  }
+                },
+                "baggage_weight": "1PC:23KG",
+                "kind_flight_fare": ""
+              },
+              "outbound_flight": {
+                "id": 1,
+                "price": 390,
+                "token": "d5fc31f2a30cf62fbb91ed686b7e54f1",
+                "status": "active",
+                "currency": "Eur",
+                "flight_time": "2:55:00",
+                "flight_class": "S1",
+                "flight_dates": {
+                  "scales": [],
+                  "landing_data": {
+                    "day": "TUE",
+                    "time": "02:30:00",
+                    "location": "Mellita",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-08",
+                    "airport_code": "DJE",
+                    "flight_number": "TP9001"
+                  },
+                  "take_off_data": {
+                    "day": "MON",
+                    "time": "23:35:00",
+                    "location": "Lisbon",
+                    "airlineName": "TAP Portugal",
+                    "flight_date": "2025-07-07",
+                    "airport_code": "LIS",
+                    "flight_number": "TP9001"
+                  }
+                },
+                "baggage_weight": "1PC:23KG",
+                "kind_flight_fare": ""
+              },
+              "commission_value": 0
+            }
+          ],
+          "package_search": {
+            "provider": "solferias",
+            "package_details": {
+              "zone": "África",
+              "user_id": "default",
+              "uuid_id": "45b04737-55f3-4c4d-bbc2-f8612344e029",
+              "operator": "SolFérias",
+              "provider": "SolFérias",
+              "product_id": "13971",
+              "product_name": "Tunísia - Djerba: Verão 2025 | Voos de Lisboa | Black Friday",
+              "request_time": "2024-12-02T09:16:12.646888+00:00",
+              "destination_id": "234",
+              "create_timestamp": "2024-11-27T11:37:21.706268+00:00",
+              "destination_serial_id": 7885
+            },
+            "availability_request": {
+              "provider": "solferias",
+              "distributions": [
+                {
+                  "id": 1,
+                  "adults": 2,
+                  "uuid_id": "64cad133-f583-42f2-b5e6-88d2fcbcf657",
+                  "children": 0,
+                  "children_ages": []
+                }
+              ],
+              "check_in_dates": {
+                "date": "2025-07-07",
+                "origin": "LIS"
+              },
+              "package_details": {
+                "nights": [7],
+                "uuid_id": "45b04737-55f3-4c4d-bbc2-f8612344e029"
+              }
+            }
+          },
+          "package_details": {
+            "currency": "EUR",
+            "net_price": 1310.635,
+            "productCode": "0a4a2d1fa09eab1ff3f6b12f9cf0e523",
+            "total_price": 1473.1,
+            "default_zero": false,
+            "commition_value": 162.465,
+            "commissionable_price": 1083.1,
+            "commition_percentage": 15.000000000000002,
+            "noncommissionable_price": 390
+          },
+          "package_services": [
+            {
+              "id": 1,
+              "type": "Assistência",
+              "image": "",
+              "price": 0,
+              "title": "Assistência Tunísia",
+              "token": {
+                "group_id": 1,
+                "service_id": "ee9b959acd4aaf24557ea9547e166faa"
+              },
+              "status": "OK",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "[Quarto 1] Assistência",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 0,
+              "maxSelectedItems": 1,
+              "minSelectedItems": 1
+            },
+            {
+              "id": 27,
+              "type": "Visto",
+              "image": "",
+              "price": 0,
+              "title": "Processamento de Dados de Passaporte",
+              "token": {
+                "group_id": 1,
+                "service_id": "3ed7ee835a9e94f2a133d01c0400e4ff"
+              },
+              "status": "WL",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "[Quarto 1] Processamento de Dados de Passaporte",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 0,
+              "maxSelectedItems": 1,
+              "minSelectedItems": 1
+            },
+            {
+              "id": 28,
+              "type": "Despesas de Reserva",
+              "image": "",
+              "price": 0,
+              "title": "Sem Despesas de Reserva",
+              "token": {
+                "group_id": 1,
+                "service_id": "06849106f3fa08215ea6ffb1fa073c10"
+              },
+              "status": "OK",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "[Quarto 1] Sem Despesas de Reserva",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 0,
+              "maxSelectedItems": 1,
+              "minSelectedItems": 1
+            },
+            {
+              "id": 29,
+              "type": "Seguro de Viagens",
+              "image": "",
+              "price": 0,
+              "title": "Travel Classic Plus",
+              "token": {
+                "group_id": 1,
+                "service_id": "588f347cb958b858bb3face90d63aff6"
+              },
+              "status": "OK",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "[Quarto 1] Travel Classic Plus",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 0,
+              "maxSelectedItems": 3,
+              "minSelectedItems": 1
+            },
+            {
+              "id": 33,
+              "type": "Transfers",
+              "image": "",
+              "price": 12.6,
+              "title": "Aeroporto » Hotel Djerba » Aeroporto (Charter) (para o hotel)",
+              "token": "078c9362b367c18b7bcf86bf5ab975e8",
+              "status": "OK",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "Transfer service from the airport to the lodging",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 1.89,
+              "maxSelectedItems": 3,
+              "minSelectedItems": 1
+            },
+            {
+              "id": 34,
+              "type": "Transfers",
+              "image": "",
+              "price": 12.6,
+              "title": "Aeroporto » Hotel Djerba » Aeroporto (Charter) (para o aeroporto)",
+              "token": "f3861ee20ae9a624bd1da347ccefa059",
+              "status": "OK",
+              "currency": "Eur",
+              "hotel_id": "11763",
+              "description": "Transfer service from the lodging to the airport",
+              "option_type": "included",
+              "selection_type": "multiple",
+              "commission_value": 1.89,
+              "maxSelectedItems": 3,
+              "minSelectedItems": 1
+            }
+          ]
+        },
+        "availability_request_uuid": "a2b5abc0-ce21-4448-891a-24d3ef518bd4"
       }
     ]
   }

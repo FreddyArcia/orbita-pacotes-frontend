@@ -15,12 +15,10 @@ export const NavBarActions = ({
   onCallBack,
 }: NavBarActionsProps) => {
   const localSelectedData = useMemo(() => {
-
     const filterData = collectionsData.filter((b) =>
       selectedItems.includes(b.availability_request_uuid)
     );
     const selectedData = filterData.map((i) => i.selected_data);
-    console.log("[NavBarActions]", selectedData, selectedItems);
     return selectedData;
   }, [collectionsData, selectedItems]);
 

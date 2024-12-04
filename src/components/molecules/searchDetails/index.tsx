@@ -38,7 +38,7 @@ export const SearchDetailsMolecule = ({
         >
           <TitleAtom type="h6">Destino</TitleAtom>
           <TitleAtom type="h3">
-            {data.availability_request.check_in_dates.origin}
+            {data.package_details.zone}
           </TitleAtom>
         </GridAtom>
         <DividingLineAtom className="noSm" />

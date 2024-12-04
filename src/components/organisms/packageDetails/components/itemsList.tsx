@@ -26,7 +26,7 @@ export const PVP = ({ text, value }: PropsType) => (
   <Item text={text ?? "Preço (PVP)"} value={value} simbol="€" />
 );
 export const Commitionable = ({ text, value }: PropsType) => (
-  <Item text={text ?? "Commissary"} value={value} simbol="€" />
+  <Item text={text ?? "Comissionável"} value={value} simbol="€" />
 );
 export const NonCommitionable = ({ text, value }: PropsType) => (
   <Item text={text ?? "Não comissionável"} value={value} simbol="€" />

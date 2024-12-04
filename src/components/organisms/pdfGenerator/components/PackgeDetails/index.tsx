@@ -21,34 +21,38 @@ export const PackgeDetails = ({
 }: {
   data: FullPackageData;
   salesData?: SalesData;
-}) => (
-  <Document>
-    <Page size="A4" style={styles.page}>
-      <View
-        style={[
-          styles.row,
-          { justifyContent: "space-between", alignItems: "center" },
-        ]}
-      >
-        <Image src={windmillLogo} style={styles.logo} />
-        {salesData && (
-          <Text style={[styles.sub_title_bold, { color: "#2B5769" }]}>
-            Reserva efetuada com sucesso!
-          </Text>
-        )}
-      </View>
-      <Text style={styles.title}>Detalhes da Pesquisa</Text>
-      <SummaryMolecule {...data} />
-      <Text style={styles.title}>Detalhes de pacote</Text>
-      <PriceTableMolecule {...data} />
-      <HotelsInfo {...data} />
-      <Pagination pageNumber={1} totalPages={2} /> 
-    </Page>
-    <Page size="A4" style={styles.page}>
-      <FlightInfo {...data} />
-      <ServicesInfo {...data} />
-      <LegalInfo data={data} salesData={salesData} />
-      <Pagination pageNumber={2} totalPages={2} />
-    </Page>
-  </Document>
-);
+}) => {
+  return (
+    <Document>
+      {/* Página 1 */}
+      <Page size="A4" style={styles.page}>
+        <View
+          style={[
+            styles.row,
+            { justifyContent: "space-between", alignItems: "center" },
+          ]}
+        >
+          <Image src={windmillLogo} style={styles.logo} />
+          {salesData && (
+            <Text style={[styles.sub_title_bold, { color: "#2B5769" }]}>
+              Reserva efetuada com sucesso!
+            </Text>
+          )}
+        </View>
+        <Text style={styles.title}>Detalhes da Pesquisa</Text>
+        <SummaryMolecule {...data} />
+        <Text style={styles.title}>Detalhes de pacote</Text>
+        <PriceTableMolecule {...data} />
+        <HotelsInfo {...data} />
+        <Pagination pageNumber={1} totalPages={2} />
+      </Page>
+      {/* Página 2 */}
+      <Page size="A4" style={styles.page}>
+        <FlightInfo {...data} />
+        <ServicesInfo {...data} />
+        <LegalInfo data={data} salesData={salesData} />
+        <Pagination pageNumber={2} totalPages={2} />
+      </Page>
+    </Document>
+  );
+};

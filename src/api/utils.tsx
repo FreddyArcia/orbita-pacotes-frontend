@@ -3,13 +3,21 @@ import { ApiResponsePackages, FullPackageData } from "./packages/type";
 
 export const pension_type_options = [
   { option: "Só alojamento", value: "RO" },
+  { option: "Só alojamento +", value: "RO+" },
   { option: "Pequeno-almoço", value: "BB" },
+  { option: "Pequeno-almoço +", value: "BB+" },
   { option: "Meia pensão", value: "HB" },
+  { option: "Meia pensão +", value: "HB+" },
   { option: "Pensão completa", value: "FB" },
+  { option: "Pensão completa +", value: "FB+" },
   { option: "Tudo incluído", value: "AI" },
+  { option: "Tudo incluído +", value: "AI+" },
   { option: "Tudo incluído", value: "TI" },
+  { option: "Tudo incluído +", value: "TI+" },
   { option: "Não reembolsável", value: "NR" },
+  { option: "Não reembolsável +", value: "NR+" },
   { option: "Jantar buffet", value: "BD" },
+  { option: "Jantar buffet +", value: "BD+" },
 ];
 
 export const countAdultsAndChildren = (

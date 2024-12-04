@@ -10,7 +10,7 @@ export const SummaryMolecule = (data: FullPackageData) => {
         <View style={styles.column}>
           <Text style={styles.small_text}>Destino</Text>
           <Text style={styles.text_bold}>
-            {data.package_search?.availability_request.check_in_dates.origin}
+            {data.package_search?.package_details.zone}
           </Text>
         </View>
 

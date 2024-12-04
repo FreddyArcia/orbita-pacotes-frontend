@@ -1,21 +1,21 @@
 import { FullPackageData } from "@/api/packages/type";
 import { PDFDownloadLink, Font } from "@react-pdf/renderer";
-import { PackgeDetails, SalesData } from "./components/PackgeDetails";
+import { SalesData } from "./components/PackgeDetails";
 import { cleanFileName, generateName, registerFont } from "./lib";
 import { BookingDetailData } from "../bookingDetail";
-import { BookingDetail } from "./components/BookingDetail";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
-import { BookingDetailView } from "./components/BookingDetailView";
 import SaveAltRoundedIcon from "@mui/icons-material/SaveAltRounded";
 import RowAtom from "@/components/atoms/row";
 import TextAtom from "@/components/atoms/text";
+import { usePdfGenerator } from "./hooks/usePdfGenerator";
 Font.register(registerFont);
 export type Data =
   | FullPackageData
   | BookingDetailData
   | GetBookingDetailsResponse;
 export type TypeData = "PackgeDetails" | "BookingDetail" | "BookingDetailView";
-interface PdfGeneratorProps {
+
+export interface PdfGeneratorProps {
   data?: Data;
   dataList?: Data[];
   btnLabel?: string;
@@ -25,44 +25,50 @@ interface PdfGeneratorProps {
   variant?: "link-style" | "outlined-icon";
   style?: React.CSSProperties;
 }
-const PdfGenerator = ({
-  data,
-  btnLabel,
-  salesData,
-  type,
-  variant,
-  color,
-  style,
-}: PdfGeneratorProps) => {
-  const dateToday = new Date();
-  const day = dateToday.getDate().toString().padStart(2, "0");
-  const month = (dateToday.getMonth() + 1).toString().padStart(2, "0");
-  const year = dateToday.getFullYear();
-  const formateDate = `${year}_${month}_${day}`;
+const PdfGenerator = (props: PdfGeneratorProps) => {
+  const { data, dataList, btnLabel, type, variant, color, style } = props;
 
-  const renderBuildDocument = (data: Data, type: TypeData) => {
-    switch (type) {
-      case "PackgeDetails": {
-        return (
-          <PackgeDetails data={data as FullPackageData} salesData={salesData} />
-        );
-      }
-      case "BookingDetail": {
-        return <BookingDetail data={data as BookingDetailData} />;
-      }
-      case "BookingDetailView": {
-        return <BookingDetailView data={data as GetBookingDetailsResponse} />;
-      }
-      default:
-        return <></>;
-    }
-  };
+  const { formateDate, renderDocument, renderArrayDocument } = usePdfGenerator(
+    props.salesData!
+  );
+
+  if (dataList) {
+    return (
+      <PDFDownloadLink
+        className={`PdfGeneralBtn ${variant ?? ""}`}
+        style={{ ...style }}
+        document={renderArrayDocument(dataList!, type)}
+        fileName={`${formateDate}.pdf`}
+      >
+        {({ loading }) =>
+          loading ? (
+            "Loading document..."
+          ) : (
+            <RowAtom gap={1}>
+              <TextAtom color={color}>
+                {variant === "outlined-icon" && (
+                  <SaveAltRoundedIcon
+                    style={{
+                      verticalAlign: "middle",
+                      fontSize: 20,
+                      marginRight: 8,
+                    }}
+                  />
+                )}
+                {btnLabel ?? "PDF de orçamento"}
+              </TextAtom>
+            </RowAtom>
+          )
+        }
+      </PDFDownloadLink>
+    );
+  }
 
   return (
     <PDFDownloadLink
       className={`PdfGeneralBtn ${variant ?? ""}`}
       style={{ ...style }}
-      document={renderBuildDocument(data!, type)}
+      document={renderDocument(data!, type)}
       fileName={`${formateDate}_${cleanFileName(
         generateName(data!, type)
       )}.pdf`}

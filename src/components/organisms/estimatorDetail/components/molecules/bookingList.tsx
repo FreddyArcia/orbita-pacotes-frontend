@@ -12,7 +12,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { BudgetStatus } from "@/api/packages/collections/type";
 import { GetBookingDetailsResponse } from "@/api/packages/bookings/type";
 import { RenderBookingItem } from "./bookingItemList";
-import { SendAction } from "../atoms";
+// import { SendAction } from "../atoms";
 import PdfGenerator from "@/components/organisms/pdfGenerator";
 
 type OnCallBack = {
@@ -93,9 +93,9 @@ export const BookingList = ({
             Associar da página de reservas
           </ButtonAtom>
         </ColumnAtom>
-        <ColumnAtom style={{ flex: "none", width: "auto" }}>
+        {/* <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <SendAction />
-        </ColumnAtom>
+        </ColumnAtom> */}
         <ColumnAtom style={{ flex: "none", width: "auto" }}>
           <PdfGenerator
             data={{}}

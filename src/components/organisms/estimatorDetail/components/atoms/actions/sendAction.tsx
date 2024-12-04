@@ -1,19 +1,33 @@
 import { ButtonAtom } from "@/components/atoms";
-import { useCourier } from "@/lib/CourierContext";
-import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
+import { Data } from "@/components/organisms";
+import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
+import { useSendAction } from "../../../hooks/useSendAction";
 
-export const SendAction = () => {
-  const { setCourier } = useCourier();
+interface SendActionProps {
+  dataList: Data[];
+  type: "PackgeDetails";
+}
 
-  const handleAction = () => {
-    setCourier({
-      isOpen: true,
-      type: 'snackbar',
-      title: 'Mensaje enviado',
-      message: 'Mensaje enviado al cliente',
-      severity: 'success',
-      duration: 5000
-    });
+export const SendAction = (props: SendActionProps) => {
+  const { generateEmlFile } = useSendAction(props);
+
+  const handleAction = async () => {
+    try {
+      const emlContent = await generateEmlFile();
+      const blob = new Blob([emlContent], { type: "message/rfc822" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "email.eml";
+      link.click();
+
+      URL.revokeObjectURL(url);
+
+      console.log("EML file generated successfully");
+    } catch (error) {
+      console.error("Error generating EML file:", error);
+    }
   };
 
   return (

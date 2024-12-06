@@ -6,11 +6,13 @@ import { CustomTabPanel } from "../../../../atoms/tabView/utils/customTabPanel";
 interface HotelBodyTabViewProps {
   hotel_stays: HotelStays[];
   tabValue: any;
+  simple?: boolean;
 }
 
 export const HotelBodyTabView = ({
   hotel_stays,
   tabValue,
+  simple,
 }: HotelBodyTabViewProps) => {
   return (
     <GridAtom className="BodyList">
@@ -21,7 +23,7 @@ export const HotelBodyTabView = ({
             index={index}
             key={`${hotel_stay.id}_${index + 1}`}
           >
-            <HotelsSelected {...hotel_stay} />
+            <HotelsSelected {...hotel_stay} simple={simple} />
           </CustomTabPanel>
         );
       })}

@@ -10,6 +10,7 @@ export type LayoutHotelOperStars = {
 interface HotelOperatorAndStarsProps {
   title?: string;
   useTag: boolean;
+  useStarts?: boolean;
   tagLabel?: string;
   className?: string;
   starsCuantity: number | string;
@@ -32,6 +33,7 @@ export const HotelOperatorAndStarsAtom = ({
   title,
   style,
   useTag,
+  useStarts = true,
   layout,
   tagLabel,
   className,
@@ -57,7 +59,7 @@ export const HotelOperatorAndStarsAtom = ({
           <TitleAtom type="h3" style={{ lineHeight: 1.3 }}>
             {title ?? "Nome do Hotel"}
             {layout?.starsInLineBreak ? <br /> : " "}
-            <span
+            {useStarts && <span
               style={{
                 position: "relative",
                 display: "inline-block",
@@ -77,7 +79,7 @@ export const HotelOperatorAndStarsAtom = ({
                   (+{Number(starsCuantity) - 5})
                 </span>
               )}
-            </span>
+            </span>}
           </TitleAtom>
         </GridAtom>
       </GridAtom>

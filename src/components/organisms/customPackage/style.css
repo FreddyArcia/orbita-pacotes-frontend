@@ -1,0 +1,17 @@
+.packDataHistoryFixed {
+  background: #fff;
+  align-items: center !important;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  box-shadow: 0 0 32px rgba(10, 10, 10, 0.01), 0 -4px 8px rgba(10, 10, 10, 0.03);
+  padding: 8px;
+  transition: 0.2s;
+}
+.packDataHistoryFixed.prod {
+  @apply md:pl-12;
+  left: 3rem;
+}
+

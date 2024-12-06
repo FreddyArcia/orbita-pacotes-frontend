@@ -3,8 +3,10 @@ import { handlePackFullPrice } from "@/api/utils";
 import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
+import { packDataHistoryStore } from "@/store/packages/packDataHistoryAtom";
 import { formatNumberWithCommas } from "@/utils";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import { useAtom } from "jotai";
 import { useMemo } from "react";
 
 type ActionType = "reserve" | "select" | "detail";
@@ -18,6 +20,7 @@ export const ItemsAction = ({
   onCallBack: (action: ActionType) => void;
   isSelected: boolean;
 }) => {
+  const [, setPackDataHistory] = useAtom(packDataHistoryStore);
   const { package_search } = data;
   const guestNumber: number = package_search?.availability_request.distributions
     ? summarizeGuests(package_search?.availability_request.distributions, false)
@@ -28,9 +31,14 @@ export const ItemsAction = ({
     return Number(mainTotalPrice);
   }, [data]);
 
+  const handleGoToPreBooking = () => {
+    onCallBack("reserve");
+    setPackDataHistory(data);
+  };
+
   return (
     <GridAtom gap={2}>
-      <TitleAtom type="h2">Preço ...</TitleAtom>
+      <TitleAtom type="h2">Preço</TitleAtom>
       <GridAtom>
         <TitleAtom type="h1" style={{ fontSize: 32, lineHeight: 1.5 }}>
           {formatNumberWithCommas(price)}€
@@ -61,12 +69,7 @@ export const ItemsAction = ({
         </TitleAtom>
       </GridAtom>
       <GridAtom gap={1}>
-        <ButtonAtom
-          style={{ width: "100%" }}
-          onClick={() => {
-            onCallBack("reserve");
-          }}
-        >
+        <ButtonAtom style={{ width: "100%" }} onClick={handleGoToPreBooking}>
           Reservar
         </ButtonAtom>
         <ButtonAtom

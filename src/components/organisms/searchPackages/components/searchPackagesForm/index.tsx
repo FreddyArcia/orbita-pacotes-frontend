@@ -12,8 +12,11 @@ import { ApiResponsePackages as ApiResp } from "@/api/packages/type";
 import { GridAtom, SpaceAtom, TitleAtom } from "@/components/atoms";
 import { useCourier } from "@/lib/CourierContext";
 import { useSearchPackage } from "@/hooks/apiQueri/useSearchPackage";
+import { useAtom } from "jotai";
+import { packDataHistoryStore } from "@/store/packages/packDataHistoryAtom";
 
 export const SearchPackagesFormModules = () => {
+  const [, setPackDataHistory] = useAtom(packDataHistoryStore);
   const { setCourier } = useCourier();
   const [formData, setFormData] = useState<FormDataToSeach | null>(null);
   const [updatingData, setUpdatingData] = useState(false);
@@ -26,6 +29,7 @@ export const SearchPackagesFormModules = () => {
 
   useEffect(() => {
     if (!destinyPackData) {
+      setPackDataHistory(null);
       get_destinations()
         .then((response: ApiResp) => {
           const { data, status_code } = response;

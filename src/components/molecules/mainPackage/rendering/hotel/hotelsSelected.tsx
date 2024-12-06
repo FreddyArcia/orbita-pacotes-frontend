@@ -13,19 +13,26 @@ import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { SvgIcon } from "@/assets/icons";
 
-export const HotelsSelected = ({ hotels }: HotelStays) => {
+export const HotelsSelected = ({ hotels, simple }: HotelStays) => {
   const [packData] = useAtom(packDataStore);
   return (
     <GridAtom gap={2} className="HotelStay">
-      <GridAtom className="ImgContent" style={{ marginTop: 16 }}>
-        <img
-          src={hotels[0].image && hotels[0].image.length > 0 ? hotels[0].image : TestImg}
-          alt="IMG Operator Detail"
-        />
-      </GridAtom>
-      <GridAtom gap={1}>
+      {!simple && (
+        <GridAtom className="ImgContent" style={{ marginTop: 16 }}>
+          <img
+            src={
+              hotels[0].image && hotels[0].image.length > 0
+                ? hotels[0].image
+                : TestImg
+            }
+            alt="IMG Operator Detail"
+          />
+        </GridAtom>
+      )}
+      <GridAtom gap={1} style={{ marginTop: simple ? 8 : 0 }}>
         <HotelOperatorAndStarsAtom
-          useTag={true}
+          useTag={simple ? false : true}
+          useStarts={simple ? false : true}
           tagLabel={packData?.package_search?.availability_request.provider}
           starsCuantity={hotels[0].stars ?? 0}
           title={hotels[0].hotel_name}
@@ -34,7 +41,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
           <p style={{ fontSize: 14 }}>{hotels[0].hotel_address}</p>
         )}
       </GridAtom>
-      <GridAtom gap={1}>
+      <GridAtom gap={simple ? 0.5 : 1}>
         <IconTextAtom
           icon={SvgIcon.coffeeIcon}
           labelNode={

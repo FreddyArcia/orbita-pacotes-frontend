@@ -108,6 +108,7 @@ export interface HotelStays {
   check_in: string;
   check_out: string;
   hotels: Array<Hotels>;
+  simple?: boolean;
 }
 
 export interface Hotels {

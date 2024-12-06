@@ -7,13 +7,17 @@ import { useState } from "react";
 import { HotelBodyTabView, HotelHeaderTabView } from "..";
 import { HotelStays } from "@/api/packages/type";
 
-
 interface HotelInfoProps {
   hotel_stays: HotelStays[];
   onCallBack: (n: number) => void;
+  simple?: boolean;
 }
 
-export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
+export const HotelInfo = ({
+  hotel_stays,
+  onCallBack,
+  simple,
+}: HotelInfoProps) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -21,12 +25,12 @@ export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
   };
 
   return (
-    <GridAtom gap={2.5}>
+    <GridAtom gap={simple ? 0 : 2.5}>
       <TitleAndActionBtnAtom
         title="Hotel"
-        labelBtn="Alterar"
+        labelBtn={simple ? "" : "Alterar"}
         clickCallBack={() => {
-          onCallBack(0)
+          onCallBack(0);
         }}
       />
       <TabViewAtom
@@ -38,7 +42,11 @@ export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
           />
         }
         body={
-          <HotelBodyTabView tabValue={listValue} hotel_stays={hotel_stays} />
+          <HotelBodyTabView
+            tabValue={listValue}
+            hotel_stays={hotel_stays}
+            simple={simple}
+          />
         }
       />
     </GridAtom>

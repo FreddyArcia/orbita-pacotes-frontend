@@ -24,7 +24,7 @@ import { formatNumberWithCommas } from "@/utils";
 const Header = () => {
   const [packData] = useAtom(packDataStore);
   const price = useMemo(() => {
-    const { fullPrice } = handlePackFullPrice(packData);
+    const { fullPrice } = handlePackFullPrice(packData!);
     return Number(fullPrice);
   }, [packData]);
   return (

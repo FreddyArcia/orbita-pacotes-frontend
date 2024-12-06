@@ -28,7 +28,7 @@ export const RecommendedPackOrganism = ({
   const [startListValue, setStartListValue] = useState(0);
   const [packData, setPackData] = useAtom(packDataStore);
   const [sectionRef, scrollToSection] = useSmoothScroll<HTMLDivElement>();
-  const [allServicesInclided, setAllServicesIncluded] = useState(false);
+  const [allServicesIncluded, setAllServicesIncluded] = useState(false);
   const allApiServices = useMemo(
     () => apiRespData ? apiRespData.package_services : null,
     [apiRespData]
@@ -63,7 +63,7 @@ export const RecommendedPackOrganism = ({
         step={1}
         request_uuid={request_uuid}
         onCallBack={() => navigateTo(`/package-details/${request_uuid}`)}
-        allServicesInclided={allServicesInclided}
+        allServicesInclided={allServicesIncluded}
         setStartListValue={(n) => {
           scrollToSection();
           setStartListValue(n);

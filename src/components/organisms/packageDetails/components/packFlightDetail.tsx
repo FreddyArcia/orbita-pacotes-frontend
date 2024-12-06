@@ -13,7 +13,7 @@ export const PackFlightDetail = () => {
   const packFlightsStays = useMemo(() => packData?.package_flight, [packData]);
 
   const quantity = useMemo(() => {
-    const availability = packData.package_search?.availability_request;
+    const availability = packData?.package_search?.availability_request;
     if (!availability) {
       return 0;
     }
@@ -22,7 +22,7 @@ export const PackFlightDetail = () => {
       [availability.distributions.reduce((sum, item) => sum + item.adults, 0)],
       [availability.distributions.reduce((sum, item) => sum + item.children, 0)]
     ).quantity;
-  }, [packData.package_search?.availability_request]);
+  }, [packData?.package_search?.availability_request]);
 
   return (
     <CardAtom>

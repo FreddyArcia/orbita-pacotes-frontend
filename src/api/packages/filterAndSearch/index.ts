@@ -106,7 +106,7 @@ export const calculate_final_prices = async (props: {
 
   try {
     console.log(`[PREV] [${folder}]`, props);
-    
+
     if (devmode)
       return {
         ...base_devdata,
@@ -163,22 +163,6 @@ export const availability_flow = async ({
       return response.data as AvailabilityFlowResponse;
     };
 
-    if (devmode) {
-      if (request_uuid) {
-        return {
-          ...base_devdata,
-          data: resp_data_local(),
-        };
-      } else {
-        return {
-          ...base_devdata,
-          data: {
-            request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
-          },
-        };
-      }
-    }
-
     const prev_data = () => {
       if (request_uuid) {
         return {
@@ -203,6 +187,26 @@ export const availability_flow = async ({
     };
 
     console.log(`[PREV] [${folder}]`, prev_data());
+
+    if (devmode) {
+      if (request_uuid) {
+        const responseDevData = {
+          ...base_devdata,
+          data: resp_data_local(),
+        };
+        console.log(`[RESPONSE] [${folder}]`, responseDevData);
+        return responseDevData;
+      } else {
+        const responseDevData = {
+          ...base_devdata,
+          data: {
+            request_uuid: "2091b192-758f-4a0d-b3a2-ec7cf96ec085",
+          },
+        };
+        console.log(`[RESPONSE] [${folder}]`, responseDevData);
+        return responseDevData;
+      }
+    }
 
     const response: AppResponse = await executeWorkspaceFlow(
       `f/${appfolder_op}/${folder}`,

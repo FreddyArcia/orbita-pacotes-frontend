@@ -1,6 +1,5 @@
 import { preBooking_flow } from "@/api/packages/bookings";
 import { PreBookingResponse } from "@/api/packages/bookings/type";
-// import { calculate_final_prices } from "@/api/packages/filterAndSearch";
 import { useCourier } from "@/lib/CourierContext";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { preBookingDataStore } from "@/store/packages/preBooking";
@@ -10,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 export const usePackPriceDetail = () => {
   const { setCourier } = useCourier();
-  const [packData, _setPackData] = useAtom(packDataStore);
+  const [packData] = useAtom(packDataStore);
   const [preBookingData, setPreBookingData] = useAtom(preBookingDataStore);
 
   const [loading, setLoading] = useState(false);
@@ -38,7 +37,7 @@ export const usePackPriceDetail = () => {
         packData;
 
       const response = await preBooking_flow({
-        provider: packData.package_search?.provider!,
+        provider: packData.package_search?.provider ?? '',
         request_uuid: packData.uuid_id!,
         data: { ...standardData },
       });

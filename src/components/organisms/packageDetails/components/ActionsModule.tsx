@@ -32,10 +32,10 @@ export const ActionsModule = ({
     const newPackageDetails =
       preBookingData?.prebooking_standard_data.package_details;
     if (!newPackageDetails) return packData;
-    const newData: FullPackageData = {
+    const newData: FullPackageData | null = packData ? {
       ...packData,
       package_details: newPackageDetails,
-    };
+    } : null;
     return newData;
   }, [packData, preBookingData]);
   const handleEstimator = () => {
@@ -57,7 +57,7 @@ export const ActionsModule = ({
       <GridAtom direction="row" gap={2} style={{ width: "initial" }}>
         <PdfGenerator
           key={pdfKeyRef.current}
-          data={newPackData}
+          data={newPackData!}
           type="PackgeDetails"
           btnLabel="PDF de orçamento"
         />

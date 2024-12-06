@@ -29,7 +29,7 @@ export const CollectionList = ({
     [variant, data]
   );
 
-  if (!filtredData || filtredData?.length! === 0) {
+  if (!filtredData || filtredData.length === 0) {
     if (variant === "selected-by-clients") {
       return (
         <GridAtom style={{ width: "100%" }} gap={2}>

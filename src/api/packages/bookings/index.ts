@@ -1,4 +1,5 @@
 import {
+  delay,
   executeWorkspaceFlow,
   executeWorkspaceScript,
   username,
@@ -47,7 +48,8 @@ export const preBooking_flow = async ({
         } as any,
       };
       console.log(`[DEV] [RESPONSE] [${folder}]`, newData);
-      return newData;
+      return delay(1000).then(()=>newData)
+      //return newData;
     }
 
     const response: AppResponse = await executeWorkspaceFlow(

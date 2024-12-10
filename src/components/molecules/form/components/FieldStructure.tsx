@@ -99,7 +99,7 @@ export const FieldStructure = ({
                 ? `calc(${sizeWidth(field.columnSize!)} - 12px)`
                 : width > 790
                 ? `calc(${sizeWidth(field.columnSize! + 1)} - 10.5px)`
-                : width > 490
+                : width > 500
                 ? `calc(${sizeWidth(field.columnSize! + 3)} - 8px)`
                 : `100%`,
           }}

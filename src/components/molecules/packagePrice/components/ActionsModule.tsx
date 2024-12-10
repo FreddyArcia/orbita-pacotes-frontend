@@ -54,21 +54,23 @@ export const ActionsModule = ({
           {loading ? <CircularProgress size={24} /> : "Continuar Reserva"}
         </ButtonAtom>
       )}
-      <ButtonAtom
-        style={{ width: "100%" }}
-        disabled={loading}
-        onClick={() => {
-          if (step === 4 && onEstimatorCallBack) {
-            onEstimatorCallBack();
-          } else {
-            handleEstimator();
-          }
-        }}
-        variant="outlined"
-        startIcon={step === 4 ? <ArrowBackIosRoundedIcon /> : <AddIcon />}
-      >
-        Orçamentador
-      </ButtonAtom>
+      {(step === 2 || step === 4) && (
+        <ButtonAtom
+          style={{ width: "100%" }}
+          disabled={loading}
+          onClick={() => {
+            if (step === 4 && onEstimatorCallBack) {
+              onEstimatorCallBack();
+            } else {
+              handleEstimator();
+            }
+          }}
+          variant="outlined"
+          startIcon={step === 4 ? <ArrowBackIosRoundedIcon /> : <AddIcon />}
+        >
+          Orçamentador
+        </ButtonAtom>
+      )}
     </GridAtom>
   );
 };

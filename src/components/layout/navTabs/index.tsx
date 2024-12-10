@@ -57,7 +57,7 @@ const NavBar: React.FC<NavBarProps> = (props) => {
         </button>
       </ColumnAtom>
 
-      <ColumnAtom flex={6} style={{ maxWidth: 490 }}>
+      <ColumnAtom flex={6} style={{ maxWidth: 500 }}>
         <RowAtom alignItems="center" justifyContent="center" gap={1}>
           <NavBarType {...{ ...props, onCallBack: handleOpenMenu }} />
 

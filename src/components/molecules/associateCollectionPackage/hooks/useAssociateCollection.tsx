@@ -12,6 +12,7 @@ import { packDataStore } from "@/store/packages/packDataAtom";
 import { AssociateCollectionProps, CloseDialogType } from "../type";
 import { showSnackbar } from "../libs/showSnackbar";
 import { closeDialog } from "../libs/closeDialog";
+import { preBookingDataStore } from "@/store/packages/preBooking";
 
 export const useAssociateCollection = ({
   onCallBack,
@@ -21,6 +22,7 @@ export const useAssociateCollection = ({
   requestId,
 }: Partial<AssociateCollectionProps>) => {
   const [packData] = useAtom(packDataStore);
+  const [preBookingData] = useAtom(preBookingDataStore);
   const [loading, setLoading] = useState<boolean>(false);
   const [gridData, setGridData] = useState<ListCollectionsData[] | null>(null);
   const [itemSelected, setItemSelected] = useState<ListCollectionsData | null>(
@@ -71,22 +73,47 @@ export const useAssociateCollection = ({
         closeDialog(setCourier, courier);
       }
     } else if (requestId) {
-      const response = await create_search_package({
-        data: {
-          collection_uuid: itemSelected?.collection_uuid!,
-          selected_data: packData,
-          request_uuid: requestId,
-        },
-      }).finally(() => setLoading(false));
+      if (preBookingData && preBookingData.prebooking_standard_data) {
+        const response = await create_search_package({
+          data: {
+            collection_uuid: itemSelected?.collection_uuid!,
+            selected_data: {
+              ...packData,
+              package_details:
+                preBookingData.prebooking_standard_data.package_details,
+              request_uuid: preBookingData.request_uuid,
+            },
+            request_uuid: preBookingData.request_uuid,
+          },
+        }).finally(() => setLoading(false));
 
-      if (response.data === true) {
-        showSnackbar(
-          setCourier,
-          courier,
-          `A pesquisa foi acrescentada com sucesso à coleção.`
-        );
-        onCallBack && onCallBack(actionDialog);
-        closeDialog(setCourier, courier);
+        if (response.data === true) {
+          showSnackbar(
+            setCourier,
+            courier,
+            `A pesquisa foi acrescentada com sucesso à coleção.`
+          );
+          onCallBack && onCallBack(actionDialog);
+          closeDialog(setCourier, courier);
+        }
+      } else {
+        const response = await create_search_package({
+          data: {
+            collection_uuid: itemSelected?.collection_uuid!,
+            selected_data: packData,
+            request_uuid: requestId,
+          },
+        }).finally(() => setLoading(false));
+
+        if (response.data === true) {
+          showSnackbar(
+            setCourier,
+            courier,
+            `A pesquisa foi acrescentada com sucesso à coleção.`
+          );
+          onCallBack && onCallBack(actionDialog);
+          closeDialog(setCourier, courier);
+        }
       }
     } else {
       onCallBack && onCallBack("error");

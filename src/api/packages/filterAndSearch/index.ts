@@ -110,7 +110,7 @@ export const calculate_final_prices = async (props: {
     if (devmode)
       return {
         ...base_devdata,
-        data: props.data.package_details as FullPackageDetails,
+        data: props.data.package_details,
       };
 
     const response: AppResponse = await executeWorkspaceFlow(
@@ -158,7 +158,7 @@ export const availability_flow = async ({
           package_search: data.request_data as FullAvailabilityRequest,
           uuid_id: data.request_uuid as string,
         };
-        return new_data as FullPackageData;
+        return new_data;
       }
       return response.data as AvailabilityFlowResponse;
     };
@@ -236,7 +236,7 @@ export const availability_flow = async ({
           package_search: data.request_data as FullAvailabilityRequest,
           uuid_id: data.request_uuid as string,
         };
-        return new_data as FullPackageData;
+        return new_data;
       }
       return response.data as AvailabilityFlowResponse;
     };

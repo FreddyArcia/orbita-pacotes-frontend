@@ -32,9 +32,9 @@ export const SearchPackagesFormModules = () => {
       setPackDataHistory(null);
       get_destinations()
         .then((response: ApiResp) => {
-          const { data, status_code } = response;
+          const { data } = response;
           const newData = data as Array<Continent>;
-          if (!newData ?? newData?.length === 0 ?? status_code !== 200) {
+          if (!newData || newData?.length === 0) {
             setCourier({
               severity: "error",
               type: "snackbar",
@@ -96,7 +96,9 @@ export const SearchPackagesFormModules = () => {
             formData={formData}
             error={errorField}
             refreshPage={refreshPage}
-            onCallBack={() => handleSearchPackage({ data: formData! })}
+            onCallBack={() => {
+              handleSearchPackage({ data: formData! });
+            }}
           />
           <SpaceAtom v={75} />
         </GridAtom>

@@ -19,6 +19,7 @@ export const SummaryPackage = ({
   isSelected,
   request_uuid,
   loading,
+  provider,
 }: SummaryPackageProps) => {
   const { width } = useWindowSize();
 
@@ -49,6 +50,7 @@ export const SummaryPackage = ({
             p_xs={1}
           >
             <HotelInfo
+              provider={provider}
               hotel_stays={data?.package_hotel.hotel_stays}
               onCallBack={step !== 3 ? setStartListValue : undefined}
             />

@@ -1,16 +1,16 @@
-// import { preBooking_flow } from "@/api/packages/bookings";
-// import { PreBookingResponse } from "@/api/packages/bookings/type";
-import { availability_flow } from "@/api/packages/filterAndSearch";
 import { AvailabilityFlowResponse } from "@/api/packages/filterAndSearch/type";
 import { FullPackageData } from "@/api/packages/type";
 import { handlePackFullPrice } from "@/api/utils";
 import { ButtonAtom, GridAtom, TitleAtom } from "@/components/atoms";
 import TextAtom from "@/components/atoms/text";
 import { summarizeGuests } from "@/components/molecules/searchDetails/utils/summarizeGuests";
+import {
+  ErrorType,
+  useAvailabilityFlow,
+} from "@/hooks/apiQueri/useAvailabilityFlow";
 import { useCourier } from "@/lib/CourierContext";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { packDataHistoryStore } from "@/store/packages/packDataHistoryAtom";
-import { preBookingDataStore } from "@/store/packages/preBooking";
 import { formatNumberWithCommas, navigateTo } from "@/utils";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { useAtom } from "jotai";
@@ -28,9 +28,9 @@ export const ItemsAction = ({
   isSelected: boolean;
 }) => {
   const { setCourier } = useCourier();
+  const { fetchAvailability } = useAvailabilityFlow();
 
   const [, setPackDataHistory] = useAtom(packDataHistoryStore);
-  const [, _setPreBookingData] = useAtom(preBookingDataStore);
   const [, setPackData] = useAtom(packDataStore);
 
   const { package_search } = data;
@@ -43,72 +43,52 @@ export const ItemsAction = ({
     return Number(mainTotalPrice);
   }, [data]);
 
-  const fetchAvailability = async (data: FullPackageData) => {
+  const handleAvailability = async (data: FullPackageData) => {
     try {
       setCourier({ isOpen: true, type: "loading" });
       const currentRequestUuid = data.uuid_id;
-      const responseAF = await availability_flow({
+      const response = await fetchAvailability({
         request_uuid: currentRequestUuid,
+        package_search: data.package_search,
       });
-      if (!responseAF) return false;
-      if (responseAF.status_code.toString().startsWith("50")) {
-        setCourier({
-          type: "snackbar",
-          isOpen: true,
-          severity: "error",
-          title: `Error: ${responseAF.status_code}`,
-          message: responseAF.detail,
+      if (!response) return null;
+
+      const isError = response as ErrorType;
+      if (isError.error) return null;
+
+      const newFullPackageData = response as FullPackageData;
+      if (newFullPackageData.package_search) {
+        setPackData({
+          ...data,
+          request_uuid: currentRequestUuid,
         });
-        return null;
+        console.log("El pacote esta en redis");
+        navigateTo(`/package-details/${currentRequestUuid}`);
+        return true;
       }
 
-      const flowResponse = responseAF.data as
-        | AvailabilityFlowResponse
-        | undefined;
-      if (!flowResponse) return false;
-      const newRequestUuid = flowResponse.request_uuid;
-      // TO: refactor this const { package_hotel, package_flight, package_services } = data;
-      // const requestData = {
-      //   request_uuid: newRequestUuid,
-      //   provider: data.package_search?.provider ?? "",
-      //   data: { package_hotel, package_flight, package_services },
-      // };
-      // const responsePBF = await preBooking_flow(requestData);
-      // if (!responsePBF) return false;
-      // if (responsePBF.status_code.toString().startsWith("50")) {
-      //   setCourier({
-      //     type: "snackbar",
-      //     isOpen: true,
-      //     severity: "error",
-      //     title: `Error: ${responsePBF.status_code}`,
-      //     message: responsePBF.detail,
-      //   });
-      //   setInterval(() => {
-      //     setPackData(null);
-      //     navigateTo(`/custom-package/${currentRequestUuid}`);
-      //   }, 500);
-      //   return false;
-      // }
-      setPackData({ ...data, request_uuid: newRequestUuid ?? currentRequestUuid });
-      // setPreBookingData(responsePBF.data as PreBookingResponse);
+      const newAvailabilityFlow = response as AvailabilityFlowResponse;
+      const newRequestUuid = newAvailabilityFlow.request_uuid;
 
-      navigateTo(`/package-details/${newRequestUuid ?? currentRequestUuid}`);
+      setPackData({
+        ...data,
+        request_uuid: newRequestUuid,
+      });
+
+      console.log("El pacote no esta en redis");
+      navigateTo(`/package-details/${newRequestUuid}`);
       return true;
     } catch (error) {
       console.error(error);
       return false;
-    } finally {
-      setTimeout(() => {
-        setCourier({ isOpen: false, type: "loading" });
-      }, 100);
     }
   };
 
   const handleGoToPreBooking = () => {
-    console.log("Inicio del caos", data);
+    console.log("Inicio del caos", { FullPackageData: data });
     if (data.uuid_id) {
       setPackDataHistory(data);
-      fetchAvailability(data);
+      handleAvailability(data);
     }
   };
 

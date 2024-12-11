@@ -11,4 +11,5 @@ export interface SummaryPackageProps {
   isSelected?: boolean;
   request_uuid?: string;
   loading?: boolean;
+  provider?: string;
 }

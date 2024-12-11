@@ -14,12 +14,14 @@ export const RenderItem = ({
   selectedItems,
   uuid_id,
   collection_uuid,
+  provider,
 }: {
   itemData: FullPackageData;
   selectedItems: string[];
   onCallBack: (uuid_id: string, action: "add" | "remove" | "see") => void;
   uuid_id: string;
   collection_uuid: string;
+  provider?: string;
 }) => {
   const [, setSearchFormData] = useAtom(searchFormDataStore);
   const [isSelected, setIsSelected] = useState(false);
@@ -56,6 +58,7 @@ export const RenderItem = ({
 
   return (
     <SummaryPackage
+      provider={provider}
       isSelected={isSelected}
       sectionPriceNode={
         <ItemsAction

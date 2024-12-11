@@ -14,30 +14,22 @@ import {
 import "./style.css";
 import { IconGoBack } from "@/components/atoms/iconGoBack";
 import { useParams } from "react-router-dom";
-import { useCourier } from "@/lib/CourierContext";
 import { usePackPriceDetail } from "./hooks/usePackPriceDetail";
 
 export const PackageDetailsOrganisms = () => {
   const [packData] = useAtom(packDataStore);
   const { uuid: request_uuid } = useParams();
-  const { setCourier } = useCourier();
   const { packDetails, loading } = usePackPriceDetail();
 
   useEffect(() => {
     if (!packData || !packData.package_search) {
-      navigateTo(`/custom-package/${request_uuid}`);
+      // navigateTo(`/`);
     }
   }, [packData, request_uuid]);
 
-  useEffect(() => {
-    setCourier({
-      type: "loading",
-      isOpen: loading,
-    });
-  }, [loading]);
 
   if (!packData || !packData?.package_search) {
-    return;
+    return null;
   }
 
   return (

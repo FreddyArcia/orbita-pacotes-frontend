@@ -102,6 +102,7 @@ export const CollectionList = ({
         return (
           <RenderItem
             key={index + 1}
+            provider={itemData.provider}
             itemData={itemData.selected_data}
             uuid_id={itemData.availability_request_uuid}
             collection_uuid={collection_uuid}

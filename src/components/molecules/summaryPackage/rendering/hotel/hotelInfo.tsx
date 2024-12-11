@@ -10,10 +10,11 @@ import { HotelStays } from "@/api/packages/type";
 
 interface HotelInfoProps {
   hotel_stays: HotelStays[];
+  provider?: string;
   onCallBack?: (n: number) => void;
 }
 
-export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
+export const HotelInfo = ({ hotel_stays, provider,onCallBack }: HotelInfoProps) => {
   const [listValue, setListValue] = useState(0);
 
   const handleListChange = (_event: React.SyntheticEvent, newValue: number) => {
@@ -38,7 +39,7 @@ export const HotelInfo = ({ hotel_stays, onCallBack }: HotelInfoProps) => {
           />
         }
         body={
-          <HotelBodyTabView tabValue={listValue} hotel_stays={hotel_stays} />
+          <HotelBodyTabView provider={provider} tabValue={listValue} hotel_stays={hotel_stays} />
         }
       />
     </GridAtom>

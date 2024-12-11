@@ -13,7 +13,7 @@ import { useAtom } from "jotai";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { SvgIcon } from "@/assets/icons";
 
-export const HotelsSelected = ({ hotels }: HotelStays) => {
+export const HotelsSelected = ({ hotels, provider }: HotelStays) => {
   const [packData] = useAtom(packDataStore);
   return (
     <GridAtom gap={2} className="HotelStay">
@@ -30,7 +30,7 @@ export const HotelsSelected = ({ hotels }: HotelStays) => {
       <GridAtom gap={1}>
         <HotelOperatorAndStarsAtom
           useTag={true}
-          tagLabel={packData?.package_search?.availability_request.provider}
+          tagLabel={provider ?? packData?.package_search?.availability_request.provider}
           starsCuantity={hotels[0].stars ?? 0}
           title={hotels[0].hotel_name}
         />

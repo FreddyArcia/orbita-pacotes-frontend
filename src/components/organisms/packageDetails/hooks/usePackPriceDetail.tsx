@@ -1,5 +1,10 @@
 import { preBooking_flow } from "@/api/packages/bookings";
 import { PreBookingResponse } from "@/api/packages/bookings/type";
+import { AvailabilityFlowResponse } from "@/api/packages/filterAndSearch/type";
+import {
+  ErrorType,
+  useAvailabilityFlow,
+} from "@/hooks/apiQueri/useAvailabilityFlow";
 import { useCourier } from "@/lib/CourierContext";
 import { packDataStore } from "@/store/packages/packDataAtom";
 import { preBookingDataStore } from "@/store/packages/preBooking";
@@ -16,6 +21,8 @@ export const usePackPriceDetail = () => {
   const [error, setError] = useState(false);
   const hasFetchedRef = useRef(false);
 
+  const { fetchAvailability } = useAvailabilityFlow();
+
   const packDetails = useMemo(() => {
     if (preBookingData) {
       return preBookingData.prebooking_standard_data?.package_details;
@@ -26,6 +33,10 @@ export const usePackPriceDetail = () => {
     try {
       setLoading(true);
       setError(false);
+      setCourier({
+        type: "loading",
+        isOpen: true,
+      });
       if (
         !packData ||
         !packData.package_search ||
@@ -37,12 +48,13 @@ export const usePackPriceDetail = () => {
         packData;
 
       const response = await preBooking_flow({
-        provider: packData.package_search?.provider ?? '',
+        provider: packData.package_search?.provider ?? "",
         request_uuid: packData.uuid_id!,
         data: { ...standardData },
       });
 
       if (response.status_code.toString().startsWith("50")) {
+        console.log("El PreBooking Fallo");
         setCourier({
           type: "snackbar",
           isOpen: true,
@@ -50,9 +62,33 @@ export const usePackPriceDetail = () => {
           title: `Error: ${response.status_code}`,
           message: response.detail,
         });
-        setInterval(() => {
-          navigateTo(`/custom-package/${request_uuid}`);
-        }, 500);
+        console.log("Iniciamos una nueva busqueda");
+
+        const newSearch = await fetchAvailability({
+          package_search: packData.package_search,
+        });
+        if (!newSearch) {
+          console.log("La busqueda Fallo");
+
+          navigateTo("/estimator");
+          return null;
+        }
+        const errorSearch = newSearch as ErrorType;
+        if (errorSearch.error) {
+          console.log("La busqueda Fallo");
+
+          navigateTo("/estimator");
+          return null;
+        }
+
+        const newRequest = newSearch as AvailabilityFlowResponse;
+
+        console.log(
+          "Busqueda realizada, vamos a custom-package con Nuevo UUID",
+          { newRequestUUID: newRequest.request_uuid }
+        );
+        
+        navigateTo(`/custom-package/${newRequest.request_uuid}`);
 
         return null;
       }
@@ -67,6 +103,10 @@ export const usePackPriceDetail = () => {
       console.error(error);
     } finally {
       setLoading(false);
+      setCourier({
+        type: "loading",
+        isOpen: false,
+      });
     }
   };
 

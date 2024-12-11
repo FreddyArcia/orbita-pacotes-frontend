@@ -11,9 +11,15 @@ import { List, ListItemText, MenuItem } from "@mui/material";
 import WatchLaterRoundedIcon from "@mui/icons-material/WatchLaterRounded";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { navigateTo } from "@/utils";
+import { useEffect } from "react";
+import { get_user_notifications } from "@/api/packages/notifications";
 
 export const NewslettersOrganism = () => {
   const { handleActions, data } = useNewsletters();
+
+  useEffect(()=>{
+    get_user_notifications().then((result)=>{console.log(result)})
+  },[])
   return (
     <ContainerAtom>
       <GridAtom p={2} gap={8}>

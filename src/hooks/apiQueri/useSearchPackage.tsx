@@ -5,7 +5,7 @@ import {
 } from "@/api/packages/filterAndSearch/type";
 import { FullPackageData } from "@/api/packages/type";
 import { useCourier } from "@/lib/CourierContext";
-// import { navigateTo } from "@/utils";
+import { navigateTo } from "@/utils";
 
 interface HandleSearchPackageProps {
   data?: FormDataToSeach;
@@ -44,9 +44,8 @@ export const useSearchPackage = () => {
       const data = response.data as AvailabilityFlowResponse | undefined;
 
       if (data && data.request_uuid && !fullPackageData.uuid_id) {
-        console.log('data && data.request_uuid && !fullPackageData.uuid_id')
-        // navigateTo(`/custom-package/${data.request_uuid}`);
-        // navigateTo(`/`);
+        console.log('[navigateTo custom-package]')
+        navigateTo(`/custom-package/${data.request_uuid}`);
       }
 
       return data as AvailabilityFlowResponse | FullPackageData;
